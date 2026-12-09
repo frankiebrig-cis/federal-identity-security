@@ -5,8 +5,8 @@ Vendor-neutral explorers for federal identity security, published with GitHub Pa
 | Path | Explorer | Status |
 | --- | --- | --- |
 | `/` | Landing page linking the explorers | Live |
-| `/reference/` | **Reference Explorer:** policy map from law and national strategy down to oversight, with lineage, identity-theme and control-framework drill-downs, and a dated-milestones view (`/reference/#milestones`) | Live |
-| `/architecture/` | **Architecture Explorer:** standards-based architecture (SP 800-207/207A, CISA ZTMM 2.0 and the other references), each component tied back to its reference documents and controls | In development |
+| `/reference/` | **Reference Explorer:** policy map from law and national strategy down to oversight, with lineage, identity-theme and control-framework drill-downs, and a dated-milestones view (`/reference/#milestones`); `/reference/#doc=ID` opens one document | Live |
+| `/architecture/` | **Architecture Explorer:** 28 components from NIST SP 1800-35 and the FICAM Architecture, each in its SP 800-207 role, tied to its reference documents and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities; control and reference indexes | Live |
 | `/use-cases/` | **Use Case Explorer:** use cases derived from the guidance and frameworks, highlighting the architecture components and controls each uses | Planned |
 
 ## How the site is built
