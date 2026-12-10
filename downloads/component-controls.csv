@@ -1,0 +1,191 @@
+Component ID,Component,Framework,Item,Title,SP 800-53B baseline
+pe,Policy engine,SP 800-53,AC-3,Access Enforcement,L M H
+pe,Policy engine,SP 800-53,AC-24,Access Control Decisions,No baseline
+pe,Policy engine,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+pe,Policy engine,FICAM v3.3,Access Management: Authorization,,
+pa,Policy administrator,SP 800-53,AC-12,Session Termination,M H
+pa,Policy administrator,SP 800-53,SC-23,Session Authenticity,M H
+pa,Policy administrator,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+pa,Policy administrator,FICAM v3.3,Access Management: Authorization,,
+pepnet,Network-tier enforcement point,SP 800-53,AC-4,Information Flow Enforcement,M H
+pepnet,Network-tier enforcement point,SP 800-53,AC-17,Remote Access,L M H
+pepnet,Network-tier enforcement point,SP 800-53,SC-7,Boundary Protection,L M H
+pepnet,Network-tier enforcement point,SP 800-53,SC-8(1),Cryptographic Protection,M H
+pepnet,Network-tier enforcement point,CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,
+pepnet,Network-tier enforcement point,CSF 2.0,PR.DS-02,Data in transit is protected,
+pepid,Identity-tier enforcement point,SP 800-53,AC-3,Access Enforcement,L M H
+pepid,Identity-tier enforcement point,SP 800-53,IA-9,Service Identification and Authentication,No baseline
+pepid,Identity-tier enforcement point,SP 800-53,IA-13(2),Verification of Identity Assertions and Access Tokens,No baseline
+pepid,Identity-tier enforcement point,SP 800-53,SC-8,Transmission Confidentiality and Integrity,M H
+pepid,Identity-tier enforcement point,SP 800-53,SC-23,Session Authenticity,M H
+pepid,Identity-tier enforcement point,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",
+pepid,Identity-tier enforcement point,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",
+pepid,Identity-tier enforcement point,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+pepid,Identity-tier enforcement point,CSF 2.0,PR.DS-02,Data in transit is protected,
+pepid,Identity-tier enforcement point,FICAM v3.3,Access Management: Authorization,,
+idstore,Authoritative identity store and lifecycle,SP 800-53,AC-2,Account Management,L M H
+idstore,Authoritative identity store and lifecycle,SP 800-53,AC-2(1),Automated System Account Management,M H
+idstore,Authoritative identity store and lifecycle,SP 800-53,AC-2(3),Disable Accounts,M H
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4,Identifier Management,L M H
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4(4),Identify User Status,M H
+idstore,Authoritative identity store and lifecycle,SP 800-53,PS-4,Personnel Termination,L M H
+idstore,Authoritative identity store and lifecycle,SP 800-53,PS-5,Personnel Transfer,L M H
+idstore,Authoritative identity store and lifecycle,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",
+idstore,Authoritative identity store and lifecycle,FICAM v3.3,Identity Management: Creation,,
+idstore,Authoritative identity store and lifecycle,FICAM v3.3,Identity Management: Provisioning,,
+idstore,Authoritative identity store and lifecycle,FICAM v3.3,Identity Management: Maintenance,,
+idstore,Authoritative identity store and lifecycle,FICAM v3.3,Identity Management: Identity Aggregation,,
+idstore,Authoritative identity store and lifecycle,FICAM v3.3,Identity Management: Deactivation,,
+proof,Identity proofing,SP 800-53,IA-12,Identity Proofing,M H
+proof,Identity proofing,SP 800-53,IA-12(2),Identity Evidence,M H
+proof,Identity proofing,SP 800-53,IA-12(3),Identity Evidence Validation and Verification,M H
+proof,Identity proofing,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,
+proof,Identity proofing,FICAM v3.3,Identity Management: Identity Proofing,,
+nhi,Non-human identity and agent registry,SP 800-53,AC-2,Account Management,L M H
+nhi,Non-human identity and agent registry,SP 800-53,AC-2(9),Restrictions on Use of Shared and Group Accounts,No baseline
+nhi,Non-human identity and agent registry,SP 800-53,AC-6,Least Privilege,M H
+nhi,Non-human identity and agent registry,SP 800-53,CM-8,System Component Inventory,L M H
+nhi,Non-human identity and agent registry,SP 800-53,IA-4,Identifier Management,L M H
+nhi,Non-human identity and agent registry,SP 800-53,IA-9,Service Identification and Authentication,No baseline
+nhi,Non-human identity and agent registry,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",
+nhi,Non-human identity and agent registry,CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",
+nhi,Non-human identity and agent registry,FICAM v3.3,Identity Management: Creation,,
+nhi,Non-human identity and agent registry,FICAM v3.3,Identity Management: Maintenance,,
+nhi,Non-human identity and agent registry,FICAM v3.3,Identity Management: Deactivation,,
+nhi,Non-human identity and agent registry,FICAM v3.3,Governance: Identity Governance,,
+wid,Workload identity,SP 800-53,IA-5,Authenticator Management,L M H
+wid,Workload identity,SP 800-53,IA-9,Service Identification and Authentication,No baseline
+wid,Workload identity,SP 800-53,SC-12,Cryptographic Key Establishment and Management,L M H
+wid,Workload identity,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",
+wid,Workload identity,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",
+wid,Workload identity,FICAM v3.3,Credential Management: Generation & Issuance,,
+wid,Workload identity,FICAM v3.3,Credential Management: Maintenance,,
+wid,Workload identity,FICAM v3.3,Credential Management: Revocation,,
+cred,Credential and authenticator management,SP 800-53,IA-5,Authenticator Management,L M H
+cred,Credential and authenticator management,SP 800-53,IA-2(12),Acceptance of PIV Credentials,L M H
+cred,Credential and authenticator management,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",
+cred,Credential and authenticator management,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,
+cred,Credential and authenticator management,FICAM v3.3,Credential Management: Sponsorship,,
+cred,Credential and authenticator management,FICAM v3.3,Credential Management: Registration,,
+cred,Credential and authenticator management,FICAM v3.3,Credential Management: Generation & Issuance,,
+cred,Credential and authenticator management,FICAM v3.3,Credential Management: Maintenance,,
+cred,Credential and authenticator management,FICAM v3.3,Credential Management: Revocation,,
+pki,Public key infrastructure and trust stores,SP 800-53,SC-17,Public Key Infrastructure Certificates,M H
+pki,Public key infrastructure and trust stores,SP 800-53,IA-5(2),Public Key-based Authentication,M H
+pki,Public key infrastructure and trust stores,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",
+pki,Public key infrastructure and trust stores,CSF 2.0,PR.DS-02,Data in transit is protected,
+pki,Public key infrastructure and trust stores,FICAM v3.3,Credential Management: Generation & Issuance,,
+pki,Public key infrastructure and trust stores,FICAM v3.3,Credential Management: Revocation,,
+kms,Key management and HSM,SP 800-53,SC-12,Cryptographic Key Establishment and Management,L M H
+kms,Key management and HSM,SP 800-53,SC-13,Cryptographic Protection,L M H
+kms,Key management and HSM,SP 800-53,IA-13(1),Protection of Cryptographic Keys,No baseline
+kms,Key management and HSM,CSF 2.0,PR.DS-01,Data at rest is protected,
+kms,Key management and HSM,CSF 2.0,PR.DS-02,Data in transit is protected,
+idp,Identity provider and authentication,SP 800-53,IA-2,Identification and Authentication (Organizational Users),L M H
+idp,Identity provider and authentication,SP 800-53,IA-2(1),Multi-factor Authentication to Privileged Accounts,L M H
+idp,Identity provider and authentication,SP 800-53,IA-2(2),Multi-factor Authentication to Non-privileged Accounts,L M H
+idp,Identity provider and authentication,SP 800-53,IA-2(8),Access to Accounts — Replay Resistant,L M H
+idp,Identity provider and authentication,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H
+idp,Identity provider and authentication,SP 800-53,IA-11,Re-authentication,L M H
+idp,Identity provider and authentication,SP 800-53,IA-13,Identity Providers and Authorization Servers,No baseline
+idp,Identity provider and authentication,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",
+idp,Identity provider and authentication,FICAM v3.3,Access Management: Authentication,,
+fed,Federation and authentication broker,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H
+fed,Federation and authentication broker,SP 800-53,IA-8(1),Acceptance of PIV Credentials from Other Agencies,L M H
+fed,Federation and authentication broker,SP 800-53,IA-8(2),Acceptance of External Authenticators,L M H
+fed,Federation and authentication broker,SP 800-53,IA-8(4),Use of Defined Profiles,L M H
+fed,Federation and authentication broker,SP 800-53,IA-13,Identity Providers and Authorization Servers,No baseline
+fed,Federation and authentication broker,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",
+fed,Federation and authentication broker,FICAM v3.3,Federation: Policy Alignment,,
+fed,Federation and authentication broker,FICAM v3.3,Federation: Authentication Broker,,
+fed,Federation and authentication broker,FICAM v3.3,Federation: Attribute Exchange,,
+sts,Token and authorization service,SP 800-53,IA-13,Identity Providers and Authorization Servers,No baseline
+sts,Token and authorization service,SP 800-53,IA-13(1),Protection of Cryptographic Keys,No baseline
+sts,Token and authorization service,SP 800-53,IA-13(3),Token Management,No baseline
+sts,Token and authorization service,SP 800-53,SC-23,Session Authenticity,M H
+sts,Token and authorization service,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",
+sts,Token and authorization service,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+sts,Token and authorization service,FICAM v3.3,Access Management: Authorization,,
+sts,Token and authorization service,FICAM v3.3,Federation: Authentication Broker,,
+authz,Authorization policy,SP 800-53,AC-3,Access Enforcement,L M H
+authz,Authorization policy,SP 800-53,AC-6,Least Privilege,M H
+authz,Authorization policy,SP 800-53,AC-16,Security and Privacy Attributes,No baseline
+authz,Authorization policy,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+authz,Authorization policy,FICAM v3.3,Access Management: Digital Policy Administration,,
+authz,Authorization policy,FICAM v3.3,Access Management: Authorization,,
+pam,Privileged access management,SP 800-53,AC-2(7),Privileged User Accounts,No baseline
+pam,Privileged access management,SP 800-53,AC-6(2),Non-privileged Access for Nonsecurity Functions,M H
+pam,Privileged access management,SP 800-53,AC-6(5),Privileged Accounts,M H
+pam,Privileged access management,SP 800-53,AC-6(9),Log Use of Privileged Functions,M H
+pam,Privileged access management,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+pam,Privileged access management,FICAM v3.3,Access Management: Privileged Access Management,,
+iga,Identity governance,SP 800-53,AC-2,Account Management,L M H
+iga,Identity governance,SP 800-53,AC-5,Separation of Duties,M H
+iga,Identity governance,SP 800-53,AC-6,Least Privilege,M H
+iga,Identity governance,SP 800-53,AC-6(7),Review of User Privileges,M H
+iga,Identity governance,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",
+iga,Identity governance,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+iga,Identity governance,FICAM v3.3,Governance: Identity Governance,,
+iga,Identity governance,FICAM v3.3,Governance: Analytics,,
+iga,Identity governance,FICAM v3.3,Governance: Mitigation,,
+iga,Identity governance,FICAM v3.3,Identity Management: Provisioning,,
+cdm,Asset inventory and CDM,SP 800-53,CM-8,System Component Inventory,L M H
+cdm,Asset inventory and CDM,SP 800-53,CA-7,Continuous Monitoring,L M H
+cdm,Asset inventory and CDM,SP 800-53,PM-5,System Inventory,Org-wide (program management)
+cdm,Asset inventory and CDM,CSF 2.0,ID.AM-01,Hardware inventories are maintained,
+cdm,Asset inventory and CDM,CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-2,Baseline Configuration,L M H
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-6,Configuration Settings,L M H
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-19,Access Control for Mobile Devices,L M H
+uem,Device management and compliance (UEM/MDM),CSF 2.0,PR.PS-01,Configuration management practices are applied,
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-3,Malicious Code Protection,L M H
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-4,System Monitoring,L M H
+edr,Endpoint detection and protection (EDR/EPP),CSF 2.0,DE.CM-09,"Hardware, software and runtime environments are monitored",
+vuln,Vulnerability and posture management,SP 800-53,RA-5,Vulnerability Monitoring and Scanning,L M H
+vuln,Vulnerability and posture management,SP 800-53,SI-2,Flaw Remediation,L M H
+vuln,Vulnerability and posture management,SP 800-53,SI-2(7),Root Cause Analysis,No baseline
+vuln,Vulnerability and posture management,SP 800-53,CM-6,Configuration Settings,L M H
+vuln,Vulnerability and posture management,CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,
+vuln,Vulnerability and posture management,CSF 2.0,PR.PS-02,"Software is maintained, replaced and removed commensurate with risk",
+logs,Logging pipeline,SP 800-53,AU-2,Event Logging,L M H
+logs,Logging pipeline,SP 800-53,AU-3,Content of Audit Records,L M H
+logs,Logging pipeline,SP 800-53,AU-11,Audit Record Retention,L M H
+logs,Logging pipeline,SP 800-53,AU-12,Audit Record Generation,L M H
+logs,Logging pipeline,SP 800-53,SA-15(13),Logging Syntax,No baseline
+logs,Logging pipeline,CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,
+siem,SIEM and SOAR,SP 800-53,AU-6,"Audit Record Review, Analysis, and Reporting",L M H
+siem,SIEM and SOAR,SP 800-53,AU-6(3),Correlate Audit Record Repositories,M H
+siem,SIEM and SOAR,SP 800-53,SI-4,System Monitoring,L M H
+siem,SIEM and SOAR,SP 800-53,IR-4,Incident Handling,L M H
+siem,SIEM and SOAR,CSF 2.0,DE.AE-02,Potentially adverse events are analyzed,
+siem,SIEM and SOAR,CSF 2.0,DE.AE-03,Information is correlated from multiple sources,
+siem,SIEM and SOAR,CSF 2.0,RS.MI-01,Incidents are contained,
+itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4,System Monitoring,L M H
+itdr,Identity threat detection and behavior analytics,SP 800-53,AC-2(12),Account Monitoring for Atypical Usage,H
+itdr,Identity threat detection and behavior analytics,SP 800-53,AC-2(13),Disable Accounts for High-risk Individuals,M H
+itdr,Identity threat detection and behavior analytics,SP 800-53,AU-6,"Audit Record Review, Analysis, and Reporting",L M H
+itdr,Identity threat detection and behavior analytics,CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,
+itdr,Identity threat detection and behavior analytics,FICAM v3.3,Governance: Analytics,,
+itdr,Identity threat detection and behavior analytics,FICAM v3.3,Governance: Mitigation,,
+cae,Continuous access evaluation,SP 800-53,AC-12,Session Termination,M H
+cae,Continuous access evaluation,SP 800-53,IA-11,Re-authentication,L M H
+cae,Continuous access evaluation,SP 800-53,SI-4,System Monitoring,L M H
+cae,Continuous access evaluation,CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,
+cae,Continuous access evaluation,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+cae,Continuous access evaluation,FICAM v3.3,Access Management: Authentication,,
+cae,Continuous access evaluation,FICAM v3.3,Access Management: Authorization,,
+ti,Threat intelligence,SP 800-53,PM-16,Threat Awareness Program,Org-wide (program management)
+ti,Threat intelligence,SP 800-53,SI-5,"Security Alerts, Advisories, and Directives",L M H
+ti,Threat intelligence,CSF 2.0,ID.RA-02,Threat intelligence is received,
+dclass,Data discovery and classification,SP 800-53,RA-2,Security Categorization,L M H
+dclass,Data discovery and classification,SP 800-53,AC-16,Security and Privacy Attributes,No baseline
+dclass,Data discovery and classification,SP 800-53,CM-12,Information Location,M H
+dclass,Data discovery and classification,SP 800-53,MP-3,Media Marking,M H
+dclass,Data discovery and classification,CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,
+dprot,Data access protection and encryption,SP 800-53,AC-3,Access Enforcement,L M H
+dprot,Data access protection and encryption,SP 800-53,AC-4,Information Flow Enforcement,M H
+dprot,Data access protection and encryption,SP 800-53,SC-8,Transmission Confidentiality and Integrity,M H
+dprot,Data access protection and encryption,SP 800-53,SC-28,Protection of Information at Rest,M H
+dprot,Data access protection and encryption,SP 800-53,SC-28(1),Cryptographic Protection,M H
+dprot,Data access protection and encryption,CSF 2.0,PR.DS-01,Data at rest is protected,
+dprot,Data access protection and encryption,CSF 2.0,PR.DS-02,Data in transit is protected,

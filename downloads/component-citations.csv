@@ -1,0 +1,170 @@
+Component ID,Component,Citation type,Reference ID,Reference,Reason
+pe,Policy engine,Defines it,sp800207,"SP 800-207, Zero Trust Architecture","Defines the policy engine as the logical component that grants, denies or revokes access (§3.1)"
+pe,Policy engine,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Core component in all NCCoE builds; shows the trust algorithm inputs in practice
+pe,Policy engine,Defines it,dodzt,DoW Zero Trust Strategy,"DoW capability 6.1, policy decision point and policy orchestration"
+pe,Policy engine,Requires it,m2209,"M-22-09, Federal Zero Trust Strategy","Requires access decisions on every request using identity and device signals, not network location"
+pe,Policy engine,Guides it,zig,Zero Trust Implementation Guidelines,Phase activities for standing up and tuning the decision point
+pe,Policy engine,Measures it,ztmm,Zero Trust Maturity Model v2.0,"Cross-cutting automation and orchestration maturity, Traditional to Optimal"
+pe,Policy engine,Measures it,csf,Cybersecurity Framework 2.0,"PR.AA-05: access permissions managed, enforced and reviewed"
+pa,Policy administrator,Defines it,sp800207,"SP 800-207, Zero Trust Architecture",Defines the policy administrator that opens or closes the path on the engine's decision (§3.1)
+pa,Policy administrator,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture","Core component in the NCCoE builds, usually combined with the policy engine"
+pa,Policy administrator,Guides it,zig,Zero Trust Implementation Guidelines,Phase activities for session establishment and enforcement orchestration
+pa,Policy administrator,Measures it,ztmm,Zero Trust Maturity Model v2.0,Cross-cutting automation and orchestration maturity
+pepnet,Network-tier enforcement point,Defines it,sp800207,"SP 800-207, Zero Trust Architecture",Defines the policy enforcement point in front of each resource (§3.1)
+pepnet,Network-tier enforcement point,Defines it,sp800207a,"SP 800-207A, ZTA Access Control for Cloud-Native Apps",Network-tier policies: gateways and connectors enforce on the session
+pepnet,Network-tier enforcement point,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",PEPs and application connectors in the NCCoE builds
+pepnet,Network-tier enforcement point,Requires it,m2209,"M-22-09, Federal Zero Trust Strategy",Requires treating the network as untrusted and making applications reachable without a VPN-only perimeter
+pepnet,Network-tier enforcement point,Measures it,ztmm,Zero Trust Maturity Model v2.0,"Networks pillar maturity (segmentation, traffic management)"
+pepid,Identity-tier enforcement point,Defines it,sp800207a,"SP 800-207A, ZTA Access Control for Cloud-Native Apps","Identity-tier policies enforced by API gateways, sidecars and service meshes"
+pepid,Identity-tier enforcement point,Guides it,nccoeagent,NCCoE Software and AI Agent Identity and Authorization,Applies identity-tier enforcement to agent and tool calls
+pepid,Identity-tier enforcement point,Guides it,agentic,Careful Adoption of Agentic AI Services,Least privilege and per-call authorization for agentic AI services
+pepid,Identity-tier enforcement point,Guides it,ir8587,"IR 8587, Protecting Tokens and Assertions","Verify audience, lifetime and binding of every token presented"
+pepid,Identity-tier enforcement point,Guides it,ir8613,"IR 8613, Multi-Cloud Architecture Challenges",Enforcement across multiple clouds with different identity systems
+idstore,Authoritative identity store and lifecycle,Requires it,hspd12,HSPD-12,Requires a common identification standard for all employees and contractors
+idstore,Authoritative identity store and lifecycle,Requires it,m1917,"M-19-17, ICAM Policy",Requires agencies to maintain ICAM programs that manage identities across their lifecycle
+idstore,Authoritative identity store and lifecycle,Guides it,ficam,FICAM Architecture Modernization + playbooks,"FICAM identity management services: creation, provisioning, maintenance, aggregation, deactivation"
+idstore,Authoritative identity store and lifecycle,Guides it,zig,Zero Trust Implementation Guidelines,DoW capability 1.1 activities: user inventory and lifecycle
+idstore,Authoritative identity store and lifecycle,Guides it,nsauser,User Pillar CSI,User pillar recommendations for identity inventory and lifecycle
+idstore,Authoritative identity store and lifecycle,Measures it,fismam,FY 2026–2027 CIO FISMA Metrics,CIO metrics on identity and account management
+idstore,Authoritative identity store and lifecycle,Measures it,csf,Cybersecurity Framework 2.0,"PR.AA-01: identities and credentials managed for authorized users, services and hardware"
+proof,Identity proofing,Defines it,sp80063,"SP 800-63-4, Digital Identity Guidelines",SP 800-63A-4 defines identity proofing and the assurance levels
+proof,Identity proofing,Requires it,hspd12,HSPD-12,Requires identity verification before a PIV credential is issued
+proof,Identity proofing,Requires it,fips201,"FIPS 201-3, PIV",PIV identity proofing and registration requirements
+proof,Identity proofing,Requires it,m2618,"M-26-18, Login.gov Universal Sign-on",Directs Login.gov as the shared sign-on and proofing service for public-facing programs
+proof,Identity proofing,Guides it,ficam,FICAM Architecture Modernization + playbooks,FICAM identity proofing service and playbooks
+nhi,Non-human identity and agent registry,Defines it,nccoeagent,NCCoE Software and AI Agent Identity and Authorization,Agent identity design tenets: each agent a distinct identity with an accountable owner
+nhi,Non-human identity and agent registry,Defines it,agentic,Careful Adoption of Agentic AI Services,"Five Eyes guidance: register agents, assign owners and limit their scope"
+nhi,Non-human identity and agent registry,Guides it,ficam,FICAM Architecture Modernization + playbooks,Digital Worker Identity playbook for bots and service accounts
+nhi,Non-human identity and agent registry,Requires it,m2521,"M-25-21 / M-25-22, AI use and acquisition (+ M-26-04)","Requires agencies to inventory their AI use cases, which the registry links to"
+nhi,Non-human identity and agent registry,Guides it,caissi,CAISSI (formerly CAISI) and the Agent Standards Initiative,Agent Standards Initiative work on agent identity and authorization
+nhi,Non-human identity and agent registry,Guides it,airmf,NIST AI RMF 1.0 + Generative AI Profile,Govern and Map functions: accountability and inventory for AI systems
+nhi,Non-human identity and agent registry,Guides it,ir8605,COSIS overlays (planned IR 8605 series),Control overlays for single-agent and multi-agent AI systems
+nhi,Non-human identity and agent registry,Guides it,ir8596,"IR 8596, Cyber AI Profile",Cyber AI Profile: identity and access outcomes for AI systems
+wid,Workload identity,Defines it,sp800207a,"SP 800-207A, ZTA Access Control for Cloud-Native Apps",Application identity infrastructure (SPIFFE-style) for service authentication
+wid,Workload identity,Guides it,nccoeagent,NCCoE Software and AI Agent Identity and Authorization,OAuth 2.0 and SPIFFE/SPIRE for agent runtimes
+wid,Workload identity,Guides it,agentic,Careful Adoption of Agentic AI Services,"Strong, short-lived identities for agentic services"
+wid,Workload identity,Guides it,ir8587,"IR 8587, Protecting Tokens and Assertions","Short-lived, bound tokens in place of shared secrets"
+wid,Workload identity,Guides it,ir8320e,"IR 8320E, Confidential Computing in Cloud Workloads",Attestation of confidential-computing workloads before identity issuance
+wid,Workload identity,Guides it,ir8613,"IR 8613, Multi-Cloud Architecture Challenges",Workload identity across multiple clouds
+cred,Credential and authenticator management,Defines it,fips201,"FIPS 201-3, PIV",Defines the PIV credential and its lifecycle
+cred,Credential and authenticator management,Requires it,hspd12,HSPD-12,"Requires a common, interoperable credential for employees and contractors"
+cred,Credential and authenticator management,Guides it,sp157,"SP 800-157r1 / SP 800-217, Derived PIV and PIV federation",Derived PIV credentials and PIV federation
+cred,Credential and authenticator management,Guides it,sp80063,"SP 800-63-4, Digital Identity Guidelines","SP 800-63B-4 authenticator types and lifecycle, including recovery"
+cred,Credential and authenticator management,Guides it,pivpqc,"SP 800-73-6 / SP 800-78-6, PIV PQC working drafts",Drafts adding ML-KEM and ML-DSA to PIV
+cred,Credential and authenticator management,Guides it,ficam,FICAM Architecture Modernization + playbooks,FICAM credential management services
+pki,Public key infrastructure and trust stores,Defines it,fpki,Federal PKI trust infrastructure (FBCA G5),Federal PKI trust anchors and bridge that relying parties validate against
+pki,Public key infrastructure and trust stores,Requires it,fips201,"FIPS 201-3, PIV",PIV authentication rests on PIV certificates issued under Federal PKI policy
+pki,Public key infrastructure and trust stores,Requires it,nsm10,"NSM-10, Quantum Computing and Vulnerable Cryptographic Systems","Requires inventories of quantum-vulnerable cryptography, certificates included"
+pki,Public key infrastructure and trust stores,Guides it,fpkipqc,FPKI PQC certificate profiles and test lab,Draft PQC certificate profiles and test lab
+pki,Public key infrastructure and trust stores,Guides it,fips204,"FIPS 204, ML-DSA",ML-DSA signatures for certificates
+pki,Public key infrastructure and trust stores,Guides it,fips206,"FIPS 206, FN-DSA",FN-DSA signatures (pending)
+pki,Public key infrastructure and trust stores,Guides it,ir8547,"IR 8547, Transition to PQC Standards",Deprecation dates for RSA and ECC signatures
+pki,Public key infrastructure and trust stores,Measures it,gaopqc,"GAO-27-108740, Post-quantum readiness",GAO assessment of agency post-quantum readiness
+kms,Key management and HSM,Defines it,ir8587,"IR 8587, Protecting Tokens and Assertions","Protection, scoping and rotation of token-signing keys"
+kms,Key management and HSM,Requires it,eo14412,"EO 14412, Advanced Cryptographic Attacks",Sets the deadlines for migrating to post-quantum cryptography
+kms,Key management and HSM,Requires it,m2615,"M-26-15, Execution of the Migration to PQC",Requires the cryptographic inventory and migration plan
+kms,Key management and HSM,Requires it,qccpa,Quantum Computing Cybersecurity Preparedness Act,Requires agencies to inventory quantum-vulnerable cryptography and migrate
+kms,Key management and HSM,Requires it,nsm10,"NSM-10, Quantum Computing and Vulnerable Cryptographic Systems",Requires cryptographic inventories and a migration goal
+kms,Key management and HSM,Requires it,cnsa,"CNSA 2.0 (FAQ Oct 2026; PQC CSA Dec 2, 2026)",Required algorithms for national security systems
+kms,Key management and HSM,Requires it,nspm12,"NSPM-12, National Manager for NSS",Makes NSA the National Manager that sets cryptographic requirements for national security systems
+kms,Key management and HSM,Guides it,fips203,"FIPS 203, ML-KEM",ML-KEM key establishment
+kms,Key management and HSM,Guides it,fips204,"FIPS 204, ML-DSA",ML-DSA signatures
+kms,Key management and HSM,Guides it,fips205,"FIPS 205, SLH-DSA",SLH-DSA signatures
+kms,Key management and HSM,Guides it,ir8547,"IR 8547, Transition to PQC Standards",Transition schedule for quantum-vulnerable algorithms
+idp,Identity provider and authentication,Defines it,sp80063,"SP 800-63-4, Digital Identity Guidelines",SP 800-63B-4 defines authentication and authenticator assurance levels
+idp,Identity provider and authentication,Requires it,m2209,"M-22-09, Federal Zero Trust Strategy","Requires phishing-resistant MFA for staff, contractors and partners"
+idp,Identity provider and authentication,Requires it,bod2501,"BOD 25-01, SCuBA",SCuBA baselines require phishing-resistant MFA in covered cloud tenants
+idp,Identity provider and authentication,Requires it,fips201,"FIPS 201-3, PIV",PIV is the required authenticator for federal employees and contractors
+idp,Identity provider and authentication,Requires it,fedramp,FedRAMP 20x and the 2026 Consolidated Rules,Cloud identity services agencies use must hold a FedRAMP authorization
+idp,Identity provider and authentication,Guides it,nsauser,User Pillar CSI,User pillar recommendations for authentication
+idp,Identity provider and authentication,Measures it,fismam,FY 2026–2027 CIO FISMA Metrics,CIO metrics on phishing-resistant MFA coverage
+idp,Identity provider and authentication,Measures it,cpg,Cross-Sector Cybersecurity Performance Goals 2.0,Goal: phishing-resistant MFA
+idp,Identity provider and authentication,Measures it,csf,Cybersecurity Framework 2.0,"PR.AA-03: users, services and hardware authenticated"
+fed,Federation and authentication broker,Defines it,sp80063,"SP 800-63-4, Digital Identity Guidelines","SP 800-63C-4 defines federation, assertions and federation assurance levels"
+fed,Federation and authentication broker,Requires it,m1917,"M-19-17, ICAM Policy",Requires agencies to accept federated credentials and use shared services
+fed,Federation and authentication broker,Requires it,m2618,"M-26-18, Login.gov Universal Sign-on",Directs Login.gov as universal sign-on for public users
+fed,Federation and authentication broker,Guides it,fpki,Federal PKI trust infrastructure (FBCA G5),Cross-certified trust for federating PIV and partner credentials
+fed,Federation and authentication broker,Guides it,sp157,"SP 800-157r1 / SP 800-217, Derived PIV and PIV federation",PIV federation (SP 800-217)
+fed,Federation and authentication broker,Guides it,ir8480,"IR 8480, Attribute Validation Services",Attribute validation services for exchanging trusted attributes
+fed,Federation and authentication broker,Guides it,ir8613,"IR 8613, Multi-Cloud Architecture Challenges",Federation across multiple clouds
+sts,Token and authorization service,Defines it,ir8587,"IR 8587, Protecting Tokens and Assertions","Requirements for issuing, scoping and verifying tokens and assertions"
+sts,Token and authorization service,Guides it,sp80063,"SP 800-63-4, Digital Identity Guidelines",SP 800-63C-4 assertion protection and audience restriction
+sts,Token and authorization service,Guides it,sp800207a,"SP 800-207A, ZTA Access Control for Cloud-Native Apps",Service-to-service tokens in cloud-native applications
+sts,Token and authorization service,Guides it,nccoeagent,NCCoE Software and AI Agent Identity and Authorization,Delegated tokens for agents acting for a person (OAuth 2.0)
+sts,Token and authorization service,Guides it,agentic,Careful Adoption of Agentic AI Services,"Scoped, short-lived credentials for agents"
+authz,Authorization policy,Defines it,sp800207,"SP 800-207, Zero Trust Architecture",Data access policy as an input to the policy engine
+authz,Authorization policy,Defines it,dodzt,DoW Zero Trust Strategy,DoW capabilities 1.2 (conditional access) and 1.7 (least privilege)
+authz,Authorization policy,Requires it,m2209,"M-22-09, Federal Zero Trust Strategy",Requires at least one device signal alongside identity in access decisions
+authz,Authorization policy,Requires it,sp80053,"SP 800-53 Rev. 5, Release 5.2.0","AC-3 access enforcement and AC-6 least privilege, required through FIPS 200"
+authz,Authorization policy,Guides it,zig,Zero Trust Implementation Guidelines,Activities for conditional access and least privilege
+authz,Authorization policy,Guides it,ir8480,"IR 8480, Attribute Validation Services",Validated attributes for attribute-based decisions
+authz,Authorization policy,Measures it,csf,Cybersecurity Framework 2.0,PR.AA-05: least privilege and separation of duties
+pam,Privileged access management,Defines it,dodzt,DoW Zero Trust Strategy,"DoW capability 1.4, privileged access management"
+pam,Privileged access management,Requires it,bod2501,"BOD 25-01, SCuBA",SCuBA baselines limit and protect privileged roles in covered cloud tenants
+pam,Privileged access management,Guides it,zig,Zero Trust Implementation Guidelines,Activities for just-in-time and just-enough administration
+pam,Privileged access management,Guides it,adcomp,Detecting and Mitigating AD Compromises (rev.),Protect Tier 0 and directory admin accounts against compromise
+pam,Privileged access management,Guides it,nsauser,User Pillar CSI,User pillar recommendations for privileged users
+pam,Privileged access management,Measures it,oigbod,"DHS OIG-26-30, BOD 25-01 compliance",DHS OIG audit of BOD 25-01 compliance
+iga,Identity governance,Defines it,ficam,FICAM Architecture Modernization + playbooks,"FICAM governance services: identity governance, analytics and mitigation"
+iga,Identity governance,Requires it,m1917,"M-19-17, ICAM Policy",Requires agencies to govern access across the identity lifecycle
+iga,Identity governance,Requires it,sp80053,"SP 800-53 Rev. 5, Release 5.2.0","AC-2 account management, AC-5 separation of duties, AC-6 least privilege"
+iga,Identity governance,Requires it,sp80053b,"SP 800-53B, Control Baselines",AC-2 sits in every baseline; the impact level sets its enhancements
+iga,Identity governance,Guides it,zig,Zero Trust Implementation Guidelines,Activities for access reviews and entitlement cleanup
+iga,Identity governance,Measures it,fismam,FY 2026–2027 CIO FISMA Metrics,CIO metrics on privileged and user account management
+iga,Identity governance,Measures it,csf,Cybersecurity Framework 2.0,"GV.RR and PR.AA: roles, permissions and reviews"
+cdm,Asset inventory and CDM,Defines it,sp80137,"SP 800-137, Information Security Continuous Monitoring",CDM is the government-wide program for SP 800-137 continuous monitoring
+cdm,Asset inventory and CDM,Requires it,m2209,"M-22-09, Federal Zero Trust Strategy",Requires a complete inventory of devices authorized for government use
+cdm,Asset inventory and CDM,Requires it,bod2501,"BOD 25-01, SCuBA",Requires agencies to inventory in-scope cloud tenants and report them to CISA
+cdm,Asset inventory and CDM,Requires it,fasco,"FASCSA orders: Acronis, DeepSeek",Removal orders require agencies to find and remove covered products
+cdm,Asset inventory and CDM,Guides it,sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Supply chain risk information on hardware and software in the inventory
+cdm,Asset inventory and CDM,Measures it,ztmm,Zero Trust Maturity Model v2.0,Devices pillar: asset and supply chain risk management
+cdm,Asset inventory and CDM,Measures it,fismam,FY 2026–2027 CIO FISMA Metrics,CIO metrics on hardware and software asset management
+cdm,Asset inventory and CDM,Measures it,csf,Cybersecurity Framework 2.0,ID.AM: asset management
+uem,Device management and compliance (UEM/MDM),Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",UEM/MDM in the NCCoE builds as a device-posture source
+uem,Device management and compliance (UEM/MDM),Requires it,m2209,"M-22-09, Federal Zero Trust Strategy",Requires device posture as an input to access decisions
+uem,Device management and compliance (UEM/MDM),Measures it,ztmm,Zero Trust Maturity Model v2.0,Devices pillar: policy enforcement and compliance monitoring
+edr,Endpoint detection and protection (EDR/EPP),Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",EDR/EPP in the NCCoE builds as an endpoint-risk source
+edr,Endpoint detection and protection (EDR/EPP),Requires it,eo14028,"EO 14028, Improving the Nation's Cybersecurity",Section 7 requires endpoint detection and response across agencies
+edr,Endpoint detection and protection (EDR/EPP),Requires it,m2209,"M-22-09, Federal Zero Trust Strategy",Requires EDR tools meeting CISA's technical requirements
+vuln,Vulnerability and posture management,Requires it,bod2604,"BOD 26-04, Prioritizing Security Updates Based on Risk",Requires remediation of vulnerabilities in risk-based order
+vuln,Vulnerability and posture management,Requires it,bod2602,"BOD 26-02, End-of-Support Edge Devices",Requires removing end-of-support edge devices
+vuln,Vulnerability and posture management,Requires it,bod2501,"BOD 25-01, SCuBA",Requires continuous checks of cloud tenants against SCuBA baselines
+vuln,Vulnerability and posture management,Guides it,sp80137,"SP 800-137, Information Security Continuous Monitoring",Vulnerability and configuration data as continuous-monitoring inputs
+vuln,Vulnerability and posture management,Guides it,adcomp,Detecting and Mitigating AD Compromises (rev.),Directory misconfigurations that enable compromise
+vuln,Vulnerability and posture management,Guides it,sbom,2026 Minimum Elements for an SBOM,SBOM elements for finding vulnerable components
+vuln,Vulnerability and posture management,Guides it,ssdf,"SP 800-218, SSDF (Rev 1 / v1.2 draft)",Secure development practices that reduce vulnerabilities
+vuln,Vulnerability and posture management,Guides it,sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Supply chain risk in software and hardware
+logs,Logging pipeline,Requires it,m2614,"M-26-14, Logging and Network Visibility",Sets the logging maturity levels and retention agencies must meet
+logs,Logging pipeline,Requires it,eo14028,"EO 14028, Improving the Nation's Cybersecurity",Section 8 requires agencies to collect and retain logs
+logs,Logging pipeline,Guides it,lra,Logging Reference Architecture,CISA reference architecture for the logging pipeline
+logs,Logging pipeline,Guides it,sp80137,"SP 800-137, Information Security Continuous Monitoring",Monitoring data feeding ongoing authorization
+logs,Logging pipeline,Measures it,fismam,FY 2026–2027 CIO FISMA Metrics,CIO metrics on logging maturity
+logs,Logging pipeline,Measures it,csf,Cybersecurity Framework 2.0,DE.CM: continuous monitoring
+siem,SIEM and SOAR,Requires it,m2614,"M-26-14, Logging and Network Visibility",Requires centralized visibility and access to logs for detection
+siem,SIEM and SOAR,Guides it,lra,Logging Reference Architecture,Where analytics sit in the logging reference architecture
+siem,SIEM and SOAR,Guides it,sp80137,"SP 800-137, Information Security Continuous Monitoring",Analysis and response steps of continuous monitoring
+siem,SIEM and SOAR,Guides it,adcomp,Detecting and Mitigating AD Compromises (rev.),Detections for directory compromise
+siem,SIEM and SOAR,Measures it,cpg,Cross-Sector Cybersecurity Performance Goals 2.0,Goals for log collection and detection
+itdr,Identity threat detection and behavior analytics,Guides it,adcomp,Detecting and Mitigating AD Compromises (rev.),Detecting Active Directory compromise techniques
+itdr,Identity threat detection and behavior analytics,Guides it,ir8587,"IR 8587, Protecting Tokens and Assertions",Detecting token theft and replay
+itdr,Identity threat detection and behavior analytics,Guides it,zig,Zero Trust Implementation Guidelines,DoW capabilities 1.6 and 7.4 activities for behavior analytics
+itdr,Identity threat detection and behavior analytics,Guides it,agentic,Careful Adoption of Agentic AI Services,Monitoring agent behavior for misuse
+cae,Continuous access evaluation,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Continuous access evaluation in the NCCoE builds
+cae,Continuous access evaluation,Guides it,ir8587,"IR 8587, Protecting Tokens and Assertions",Revocation and short token lifetimes so changes take effect
+cae,Continuous access evaluation,Guides it,zig,Zero Trust Implementation Guidelines,DoW capability 1.8 activities for continuous authentication
+cae,Continuous access evaluation,Measures it,ztmm,Zero Trust Maturity Model v2.0,Optimal maturity: continuous validation of identity and session
+ti,Threat intelligence,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Threat intelligence as a policy-engine input in the NCCoE builds
+ti,Threat intelligence,Authorizes it,cisa15,Cybersecurity Information Sharing Act of 2015,"Authorizes sharing cyber threat indicators with and from the federal government (expires Dec 11, 2026)"
+ti,Threat intelligence,Measures it,cpg,Cross-Sector Cybersecurity Performance Goals 2.0,Goals for receiving and acting on threat information
+dclass,Data discovery and classification,Requires it,eo13556,"EO 13556, Controlled Unclassified Information",Establishes the CUI program that agencies must identify and mark
+dclass,Data discovery and classification,Requires it,cui2002,"32 CFR Part 2002, CUI Program","Requires agencies to designate, mark and safeguard CUI"
+dclass,Data discovery and classification,Requires it,farcui,FAR CUI proposed rule (FAR 52.240-6/-7),Would require agencies to identify CUI in contracts (proposed)
+dclass,Data discovery and classification,Guides it,fips199,"FIPS 199, Security Categorization","Categorizes information types by impact, which drives protection"
+dprot,Data access protection and encryption,Requires it,cui2002,"32 CFR Part 2002, CUI Program",Requires safeguarding CUI at the moderate confidentiality level
+dprot,Data access protection and encryption,Requires it,sp171,SP 800-171 Rev 3 + 800-171A Rev 3,Required protections for CUI on contractor systems
+dprot,Data access protection and encryption,Requires it,dfars,"DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",Requires defense contractors to protect CUI per SP 800-171
+dprot,Data access protection and encryption,Requires it,eo14412,"EO 14412, Advanced Cryptographic Attacks","Sets PQC deadlines, including for data needing long-term protection"
+dprot,Data access protection and encryption,Requires it,m2615,"M-26-15, Execution of the Migration to PQC",Prioritizes migration for data that must stay confidential long term
+dprot,Data access protection and encryption,Guides it,sp172,SP 800-172 Rev 3 + 800-172A Rev 3,Enhanced protections for CUI in critical programs
+dprot,Data access protection and encryption,Guides it,ir8547,"IR 8547, Transition to PQC Standards",Transition schedule for quantum-vulnerable key establishment
+dprot,Data access protection and encryption,Measures it,cmmc,CMMC program status,Assessment of contractor CUI protection

@@ -1,0 +1,2577 @@
+{
+ "$about": "Architecture Explorer data. components: id, g layer group, n name, x description, r SP 800-207 roles, ds SP 800-207 data sources, def where defined, ztmm [pillar, function], dow capability ids, s53 SP 800-53 controls, csf CSF 2.0 subcategories, th identity themes, plane, cites [reference id, type, reason], ficam [area, service] or ficamOutside, playbooks. Edit here; run build/build.py.",
+ "groups": [
+  [
+   "core",
+   "Policy decision and enforcement",
+   "SP 800-207 core: the policy engine and administrator decide; enforcement points act on every request"
+  ],
+  [
+   "idm",
+   "Identity management",
+   "FICAM identity management: who and what exists, with an owner and a lifecycle"
+  ],
+  [
+   "cred",
+   "Credential management and cryptography",
+   "FICAM credential management: credentials, certificates and the keys behind them"
+  ],
+  [
+   "acc",
+   "Access management and federation",
+   "FICAM access management and federation: authenticate, authorize, broker trust across domains"
+  ],
+  [
+   "gov",
+   "Governance",
+   "FICAM governance: reviews, separation of duties, analytics and mitigation"
+  ],
+  [
+   "dev",
+   "Endpoint and asset",
+   "SP 1800-35 endpoint security: device state as a policy input"
+  ],
+  [
+   "ana",
+   "Security analytics",
+   "SP 1800-35 security analytics: telemetry, detection and response that feed the policy engine"
+  ],
+  [
+   "dat",
+   "Data security",
+   "SP 1800-35 data security: classify, protect and control access to the resource itself"
+  ]
+ ],
+ "roles207": {
+  "pe": "Policy engine",
+  "pa": "Policy administrator",
+  "pep": "Enforcement point",
+  "ds": "Data source (feeds the PE)"
+ },
+ "dataSources207": {
+  "idm": "ID management",
+  "pki": "PKI",
+  "cdm": "CDM system",
+  "dap": "Data access policy",
+  "logs": "Activity logs",
+  "siem": "SIEM",
+  "ti": "Threat intelligence",
+  "comp": "Industry compliance"
+ },
+ "ztmmPillars": {
+  "id": "Identity",
+  "dev": "Devices",
+  "net": "Networks",
+  "app": "Applications & Workloads",
+  "data": "Data",
+  "xc": "Cross-cutting"
+ },
+ "planes": [
+  [
+   "gov",
+   "Governance",
+   "Who and what exists, who owns it, and what each may do. Sets the facts and policy the decision uses.",
+   "Policy information: ID management, data access policy"
+  ],
+  [
+   "acc",
+   "Access runtime",
+   "Authenticates, decides and issues the credentials, keys and tokens used at runtime.",
+   "Control plane: policy engine and administrator"
+  ],
+  [
+   "exe",
+   "Execution",
+   "Where people, devices, workloads and agents run. Holds no authority of its own; reports its state.",
+   "Data plane: subjects and their systems"
+  ],
+  [
+   "dat",
+   "Data and protection",
+   "Enforces each decision at the resource and protects the data itself.",
+   "Data plane: enforcement points and resources"
+  ],
+  [
+   "obs",
+   "Observability",
+   "Sees every plane, detects misuse and drives revocation back through the control plane.",
+   "Policy information: activity logs, SIEM, CDM, threat intelligence"
+  ]
+ ],
+ "citationTypes": {
+  "def": "Defines it",
+  "req": "Requires it",
+  "guide": "Guides it",
+  "meas": "Measures it",
+  "auth": "Authorizes it"
+ },
+ "ficamVersion": "FICAM Architecture v3.3 (June 2023)",
+ "ficamServices": [
+  [
+   "idm",
+   "Identity Management",
+   [
+    "Creation",
+    "Identity Proofing",
+    "Provisioning",
+    "Maintenance",
+    "Identity Aggregation",
+    "Deactivation"
+   ]
+  ],
+  [
+   "crm",
+   "Credential Management",
+   [
+    "Sponsorship",
+    "Registration",
+    "Generation & Issuance",
+    "Maintenance",
+    "Revocation"
+   ]
+  ],
+  [
+   "acm",
+   "Access Management",
+   [
+    "Digital Policy Administration",
+    "Authentication",
+    "Authorization",
+    "Privileged Access Management"
+   ]
+  ],
+  [
+   "fed",
+   "Federation",
+   [
+    "Policy Alignment",
+    "Authentication Broker",
+    "Attribute Exchange"
+   ]
+  ],
+  [
+   "gov",
+   "Governance",
+   [
+    "Identity Governance",
+    "Analytics",
+    "Mitigation"
+   ]
+  ]
+ ],
+ "ficamPlaybooks": {
+  "ilm": [
+   "Identity Lifecycle Management Playbook",
+   "https://www.idmanagement.gov/playbooks/ilm/"
+  ],
+  "dw": [
+   "Digital Worker Identity Playbook",
+   "https://www.idmanagement.gov/playbooks/dw/"
+  ],
+  "pam": [
+   "Privileged Identity Playbook",
+   "https://www.idmanagement.gov/playbooks/pam/"
+  ],
+  "altauthn": [
+   "Phishing-Resistant Authenticator Playbook",
+   "https://www.idmanagement.gov/playbooks/altauthn/"
+  ],
+  "cloud": [
+   "Cloud Identity Playbook",
+   "https://www.idmanagement.gov/playbooks/cloud/"
+  ],
+  "sso": [
+   "Enterprise Single Sign-On Playbook",
+   "https://www.idmanagement.gov/playbooks/"
+  ],
+  "dira": [
+   "Digital Identity Risk Assessment Playbook",
+   "https://www.idmanagement.gov/playbooks/"
+  ],
+  "govfw": [
+   "ICAM Governance Framework",
+   "https://www.idmanagement.gov/playbooks/"
+  ]
+ },
+ "dowCapabilities": {
+  "1.1": "User Inventory",
+  "1.2": "Conditional User Access",
+  "1.3": "Multi-Factor Authentication (MFA)",
+  "1.4": "Privileged Access Management (PAM)",
+  "1.5": "Identity Federation & User Credentialing",
+  "1.6": "Behavioral, Contextual ID, and Biometrics",
+  "1.7": "Least Privileged Access",
+  "1.8": "Continuous Authentication",
+  "1.9": "Integrated ICAM Platform",
+  "2.1": "Device Inventory",
+  "2.2": "Device Detection and Compliance",
+  "2.3": "Device Authorization w/ Real Time Inspection",
+  "2.4": "Remote Access",
+  "2.5": "Partially & Fully Automated Asset, Vulnerability and Patch Management",
+  "2.6": "Unified Endpoint Management (UEM) & Mobile Device Management (MDM)",
+  "2.7": "Endpoint & Extended Detection & Response (EDR & XDR)",
+  "3.1": "Application Inventory",
+  "3.3": "Software Risk Management",
+  "3.4": "Resource Authorization & Integration",
+  "4.1": "Data Catalog Risk Alignment",
+  "4.3": "Data Labeling and Tagging",
+  "4.5": "Data Encryption & Rights Management",
+  "4.6": "Data Loss Prevention (DLP)",
+  "4.7": "Data Access Control",
+  "5.3": "Macro Segmentation",
+  "5.4": "Micro Segmentation",
+  "6.1": "Policy Decision Point (PDP) & Policy Orchestration",
+  "6.5": "Security Orchestration, Automation & Response (SOAR)",
+  "6.7": "Security Operations Center (SOC) & Incident Response (IR)",
+  "7.1": "Log All Traffic (Network, Data, Apps, Users)",
+  "7.2": "Security Information and Event Management (SIEM)",
+  "7.3": "Common Security and Risk Analytics",
+  "7.4": "User and Entity Behavior Analytics",
+  "7.5": "Threat Intelligence Integration",
+  "7.6": "Automated Dynamic Policies"
+ },
+ "components": [
+  {
+   "id": "pe",
+   "g": "core",
+   "n": "Policy engine",
+   "x": "Makes the final grant, deny or revoke decision for each request, using a trust algorithm over identity, device, resource and risk inputs.",
+   "r": [
+    "pe"
+   ],
+   "def": [
+    "SP 800-207 §3.1",
+    "SP 1800-35 core component",
+    "DoW ZT capability 6.1"
+   ],
+   "ztmm": [
+    [
+     "xc",
+     "Automation & Orchestration"
+    ],
+    [
+     "id",
+     "Access Management"
+    ]
+   ],
+   "dow": [
+    "6.1",
+    "7.6",
+    "1.2"
+   ],
+   "s53": [
+    "AC-3",
+    "AC-24"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "th": [
+    "pam",
+    "mfa",
+    "npe"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "sp800207",
+     "def",
+     "Defines the policy engine as the logical component that grants, denies or revokes access (§3.1)"
+    ],
+    [
+     "sp1835",
+     "def",
+     "Core component in all NCCoE builds; shows the trust algorithm inputs in practice"
+    ],
+    [
+     "dodzt",
+     "def",
+     "DoW capability 6.1, policy decision point and policy orchestration"
+    ],
+    [
+     "m2209",
+     "req",
+     "Requires access decisions on every request using identity and device signals, not network location"
+    ],
+    [
+     "zig",
+     "guide",
+     "Phase activities for standing up and tuning the decision point"
+    ],
+    [
+     "ztmm",
+     "meas",
+     "Cross-cutting automation and orchestration maturity, Traditional to Optimal"
+    ],
+    [
+     "csf",
+     "meas",
+     "PR.AA-05: access permissions managed, enforced and reviewed"
+    ]
+   ],
+   "ficam": [
+    [
+     "acm",
+     "Authorization"
+    ]
+   ]
+  },
+  {
+   "id": "pa",
+   "g": "core",
+   "n": "Policy administrator",
+   "x": "Carries out the engine's decision: establishes, refreshes or ends the session and issues the session credential or token the enforcement point checks.",
+   "r": [
+    "pa"
+   ],
+   "def": [
+    "SP 800-207 §3.1",
+    "SP 1800-35 core component",
+    "DoW ZT capability 6.1"
+   ],
+   "ztmm": [
+    [
+     "xc",
+     "Automation & Orchestration"
+    ]
+   ],
+   "dow": [
+    "6.1",
+    "1.8"
+   ],
+   "s53": [
+    "AC-12",
+    "SC-23"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "th": [
+    "mfa",
+    "fed"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "sp800207",
+     "def",
+     "Defines the policy administrator that opens or closes the path on the engine's decision (§3.1)"
+    ],
+    [
+     "sp1835",
+     "def",
+     "Core component in the NCCoE builds, usually combined with the policy engine"
+    ],
+    [
+     "zig",
+     "guide",
+     "Phase activities for session establishment and enforcement orchestration"
+    ],
+    [
+     "ztmm",
+     "meas",
+     "Cross-cutting automation and orchestration maturity"
+    ]
+   ],
+   "ficam": [
+    [
+     "acm",
+     "Authorization"
+    ]
+   ]
+  },
+  {
+   "id": "pepnet",
+   "g": "core",
+   "n": "Network-tier enforcement point",
+   "x": "Gateway, ZTNA broker or application connector in front of a resource; the resource stays unreachable until the policy administrator opens the path.",
+   "r": [
+    "pep"
+   ],
+   "def": [
+    "SP 800-207 §3.1",
+    "SP 800-207A network-tier policies",
+    "SP 1800-35 PEP and application connector"
+   ],
+   "ztmm": [
+    [
+     "net",
+     "Network Segmentation"
+    ],
+    [
+     "net",
+     "Network Traffic Management"
+    ]
+   ],
+   "dow": [
+    "2.4",
+    "5.3",
+    "5.4"
+   ],
+   "s53": [
+    "AC-4",
+    "AC-17",
+    "SC-7",
+    "SC-8(1)"
+   ],
+   "csf": [
+    "PR.IR-01",
+    "PR.DS-02"
+   ],
+   "th": [
+    "mfa"
+   ],
+   "plane": "dat",
+   "cites": [
+    [
+     "sp800207",
+     "def",
+     "Defines the policy enforcement point in front of each resource (§3.1)"
+    ],
+    [
+     "sp800207a",
+     "def",
+     "Network-tier policies: gateways and connectors enforce on the session"
+    ],
+    [
+     "sp1835",
+     "def",
+     "PEPs and application connectors in the NCCoE builds"
+    ],
+    [
+     "m2209",
+     "req",
+     "Requires treating the network as untrusted and making applications reachable without a VPN-only perimeter"
+    ],
+    [
+     "ztmm",
+     "meas",
+     "Networks pillar maturity (segmentation, traffic management)"
+    ]
+   ],
+   "ficamOutside": "Network-tier enforcement; FICAM covers access management, not network paths"
+  },
+  {
+   "id": "pepid",
+   "g": "core",
+   "n": "Identity-tier enforcement point",
+   "x": "API gateway, sidecar proxy or service mesh that authenticates and authorizes every service-to-service and agent call on workload identity, not network location.",
+   "r": [
+    "pep"
+   ],
+   "def": [
+    "SP 800-207A identity-tier policies (API gateway, sidecar, service mesh)"
+   ],
+   "ztmm": [
+    [
+     "app",
+     "Application Access"
+    ]
+   ],
+   "dow": [
+    "3.4",
+    "5.4"
+   ],
+   "s53": [
+    "AC-3",
+    "IA-9",
+    "IA-13(2)",
+    "SC-8",
+    "SC-23"
+   ],
+   "csf": [
+    "PR.AA-03",
+    "PR.AA-04",
+    "PR.AA-05",
+    "PR.DS-02"
+   ],
+   "th": [
+    "npe",
+    "fed"
+   ],
+   "plane": "dat",
+   "cites": [
+    [
+     "sp800207a",
+     "def",
+     "Identity-tier policies enforced by API gateways, sidecars and service meshes"
+    ],
+    [
+     "nccoeagent",
+     "guide",
+     "Applies identity-tier enforcement to agent and tool calls"
+    ],
+    [
+     "agentic",
+     "guide",
+     "Least privilege and per-call authorization for agentic AI services"
+    ],
+    [
+     "ir8587",
+     "guide",
+     "Verify audience, lifetime and binding of every token presented"
+    ],
+    [
+     "ir8613",
+     "guide",
+     "Enforcement across multiple clouds with different identity systems"
+    ]
+   ],
+   "ficam": [
+    [
+     "acm",
+     "Authorization"
+    ]
+   ]
+  },
+  {
+   "id": "idstore",
+   "g": "idm",
+   "n": "Authoritative identity store and lifecycle",
+   "x": "Creates, maintains, aggregates and deactivates identity records for employees, contractors and partners from authoritative sources; joiner, mover and leaver automation.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "idm"
+   ],
+   "def": [
+    "FICAM identity management: creation, provisioning, maintenance, aggregation, deactivation",
+    "SP 1800-35 ICAM: identity management",
+    "DoW ZT capability 1.1"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Identity Stores"
+    ]
+   ],
+   "dow": [
+    "1.1",
+    "1.5",
+    "1.9"
+   ],
+   "s53": [
+    "AC-2",
+    "AC-2(1)",
+    "AC-2(3)",
+    "IA-4",
+    "IA-4(4)",
+    "PS-4",
+    "PS-5"
+   ],
+   "csf": [
+    "PR.AA-01"
+   ],
+   "th": [
+    "lc",
+    "inv"
+   ],
+   "plane": "gov",
+   "cites": [
+    [
+     "hspd12",
+     "req",
+     "Requires a common identification standard for all employees and contractors"
+    ],
+    [
+     "m1917",
+     "req",
+     "Requires agencies to maintain ICAM programs that manage identities across their lifecycle"
+    ],
+    [
+     "ficam",
+     "guide",
+     "FICAM identity management services: creation, provisioning, maintenance, aggregation, deactivation"
+    ],
+    [
+     "zig",
+     "guide",
+     "DoW capability 1.1 activities: user inventory and lifecycle"
+    ],
+    [
+     "nsauser",
+     "guide",
+     "User pillar recommendations for identity inventory and lifecycle"
+    ],
+    [
+     "fismam",
+     "meas",
+     "CIO metrics on identity and account management"
+    ],
+    [
+     "csf",
+     "meas",
+     "PR.AA-01: identities and credentials managed for authorized users, services and hardware"
+    ]
+   ],
+   "ficam": [
+    [
+     "idm",
+     "Creation"
+    ],
+    [
+     "idm",
+     "Provisioning"
+    ],
+    [
+     "idm",
+     "Maintenance"
+    ],
+    [
+     "idm",
+     "Identity Aggregation"
+    ],
+    [
+     "idm",
+     "Deactivation"
+    ]
+   ],
+   "playbooks": [
+    "ilm",
+    "cloud"
+   ]
+  },
+  {
+   "id": "proof",
+   "g": "idm",
+   "n": "Identity proofing",
+   "x": "Verifies that a claimed identity matches a real person before credentials are issued, at the assurance level the risk assessment sets.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "idm"
+   ],
+   "def": [
+    "FICAM identity management: identity proofing",
+    "SP 800-63A-4"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Identity Stores"
+    ]
+   ],
+   "dow": [
+    "1.5"
+   ],
+   "s53": [
+    "IA-12",
+    "IA-12(2)",
+    "IA-12(3)"
+   ],
+   "csf": [
+    "PR.AA-02"
+   ],
+   "th": [
+    "lc"
+   ],
+   "plane": "gov",
+   "cites": [
+    [
+     "sp80063",
+     "def",
+     "SP 800-63A-4 defines identity proofing and the assurance levels"
+    ],
+    [
+     "hspd12",
+     "req",
+     "Requires identity verification before a PIV credential is issued"
+    ],
+    [
+     "fips201",
+     "req",
+     "PIV identity proofing and registration requirements"
+    ],
+    [
+     "m2618",
+     "req",
+     "Directs Login.gov as the shared sign-on and proofing service for public-facing programs"
+    ],
+    [
+     "ficam",
+     "guide",
+     "FICAM identity proofing service and playbooks"
+    ]
+   ],
+   "ficam": [
+    [
+     "idm",
+     "Identity Proofing"
+    ]
+   ],
+   "playbooks": [
+    "dira"
+   ]
+  },
+  {
+   "id": "nhi",
+   "g": "idm",
+   "n": "Non-human identity and agent registry",
+   "x": "System of record for service accounts, bots, workloads and AI agents: a distinct identity, an accountable human owner, purpose, permitted scope and an expiry, linked to the AI use-case inventory.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "idm",
+    "dap"
+   ],
+   "def": [
+    "NIST agent identity design tenets (proposed Oct 27, 2026)",
+    "NCCoE software and AI agent identity concept paper",
+    "Five Eyes agentic AI guidance",
+    "FICAM Digital Worker Identity playbook"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Identity Stores"
+    ],
+    [
+     "app",
+     "Application Access"
+    ]
+   ],
+   "dow": [
+    "1.1",
+    "1.9"
+   ],
+   "s53": [
+    "AC-2",
+    "AC-2(9)",
+    "AC-6",
+    "CM-8",
+    "IA-4",
+    "IA-9"
+   ],
+   "csf": [
+    "PR.AA-01",
+    "ID.AM-02"
+   ],
+   "th": [
+    "npe",
+    "lc",
+    "inv"
+   ],
+   "plane": "gov",
+   "cites": [
+    [
+     "nccoeagent",
+     "def",
+     "Agent identity design tenets: each agent a distinct identity with an accountable owner"
+    ],
+    [
+     "agentic",
+     "def",
+     "Five Eyes guidance: register agents, assign owners and limit their scope"
+    ],
+    [
+     "ficam",
+     "guide",
+     "Digital Worker Identity playbook for bots and service accounts"
+    ],
+    [
+     "m2521",
+     "req",
+     "Requires agencies to inventory their AI use cases, which the registry links to"
+    ],
+    [
+     "caissi",
+     "guide",
+     "Agent Standards Initiative work on agent identity and authorization"
+    ],
+    [
+     "airmf",
+     "guide",
+     "Govern and Map functions: accountability and inventory for AI systems"
+    ],
+    [
+     "ir8605",
+     "guide",
+     "Control overlays for single-agent and multi-agent AI systems"
+    ],
+    [
+     "ir8596",
+     "guide",
+     "Cyber AI Profile: identity and access outcomes for AI systems"
+    ]
+   ],
+   "ficam": [
+    [
+     "idm",
+     "Creation"
+    ],
+    [
+     "idm",
+     "Maintenance"
+    ],
+    [
+     "idm",
+     "Deactivation"
+    ],
+    [
+     "gov",
+     "Identity Governance"
+    ]
+   ],
+   "playbooks": [
+    "dw"
+   ]
+  },
+  {
+   "id": "wid",
+   "g": "idm",
+   "n": "Workload identity",
+   "x": "Issues short-lived, attested cryptographic identities to services, workloads and agent runtimes (SPIFFE-style), so every hop can authenticate without shared secrets.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "pki"
+   ],
+   "def": [
+    "SP 800-207A application identity infrastructure (SPIFFE)",
+    "NCCoE agent identity concept paper (OAuth 2.0, SPIFFE/SPIRE, MCP)"
+   ],
+   "ztmm": [
+    [
+     "app",
+     "Application Access"
+    ],
+    [
+     "id",
+     "Authentication"
+    ]
+   ],
+   "dow": [
+    "3.4"
+   ],
+   "s53": [
+    "IA-5",
+    "IA-9",
+    "SC-12"
+   ],
+   "csf": [
+    "PR.AA-01",
+    "PR.AA-03"
+   ],
+   "th": [
+    "npe",
+    "pqc"
+   ],
+   "plane": "exe",
+   "cites": [
+    [
+     "sp800207a",
+     "def",
+     "Application identity infrastructure (SPIFFE-style) for service authentication"
+    ],
+    [
+     "nccoeagent",
+     "guide",
+     "OAuth 2.0 and SPIFFE/SPIRE for agent runtimes"
+    ],
+    [
+     "agentic",
+     "guide",
+     "Strong, short-lived identities for agentic services"
+    ],
+    [
+     "ir8587",
+     "guide",
+     "Short-lived, bound tokens in place of shared secrets"
+    ],
+    [
+     "ir8320e",
+     "guide",
+     "Attestation of confidential-computing workloads before identity issuance"
+    ],
+    [
+     "ir8613",
+     "guide",
+     "Workload identity across multiple clouds"
+    ]
+   ],
+   "ficam": [
+    [
+     "crm",
+     "Generation & Issuance"
+    ],
+    [
+     "crm",
+     "Maintenance"
+    ],
+    [
+     "crm",
+     "Revocation"
+    ]
+   ],
+   "playbooks": [
+    "dw"
+   ]
+  },
+  {
+   "id": "cred",
+   "g": "cred",
+   "n": "Credential and authenticator management",
+   "x": "Sponsors, registers, issues, maintains and revokes credentials: PIV and derived PIV, FIDO2 authenticators, and recovery paths that do not fall back to weaker factors.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "idm"
+   ],
+   "def": [
+    "FICAM credential management: sponsorship, registration, generation and issuance, maintenance, revocation",
+    "FIPS 201-3",
+    "SP 800-157r1"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Authentication"
+    ]
+   ],
+   "dow": [
+    "1.3",
+    "1.5"
+   ],
+   "s53": [
+    "IA-5",
+    "IA-2(12)"
+   ],
+   "csf": [
+    "PR.AA-01",
+    "PR.AA-02"
+   ],
+   "th": [
+    "mfa",
+    "lc",
+    "pqc"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "fips201",
+     "def",
+     "Defines the PIV credential and its lifecycle"
+    ],
+    [
+     "hspd12",
+     "req",
+     "Requires a common, interoperable credential for employees and contractors"
+    ],
+    [
+     "sp157",
+     "guide",
+     "Derived PIV credentials and PIV federation"
+    ],
+    [
+     "sp80063",
+     "guide",
+     "SP 800-63B-4 authenticator types and lifecycle, including recovery"
+    ],
+    [
+     "pivpqc",
+     "guide",
+     "Drafts adding ML-KEM and ML-DSA to PIV"
+    ],
+    [
+     "ficam",
+     "guide",
+     "FICAM credential management services"
+    ]
+   ],
+   "ficam": [
+    [
+     "crm",
+     "Sponsorship"
+    ],
+    [
+     "crm",
+     "Registration"
+    ],
+    [
+     "crm",
+     "Generation & Issuance"
+    ],
+    [
+     "crm",
+     "Maintenance"
+    ],
+    [
+     "crm",
+     "Revocation"
+    ]
+   ],
+   "playbooks": [
+    "altauthn"
+   ]
+  },
+  {
+   "id": "pki",
+   "g": "cred",
+   "n": "Public key infrastructure and trust stores",
+   "x": "Issues and validates certificates for PIV, devices, servers and workloads; relying parties keep Federal PKI trust anchors and path validation current.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "pki"
+   ],
+   "def": [
+    "SP 800-207 data source: PKI",
+    "FICAM credential management",
+    "Federal PKI Common Policy"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Authentication"
+    ],
+    [
+     "net",
+     "Traffic Encryption"
+    ]
+   ],
+   "dow": [
+    "1.5",
+    "1.9"
+   ],
+   "s53": [
+    "SC-17",
+    "IA-5(2)"
+   ],
+   "csf": [
+    "PR.AA-03",
+    "PR.DS-02"
+   ],
+   "th": [
+    "pqc",
+    "fed",
+    "mfa"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "fpki",
+     "def",
+     "Federal PKI trust anchors and bridge that relying parties validate against"
+    ],
+    [
+     "fips201",
+     "req",
+     "PIV authentication rests on PIV certificates issued under Federal PKI policy"
+    ],
+    [
+     "nsm10",
+     "req",
+     "Requires inventories of quantum-vulnerable cryptography, certificates included"
+    ],
+    [
+     "fpkipqc",
+     "guide",
+     "Draft PQC certificate profiles and test lab"
+    ],
+    [
+     "fips204",
+     "guide",
+     "ML-DSA signatures for certificates"
+    ],
+    [
+     "fips206",
+     "guide",
+     "FN-DSA signatures (pending)"
+    ],
+    [
+     "ir8547",
+     "guide",
+     "Deprecation dates for RSA and ECC signatures"
+    ],
+    [
+     "gaopqc",
+     "meas",
+     "GAO assessment of agency post-quantum readiness"
+    ]
+   ],
+   "ficam": [
+    [
+     "crm",
+     "Generation & Issuance"
+    ],
+    [
+     "crm",
+     "Revocation"
+    ]
+   ]
+  },
+  {
+   "id": "kms",
+   "g": "cred",
+   "n": "Key management and HSM",
+   "x": "Generates, protects, rotates and retires the keys behind certificates, token signing and encryption, with narrowly scoped signing keys and a crypto inventory for the PQC migration.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "pki"
+   ],
+   "def": [
+    "IR 8587 signing-key protection",
+    "EO 14412 / M-26-15 cryptographic inventory",
+    "CNSA 2.0 for national security systems"
+   ],
+   "ztmm": [
+    [
+     "data",
+     "Data Encryption"
+    ],
+    [
+     "net",
+     "Traffic Encryption"
+    ]
+   ],
+   "dow": [
+    "4.5"
+   ],
+   "s53": [
+    "SC-12",
+    "SC-13",
+    "IA-13(1)"
+   ],
+   "csf": [
+    "PR.DS-01",
+    "PR.DS-02"
+   ],
+   "th": [
+    "pqc",
+    "fed",
+    "inv"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "ir8587",
+     "def",
+     "Protection, scoping and rotation of token-signing keys"
+    ],
+    [
+     "eo14412",
+     "req",
+     "Sets the deadlines for migrating to post-quantum cryptography"
+    ],
+    [
+     "m2615",
+     "req",
+     "Requires the cryptographic inventory and migration plan"
+    ],
+    [
+     "qccpa",
+     "req",
+     "Requires agencies to inventory quantum-vulnerable cryptography and migrate"
+    ],
+    [
+     "nsm10",
+     "req",
+     "Requires cryptographic inventories and a migration goal"
+    ],
+    [
+     "cnsa",
+     "req",
+     "Required algorithms for national security systems"
+    ],
+    [
+     "nspm12",
+     "req",
+     "Makes NSA the National Manager that sets cryptographic requirements for national security systems"
+    ],
+    [
+     "fips203",
+     "guide",
+     "ML-KEM key establishment"
+    ],
+    [
+     "fips204",
+     "guide",
+     "ML-DSA signatures"
+    ],
+    [
+     "fips205",
+     "guide",
+     "SLH-DSA signatures"
+    ],
+    [
+     "ir8547",
+     "guide",
+     "Transition schedule for quantum-vulnerable algorithms"
+    ]
+   ],
+   "ficamOutside": "Supports Credential Management (keys behind credentials and tokens); FICAM v3.3 names no key management service"
+  },
+  {
+   "id": "idp",
+   "g": "acc",
+   "n": "Identity provider and authentication",
+   "x": "Authenticates people with phishing-resistant MFA (PIV or FIDO2), runs single sign-on and step-up, and supplies authentication strength to the policy engine.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "idm"
+   ],
+   "def": [
+    "FICAM access management: authentication",
+    "SP 1800-35 ICAM: access and credential management; MFA",
+    "SP 800-63B-4"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Authentication"
+    ]
+   ],
+   "dow": [
+    "1.3",
+    "1.8"
+   ],
+   "s53": [
+    "IA-2",
+    "IA-2(1)",
+    "IA-2(2)",
+    "IA-2(8)",
+    "IA-8",
+    "IA-11",
+    "IA-13"
+   ],
+   "csf": [
+    "PR.AA-03"
+   ],
+   "th": [
+    "mfa",
+    "fed"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "sp80063",
+     "def",
+     "SP 800-63B-4 defines authentication and authenticator assurance levels"
+    ],
+    [
+     "m2209",
+     "req",
+     "Requires phishing-resistant MFA for staff, contractors and partners"
+    ],
+    [
+     "bod2501",
+     "req",
+     "SCuBA baselines require phishing-resistant MFA in covered cloud tenants"
+    ],
+    [
+     "fips201",
+     "req",
+     "PIV is the required authenticator for federal employees and contractors"
+    ],
+    [
+     "fedramp",
+     "req",
+     "Cloud identity services agencies use must hold a FedRAMP authorization"
+    ],
+    [
+     "nsauser",
+     "guide",
+     "User pillar recommendations for authentication"
+    ],
+    [
+     "fismam",
+     "meas",
+     "CIO metrics on phishing-resistant MFA coverage"
+    ],
+    [
+     "cpg",
+     "meas",
+     "Goal: phishing-resistant MFA"
+    ],
+    [
+     "csf",
+     "meas",
+     "PR.AA-03: users, services and hardware authenticated"
+    ]
+   ],
+   "ficam": [
+    [
+     "acm",
+     "Authentication"
+    ]
+   ],
+   "playbooks": [
+    "altauthn",
+    "sso",
+    "cloud"
+   ]
+  },
+  {
+   "id": "fed",
+   "g": "acc",
+   "n": "Federation and authentication broker",
+   "x": "Establishes trust with partner domains and converts an authentication event into a signed assertion; exchanges attributes so other domains can decide access.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "idm"
+   ],
+   "def": [
+    "FICAM federation: policy alignment, authentication broker, attribute exchange",
+    "SP 1800-35 ICAM: federated identity",
+    "SP 800-63C-4"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Authentication"
+    ],
+    [
+     "id",
+     "Identity Stores"
+    ]
+   ],
+   "dow": [
+    "1.5"
+   ],
+   "s53": [
+    "IA-8",
+    "IA-8(1)",
+    "IA-8(2)",
+    "IA-8(4)",
+    "IA-13"
+   ],
+   "csf": [
+    "PR.AA-04"
+   ],
+   "th": [
+    "fed"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "sp80063",
+     "def",
+     "SP 800-63C-4 defines federation, assertions and federation assurance levels"
+    ],
+    [
+     "m1917",
+     "req",
+     "Requires agencies to accept federated credentials and use shared services"
+    ],
+    [
+     "m2618",
+     "req",
+     "Directs Login.gov as universal sign-on for public users"
+    ],
+    [
+     "fpki",
+     "guide",
+     "Cross-certified trust for federating PIV and partner credentials"
+    ],
+    [
+     "sp157",
+     "guide",
+     "PIV federation (SP 800-217)"
+    ],
+    [
+     "ir8480",
+     "guide",
+     "Attribute validation services for exchanging trusted attributes"
+    ],
+    [
+     "ir8613",
+     "guide",
+     "Federation across multiple clouds"
+    ]
+   ],
+   "ficam": [
+    [
+     "fed",
+     "Policy Alignment"
+    ],
+    [
+     "fed",
+     "Authentication Broker"
+    ],
+    [
+     "fed",
+     "Attribute Exchange"
+    ]
+   ],
+   "playbooks": [
+    "sso",
+    "cloud"
+   ]
+  },
+  {
+   "id": "sts",
+   "g": "acc",
+   "n": "Token and authorization service",
+   "x": "Mints, exchanges and verifies short-lived, audience-restricted tokens and assertions, including delegated tokens for agents acting for a person; rejects tokens minted outside approved environments.",
+   "r": [
+    "pa"
+   ],
+   "def": [
+    "IR 8587 tokens and assertions",
+    "SP 800-63C-4 assertions",
+    "NCCoE agent identity concept paper (OAuth 2.0)"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Access Management"
+    ],
+    [
+     "app",
+     "Application Access"
+    ]
+   ],
+   "dow": [
+    "1.8",
+    "3.4"
+   ],
+   "s53": [
+    "IA-13",
+    "IA-13(1)",
+    "IA-13(3)",
+    "SC-23"
+   ],
+   "csf": [
+    "PR.AA-04",
+    "PR.AA-05"
+   ],
+   "th": [
+    "fed",
+    "npe",
+    "pqc"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "ir8587",
+     "def",
+     "Requirements for issuing, scoping and verifying tokens and assertions"
+    ],
+    [
+     "sp80063",
+     "guide",
+     "SP 800-63C-4 assertion protection and audience restriction"
+    ],
+    [
+     "sp800207a",
+     "guide",
+     "Service-to-service tokens in cloud-native applications"
+    ],
+    [
+     "nccoeagent",
+     "guide",
+     "Delegated tokens for agents acting for a person (OAuth 2.0)"
+    ],
+    [
+     "agentic",
+     "guide",
+     "Scoped, short-lived credentials for agents"
+    ]
+   ],
+   "ficam": [
+    [
+     "acm",
+     "Authorization"
+    ],
+    [
+     "fed",
+     "Authentication Broker"
+    ]
+   ]
+  },
+  {
+   "id": "authz",
+   "g": "acc",
+   "n": "Authorization policy",
+   "x": "Holds the attribute- and role-based rules the policy engine evaluates: who or what may reach which resource, under which conditions, with least privilege by default.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "dap"
+   ],
+   "def": [
+    "FICAM access management: digital policy administration, authorization",
+    "SP 800-207 data source: data access policy",
+    "DoW ZT capabilities 1.2 and 1.7"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Access Management"
+    ],
+    [
+     "data",
+     "Data Access"
+    ]
+   ],
+   "dow": [
+    "1.2",
+    "1.7",
+    "4.7"
+   ],
+   "s53": [
+    "AC-3",
+    "AC-6",
+    "AC-16"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "th": [
+    "pam",
+    "npe"
+   ],
+   "plane": "gov",
+   "cites": [
+    [
+     "sp800207",
+     "def",
+     "Data access policy as an input to the policy engine"
+    ],
+    [
+     "dodzt",
+     "def",
+     "DoW capabilities 1.2 (conditional access) and 1.7 (least privilege)"
+    ],
+    [
+     "m2209",
+     "req",
+     "Requires at least one device signal alongside identity in access decisions"
+    ],
+    [
+     "sp80053",
+     "req",
+     "AC-3 access enforcement and AC-6 least privilege, required through FIPS 200"
+    ],
+    [
+     "zig",
+     "guide",
+     "Activities for conditional access and least privilege"
+    ],
+    [
+     "ir8480",
+     "guide",
+     "Validated attributes for attribute-based decisions"
+    ],
+    [
+     "csf",
+     "meas",
+     "PR.AA-05: least privilege and separation of duties"
+    ]
+   ],
+   "ficam": [
+    [
+     "acm",
+     "Digital Policy Administration"
+    ],
+    [
+     "acm",
+     "Authorization"
+    ]
+   ],
+   "playbooks": [
+    "cloud"
+   ]
+  },
+  {
+   "id": "pam",
+   "g": "acc",
+   "n": "Privileged access management",
+   "x": "Removes standing privilege: eligibility, just-in-time elevation, approval, session brokering and recording for administrative and Tier 0 access.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "dap"
+   ],
+   "def": [
+    "FICAM access management: privileged access management",
+    "DoW ZT capability 1.4",
+    "BOD 25-01 SCuBA privileged-role policies"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Access Management"
+    ]
+   ],
+   "dow": [
+    "1.4",
+    "1.7"
+   ],
+   "s53": [
+    "AC-2(7)",
+    "AC-6(2)",
+    "AC-6(5)",
+    "AC-6(9)"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "th": [
+    "pam"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "dodzt",
+     "def",
+     "DoW capability 1.4, privileged access management"
+    ],
+    [
+     "bod2501",
+     "req",
+     "SCuBA baselines limit and protect privileged roles in covered cloud tenants"
+    ],
+    [
+     "zig",
+     "guide",
+     "Activities for just-in-time and just-enough administration"
+    ],
+    [
+     "adcomp",
+     "guide",
+     "Protect Tier 0 and directory admin accounts against compromise"
+    ],
+    [
+     "nsauser",
+     "guide",
+     "User pillar recommendations for privileged users"
+    ],
+    [
+     "oigbod",
+     "meas",
+     "DHS OIG audit of BOD 25-01 compliance"
+    ]
+   ],
+   "ficam": [
+    [
+     "acm",
+     "Privileged Access Management"
+    ]
+   ],
+   "playbooks": [
+    "pam"
+   ]
+  },
+  {
+   "id": "iga",
+   "g": "gov",
+   "n": "Identity governance",
+   "x": "Role and entitlement modeling, access requests and approvals, separation of duties, certifications, and analytics that find and correct access that conflicts with policy, for human and non-human identities.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "idm",
+    "comp"
+   ],
+   "def": [
+    "FICAM governance: identity governance, analytics, mitigation",
+    "SP 1800-35 ICAM: identity governance"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Access Management"
+    ],
+    [
+     "xc",
+     "Governance"
+    ]
+   ],
+   "dow": [
+    "1.2",
+    "1.7",
+    "1.9"
+   ],
+   "s53": [
+    "AC-2",
+    "AC-5",
+    "AC-6",
+    "AC-6(7)"
+   ],
+   "csf": [
+    "PR.AA-01",
+    "PR.AA-05"
+   ],
+   "th": [
+    "lc",
+    "pam",
+    "npe"
+   ],
+   "plane": "gov",
+   "cites": [
+    [
+     "ficam",
+     "def",
+     "FICAM governance services: identity governance, analytics and mitigation"
+    ],
+    [
+     "m1917",
+     "req",
+     "Requires agencies to govern access across the identity lifecycle"
+    ],
+    [
+     "sp80053",
+     "req",
+     "AC-2 account management, AC-5 separation of duties, AC-6 least privilege"
+    ],
+    [
+     "sp80053b",
+     "req",
+     "AC-2 sits in every baseline; the impact level sets its enhancements"
+    ],
+    [
+     "zig",
+     "guide",
+     "Activities for access reviews and entitlement cleanup"
+    ],
+    [
+     "fismam",
+     "meas",
+     "CIO metrics on privileged and user account management"
+    ],
+    [
+     "csf",
+     "meas",
+     "GV.RR and PR.AA: roles, permissions and reviews"
+    ]
+   ],
+   "ficam": [
+    [
+     "gov",
+     "Identity Governance"
+    ],
+    [
+     "gov",
+     "Analytics"
+    ],
+    [
+     "gov",
+     "Mitigation"
+    ],
+    [
+     "idm",
+     "Provisioning"
+    ]
+   ],
+   "playbooks": [
+    "govfw",
+    "ilm"
+   ]
+  },
+  {
+   "id": "cdm",
+   "g": "dev",
+   "n": "Asset inventory and CDM",
+   "x": "Discovers and inventories hardware, software and cloud tenants, and delivers asset state to the policy engine; the CDM program feeds agency and CISA dashboards.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "cdm"
+   ],
+   "def": [
+    "SP 800-207 data source: CDM system",
+    "SP 1800-35 endpoint security: CDM",
+    "DoW ZT capability 2.1"
+   ],
+   "ztmm": [
+    [
+     "dev",
+     "Asset & Supply Chain Risk Management"
+    ]
+   ],
+   "dow": [
+    "2.1",
+    "3.1"
+   ],
+   "s53": [
+    "CM-8",
+    "CA-7",
+    "PM-5"
+   ],
+   "csf": [
+    "ID.AM-01",
+    "ID.AM-02"
+   ],
+   "th": [
+    "inv"
+   ],
+   "plane": "obs",
+   "cites": [
+    [
+     "sp80137",
+     "def",
+     "CDM is the government-wide program for SP 800-137 continuous monitoring"
+    ],
+    [
+     "m2209",
+     "req",
+     "Requires a complete inventory of devices authorized for government use"
+    ],
+    [
+     "bod2501",
+     "req",
+     "Requires agencies to inventory in-scope cloud tenants and report them to CISA"
+    ],
+    [
+     "fasco",
+     "req",
+     "Removal orders require agencies to find and remove covered products"
+    ],
+    [
+     "sp161",
+     "guide",
+     "Supply chain risk information on hardware and software in the inventory"
+    ],
+    [
+     "ztmm",
+     "meas",
+     "Devices pillar: asset and supply chain risk management"
+    ],
+    [
+     "fismam",
+     "meas",
+     "CIO metrics on hardware and software asset management"
+    ],
+    [
+     "csf",
+     "meas",
+     "ID.AM: asset management"
+    ]
+   ],
+   "ficamOutside": "Asset inventory and continuous monitoring"
+  },
+  {
+   "id": "uem",
+   "g": "dev",
+   "n": "Device management and compliance (UEM/MDM)",
+   "x": "Manages and secures endpoints from one console and reports device compliance as a signal for access decisions.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "cdm"
+   ],
+   "def": [
+    "SP 1800-35 endpoint security: UEM/MDM",
+    "DoW ZT capabilities 2.2 and 2.6"
+   ],
+   "ztmm": [
+    [
+     "dev",
+     "Policy Enforcement & Compliance Monitoring"
+    ],
+    [
+     "dev",
+     "Resource Access"
+    ]
+   ],
+   "dow": [
+    "2.2",
+    "2.3",
+    "2.6"
+   ],
+   "s53": [
+    "CM-2",
+    "CM-6",
+    "AC-19"
+   ],
+   "csf": [
+    "PR.PS-01"
+   ],
+   "th": [
+    "inv",
+    "mfa"
+   ],
+   "plane": "exe",
+   "cites": [
+    [
+     "sp1835",
+     "def",
+     "UEM/MDM in the NCCoE builds as a device-posture source"
+    ],
+    [
+     "m2209",
+     "req",
+     "Requires device posture as an input to access decisions"
+    ],
+    [
+     "ztmm",
+     "meas",
+     "Devices pillar: policy enforcement and compliance monitoring"
+    ]
+   ],
+   "ficamOutside": "Device management"
+  },
+  {
+   "id": "edr",
+   "g": "dev",
+   "n": "Endpoint detection and protection (EDR/EPP)",
+   "x": "Protects endpoints against malware and intrusion and reports endpoint risk to analytics and the policy engine.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "cdm",
+    "logs"
+   ],
+   "def": [
+    "SP 1800-35 endpoint security: EDR/EPP",
+    "DoW ZT capability 2.7"
+   ],
+   "ztmm": [
+    [
+     "dev",
+     "Device Threat Protection"
+    ]
+   ],
+   "dow": [
+    "2.7"
+   ],
+   "s53": [
+    "SI-3",
+    "SI-4"
+   ],
+   "csf": [
+    "DE.CM-09"
+   ],
+   "th": [
+    "log"
+   ],
+   "plane": "exe",
+   "cites": [
+    [
+     "sp1835",
+     "def",
+     "EDR/EPP in the NCCoE builds as an endpoint-risk source"
+    ],
+    [
+     "eo14028",
+     "req",
+     "Section 7 requires endpoint detection and response across agencies"
+    ],
+    [
+     "m2209",
+     "req",
+     "Requires EDR tools meeting CISA's technical requirements"
+    ]
+   ],
+   "ficamOutside": "Endpoint protection"
+  },
+  {
+   "id": "vuln",
+   "g": "dev",
+   "n": "Vulnerability and posture management",
+   "x": "Finds vulnerabilities and misconfigurations across endpoints, identity infrastructure and cloud tenants (including SCuBA baselines and cloud entitlements) and drives remediation.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "cdm",
+    "comp"
+   ],
+   "def": [
+    "SP 1800-35 security analytics: vulnerability scanning, CSPM, cloud access permission manager",
+    "DoW ZT capability 2.5"
+   ],
+   "ztmm": [
+    [
+     "dev",
+     "Asset & Supply Chain Risk Management"
+    ],
+    [
+     "app",
+     "Application Threat Protections"
+    ]
+   ],
+   "dow": [
+    "2.5",
+    "3.3"
+   ],
+   "s53": [
+    "RA-5",
+    "SI-2",
+    "SI-2(7)",
+    "CM-6"
+   ],
+   "csf": [
+    "ID.RA-01",
+    "PR.PS-02"
+   ],
+   "th": [
+    "inv",
+    "pam"
+   ],
+   "plane": "obs",
+   "cites": [
+    [
+     "bod2604",
+     "req",
+     "Requires remediation of vulnerabilities in risk-based order"
+    ],
+    [
+     "bod2602",
+     "req",
+     "Requires removing end-of-support edge devices"
+    ],
+    [
+     "bod2501",
+     "req",
+     "Requires continuous checks of cloud tenants against SCuBA baselines"
+    ],
+    [
+     "sp80137",
+     "guide",
+     "Vulnerability and configuration data as continuous-monitoring inputs"
+    ],
+    [
+     "adcomp",
+     "guide",
+     "Directory misconfigurations that enable compromise"
+    ],
+    [
+     "sbom",
+     "guide",
+     "SBOM elements for finding vulnerable components"
+    ],
+    [
+     "ssdf",
+     "guide",
+     "Secure development practices that reduce vulnerabilities"
+    ],
+    [
+     "sp161",
+     "guide",
+     "Supply chain risk in software and hardware"
+    ]
+   ],
+   "ficamOutside": "Vulnerability and posture management"
+  },
+  {
+   "id": "logs",
+   "g": "ana",
+   "n": "Logging pipeline",
+   "x": "Collects, normalizes and retains identity, access, token and privileged-session events from every component, to the maturity levels set by M-26-14.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "logs"
+   ],
+   "def": [
+    "M-26-14 and the CISA Logging Reference Architecture",
+    "SP 800-207 data source: activity logs",
+    "DoW ZT capability 7.1"
+   ],
+   "ztmm": [
+    [
+     "xc",
+     "Visibility & Analytics"
+    ]
+   ],
+   "dow": [
+    "7.1"
+   ],
+   "s53": [
+    "AU-2",
+    "AU-3",
+    "AU-11",
+    "AU-12",
+    "SA-15(13)"
+   ],
+   "csf": [
+    "PR.PS-04"
+   ],
+   "th": [
+    "log"
+   ],
+   "plane": "obs",
+   "cites": [
+    [
+     "m2614",
+     "req",
+     "Sets the logging maturity levels and retention agencies must meet"
+    ],
+    [
+     "eo14028",
+     "req",
+     "Section 8 requires agencies to collect and retain logs"
+    ],
+    [
+     "lra",
+     "guide",
+     "CISA reference architecture for the logging pipeline"
+    ],
+    [
+     "sp80137",
+     "guide",
+     "Monitoring data feeding ongoing authorization"
+    ],
+    [
+     "fismam",
+     "meas",
+     "CIO metrics on logging maturity"
+    ],
+    [
+     "csf",
+     "meas",
+     "DE.CM: continuous monitoring"
+    ]
+   ],
+   "ficamOutside": "Enterprise logging; identity events feed FICAM governance analytics"
+  },
+  {
+   "id": "siem",
+   "g": "ana",
+   "n": "SIEM and SOAR",
+   "x": "Correlates events across components, detects threats and runs automated response playbooks, including revoking access and sessions.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "siem"
+   ],
+   "def": [
+    "SP 1800-35 security analytics: SIEM, SOAR",
+    "DoW ZT capabilities 6.5, 6.7 and 7.2"
+   ],
+   "ztmm": [
+    [
+     "xc",
+     "Visibility & Analytics"
+    ],
+    [
+     "xc",
+     "Automation & Orchestration"
+    ]
+   ],
+   "dow": [
+    "6.5",
+    "6.7",
+    "7.2"
+   ],
+   "s53": [
+    "AU-6",
+    "AU-6(3)",
+    "SI-4",
+    "IR-4"
+   ],
+   "csf": [
+    "DE.AE-02",
+    "DE.AE-03",
+    "RS.MI-01"
+   ],
+   "th": [
+    "log"
+   ],
+   "plane": "obs",
+   "cites": [
+    [
+     "m2614",
+     "req",
+     "Requires centralized visibility and access to logs for detection"
+    ],
+    [
+     "lra",
+     "guide",
+     "Where analytics sit in the logging reference architecture"
+    ],
+    [
+     "sp80137",
+     "guide",
+     "Analysis and response steps of continuous monitoring"
+    ],
+    [
+     "adcomp",
+     "guide",
+     "Detections for directory compromise"
+    ],
+    [
+     "cpg",
+     "meas",
+     "Goals for log collection and detection"
+    ]
+   ],
+   "ficamOutside": "Enterprise detection and response"
+  },
+  {
+   "id": "itdr",
+   "g": "ana",
+   "n": "Identity threat detection and behavior analytics",
+   "x": "Detects compromised or misused identities, tokens and directories (credential theft, token replay, AD abuse, anomalous agent behavior) and feeds risk to the policy engine.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "siem"
+   ],
+   "def": [
+    "SP 1800-35 security analytics: identity monitoring, security monitoring, user behavior analytics",
+    "DoW ZT capabilities 1.6 and 7.4"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Risk Assessments"
+    ],
+    [
+     "xc",
+     "Visibility & Analytics"
+    ]
+   ],
+   "dow": [
+    "1.6",
+    "7.3",
+    "7.4"
+   ],
+   "s53": [
+    "SI-4",
+    "AC-2(12)",
+    "AC-2(13)",
+    "AU-6"
+   ],
+   "csf": [
+    "DE.CM-03"
+   ],
+   "th": [
+    "log",
+    "fed",
+    "npe"
+   ],
+   "plane": "obs",
+   "cites": [
+    [
+     "adcomp",
+     "guide",
+     "Detecting Active Directory compromise techniques"
+    ],
+    [
+     "ir8587",
+     "guide",
+     "Detecting token theft and replay"
+    ],
+    [
+     "zig",
+     "guide",
+     "DoW capabilities 1.6 and 7.4 activities for behavior analytics"
+    ],
+    [
+     "agentic",
+     "guide",
+     "Monitoring agent behavior for misuse"
+    ]
+   ],
+   "ficam": [
+    [
+     "gov",
+     "Analytics"
+    ],
+    [
+     "gov",
+     "Mitigation"
+    ]
+   ]
+  },
+  {
+   "id": "cae",
+   "g": "ana",
+   "n": "Continuous access evaluation",
+   "x": "Re-evaluates live sessions when risk, device posture or entitlements change, and propagates revocation to token services and enforcement points.",
+   "r": [
+    "pa"
+   ],
+   "def": [
+    "SP 1800-35 ICAM: continuous access evaluation",
+    "DoW ZT capability 1.8",
+    "ZTMM 2.0 Optimal: continuous validation"
+   ],
+   "ztmm": [
+    [
+     "id",
+     "Authentication"
+    ],
+    [
+     "id",
+     "Risk Assessments"
+    ]
+   ],
+   "dow": [
+    "1.8",
+    "7.6"
+   ],
+   "s53": [
+    "AC-12",
+    "IA-11",
+    "SI-4"
+   ],
+   "csf": [
+    "DE.CM-03",
+    "PR.AA-05"
+   ],
+   "th": [
+    "log",
+    "mfa",
+    "lc"
+   ],
+   "plane": "acc",
+   "cites": [
+    [
+     "sp1835",
+     "def",
+     "Continuous access evaluation in the NCCoE builds"
+    ],
+    [
+     "ir8587",
+     "guide",
+     "Revocation and short token lifetimes so changes take effect"
+    ],
+    [
+     "zig",
+     "guide",
+     "DoW capability 1.8 activities for continuous authentication"
+    ],
+    [
+     "ztmm",
+     "meas",
+     "Optimal maturity: continuous validation of identity and session"
+    ]
+   ],
+   "ficam": [
+    [
+     "acm",
+     "Authentication"
+    ],
+    [
+     "acm",
+     "Authorization"
+    ]
+   ],
+   "playbooks": [
+    "cloud"
+   ]
+  },
+  {
+   "id": "ti",
+   "g": "ana",
+   "n": "Threat intelligence",
+   "x": "Brings known and emerging threat information, such as compromised credentials and attacker infrastructure, into detection and policy decisions.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "ti"
+   ],
+   "def": [
+    "SP 800-207 data source: threat intelligence",
+    "SP 1800-35 security analytics",
+    "DoW ZT capability 7.5"
+   ],
+   "ztmm": [
+    [
+     "xc",
+     "Visibility & Analytics"
+    ]
+   ],
+   "dow": [
+    "7.5"
+   ],
+   "s53": [
+    "PM-16",
+    "SI-5"
+   ],
+   "csf": [
+    "ID.RA-02"
+   ],
+   "th": [
+    "log"
+   ],
+   "plane": "obs",
+   "cites": [
+    [
+     "sp1835",
+     "def",
+     "Threat intelligence as a policy-engine input in the NCCoE builds"
+    ],
+    [
+     "cisa15",
+     "auth",
+     "Authorizes sharing cyber threat indicators with and from the federal government (expires Dec 11, 2026)"
+    ],
+    [
+     "cpg",
+     "meas",
+     "Goals for receiving and acting on threat information"
+    ]
+   ],
+   "ficamOutside": "Threat intelligence"
+  },
+  {
+   "id": "dclass",
+   "g": "dat",
+   "n": "Data discovery and classification",
+   "x": "Finds and labels sensitive data, including CUI, so access policy and release controls can act on the label.",
+   "r": [
+    "ds"
+   ],
+   "ds": [
+    "dap"
+   ],
+   "def": [
+    "SP 1800-35 data security: data discovery; classification and labeling",
+    "DoW ZT capabilities 4.1 and 4.3"
+   ],
+   "ztmm": [
+    [
+     "data",
+     "Data Inventory Management"
+    ],
+    [
+     "data",
+     "Data Categorization"
+    ]
+   ],
+   "dow": [
+    "4.1",
+    "4.3"
+   ],
+   "s53": [
+    "RA-2",
+    "AC-16",
+    "CM-12",
+    "MP-3"
+   ],
+   "csf": [
+    "ID.AM-07"
+   ],
+   "th": [
+    "inv"
+   ],
+   "plane": "gov",
+   "cites": [
+    [
+     "eo13556",
+     "req",
+     "Establishes the CUI program that agencies must identify and mark"
+    ],
+    [
+     "cui2002",
+     "req",
+     "Requires agencies to designate, mark and safeguard CUI"
+    ],
+    [
+     "farcui",
+     "req",
+     "Would require agencies to identify CUI in contracts (proposed)"
+    ],
+    [
+     "fips199",
+     "guide",
+     "Categorizes information types by impact, which drives protection"
+    ]
+   ],
+   "ficamOutside": "Data security; labels feed access policy"
+  },
+  {
+   "id": "dprot",
+   "g": "dat",
+   "n": "Data access protection and encryption",
+   "x": "Enforces attribute-based access at the data layer, prevents exfiltration and encrypts data at rest and in transit, with PQC for data that must stay protected long term.",
+   "r": [
+    "pep"
+   ],
+   "def": [
+    "SP 1800-35 data security: access protection and exfiltration; encryption",
+    "DoW ZT capabilities 4.5, 4.6 and 4.7"
+   ],
+   "ztmm": [
+    [
+     "data",
+     "Data Access"
+    ],
+    [
+     "data",
+     "Data Encryption"
+    ]
+   ],
+   "dow": [
+    "4.5",
+    "4.6",
+    "4.7"
+   ],
+   "s53": [
+    "AC-3",
+    "AC-4",
+    "SC-8",
+    "SC-28",
+    "SC-28(1)"
+   ],
+   "csf": [
+    "PR.DS-01",
+    "PR.DS-02"
+   ],
+   "th": [
+    "pqc"
+   ],
+   "plane": "dat",
+   "cites": [
+    [
+     "cui2002",
+     "req",
+     "Requires safeguarding CUI at the moderate confidentiality level"
+    ],
+    [
+     "sp171",
+     "req",
+     "Required protections for CUI on contractor systems"
+    ],
+    [
+     "dfars",
+     "req",
+     "Requires defense contractors to protect CUI per SP 800-171"
+    ],
+    [
+     "eo14412",
+     "req",
+     "Sets PQC deadlines, including for data needing long-term protection"
+    ],
+    [
+     "m2615",
+     "req",
+     "Prioritizes migration for data that must stay confidential long term"
+    ],
+    [
+     "sp172",
+     "guide",
+     "Enhanced protections for CUI in critical programs"
+    ],
+    [
+     "ir8547",
+     "guide",
+     "Transition schedule for quantum-vulnerable key establishment"
+    ],
+    [
+     "cmmc",
+     "meas",
+     "Assessment of contractor CUI protection"
+    ]
+   ],
+   "ficamOutside": "Data security"
+  }
+ ]
+}

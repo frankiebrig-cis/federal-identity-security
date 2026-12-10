@@ -8,12 +8,26 @@ Vendor-neutral explorers for federal identity security, published with GitHub Pa
 | `/reference/` | **Reference Explorer:** policy map from law and national strategy down to oversight, with lineage, identity-theme and control-framework drill-downs, and a dated-milestones view (`/reference/#milestones`); `/reference/#doc=ID` opens one document | Live |
 | `/architecture/` | **Architecture Explorer:** 28 components from NIST SP 1800-35 and the FICAM Architecture, each in its SP 800-207 role, tied to its reference documents and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities; control and reference indexes | Live |
 | `/use-cases/` | **Use Case Explorer:** one use case per SP 800-53 control in the architecture (76), grouped by identity theme, with CSF 2.0 subcategories, components and planes, evidence and driving references; SP 800-53 and CSF 2.0 indexes; `/use-cases/#uc=AC-2` opens one use case | Live |
+| `/downloads/` | Excel workbook, CSV tables and an OSCAL component definition, built from `/data` | Live |
+| `/data/` | Source data for every page and download | Live |
 
 ## How the site is built
 
-- Each explorer is one self-contained `index.html` (HTML, CSS and JavaScript in one file, no build step). The only external request is the Geist font from Google Fonts.
-- `.nojekyll` tells GitHub Pages to serve the files as they are.
-- To preview locally, run `python3 -m http.server` in the repository root and open `http://localhost:8000/`.
+All content lives in `/data` as JSON. Edit the data there, never in the pages:
+
+| File | Holds |
+| --- | --- |
+| `data/reference.json` | Reference documents, typed links (child, parent, type, basis), identity-theme notes, framework controls, dated milestones |
+| `data/architecture.json` | The 28 components with plane, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
+| `data/controls.json` | SP 800-53 titles and SP 800-53B baselines (Release 5.2.0), CSF 2.0 titles |
+| `data/use-cases.json` | One use case per SP 800-53 control |
+
+Then run `python3 build/build.py`. It checks the data (unknown ids, links with no basis, a parent newer than its child, controls with no use case, use case steps that miss the control, references a use case's components don't cite) and stops on any error. If the data is clean it writes the three pages from `build/templates/` and regenerates `/downloads`:
+
+- `federal-identity-security.xlsx` and one CSV per table
+- `federal-identity-architecture.oscal-component-definition.json`: an OSCAL 1.1.3 component definition, validated against NIST's schema, with one component per architecture component and its SP 800-53 controls; implementation descriptions come from the use cases
+
+`python3 build/build.py --check` checks the data without writing anything. The pages stay single self-contained HTML files, so they also work outside GitHub Pages.
 
 ## Content rules
 

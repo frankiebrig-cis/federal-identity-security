@@ -1,0 +1,3804 @@
+{
+ "component-definition": {
+  "uuid": "dade8820-8b16-5c42-a0ae-baf422bf3122",
+  "metadata": {
+   "title": "Federal Identity Security: zero trust identity architecture components",
+   "last-modified": "2026-12-10T19:48:46+00:00",
+   "version": "2026-12-10",
+   "oscal-version": "1.1.3",
+   "remarks": "Vendor-neutral logical components from NIST SP 1800-35 and the FICAM Architecture, placed in their SP 800-207 roles. Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case Explorer, not statements about any product or system. Review before use in an authorization package."
+  },
+  "components": [
+   {
+    "uuid": "f11881e6-b4b0-5b6d-80fe-ac8c798d7ce7",
+    "type": "service",
+    "title": "Policy engine",
+    "description": "Makes the final grant, deny or revoke decision for each request, using a trust algorithm over identity, device, resource and risk inputs.",
+    "purpose": "Defined in: SP 800-207 §3.1; SP 1800-35 core component; DoW ZT capability 6.1",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pe"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Authorization"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-05"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Automation & Orchestration"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Access Management"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pe",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "rel": "reference",
+      "text": "Defines it: SP 800-207, Zero Trust Architecture. Defines the policy engine as the logical component that grants, denies or revokes access (§3.1)"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Core component in all NCCoE builds; shows the trust algorithm inputs in practice"
+     },
+     {
+      "href": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
+      "rel": "reference",
+      "text": "Defines it: DoW Zero Trust Strategy. DoW capability 6.1, policy decision point and policy orchestration"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-22-09, Federal Zero Trust Strategy. Requires access decisions on every request using identity and device signals, not network location"
+     },
+     {
+      "href": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
+      "rel": "reference",
+      "text": "Guides it: Zero Trust Implementation Guidelines. Phase activities for standing up and tuning the decision point"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. Cross-cutting automation and orchestration maturity, Traditional to Optimal"
+     },
+     {
+      "href": "https://www.nist.gov/cyberframework",
+      "rel": "reference",
+      "text": "Measures it: Cybersecurity Framework 2.0. PR.AA-05: access permissions managed, enforced and reviewed"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "7381904c-dd09-5200-864a-bb43c4fd8ce3",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "6e0f3aa7-cdd9-513d-8f59-5e6014e00887",
+        "control-id": "ac-3",
+        "description": "Decides from identity, device, resource and policy. Use case: Enforce access decisions at every resource. Evidence: Policy definitions; enforcement point coverage; denied-request logs.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-3",
+          "rel": "reference",
+          "text": "Use case for AC-3"
+         }
+        ]
+       },
+       {
+        "uuid": "acc4bd25-3eb8-5d48-ad37-7a4cf362dc3e",
+        "control-id": "ac-24",
+        "description": "Decides against the agent's scope and the person's rights. Use case: Decide each agent tool call, not just the session. Evidence: Decision logs per call; denied calls.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-24",
+          "rel": "reference",
+          "text": "Use case for AC-24"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "e8f3af5c-48b6-5365-8f5f-d84e3981da0f",
+    "type": "service",
+    "title": "Policy administrator",
+    "description": "Carries out the engine's decision: establishes, refreshes or ends the session and issues the session credential or token the enforcement point checks.",
+    "purpose": "Defined in: SP 800-207 §3.1; SP 1800-35 core component; DoW ZT capability 6.1",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pa"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Authorization"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-05"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Automation & Orchestration"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pa",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "rel": "reference",
+      "text": "Defines it: SP 800-207, Zero Trust Architecture. Defines the policy administrator that opens or closes the path on the engine's decision (§3.1)"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Core component in the NCCoE builds, usually combined with the policy engine"
+     },
+     {
+      "href": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
+      "rel": "reference",
+      "text": "Guides it: Zero Trust Implementation Guidelines. Phase activities for session establishment and enforcement orchestration"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. Cross-cutting automation and orchestration maturity"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "7f8811ea-be6f-5f6f-9af7-22e48a793403",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "a9eb5acc-8da5-5f59-a05d-4ec1176ef62d",
+        "control-id": "ac-12",
+        "description": "Terminates the session. Use case: End sessions when conditions are no longer met. Evidence: Termination events with time from trigger to cutoff.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-12",
+          "rel": "reference",
+          "text": "Use case for AC-12"
+         }
+        ]
+       },
+       {
+        "uuid": "38583d9d-fb1f-5aad-8a93-7adc28ac2632",
+        "control-id": "sc-23",
+        "description": "Issues a session credential bound to the session. Use case: Protect session authenticity. Evidence: Session binding method; token lifetimes.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-23",
+          "rel": "reference",
+          "text": "Use case for SC-23"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "f4408530-0d90-553d-bea9-d17391ce1abd",
+    "type": "service",
+    "title": "Network-tier enforcement point",
+    "description": "Gateway, ZTNA broker or application connector in front of a resource; the resource stays unreachable until the policy administrator opens the path.",
+    "purpose": "Defined in: SP 800-207 §3.1; SP 800-207A network-tier policies; SP 1800-35 PEP and application connector",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data and protection"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pep"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.IR-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.DS-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Networks: Network Segmentation"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Networks: Network Traffic Management"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pepnet",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "rel": "reference",
+      "text": "Defines it: SP 800-207, Zero Trust Architecture. Defines the policy enforcement point in front of each resource (§3.1)"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/a/final",
+      "rel": "reference",
+      "text": "Defines it: SP 800-207A, ZTA Access Control for Cloud-Native Apps. Network-tier policies: gateways and connectors enforce on the session"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. PEPs and application connectors in the NCCoE builds"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-22-09, Federal Zero Trust Strategy. Requires treating the network as untrusted and making applications reachable without a VPN-only perimeter"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. Networks pillar maturity (segmentation, traffic management)"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "b1d8f13d-bf17-5a9b-a79a-20430eafd507",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "0d5a5239-9c68-5c9e-860b-37b6b36dbb14",
+        "control-id": "ac-4",
+        "description": "Restricts flows between network segments. Use case: Control where information can flow. Evidence: Flow policies; blocked flows.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-4",
+          "rel": "reference",
+          "text": "Use case for AC-4"
+         }
+        ]
+       },
+       {
+        "uuid": "ae6c4f2b-b7be-5472-96a6-2d792bb2b8f9",
+        "control-id": "ac-17",
+        "description": "Opens a path to the one application, not the network. Use case: Control remote access without a VPN-only perimeter. Evidence: Remote access methods; enforcement point policies; connection logs.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-17",
+          "rel": "reference",
+          "text": "Use case for AC-17"
+         }
+        ]
+       },
+       {
+        "uuid": "51645259-8f77-5b14-a7a4-6bd06223c6b0",
+        "control-id": "sc-7",
+        "description": "Keeps the resource unreachable until access is granted. Use case: Protect boundaries around each resource. Evidence: Enforcement point placement; exposed services.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7",
+          "rel": "reference",
+          "text": "Use case for SC-7"
+         }
+        ]
+       },
+       {
+        "uuid": "3d9516db-af77-5fd2-b569-abe7ddc5657f",
+        "control-id": "sc-8.1",
+        "description": "Requires approved encryption on every connection. Use case: Encrypt traffic with approved cryptography. Evidence: Encryption settings; exceptions.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-8(1)",
+          "rel": "reference",
+          "text": "Use case for SC-8(1)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "f476581e-3ca0-5798-a766-f4bea1afe2a3",
+    "type": "service",
+    "title": "Identity-tier enforcement point",
+    "description": "API gateway, sidecar proxy or service mesh that authenticates and authorizes every service-to-service and agent call on workload identity, not network location.",
+    "purpose": "Defined in: SP 800-207A identity-tier policies (API gateway, sidecar, service mesh)",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data and protection"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pep"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Authorization"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-04"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-05"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.DS-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Access"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pepid",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/a/final",
+      "rel": "reference",
+      "text": "Defines it: SP 800-207A, ZTA Access Control for Cloud-Native Apps. Identity-tier policies enforced by API gateways, sidecars and service meshes"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
+      "rel": "reference",
+      "text": "Guides it: NCCoE Software and AI Agent Identity and Authorization. Applies identity-tier enforcement to agent and tool calls"
+     },
+     {
+      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "rel": "reference",
+      "text": "Guides it: Careful Adoption of Agentic AI Services. Least privilege and per-call authorization for agentic AI services"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/protecting-tokens-and-assertions-nist-ir-8587",
+      "rel": "reference",
+      "text": "Guides it: IR 8587, Protecting Tokens and Assertions. Verify audience, lifetime and binding of every token presented"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/ir/8613/ipd",
+      "rel": "reference",
+      "text": "Guides it: IR 8613, Multi-Cloud Architecture Challenges. Enforcement across multiple clouds with different identity systems"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "df7669fc-752d-56f9-a03d-a89f4c0fd907",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "4b66c8fc-4996-5fb6-8af1-e3e3214aa6fb",
+        "control-id": "ac-3",
+        "description": "Enforces on service and agent calls. Use case: Enforce access decisions at every resource. Evidence: Policy definitions; enforcement point coverage; denied-request logs.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-3",
+          "rel": "reference",
+          "text": "Use case for AC-3"
+         }
+        ]
+       },
+       {
+        "uuid": "02c65647-0ab3-5da0-91c0-f0e60ae830f6",
+        "control-id": "ia-9",
+        "description": "Authenticates the caller on every call. Use case: Authenticate every service before it connects. Evidence: Service authentication method per interface; calls without identity rejected.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-9",
+          "rel": "reference",
+          "text": "Use case for IA-9"
+         }
+        ]
+       },
+       {
+        "uuid": "3801d020-9b46-52aa-8873-f6e0cd991a35",
+        "control-id": "ia-13.2",
+        "description": "Checks signature, issuer, audience, lifetime and binding. Rejects tokens minted outside approved environments. Use case: Verify every assertion and token received. Evidence: Verification settings; rejected-token logs.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13(2)",
+          "rel": "reference",
+          "text": "Use case for IA-13(2)"
+         }
+        ]
+       },
+       {
+        "uuid": "92186efe-1d40-5135-9a45-0923fb06297f",
+        "control-id": "sc-8",
+        "description": "Encrypts and authenticates service-to-service traffic. Use case: Protect data in transit. Evidence: Protocols and cipher settings per interface.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-8",
+          "rel": "reference",
+          "text": "Use case for SC-8"
+         }
+        ]
+       },
+       {
+        "uuid": "33f7eb3d-9fde-5c99-b20d-095d4bac9d73",
+        "control-id": "sc-23",
+        "description": "Rejects session hijacking and replay. Use case: Protect session authenticity. Evidence: Session binding method; token lifetimes.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-23",
+          "rel": "reference",
+          "text": "Use case for SC-23"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "61a59cbf-a3cf-5ad6-ad0b-b3c4ab679476",
+    "type": "service",
+    "title": "Authoritative identity store and lifecycle",
+    "description": "Creates, maintains, aggregates and deactivates identity records for employees, contractors and partners from authoritative sources; joiner, mover and leaver automation.",
+    "purpose": "Defined in: FICAM identity management: creation, provisioning, maintenance, aggregation, deactivation; SP 1800-35 ICAM: identity management; DoW ZT capability 1.1",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Creation"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Provisioning"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Maintenance"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Identity Aggregation"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Deactivation"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-01"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Identity Stores"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=idstore",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://www.dhs.gov/homeland-security-presidential-directive-12",
+      "rel": "reference",
+      "text": "Requires it: HSPD-12. Requires a common identification standard for all employees and contractors"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2019/05/M-19-17.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-19-17, ICAM Policy. Requires agencies to maintain ICAM programs that manage identities across their lifecycle"
+     },
+     {
+      "href": "https://www.idmanagement.gov/ficam/",
+      "rel": "reference",
+      "text": "Guides it: FICAM Architecture Modernization + playbooks. FICAM identity management services: creation, provisioning, maintenance, aggregation, deactivation"
+     },
+     {
+      "href": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
+      "rel": "reference",
+      "text": "Guides it: Zero Trust Implementation Guidelines. DoW capability 1.1 activities: user inventory and lifecycle"
+     },
+     {
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3328152/nsa-releases-recommendations-for-maturing-identity-credential-and-access-manage/",
+      "rel": "reference",
+      "text": "Guides it: User Pillar CSI. User pillar recommendations for identity inventory and lifecycle"
+     },
+     {
+      "href": "https://www.cisa.gov/sites/default/files/2026-09/fy26-fy27-fisma-cio-metrics-508.pdf",
+      "rel": "reference",
+      "text": "Measures it: FY 2026–2027 CIO FISMA Metrics. CIO metrics on identity and account management"
+     },
+     {
+      "href": "https://www.nist.gov/cyberframework",
+      "rel": "reference",
+      "text": "Measures it: Cybersecurity Framework 2.0. PR.AA-01: identities and credentials managed for authorized users, services and hardware"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "5d766794-6f43-5b0f-a4c9-f6aa19849631",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "ba15067c-17b5-5669-af3d-f5bed5387f82",
+        "control-id": "ac-2",
+        "description": "Creates the identity from the authoritative source and assigns an accountable manager. Use case: Manage every account from request to removal. Evidence: Account inventory with owners; approval records; review results; removed-account log.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2",
+          "rel": "reference",
+          "text": "Use case for AC-2"
+         }
+        ]
+       },
+       {
+        "uuid": "ef8b7013-8db3-5bd9-85a8-76e55add81e2",
+        "control-id": "ac-2.1",
+        "description": "Receives the HR event and updates the identity automatically. Use case: Automate joiner, mover and leaver changes. Evidence: Connector configuration; sample of HR events matched to account changes and timestamps.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2(1)",
+          "rel": "reference",
+          "text": "Use case for AC-2(1)"
+         }
+        ]
+       },
+       {
+        "uuid": "9976ef83-a82b-5fe9-a5e6-ba2c4e62f444",
+        "control-id": "ac-2.3",
+        "description": "Flags inactive and expired accounts against the agency-defined period. Use case: Disable accounts that expire, go unused or are no longer needed. Evidence: Inactivity rule settings; list of disabled accounts with dates; exceptions approved by owners.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2(3)",
+          "rel": "reference",
+          "text": "Use case for AC-2(3)"
+         }
+        ]
+       },
+       {
+        "uuid": "265d0d92-aa2b-596e-8521-e2aa5b685de9",
+        "control-id": "ia-4",
+        "description": "Issues a unique identifier after authorization by the designated official. Prevents reuse of identifiers for the agency-defined period. Use case: Assign each identity a unique identifier that is never reused. Evidence: Identifier policy; uniqueness check; sample showing agents with their own identifiers.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-4",
+          "rel": "reference",
+          "text": "Use case for IA-4"
+         }
+        ]
+       },
+       {
+        "uuid": "f91942c0-d535-5b83-8eac-c0cbc80606b3",
+        "control-id": "ia-4.4",
+        "description": "Records affiliation from the authoritative source. Use case: Mark each person's status: employee, contractor, partner. Evidence: Status attribute populated for all identities; policy rules that use it.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-4(4)",
+          "rel": "reference",
+          "text": "Use case for IA-4(4)"
+         }
+        ]
+       },
+       {
+        "uuid": "a50685ba-41f7-526f-98a3-19fd6f07b2a4",
+        "control-id": "ps-4",
+        "description": "Receives the separation event and disables the identity. Use case: Remove access when a person leaves. Evidence: Separation records matched to disable and revocation times; reassignment of owned non-human identities.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PS-4",
+          "rel": "reference",
+          "text": "Use case for PS-4"
+         }
+        ]
+       },
+       {
+        "uuid": "094c7286-5ae5-5b37-90b1-57c6164fd99d",
+        "control-id": "ps-5",
+        "description": "Receives the mover event. Use case: Adjust access when a person changes roles. Evidence: Mover events with access removed and granted; review of long-tenure accumulation.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PS-5",
+          "rel": "reference",
+          "text": "Use case for PS-5"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "87340a6a-39bb-5859-a956-653a4eafb8eb",
+    "type": "service",
+    "title": "Identity proofing",
+    "description": "Verifies that a claimed identity matches a real person before credentials are issued, at the assurance level the risk assessment sets.",
+    "purpose": "Defined in: FICAM identity management: identity proofing; SP 800-63A-4",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Identity Proofing"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Identity Stores"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=proof",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://pages.nist.gov/800-63-4/",
+      "rel": "reference",
+      "text": "Defines it: SP 800-63-4, Digital Identity Guidelines. SP 800-63A-4 defines identity proofing and the assurance levels"
+     },
+     {
+      "href": "https://www.dhs.gov/homeland-security-presidential-directive-12",
+      "rel": "reference",
+      "text": "Requires it: HSPD-12. Requires identity verification before a PIV credential is issued"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/201-3/final",
+      "rel": "reference",
+      "text": "Requires it: FIPS 201-3, PIV. PIV identity proofing and registration requirements"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2026/08/M-26-18-Scaling-Use-of-Login.gov-to-Deliver-a-Universal-Sign-on-for-Public-Services_3e1851.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-26-18, Login.gov Universal Sign-on. Directs Login.gov as the shared sign-on and proofing service for public-facing programs"
+     },
+     {
+      "href": "https://www.idmanagement.gov/ficam/",
+      "rel": "reference",
+      "text": "Guides it: FICAM Architecture Modernization + playbooks. FICAM identity proofing service and playbooks"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "d42974c5-c535-5a01-ac93-e758bfc20cab",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "839aec7f-d6f6-5957-a98b-aac44ce8aaf5",
+        "control-id": "ia-12",
+        "description": "Verifies the claimed identity at the assurance level the risk assessment sets. Use case: Proof a person's identity before issuing credentials. Evidence: Proofing records at the required assurance level; binding of record to credential.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-12",
+          "rel": "reference",
+          "text": "Use case for IA-12"
+         }
+        ]
+       },
+       {
+        "uuid": "e62eb194-f672-51da-93ad-338f53ff19a9",
+        "control-id": "ia-12.2",
+        "description": "Collects evidence of the strength the assurance level requires. Records which evidence was used. Use case: Collect identity evidence at the right strength. Evidence: Evidence types per enrollment against SP 800-63A-4 requirements.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-12(2)",
+          "rel": "reference",
+          "text": "Use case for IA-12(2)"
+         }
+        ]
+       },
+       {
+        "uuid": "375fdff4-637e-5e4c-bbd9-353c6bc568b6",
+        "control-id": "ia-12.3",
+        "description": "Validates the evidence against the issuing source. Verifies the applicant is its rightful holder. Use case: Validate and verify identity evidence. Evidence: Validation and verification results; failure handling.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-12(3)",
+          "rel": "reference",
+          "text": "Use case for IA-12(3)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "ea367b35-96bc-5643-a719-cdd7e7cb7da4",
+    "type": "service",
+    "title": "Non-human identity and agent registry",
+    "description": "System of record for service accounts, bots, workloads and AI agents: a distinct identity, an accountable human owner, purpose, permitted scope and an expiry, linked to the AI use-case inventory.",
+    "purpose": "Defined in: NIST agent identity design tenets (proposed Oct 27, 2026); NCCoE software and AI agent identity concept paper; Five Eyes agentic AI guidance; FICAM Digital Worker Identity playbook",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Creation"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Maintenance"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Deactivation"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance: Identity Governance"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.AM-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Identity Stores"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Access"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=nhi",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
+      "rel": "reference",
+      "text": "Defines it: NCCoE Software and AI Agent Identity and Authorization. Agent identity design tenets: each agent a distinct identity with an accountable owner"
+     },
+     {
+      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "rel": "reference",
+      "text": "Defines it: Careful Adoption of Agentic AI Services. Five Eyes guidance: register agents, assign owners and limit their scope"
+     },
+     {
+      "href": "https://www.idmanagement.gov/ficam/",
+      "rel": "reference",
+      "text": "Guides it: FICAM Architecture Modernization + playbooks. Digital Worker Identity playbook for bots and service accounts"
+     },
+     {
+      "href": "https://www.whitehouse.gov/releases/2025/04/white-house-releases-new-policies-on-federal-agency-ai-use-and-procurement",
+      "rel": "reference",
+      "text": "Requires it: M-25-21 / M-25-22, AI use and acquisition (+ M-26-04). Requires agencies to inventory their AI use cases, which the registry links to"
+     },
+     {
+      "href": "https://www.nist.gov/caissi",
+      "rel": "reference",
+      "text": "Guides it: CAISSI (formerly CAISI) and the Agent Standards Initiative. Agent Standards Initiative work on agent identity and authorization"
+     },
+     {
+      "href": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "rel": "reference",
+      "text": "Guides it: NIST AI RMF 1.0 + Generative AI Profile. Govern and Map functions: accountability and inventory for AI systems"
+     },
+     {
+      "href": "https://csrc.nist.gov/Projects/cosis",
+      "rel": "reference",
+      "text": "Guides it: COSIS overlays (planned IR 8605 series). Control overlays for single-agent and multi-agent AI systems"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/ir/8596/iprd",
+      "rel": "reference",
+      "text": "Guides it: IR 8596, Cyber AI Profile. Cyber AI Profile: identity and access outcomes for AI systems"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "7050e0ff-630a-5340-a171-c2aa71b06b51",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "d649b4fa-f5b5-5a2e-b73a-11cfcb9e688c",
+        "control-id": "ac-2",
+        "description": "Records service accounts and agents with an owner, purpose and expiry. Use case: Manage every account from request to removal. Evidence: Account inventory with owners; approval records; review results; removed-account log.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2",
+          "rel": "reference",
+          "text": "Use case for AC-2"
+         }
+        ]
+       },
+       {
+        "uuid": "6ff1bf12-b08c-58c4-aa3b-2060f9c6b393",
+        "control-id": "ac-2.9",
+        "description": "Identifies shared accounts and who uses them. Replaces them with individual identities, or documents the condition that allows sharing. Use case: End shared accounts for services and agents. Evidence: Shared account list with approved conditions; migrations to individual identities.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2(9)",
+          "rel": "reference",
+          "text": "Use case for AC-2(9)"
+         }
+        ]
+       },
+       {
+        "uuid": "d923301a-2a3f-50e4-a9f3-1686262f9aeb",
+        "control-id": "ac-6",
+        "description": "Caps each agent at a defined scope, no broader than its owner's. Use case: Grant only the access each identity needs. Evidence: Role definitions; entitlement sizes; agent scope ceilings.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6",
+          "rel": "reference",
+          "text": "Use case for AC-6"
+         }
+        ]
+       },
+       {
+        "uuid": "ab41d451-f4d7-59f1-9e6c-2f9fe18b536e",
+        "control-id": "cm-8",
+        "description": "Adds agents and service identities with owners. Use case: Inventory every component, agents included. Evidence: Inventory completeness against discovery.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-8",
+          "rel": "reference",
+          "text": "Use case for CM-8"
+         }
+        ]
+       },
+       {
+        "uuid": "0709b576-b790-5d57-82dd-e6f3e2c795d0",
+        "control-id": "ia-4",
+        "description": "Issues agents their own identifier, distinct from the person who launched them. Use case: Assign each identity a unique identifier that is never reused. Evidence: Identifier policy; uniqueness check; sample showing agents with their own identifiers.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-4",
+          "rel": "reference",
+          "text": "Use case for IA-4"
+         }
+        ]
+       },
+       {
+        "uuid": "7e66c8b5-c9a8-56f5-95ed-b14f8fc06a3d",
+        "control-id": "ia-9",
+        "description": "Supports: Authenticate every service before it connects. Use case: Authenticate every service before it connects. Evidence: Service authentication method per interface; calls without identity rejected.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-9",
+          "rel": "reference",
+          "text": "Use case for IA-9"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "9f946d9f-d735-57c8-8729-f43703906f98",
+    "type": "service",
+    "title": "Workload identity",
+    "description": "Issues short-lived, attested cryptographic identities to services, workloads and agent runtimes (SPIFFE-style), so every hop can authenticate without shared secrets.",
+    "purpose": "Defined in: SP 800-207A application identity infrastructure (SPIFFE); NCCoE agent identity concept paper (OAuth 2.0, SPIFFE/SPIRE, MCP)",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Execution"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Generation & Issuance"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Maintenance"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Revocation"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-03"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Access"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Authentication"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=wid",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/a/final",
+      "rel": "reference",
+      "text": "Defines it: SP 800-207A, ZTA Access Control for Cloud-Native Apps. Application identity infrastructure (SPIFFE-style) for service authentication"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
+      "rel": "reference",
+      "text": "Guides it: NCCoE Software and AI Agent Identity and Authorization. OAuth 2.0 and SPIFFE/SPIRE for agent runtimes"
+     },
+     {
+      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "rel": "reference",
+      "text": "Guides it: Careful Adoption of Agentic AI Services. Strong, short-lived identities for agentic services"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/protecting-tokens-and-assertions-nist-ir-8587",
+      "rel": "reference",
+      "text": "Guides it: IR 8587, Protecting Tokens and Assertions. Short-lived, bound tokens in place of shared secrets"
+     },
+     {
+      "href": "https://csrc.nist.gov/Topics/Security-and-Privacy/identity-and-access-management",
+      "rel": "reference",
+      "text": "Guides it: IR 8320E, Confidential Computing in Cloud Workloads. Attestation of confidential-computing workloads before identity issuance"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/ir/8613/ipd",
+      "rel": "reference",
+      "text": "Guides it: IR 8613, Multi-Cloud Architecture Challenges. Workload identity across multiple clouds"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "ab2cdd0b-e7ed-5f9a-a826-cbf15c368b6f",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "11828de3-175b-5cae-b331-d8268fc5736d",
+        "control-id": "ia-5",
+        "description": "Issues short-lived credentials to workloads and agents in place of static secrets. Use case: Manage authenticators through their whole life. Evidence: Issuance and revocation records; recovery procedure; secret lifetimes for workloads.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-5",
+          "rel": "reference",
+          "text": "Use case for IA-5"
+         }
+        ]
+       },
+       {
+        "uuid": "2193e1a5-2ccc-533a-ab5d-776249c8750f",
+        "control-id": "ia-9",
+        "description": "Issues the caller an attested, short-lived identity. Use case: Authenticate every service before it connects. Evidence: Service authentication method per interface; calls without identity rejected.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-9",
+          "rel": "reference",
+          "text": "Use case for IA-9"
+         }
+        ]
+       },
+       {
+        "uuid": "7aba268a-adc9-504e-9cfc-1eb9fbf26452",
+        "control-id": "sc-12",
+        "description": "Uses short-lived keys for workloads. Use case: Manage cryptographic keys through their life. Evidence: Key inventory; rotation records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-12",
+          "rel": "reference",
+          "text": "Use case for SC-12"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "352bb24d-dd75-539a-afca-722cfc0620fb",
+    "type": "service",
+    "title": "Credential and authenticator management",
+    "description": "Sponsors, registers, issues, maintains and revokes credentials: PIV and derived PIV, FIDO2 authenticators, and recovery paths that do not fall back to weaker factors.",
+    "purpose": "Defined in: FICAM credential management: sponsorship, registration, generation and issuance, maintenance, revocation; FIPS 201-3; SP 800-157r1",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Sponsorship"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Registration"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Generation & Issuance"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Maintenance"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Revocation"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Authentication"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cred",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/201-3/final",
+      "rel": "reference",
+      "text": "Defines it: FIPS 201-3, PIV. Defines the PIV credential and its lifecycle"
+     },
+     {
+      "href": "https://www.dhs.gov/homeland-security-presidential-directive-12",
+      "rel": "reference",
+      "text": "Requires it: HSPD-12. Requires a common, interoperable credential for employees and contractors"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/157/r1/fpd",
+      "rel": "reference",
+      "text": "Guides it: SP 800-157r1 / SP 800-217, Derived PIV and PIV federation. Derived PIV credentials and PIV federation"
+     },
+     {
+      "href": "https://pages.nist.gov/800-63-4/",
+      "rel": "reference",
+      "text": "Guides it: SP 800-63-4, Digital Identity Guidelines. SP 800-63B-4 authenticator types and lifecycle, including recovery"
+     },
+     {
+      "href": "https://csrc.nist.gov/Projects/piv/publications",
+      "rel": "reference",
+      "text": "Guides it: SP 800-73-6 / SP 800-78-6, PIV PQC working drafts. Drafts adding ML-KEM and ML-DSA to PIV"
+     },
+     {
+      "href": "https://www.idmanagement.gov/ficam/",
+      "rel": "reference",
+      "text": "Guides it: FICAM Architecture Modernization + playbooks. FICAM credential management services"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "9e98a958-c1e8-5306-8790-80d59c2a1da9",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "22aabf5a-e0bf-5273-a10b-c0adad3e006a",
+        "control-id": "ia-5",
+        "description": "Issues, renews and revokes user authenticators, with recovery that does not fall back to weaker factors. Use case: Manage authenticators through their whole life. Evidence: Issuance and revocation records; recovery procedure; secret lifetimes for workloads.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-5",
+          "rel": "reference",
+          "text": "Use case for IA-5"
+         }
+        ]
+       },
+       {
+        "uuid": "b6b8fadf-fb0d-5395-be06-1467d52f8ead",
+        "control-id": "ia-2.12",
+        "description": "Issues and maintains the PIV or derived PIV credential. Use case: Accept PIV credentials. Evidence: Applications accepting PIV; certificate validation settings.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-2(12)",
+          "rel": "reference",
+          "text": "Use case for IA-2(12)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "a5aa686d-68ca-54a6-a5ea-9efd97df5bdf",
+    "type": "service",
+    "title": "Public key infrastructure and trust stores",
+    "description": "Issues and validates certificates for PIV, devices, servers and workloads; relying parties keep Federal PKI trust anchors and path validation current.",
+    "purpose": "Defined in: SP 800-207 data source: PKI; FICAM credential management; Federal PKI Common Policy",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Generation & Issuance"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Credential Management: Revocation"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.DS-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Authentication"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Networks: Traffic Encryption"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pki",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://www.idmanagement.gov/implement/announcements/FBCAG5/",
+      "rel": "reference",
+      "text": "Defines it: Federal PKI trust infrastructure (FBCA G5). Federal PKI trust anchors and bridge that relying parties validate against"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/201-3/final",
+      "rel": "reference",
+      "text": "Requires it: FIPS 201-3, PIV. PIV authentication rests on PIV certificates issued under Federal PKI policy"
+     },
+     {
+      "href": "https://www.govinfo.gov/content/pkg/DCPD-202200355/html/DCPD-202200355.htm",
+      "rel": "reference",
+      "text": "Requires it: NSM-10, Quantum Computing and Vulnerable Cryptographic Systems. Requires inventories of quantum-vulnerable cryptography, certificates included"
+     },
+     {
+      "href": "https://www.idmanagement.gov/pqc/",
+      "rel": "reference",
+      "text": "Guides it: FPKI PQC certificate profiles and test lab. Draft PQC certificate profiles and test lab"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/204/final",
+      "rel": "reference",
+      "text": "Guides it: FIPS 204, ML-DSA. ML-DSA signatures for certificates"
+     },
+     {
+      "href": "https://csrc.nist.gov/Presentations/2025/fips-206-fn-dsa-(falcon)",
+      "rel": "reference",
+      "text": "Guides it: FIPS 206, FN-DSA. FN-DSA signatures (pending)"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/transition-to-pqc-standards-nist-ir-8547",
+      "rel": "reference",
+      "text": "Guides it: IR 8547, Transition to PQC Standards. Deprecation dates for RSA and ECC signatures"
+     },
+     {
+      "href": "https://files.gao.gov/reports/GAO-27-108740/index.html",
+      "rel": "reference",
+      "text": "Measures it: GAO-27-108740, Post-quantum readiness. GAO assessment of agency post-quantum readiness"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "53fd39ba-77f8-535b-9165-58ada7ad7d4b",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "e0e735d3-94a3-5901-8919-581302c62b99",
+        "control-id": "sc-17",
+        "description": "Issues under Federal PKI policy. Keeps trust anchors current. Use case: Issue certificates under an approved policy. Evidence: Certificate policies; trust store contents.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-17",
+          "rel": "reference",
+          "text": "Use case for SC-17"
+         }
+        ]
+       },
+       {
+        "uuid": "d95df47b-e6f0-55d9-b5a2-10346af96eb1",
+        "control-id": "ia-5.2",
+        "description": "Validates path and revocation status. Use case: Validate public key authentication. Evidence: Path validation settings; revocation checking.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-5(2)",
+          "rel": "reference",
+          "text": "Use case for IA-5(2)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "982dcc97-d70d-5e13-90ab-d2d20dfe29aa",
+    "type": "service",
+    "title": "Key management and HSM",
+    "description": "Generates, protects, rotates and retires the keys behind certificates, token signing and encryption, with narrowly scoped signing keys and a crypto inventory for the PQC migration.",
+    "purpose": "Defined in: IR 8587 signing-key protection; EO 14412 / M-26-15 cryptographic inventory; CNSA 2.0 for national security systems",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.DS-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.DS-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data: Data Encryption"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Networks: Traffic Encryption"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=kms",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/protecting-tokens-and-assertions-nist-ir-8587",
+      "rel": "reference",
+      "text": "Defines it: IR 8587, Protecting Tokens and Assertions. Protection, scoping and rotation of token-signing keys"
+     },
+     {
+      "href": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+      "rel": "reference",
+      "text": "Requires it: EO 14412, Advanced Cryptographic Attacks. Sets the deadlines for migrating to post-quantum cryptography"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-26-15, Execution of the Migration to PQC. Requires the cryptographic inventory and migration plan"
+     },
+     {
+      "href": "https://www.congress.gov/bill/117th-congress/house-bill/7535",
+      "rel": "reference",
+      "text": "Requires it: Quantum Computing Cybersecurity Preparedness Act. Requires agencies to inventory quantum-vulnerable cryptography and migrate"
+     },
+     {
+      "href": "https://www.govinfo.gov/content/pkg/DCPD-202200355/html/DCPD-202200355.htm",
+      "rel": "reference",
+      "text": "Requires it: NSM-10, Quantum Computing and Vulnerable Cryptographic Systems. Requires cryptographic inventories and a migration goal"
+     },
+     {
+      "href": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
+      "rel": "reference",
+      "text": "Requires it: CNSA 2.0 (FAQ Oct 2026; PQC CSA Dec 2, 2026). Required algorithms for national security systems"
+     },
+     {
+      "href": "https://www.govinfo.gov/content/pkg/DCPD-202600402/html/DCPD-202600402.htm",
+      "rel": "reference",
+      "text": "Requires it: NSPM-12, National Manager for NSS. Makes NSA the National Manager that sets cryptographic requirements for national security systems"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/203/final",
+      "rel": "reference",
+      "text": "Guides it: FIPS 203, ML-KEM. ML-KEM key establishment"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/204/final",
+      "rel": "reference",
+      "text": "Guides it: FIPS 204, ML-DSA. ML-DSA signatures"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/205/final",
+      "rel": "reference",
+      "text": "Guides it: FIPS 205, SLH-DSA. SLH-DSA signatures"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/transition-to-pqc-standards-nist-ir-8547",
+      "rel": "reference",
+      "text": "Guides it: IR 8547, Transition to PQC Standards. Transition schedule for quantum-vulnerable algorithms"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "e42d7ed0-f3ce-5a18-b873-eb80b2f42f98",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "c2544a83-c539-5c49-b459-882a68278a76",
+        "control-id": "sc-12",
+        "description": "Generates and stores keys under policy. Records each key in the cryptographic inventory. Use case: Manage cryptographic keys through their life. Evidence: Key inventory; rotation records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-12",
+          "rel": "reference",
+          "text": "Use case for SC-12"
+         }
+        ]
+       },
+       {
+        "uuid": "afb7615d-67d3-5339-b280-0d03e3214d45",
+        "control-id": "sc-13",
+        "description": "Uses FIPS-validated algorithms. Plans migration to ML-KEM and ML-DSA on the required dates. Use case: Use approved cryptography, including post-quantum. Evidence: Algorithms in use; migration plan.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-13",
+          "rel": "reference",
+          "text": "Use case for SC-13"
+         }
+        ]
+       },
+       {
+        "uuid": "2d856bba-c717-568c-bbdf-c1ffb7152ea8",
+        "control-id": "ia-13.1",
+        "description": "Holds signing keys in hardware, scoped to one purpose. Rotates keys on schedule and on suspicion. Use case: Protect token-signing keys. Evidence: Key storage, scope and rotation records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13(1)",
+          "rel": "reference",
+          "text": "Use case for IA-13(1)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "34cc6e43-71e1-5182-bb9e-c0cb3a65c04a",
+    "type": "service",
+    "title": "Identity provider and authentication",
+    "description": "Authenticates people with phishing-resistant MFA (PIV or FIDO2), runs single sign-on and step-up, and supplies authentication strength to the policy engine.",
+    "purpose": "Defined in: FICAM access management: authentication; SP 1800-35 ICAM: access and credential management; MFA; SP 800-63B-4",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Authentication"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-03"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Authentication"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=idp",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://pages.nist.gov/800-63-4/",
+      "rel": "reference",
+      "text": "Defines it: SP 800-63-4, Digital Identity Guidelines. SP 800-63B-4 defines authentication and authenticator assurance levels"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-22-09, Federal Zero Trust Strategy. Requires phishing-resistant MFA for staff, contractors and partners"
+     },
+     {
+      "href": "https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
+      "rel": "reference",
+      "text": "Requires it: BOD 25-01, SCuBA. SCuBA baselines require phishing-resistant MFA in covered cloud tenants"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/201-3/final",
+      "rel": "reference",
+      "text": "Requires it: FIPS 201-3, PIV. PIV is the required authenticator for federal employees and contractors"
+     },
+     {
+      "href": "https://www.fedramp.gov/20x",
+      "rel": "reference",
+      "text": "Requires it: FedRAMP 20x and the 2026 Consolidated Rules. Cloud identity services agencies use must hold a FedRAMP authorization"
+     },
+     {
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3328152/nsa-releases-recommendations-for-maturing-identity-credential-and-access-manage/",
+      "rel": "reference",
+      "text": "Guides it: User Pillar CSI. User pillar recommendations for authentication"
+     },
+     {
+      "href": "https://www.cisa.gov/sites/default/files/2026-09/fy26-fy27-fisma-cio-metrics-508.pdf",
+      "rel": "reference",
+      "text": "Measures it: FY 2026–2027 CIO FISMA Metrics. CIO metrics on phishing-resistant MFA coverage"
+     },
+     {
+      "href": "https://www.cisa.gov/cpg",
+      "rel": "reference",
+      "text": "Measures it: Cross-Sector Cybersecurity Performance Goals 2.0. Goal: phishing-resistant MFA"
+     },
+     {
+      "href": "https://www.nist.gov/cyberframework",
+      "rel": "reference",
+      "text": "Measures it: Cybersecurity Framework 2.0. PR.AA-03: users, services and hardware authenticated"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "85db89a3-5723-5809-aeb3-161ceabed9b3",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "a6f06985-32b1-55fb-bbc8-ac33352186c4",
+        "control-id": "ia-2",
+        "description": "Identifies and authenticates the user. Use case: Authenticate every user before access. Evidence: Identity provider coverage of agency applications; exceptions.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-2",
+          "rel": "reference",
+          "text": "Use case for IA-2"
+         }
+        ]
+       },
+       {
+        "uuid": "1701b7bd-d97d-5fbe-b09c-fd4819fce651",
+        "control-id": "ia-2.1",
+        "description": "Requires a phishing-resistant multi-factor authenticator. Use case: Require MFA for privileged accounts. Evidence: Authentication policy for privileged roles; sign-in logs showing MFA.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-2(1)",
+          "rel": "reference",
+          "text": "Use case for IA-2(1)"
+         }
+        ]
+       },
+       {
+        "uuid": "3ff3a582-4be3-577e-a6be-97fc6adad615",
+        "control-id": "ia-2.2",
+        "description": "Requires multi-factor authentication for all accounts. Offers a phishing-resistant option at every assurance level. Use case: Require MFA for every user. Evidence: MFA enrollment and enforcement coverage; FISMA metric results.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-2(2)",
+          "rel": "reference",
+          "text": "Use case for IA-2(2)"
+         }
+        ]
+       },
+       {
+        "uuid": "fe999075-e493-5713-bfa7-b26812d6b692",
+        "control-id": "ia-2.8",
+        "description": "Accepts only authenticators that resist replay (PIV, FIDO2). Use case: Use replay-resistant authentication. Evidence: Allowed authenticator types; blocked legacy protocols.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-2(8)",
+          "rel": "reference",
+          "text": "Use case for IA-2(8)"
+         }
+        ]
+       },
+       {
+        "uuid": "ddd8b05b-2dc8-5d5b-937a-f9ad67391fbd",
+        "control-id": "ia-8",
+        "description": "Applies the required assurance level. Use case: Authenticate users from outside the agency. Evidence: Accepted providers; assurance levels per application.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-8",
+          "rel": "reference",
+          "text": "Use case for IA-8"
+         }
+        ]
+       },
+       {
+        "uuid": "5cb203a1-7040-5a4a-a255-631ff9648900",
+        "control-id": "ia-11",
+        "description": "Prompts for fresh authentication. Use case: Re-authenticate when risk or context changes. Evidence: Re-authentication rules; events that triggered them.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-11",
+          "rel": "reference",
+          "text": "Use case for IA-11"
+         }
+        ]
+       },
+       {
+        "uuid": "97974154-7cf1-5a6e-9039-29eafe230dbe",
+        "control-id": "ia-13",
+        "description": "Issues identity assertions. Use case: Run identity providers and authorization servers as critical infrastructure. Evidence: Inventory of identity providers and authorization servers; their protection plans.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13",
+          "rel": "reference",
+          "text": "Use case for IA-13"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "9d708e51-2548-529c-a7d5-36321c771a61",
+    "type": "service",
+    "title": "Federation and authentication broker",
+    "description": "Establishes trust with partner domains and converts an authentication event into a signed assertion; exchanges attributes so other domains can decide access.",
+    "purpose": "Defined in: FICAM federation: policy alignment, authentication broker, attribute exchange; SP 1800-35 ICAM: federated identity; SP 800-63C-4",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Federation: Policy Alignment"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Federation: Authentication Broker"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Federation: Attribute Exchange"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-04"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Authentication"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Identity Stores"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=fed",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://pages.nist.gov/800-63-4/",
+      "rel": "reference",
+      "text": "Defines it: SP 800-63-4, Digital Identity Guidelines. SP 800-63C-4 defines federation, assertions and federation assurance levels"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2019/05/M-19-17.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-19-17, ICAM Policy. Requires agencies to accept federated credentials and use shared services"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2026/08/M-26-18-Scaling-Use-of-Login.gov-to-Deliver-a-Universal-Sign-on-for-Public-Services_3e1851.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-26-18, Login.gov Universal Sign-on. Directs Login.gov as universal sign-on for public users"
+     },
+     {
+      "href": "https://www.idmanagement.gov/implement/announcements/FBCAG5/",
+      "rel": "reference",
+      "text": "Guides it: Federal PKI trust infrastructure (FBCA G5). Cross-certified trust for federating PIV and partner credentials"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/157/r1/fpd",
+      "rel": "reference",
+      "text": "Guides it: SP 800-157r1 / SP 800-217, Derived PIV and PIV federation. PIV federation (SP 800-217)"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/ir/8480/ipd",
+      "rel": "reference",
+      "text": "Guides it: IR 8480, Attribute Validation Services. Attribute validation services for exchanging trusted attributes"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/ir/8613/ipd",
+      "rel": "reference",
+      "text": "Guides it: IR 8613, Multi-Cloud Architecture Challenges. Federation across multiple clouds"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "55f49801-0c59-5333-8726-d4a8eb37a204",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "2f876b48-1b05-5245-b8e5-ae80fddf5469",
+        "control-id": "ia-8",
+        "description": "Brokers authentication through approved providers. Use case: Authenticate users from outside the agency. Evidence: Accepted providers; assurance levels per application.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-8",
+          "rel": "reference",
+          "text": "Use case for IA-8"
+         }
+        ]
+       },
+       {
+        "uuid": "442c4caa-91ca-5117-92d7-3125444ab4c0",
+        "control-id": "ia-8.1",
+        "description": "Accepts the credential through Federal PKI trust. Use case: Accept other agencies' PIV credentials. Evidence: Cross-agency PIV acceptance tests.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-8(1)",
+          "rel": "reference",
+          "text": "Use case for IA-8(1)"
+         }
+        ]
+       },
+       {
+        "uuid": "44527c96-9c5b-5bc6-8c9d-45f34b958350",
+        "control-id": "ia-8.2",
+        "description": "Accepts only authenticators that meet the assurance requirements. Use case: Accept approved external authenticators. Evidence: List of accepted external authenticators.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-8(2)",
+          "rel": "reference",
+          "text": "Use case for IA-8(2)"
+         }
+        ]
+       },
+       {
+        "uuid": "db614b92-cc69-5ea1-a6ca-9aa765d54aa8",
+        "control-id": "ia-8.4",
+        "description": "Applies the agency's defined profiles for assertions and attributes. Use case: Use defined federation profiles. Evidence: Profiles in use; connections that deviate.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-8(4)",
+          "rel": "reference",
+          "text": "Use case for IA-8(4)"
+         }
+        ]
+       },
+       {
+        "uuid": "ae5207e9-02a9-56c5-bf80-16cd5c1d3f56",
+        "control-id": "ia-13",
+        "description": "Conveys assertions across domains. Use case: Run identity providers and authorization servers as critical infrastructure. Evidence: Inventory of identity providers and authorization servers; their protection plans.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13",
+          "rel": "reference",
+          "text": "Use case for IA-13"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "8e9c4da3-8a6b-5931-a89c-9363b5ef1829",
+    "type": "service",
+    "title": "Token and authorization service",
+    "description": "Mints, exchanges and verifies short-lived, audience-restricted tokens and assertions, including delegated tokens for agents acting for a person; rejects tokens minted outside approved environments.",
+    "purpose": "Defined in: IR 8587 tokens and assertions; SP 800-63C-4 assertions; NCCoE agent identity concept paper (OAuth 2.0)",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pa"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Authorization"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Federation: Authentication Broker"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-04"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-05"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Access Management"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Access"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=sts",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/protecting-tokens-and-assertions-nist-ir-8587",
+      "rel": "reference",
+      "text": "Defines it: IR 8587, Protecting Tokens and Assertions. Requirements for issuing, scoping and verifying tokens and assertions"
+     },
+     {
+      "href": "https://pages.nist.gov/800-63-4/",
+      "rel": "reference",
+      "text": "Guides it: SP 800-63-4, Digital Identity Guidelines. SP 800-63C-4 assertion protection and audience restriction"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/a/final",
+      "rel": "reference",
+      "text": "Guides it: SP 800-207A, ZTA Access Control for Cloud-Native Apps. Service-to-service tokens in cloud-native applications"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
+      "rel": "reference",
+      "text": "Guides it: NCCoE Software and AI Agent Identity and Authorization. Delegated tokens for agents acting for a person (OAuth 2.0)"
+     },
+     {
+      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "rel": "reference",
+      "text": "Guides it: Careful Adoption of Agentic AI Services. Scoped, short-lived credentials for agents"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "75130e59-bdb4-56c0-afec-fbf74de9be87",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "74ddc94b-7e69-544f-9168-b3c29dec0292",
+        "control-id": "ia-13",
+        "description": "Issues access tokens. Use case: Run identity providers and authorization servers as critical infrastructure. Evidence: Inventory of identity providers and authorization servers; their protection plans.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13",
+          "rel": "reference",
+          "text": "Use case for IA-13"
+         }
+        ]
+       },
+       {
+        "uuid": "99395502-ac93-5211-b489-a63ec41a3678",
+        "control-id": "ia-13.1",
+        "description": "Signs through key management, never with exported keys. Use case: Protect token-signing keys. Evidence: Key storage, scope and rotation records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13(1)",
+          "rel": "reference",
+          "text": "Use case for IA-13(1)"
+         }
+        ]
+       },
+       {
+        "uuid": "419e1025-996e-5808-b5f8-18a5e3df479f",
+        "control-id": "ia-13.3",
+        "description": "Exchanges the person's token for a delegated one naming both. Restricts audience and lifetime. Use case: Issue delegated, short-lived tokens to agents. Evidence: Token lifetimes and audiences; delegated token samples.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13(3)",
+          "rel": "reference",
+          "text": "Use case for IA-13(3)"
+         }
+        ]
+       },
+       {
+        "uuid": "8c993c62-1dd4-5e94-949d-b6b64a619550",
+        "control-id": "sc-23",
+        "description": "Restricts audience and lifetime. Use case: Protect session authenticity. Evidence: Session binding method; token lifetimes.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-23",
+          "rel": "reference",
+          "text": "Use case for SC-23"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "df4f301b-66c9-5d0d-9001-dd948dab4061",
+    "type": "service",
+    "title": "Authorization policy",
+    "description": "Holds the attribute- and role-based rules the policy engine evaluates: who or what may reach which resource, under which conditions, with least privilege by default.",
+    "purpose": "Defined in: FICAM access management: digital policy administration, authorization; SP 800-207 data source: data access policy; DoW ZT capabilities 1.2 and 1.7",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Digital Policy Administration"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Authorization"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-05"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Access Management"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data: Data Access"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=authz",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "rel": "reference",
+      "text": "Defines it: SP 800-207, Zero Trust Architecture. Data access policy as an input to the policy engine"
+     },
+     {
+      "href": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
+      "rel": "reference",
+      "text": "Defines it: DoW Zero Trust Strategy. DoW capabilities 1.2 (conditional access) and 1.7 (least privilege)"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-22-09, Federal Zero Trust Strategy. Requires at least one device signal alongside identity in access decisions"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "rel": "reference",
+      "text": "Requires it: SP 800-53 Rev. 5, Release 5.2.0. AC-3 access enforcement and AC-6 least privilege, required through FIPS 200"
+     },
+     {
+      "href": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
+      "rel": "reference",
+      "text": "Guides it: Zero Trust Implementation Guidelines. Activities for conditional access and least privilege"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/ir/8480/ipd",
+      "rel": "reference",
+      "text": "Guides it: IR 8480, Attribute Validation Services. Validated attributes for attribute-based decisions"
+     },
+     {
+      "href": "https://www.nist.gov/cyberframework",
+      "rel": "reference",
+      "text": "Measures it: Cybersecurity Framework 2.0. PR.AA-05: least privilege and separation of duties"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "cace3ddf-54bd-5c15-9420-acd82d614a2d",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "67d59d81-535e-5eff-aabc-3446c47fb252",
+        "control-id": "ac-3",
+        "description": "Supplies the rules. Use case: Enforce access decisions at every resource. Evidence: Policy definitions; enforcement point coverage; denied-request logs.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-3",
+          "rel": "reference",
+          "text": "Use case for AC-3"
+         }
+        ]
+       },
+       {
+        "uuid": "d14fd0b4-b66e-5f6c-b79e-ab11fcc90947",
+        "control-id": "ac-6",
+        "description": "Defaults to deny. Use case: Grant only the access each identity needs. Evidence: Role definitions; entitlement sizes; agent scope ceilings.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6",
+          "rel": "reference",
+          "text": "Use case for AC-6"
+         }
+        ]
+       },
+       {
+        "uuid": "3145c0e6-2d95-54c1-85a2-21bfcb392fe6",
+        "control-id": "ac-16",
+        "description": "Matches labels against identity attributes. Use case: Attach attributes that access rules can use. Evidence: Attribute definitions; label coverage; rules that use both.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-16",
+          "rel": "reference",
+          "text": "Use case for AC-16"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "08c08510-6adf-572c-84df-bb8ea7c1ccfe",
+    "type": "service",
+    "title": "Privileged access management",
+    "description": "Removes standing privilege: eligibility, just-in-time elevation, approval, session brokering and recording for administrative and Tier 0 access.",
+    "purpose": "Defined in: FICAM access management: privileged access management; DoW ZT capability 1.4; BOD 25-01 SCuBA privileged-role policies",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Privileged Access Management"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-05"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Access Management"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pam",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
+      "rel": "reference",
+      "text": "Defines it: DoW Zero Trust Strategy. DoW capability 1.4, privileged access management"
+     },
+     {
+      "href": "https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
+      "rel": "reference",
+      "text": "Requires it: BOD 25-01, SCuBA. SCuBA baselines limit and protect privileged roles in covered cloud tenants"
+     },
+     {
+      "href": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
+      "rel": "reference",
+      "text": "Guides it: Zero Trust Implementation Guidelines. Activities for just-in-time and just-enough administration"
+     },
+     {
+      "href": "https://cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises",
+      "rel": "reference",
+      "text": "Guides it: Detecting and Mitigating AD Compromises (rev.). Protect Tier 0 and directory admin accounts against compromise"
+     },
+     {
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3328152/nsa-releases-recommendations-for-maturing-identity-credential-and-access-manage/",
+      "rel": "reference",
+      "text": "Guides it: User Pillar CSI. User pillar recommendations for privileged users"
+     },
+     {
+      "href": "https://www.oig.dhs.gov/sites/default/files/assets/2026-09/OIG-26-30-Sep26.pdf",
+      "rel": "reference",
+      "text": "Measures it: DHS OIG-26-30, BOD 25-01 compliance. DHS OIG audit of BOD 25-01 compliance"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "9bda5630-cc8b-5542-aa9c-dd3b61e52842",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "ca3dac7c-1ce1-52cf-b317-a20ecc5078e5",
+        "control-id": "ac-2.7",
+        "description": "Establishes privileged access by role. Monitors role assignments and revokes when the role ends. Use case: Manage privileged accounts by role. Evidence: Privileged role scheme; assignment and revocation history.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2(7)",
+          "rel": "reference",
+          "text": "Use case for AC-2(7)"
+         }
+        ]
+       },
+       {
+        "uuid": "967e18ab-4214-5289-bad5-dcbc23cb57bd",
+        "control-id": "ac-6.2",
+        "description": "Keeps administrative rights off the everyday account. Brokers the administrative account only when needed. Use case: Use separate accounts for administration. Evidence: Administrator account pairs; absence of admin rights on daily accounts.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6(2)",
+          "rel": "reference",
+          "text": "Use case for AC-6(2)"
+         }
+        ]
+       },
+       {
+        "uuid": "5399da85-7c15-574c-abf3-07ae3eb2e4d2",
+        "control-id": "ac-6.5",
+        "description": "Restricts the role to named personnel. Grants it just in time and removes it after use. Use case: Limit privileged accounts to defined roles. Evidence: Privileged role holders; elevation records and durations.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6(5)",
+          "rel": "reference",
+          "text": "Use case for AC-6(5)"
+         }
+        ]
+       },
+       {
+        "uuid": "a454587a-6b24-5cc1-a92b-62c63ac2a4a4",
+        "control-id": "ac-6.9",
+        "description": "Records the session and commands. Use case: Log every use of privileged functions. Evidence: Privileged session logs; sample traced to a named person.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6(9)",
+          "rel": "reference",
+          "text": "Use case for AC-6(9)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "0803a5b0-0a94-5657-8dd7-3f0da996df93",
+    "type": "service",
+    "title": "Identity governance",
+    "description": "Role and entitlement modeling, access requests and approvals, separation of duties, certifications, and analytics that find and correct access that conflicts with policy, for human and non-human identities.",
+    "purpose": "Defined in: FICAM governance: identity governance, analytics, mitigation; SP 1800-35 ICAM: identity governance",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance: Identity Governance"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance: Analytics"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance: Mitigation"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity Management: Provisioning"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-05"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Access Management"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Governance"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=iga",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://www.idmanagement.gov/ficam/",
+      "rel": "reference",
+      "text": "Defines it: FICAM Architecture Modernization + playbooks. FICAM governance services: identity governance, analytics and mitigation"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2019/05/M-19-17.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-19-17, ICAM Policy. Requires agencies to govern access across the identity lifecycle"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "rel": "reference",
+      "text": "Requires it: SP 800-53 Rev. 5, Release 5.2.0. AC-2 account management, AC-5 separation of duties, AC-6 least privilege"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final",
+      "rel": "reference",
+      "text": "Requires it: SP 800-53B, Control Baselines. AC-2 sits in every baseline; the impact level sets its enhancements"
+     },
+     {
+      "href": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
+      "rel": "reference",
+      "text": "Guides it: Zero Trust Implementation Guidelines. Activities for access reviews and entitlement cleanup"
+     },
+     {
+      "href": "https://www.cisa.gov/sites/default/files/2026-09/fy26-fy27-fisma-cio-metrics-508.pdf",
+      "rel": "reference",
+      "text": "Measures it: FY 2026–2027 CIO FISMA Metrics. CIO metrics on privileged and user account management"
+     },
+     {
+      "href": "https://www.nist.gov/cyberframework",
+      "rel": "reference",
+      "text": "Measures it: Cybersecurity Framework 2.0. GV.RR and PR.AA: roles, permissions and reviews"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "5832360b-2006-5a09-a2ea-bcb31d7e1193",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "ff1ffe44-a96a-5190-bfc8-fee4f5c32457",
+        "control-id": "ac-2",
+        "description": "Routes the account request for approval against defined roles and conditions. Reviews accounts on a schedule and removes those no longer needed. Use case: Manage every account from request to removal. Evidence: Account inventory with owners; approval records; review results; removed-account log.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2",
+          "rel": "reference",
+          "text": "Use case for AC-2"
+         }
+        ]
+       },
+       {
+        "uuid": "d5fc96e3-bfbd-5191-a729-c5920fc1639f",
+        "control-id": "ac-5",
+        "description": "Checks the request against separation-of-duties rules. Blocks it or routes it for documented exception. Use case: Separate duties that should not sit with one person. Evidence: Defined conflict rules; violations found and resolved.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-5",
+          "rel": "reference",
+          "text": "Use case for AC-5"
+         }
+        ]
+       },
+       {
+        "uuid": "7b80a162-c5d0-504a-b6e7-5cd6c423a4c4",
+        "control-id": "ac-6",
+        "description": "Grants the narrowest role that fits. Use case: Grant only the access each identity needs. Evidence: Role definitions; entitlement sizes; agent scope ceilings.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6",
+          "rel": "reference",
+          "text": "Use case for AC-6"
+         }
+        ]
+       },
+       {
+        "uuid": "c1d8204b-39f9-554b-b2df-ec1b9064ffcb",
+        "control-id": "ac-6.7",
+        "description": "Sends each reviewer the access to confirm or remove. Removes what reviewers reject. Use case: Review user privileges on a schedule. Evidence: Review campaigns, completion rates and removals.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6(7)",
+          "rel": "reference",
+          "text": "Use case for AC-6(7)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "ca18d68a-9293-5f03-bdba-1f26671e70f1",
+    "type": "service",
+    "title": "Asset inventory and CDM",
+    "description": "Discovers and inventories hardware, software and cloud tenants, and delivers asset state to the policy engine; the CDM program feeds agency and CISA dashboards.",
+    "purpose": "Defined in: SP 800-207 data source: CDM system; SP 1800-35 endpoint security: CDM; DoW ZT capability 2.1",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.AM-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.AM-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Asset & Supply Chain Risk Management"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cdm",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/137/final",
+      "rel": "reference",
+      "text": "Defines it: SP 800-137, Information Security Continuous Monitoring. CDM is the government-wide program for SP 800-137 continuous monitoring"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-22-09, Federal Zero Trust Strategy. Requires a complete inventory of devices authorized for government use"
+     },
+     {
+      "href": "https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
+      "rel": "reference",
+      "text": "Requires it: BOD 25-01, SCuBA. Requires agencies to inventory in-scope cloud tenants and report them to CISA"
+     },
+     {
+      "href": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/html/2026-22215.htm",
+      "rel": "reference",
+      "text": "Requires it: FASCSA orders: Acronis, DeepSeek. Removal orders require agencies to find and remove covered products"
+     },
+     {
+      "href": "https://www.nist.gov/publications/cybersecurity-supply-chain-risk-management-practices-systems-and-organizations",
+      "rel": "reference",
+      "text": "Guides it: SP 800-161 Rev 1 (upd 1), C-SCRM Practices. Supply chain risk information on hardware and software in the inventory"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. Devices pillar: asset and supply chain risk management"
+     },
+     {
+      "href": "https://www.cisa.gov/sites/default/files/2026-09/fy26-fy27-fisma-cio-metrics-508.pdf",
+      "rel": "reference",
+      "text": "Measures it: FY 2026–2027 CIO FISMA Metrics. CIO metrics on hardware and software asset management"
+     },
+     {
+      "href": "https://www.nist.gov/cyberframework",
+      "rel": "reference",
+      "text": "Measures it: Cybersecurity Framework 2.0. ID.AM: asset management"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "d6331f1f-5d7f-5955-b788-393495889b42",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "e02e68e3-9224-5f76-ad5b-5f5de5826331",
+        "control-id": "cm-8",
+        "description": "Discovers hardware, software and cloud tenants. Use case: Inventory every component, agents included. Evidence: Inventory completeness against discovery.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-8",
+          "rel": "reference",
+          "text": "Use case for CM-8"
+         }
+        ]
+       },
+       {
+        "uuid": "d19bebb3-3422-5e14-ba21-8be353addda6",
+        "control-id": "ca-7",
+        "description": "Collects control and asset state. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
+          "rel": "reference",
+          "text": "Use case for CA-7"
+         }
+        ]
+       },
+       {
+        "uuid": "4f0778c7-4425-502b-a3d9-5d55aafad19a",
+        "control-id": "pm-5",
+        "description": "Maintains the system inventory and reports it. Use case: Keep an agency-wide system inventory. Evidence: System inventory; reconciliation with CDM.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PM-5",
+          "rel": "reference",
+          "text": "Use case for PM-5"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "7af3e993-cacb-5d51-8766-865bcaca49a5",
+    "type": "service",
+    "title": "Device management and compliance (UEM/MDM)",
+    "description": "Manages and secures endpoints from one console and reports device compliance as a signal for access decisions.",
+    "purpose": "Defined in: SP 1800-35 endpoint security: UEM/MDM; DoW ZT capabilities 2.2 and 2.6",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Execution"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.PS-01"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Policy Enforcement & Compliance Monitoring"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Resource Access"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=uem",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. UEM/MDM in the NCCoE builds as a device-posture source"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-22-09, Federal Zero Trust Strategy. Requires device posture as an input to access decisions"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. Devices pillar: policy enforcement and compliance monitoring"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "1d511357-e50c-5414-a77d-6aa82be6c6c5",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "3f10baa9-dbf9-55c8-a5f0-fabae15b59cb",
+        "control-id": "cm-2",
+        "description": "Applies the approved baseline. Reports drift. Use case: Maintain baseline configurations. Evidence: Baselines; drift reports.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-2",
+          "rel": "reference",
+          "text": "Use case for CM-2"
+         }
+        ]
+       },
+       {
+        "uuid": "96e64de0-0740-50cd-b987-0f0e66c7c5be",
+        "control-id": "cm-6",
+        "description": "Enforces device settings. Use case: Enforce secure configuration settings, identity systems included. Evidence: Configuration scans; SCuBA results.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-6",
+          "rel": "reference",
+          "text": "Use case for CM-6"
+         }
+        ]
+       },
+       {
+        "uuid": "c8d523be-cd07-58a7-adad-a70698c1d67a",
+        "control-id": "ac-19",
+        "description": "Checks enrollment and configuration. Use case: Allow mobile devices only when they meet policy. Evidence: Mobile device policy; compliance reports; denied-access records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-19",
+          "rel": "reference",
+          "text": "Use case for AC-19"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "3dc75543-18db-5752-a695-22ffed7d0c9c",
+    "type": "service",
+    "title": "Endpoint detection and protection (EDR/EPP)",
+    "description": "Protects endpoints against malware and intrusion and reports endpoint risk to analytics and the policy engine.",
+    "purpose": "Defined in: SP 1800-35 endpoint security: EDR/EPP; DoW ZT capability 2.7",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Execution"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-09"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Device Threat Protection"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=edr",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. EDR/EPP in the NCCoE builds as an endpoint-risk source"
+     },
+     {
+      "href": "https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity",
+      "rel": "reference",
+      "text": "Requires it: EO 14028, Improving the Nation's Cybersecurity. Section 7 requires endpoint detection and response across agencies"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-22-09, Federal Zero Trust Strategy. Requires EDR tools meeting CISA's technical requirements"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "37f824ba-3b9d-54ac-ae47-42033e47c95f",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "5825f87c-a12c-5701-b684-d0424f3926cd",
+        "control-id": "si-3",
+        "description": "Detects and blocks malicious code. Use case: Block malicious code on endpoints. Evidence: Endpoint coverage; detections; risk-based denials.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-3",
+          "rel": "reference",
+          "text": "Use case for SI-3"
+         }
+        ]
+       },
+       {
+        "uuid": "d49c632b-33bb-57c4-b3a3-7cdeb14629ea",
+        "control-id": "si-4",
+        "description": "Monitors endpoints. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
+          "rel": "reference",
+          "text": "Use case for SI-4"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "4bfda933-9c8b-52ef-b458-6a12d72d7dc5",
+    "type": "service",
+    "title": "Vulnerability and posture management",
+    "description": "Finds vulnerabilities and misconfigurations across endpoints, identity infrastructure and cloud tenants (including SCuBA baselines and cloud entitlements) and drives remediation.",
+    "purpose": "Defined in: SP 1800-35 security analytics: vulnerability scanning, CSPM, cloud access permission manager; DoW ZT capability 2.5",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.RA-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.PS-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Asset & Supply Chain Risk Management"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Threat Protections"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=vuln",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://www.cisa.gov/news-events/news/cisa-issues-new-directive-improving-how-federal-agencies-prioritize-mitigation-cyber-vulnerabilities",
+      "rel": "reference",
+      "text": "Requires it: BOD 26-04, Prioritizing Security Updates Based on Risk. Requires remediation of vulnerabilities in risk-based order"
+     },
+     {
+      "href": "https://www.cisa.gov/news-events/news/cisa-orders-federal-agencies-strengthen-edge-device-security-amid-rising-cyber-threats",
+      "rel": "reference",
+      "text": "Requires it: BOD 26-02, End-of-Support Edge Devices. Requires removing end-of-support edge devices"
+     },
+     {
+      "href": "https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
+      "rel": "reference",
+      "text": "Requires it: BOD 25-01, SCuBA. Requires continuous checks of cloud tenants against SCuBA baselines"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/137/final",
+      "rel": "reference",
+      "text": "Guides it: SP 800-137, Information Security Continuous Monitoring. Vulnerability and configuration data as continuous-monitoring inputs"
+     },
+     {
+      "href": "https://cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises",
+      "rel": "reference",
+      "text": "Guides it: Detecting and Mitigating AD Compromises (rev.). Directory misconfigurations that enable compromise"
+     },
+     {
+      "href": "https://www.cyber.gov.au/publication/2026-minimum-elements-for-a-software-bill-of-materials-sbom",
+      "rel": "reference",
+      "text": "Guides it: 2026 Minimum Elements for an SBOM. SBOM elements for finding vulnerable components"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/218/r1/ipd",
+      "rel": "reference",
+      "text": "Guides it: SP 800-218, SSDF (Rev 1 / v1.2 draft). Secure development practices that reduce vulnerabilities"
+     },
+     {
+      "href": "https://www.nist.gov/publications/cybersecurity-supply-chain-risk-management-practices-systems-and-organizations",
+      "rel": "reference",
+      "text": "Guides it: SP 800-161 Rev 1 (upd 1), C-SCRM Practices. Supply chain risk in software and hardware"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "c67208a9-6f6f-5a59-b893-bf1512a6e392",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "748c03e8-5d69-5312-982b-e0e5360e0e3e",
+        "control-id": "ra-5",
+        "description": "Scans endpoints, servers, cloud and directory services. Use case: Scan for vulnerabilities, identity infrastructure included. Evidence: Scan coverage and results.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-5",
+          "rel": "reference",
+          "text": "Use case for RA-5"
+         }
+        ]
+       },
+       {
+        "uuid": "ee77f04f-df5d-5ac2-aab5-d2381bea05f4",
+        "control-id": "si-2",
+        "description": "Prioritizes by risk. Tracks the fix or the removal of unsupported devices. Use case: Remediate flaws in risk order. Evidence: Remediation timelines; risk ranking.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-2",
+          "rel": "reference",
+          "text": "Use case for SI-2"
+         }
+        ]
+       },
+       {
+        "uuid": "f74fecac-b3e1-5f20-81ec-628cabb8d3f0",
+        "control-id": "si-2.7",
+        "description": "Analyzes why it happened. Feeds the cause back into development. Use case: Find the root cause of recurring flaws. Evidence: Root cause analyses and resulting changes.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-2(7)",
+          "rel": "reference",
+          "text": "Use case for SI-2(7)"
+         }
+        ]
+       },
+       {
+        "uuid": "4d3ed90a-7390-53c8-b3e7-5b91ca86b6f5",
+        "control-id": "cm-6",
+        "description": "Checks cloud tenants and identity systems against secure baselines. Use case: Enforce secure configuration settings, identity systems included. Evidence: Configuration scans; SCuBA results.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-6",
+          "rel": "reference",
+          "text": "Use case for CM-6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "5f8c18bc-58a4-56a7-98ca-760a467af7f5",
+    "type": "service",
+    "title": "Logging pipeline",
+    "description": "Collects, normalizes and retains identity, access, token and privileged-session events from every component, to the maturity levels set by M-26-14.",
+    "purpose": "Defined in: M-26-14 and the CISA Logging Reference Architecture; SP 800-207 data source: activity logs; DoW ZT capability 7.1",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.PS-04"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Visibility & Analytics"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=logs",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2026/05/M-26-14-Ensuring-Effective-and-Efficient-Agency-Logging-and-Network-Visibility-to-Defend-Against-Evolving-Cyber-Threats.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-26-14, Logging and Network Visibility. Sets the logging maturity levels and retention agencies must meet"
+     },
+     {
+      "href": "https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity",
+      "rel": "reference",
+      "text": "Requires it: EO 14028, Improving the Nation's Cybersecurity. Section 8 requires agencies to collect and retain logs"
+     },
+     {
+      "href": "https://executivegov.com/articles/cisa-logging-reference-architecture",
+      "rel": "reference",
+      "text": "Guides it: Logging Reference Architecture. CISA reference architecture for the logging pipeline"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/137/final",
+      "rel": "reference",
+      "text": "Guides it: SP 800-137, Information Security Continuous Monitoring. Monitoring data feeding ongoing authorization"
+     },
+     {
+      "href": "https://www.cisa.gov/sites/default/files/2026-09/fy26-fy27-fisma-cio-metrics-508.pdf",
+      "rel": "reference",
+      "text": "Measures it: FY 2026–2027 CIO FISMA Metrics. CIO metrics on logging maturity"
+     },
+     {
+      "href": "https://www.nist.gov/cyberframework",
+      "rel": "reference",
+      "text": "Measures it: Cybersecurity Framework 2.0. DE.CM: continuous monitoring"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "e473043b-5473-5c39-9a03-1b68d95dd5cd",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "256aed77-2727-5084-9b6a-7e2693b7fb73",
+        "control-id": "au-2",
+        "description": "Defines the identity, token and privileged-session events every component must log. Use case: Decide which identity events to log. Evidence: Event list mapped to components; coverage gaps.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-2",
+          "rel": "reference",
+          "text": "Use case for AU-2"
+         }
+        ]
+       },
+       {
+        "uuid": "ee4c62cd-e682-568f-a730-51788fccd5b6",
+        "control-id": "au-3",
+        "description": "Captures identity, action, time, source and outcome, including the person behind an agent. Use case: Make every log record answer who, what, when and where. Evidence: Sample records with required fields.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-3",
+          "rel": "reference",
+          "text": "Use case for AU-3"
+         }
+        ]
+       },
+       {
+        "uuid": "1323f33a-62b1-52b7-ba91-1139e848f2a9",
+        "control-id": "au-11",
+        "description": "Keeps records for the required retention period. Use case: Retain logs as long as policy requires. Evidence: Retention settings against the required periods.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-11",
+          "rel": "reference",
+          "text": "Use case for AU-11"
+         }
+        ]
+       },
+       {
+        "uuid": "2c444a9d-726b-5308-9bb4-3eba060b53ab",
+        "control-id": "au-12",
+        "description": "Collects them centrally. Use case: Generate audit records in every component. Evidence: Components sending logs; missing sources.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-12",
+          "rel": "reference",
+          "text": "Use case for AU-12"
+         }
+        ]
+       },
+       {
+        "uuid": "7be77caa-6144-5d0d-b5a7-676dc4a2e69d",
+        "control-id": "sa-15.13",
+        "description": "Requires the defined electronic format for security events. Use case: Use a defined logging format. Evidence: Format specification; systems conforming.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SA-15(13)",
+          "rel": "reference",
+          "text": "Use case for SA-15(13)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "c437e0fc-3419-5a90-9892-45625ba6486e",
+    "type": "service",
+    "title": "SIEM and SOAR",
+    "description": "Correlates events across components, detects threats and runs automated response playbooks, including revoking access and sessions.",
+    "purpose": "Defined in: SP 1800-35 security analytics: SIEM, SOAR; DoW ZT capabilities 6.5, 6.7 and 7.2",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.AE-02"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.AE-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "RS.MI-01"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Visibility & Analytics"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Automation & Orchestration"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=siem",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2026/05/M-26-14-Ensuring-Effective-and-Efficient-Agency-Logging-and-Network-Visibility-to-Defend-Against-Evolving-Cyber-Threats.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-26-14, Logging and Network Visibility. Requires centralized visibility and access to logs for detection"
+     },
+     {
+      "href": "https://executivegov.com/articles/cisa-logging-reference-architecture",
+      "rel": "reference",
+      "text": "Guides it: Logging Reference Architecture. Where analytics sit in the logging reference architecture"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/137/final",
+      "rel": "reference",
+      "text": "Guides it: SP 800-137, Information Security Continuous Monitoring. Analysis and response steps of continuous monitoring"
+     },
+     {
+      "href": "https://cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises",
+      "rel": "reference",
+      "text": "Guides it: Detecting and Mitigating AD Compromises (rev.). Detections for directory compromise"
+     },
+     {
+      "href": "https://www.cisa.gov/cpg",
+      "rel": "reference",
+      "text": "Measures it: Cross-Sector Cybersecurity Performance Goals 2.0. Goals for log collection and detection"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "2b5ef36b-26cc-5a14-a6d5-d9c4be532f02",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "a0b44ba7-610e-586d-8acb-443db35d7186",
+        "control-id": "au-6",
+        "description": "Analyzes records for signs of compromise. Use case: Review and analyze identity activity. Evidence: Review procedures; findings and escalations.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-6",
+          "rel": "reference",
+          "text": "Use case for AU-6"
+         }
+        ]
+       },
+       {
+        "uuid": "cde7fb48-b1b3-56d4-a2e2-bdfffc5f0571",
+        "control-id": "au-6.3",
+        "description": "Correlates identity provider, token, endpoint and application records. Use case: Correlate logs across repositories. Evidence: Correlation rules; cross-source investigations.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-6(3)",
+          "rel": "reference",
+          "text": "Use case for AU-6(3)"
+         }
+        ]
+       },
+       {
+        "uuid": "73989a83-0ca2-5b80-9a68-18457097e196",
+        "control-id": "si-4",
+        "description": "Brings signals together. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
+          "rel": "reference",
+          "text": "Use case for SI-4"
+         }
+        ]
+       },
+       {
+        "uuid": "01ece795-a9a8-5ed0-9be5-0d7db44d9824",
+        "control-id": "ir-4",
+        "description": "Runs the response playbook. Use case: Handle identity incidents end to end. Evidence: Playbooks; incident records with containment steps.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IR-4",
+          "rel": "reference",
+          "text": "Use case for IR-4"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "dc8c4b41-c6fb-5cb9-bb22-aa249d6b25d5",
+    "type": "service",
+    "title": "Identity threat detection and behavior analytics",
+    "description": "Detects compromised or misused identities, tokens and directories (credential theft, token replay, AD abuse, anomalous agent behavior) and feeds risk to the policy engine.",
+    "purpose": "Defined in: SP 1800-35 security analytics: identity monitoring, security monitoring, user behavior analytics; DoW ZT capabilities 1.6 and 7.4",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance: Analytics"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance: Mitigation"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-03"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Risk Assessments"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Visibility & Analytics"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=itdr",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises",
+      "rel": "reference",
+      "text": "Guides it: Detecting and Mitigating AD Compromises (rev.). Detecting Active Directory compromise techniques"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/protecting-tokens-and-assertions-nist-ir-8587",
+      "rel": "reference",
+      "text": "Guides it: IR 8587, Protecting Tokens and Assertions. Detecting token theft and replay"
+     },
+     {
+      "href": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
+      "rel": "reference",
+      "text": "Guides it: Zero Trust Implementation Guidelines. DoW capabilities 1.6 and 7.4 activities for behavior analytics"
+     },
+     {
+      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "rel": "reference",
+      "text": "Guides it: Careful Adoption of Agentic AI Services. Monitoring agent behavior for misuse"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "8c412856-16f7-565a-8065-f88111705f5d",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "70052238-3a1f-537e-9313-b4c289b07afe",
+        "control-id": "si-4",
+        "description": "Monitors identities and tokens. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
+          "rel": "reference",
+          "text": "Use case for SI-4"
+         }
+        ]
+       },
+       {
+        "uuid": "bef0ac0b-d0b5-5051-9089-f1107a6805fe",
+        "control-id": "ac-2.12",
+        "description": "Compares activity with the account's baseline. Use case: Monitor accounts for atypical use. Evidence: Detection rules; alerts and dispositions.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2(12)",
+          "rel": "reference",
+          "text": "Use case for AC-2(12)"
+         }
+        ]
+       },
+       {
+        "uuid": "b823906c-e618-597b-934b-c9f89e746c84",
+        "control-id": "ac-2.13",
+        "description": "Identifies the risk. Use case: Disable accounts that pose high risk. Evidence: High-risk disable events and timing.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2(13)",
+          "rel": "reference",
+          "text": "Use case for AC-2(13)"
+         }
+        ]
+       },
+       {
+        "uuid": "b633701b-83fb-5a75-804e-9666a202055d",
+        "control-id": "au-6",
+        "description": "Focuses on identity misuse. Use case: Review and analyze identity activity. Evidence: Review procedures; findings and escalations.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-6",
+          "rel": "reference",
+          "text": "Use case for AU-6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "0913e5d1-b4ea-5482-8ff4-bfe44b5bda45",
+    "type": "service",
+    "title": "Continuous access evaluation",
+    "description": "Re-evaluates live sessions when risk, device posture or entitlements change, and propagates revocation to token services and enforcement points.",
+    "purpose": "Defined in: SP 1800-35 ICAM: continuous access evaluation; DoW ZT capability 1.8; ZTMM 2.0 Optimal: continuous validation",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access runtime"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pa"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Authentication"
+     },
+     {
+      "name": "ficam-service",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Access Management: Authorization"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.AA-05"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Authentication"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Identity: Risk Assessments"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cae",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Continuous access evaluation in the NCCoE builds"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/protecting-tokens-and-assertions-nist-ir-8587",
+      "rel": "reference",
+      "text": "Guides it: IR 8587, Protecting Tokens and Assertions. Revocation and short token lifetimes so changes take effect"
+     },
+     {
+      "href": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
+      "rel": "reference",
+      "text": "Guides it: Zero Trust Implementation Guidelines. DoW capability 1.8 activities for continuous authentication"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. Optimal maturity: continuous validation of identity and session"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "da8ccb9f-d3ba-5ee4-a9a6-f1869f768160",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "74d15ce6-d074-59e6-a7a2-097043dd6057",
+        "control-id": "ac-12",
+        "description": "Detects the change. Use case: End sessions when conditions are no longer met. Evidence: Termination events with time from trigger to cutoff.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-12",
+          "rel": "reference",
+          "text": "Use case for AC-12"
+         }
+        ]
+       },
+       {
+        "uuid": "63e1a1d9-cbd0-5b5b-bca8-32cc70a3b742",
+        "control-id": "ia-11",
+        "description": "Detects the change. Use case: Re-authenticate when risk or context changes. Evidence: Re-authentication rules; events that triggered them.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-11",
+          "rel": "reference",
+          "text": "Use case for IA-11"
+         }
+        ]
+       },
+       {
+        "uuid": "afe7d7d8-a58d-50bc-8838-29ba8d8bb271",
+        "control-id": "si-4",
+        "description": "Feeds risk back to access decisions. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
+          "rel": "reference",
+          "text": "Use case for SI-4"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "b773d00a-a45c-5b28-9ae2-949c0696b6f0",
+    "type": "service",
+    "title": "Threat intelligence",
+    "description": "Brings known and emerging threat information, such as compromised credentials and attacker infrastructure, into detection and policy decisions.",
+    "purpose": "Defined in: SP 800-207 data source: threat intelligence; SP 1800-35 security analytics; DoW ZT capability 7.5",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.RA-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Visibility & Analytics"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=ti",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Threat intelligence as a policy-engine input in the NCCoE builds"
+     },
+     {
+      "href": "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/automated-indicator-sharing-ais",
+      "rel": "reference",
+      "text": "Authorizes it: Cybersecurity Information Sharing Act of 2015. Authorizes sharing cyber threat indicators with and from the federal government (expires Dec 11, 2026)"
+     },
+     {
+      "href": "https://www.cisa.gov/cpg",
+      "rel": "reference",
+      "text": "Measures it: Cross-Sector Cybersecurity Performance Goals 2.0. Goals for receiving and acting on threat information"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "da38f1b4-86a5-5d79-a81b-ab5ee78473cc",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "b5daf398-953b-5b51-b5ca-bd4100d75ae6",
+        "control-id": "pm-16",
+        "description": "Shares threat information with partners. Use case: Run a threat awareness program. Evidence: Sharing agreements; intelligence used in policy.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PM-16",
+          "rel": "reference",
+          "text": "Use case for PM-16"
+         }
+        ]
+       },
+       {
+        "uuid": "cb96f03a-d226-54eb-9f6b-384f6d1de54e",
+        "control-id": "si-5",
+        "description": "Receives and distributes the alert. Use case: Act on security alerts and directives. Evidence: Alerts received and actions taken.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-5",
+          "rel": "reference",
+          "text": "Use case for SI-5"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "b58a231c-f991-52a9-961b-d7603c752913",
+    "type": "service",
+    "title": "Data discovery and classification",
+    "description": "Finds and labels sensitive data, including CUI, so access policy and release controls can act on the label.",
+    "purpose": "Defined in: SP 1800-35 data security: data discovery; classification and labeling; DoW ZT capabilities 4.1 and 4.3",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Governance"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.AM-07"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data: Data Inventory Management"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data: Data Categorization"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dclass",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://www.federalregister.gov/documents/2010/11/09/2010-28360/controlled-unclassified-information",
+      "rel": "reference",
+      "text": "Requires it: EO 13556, Controlled Unclassified Information. Establishes the CUI program that agencies must identify and mark"
+     },
+     {
+      "href": "https://www.ecfr.gov/current/title-32/subtitle-B/chapter-XX/part-2002",
+      "rel": "reference",
+      "text": "Requires it: 32 CFR Part 2002, CUI Program. Requires agencies to designate, mark and safeguard CUI"
+     },
+     {
+      "href": "https://www.hunton.com/government-contracts-intelligence-briefing/far-council-releases-updated-cui-proposed-rule-as-part-of-the-revolutionary-far-overhaul",
+      "rel": "reference",
+      "text": "Requires it: FAR CUI proposed rule (FAR 52.240-6/-7). Would require agencies to identify CUI in contracts (proposed)"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/fips/199/final",
+      "rel": "reference",
+      "text": "Guides it: FIPS 199, Security Categorization. Categorizes information types by impact, which drives protection"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "58484e1b-9b4e-5ba5-9ca5-2d87bfcc6605",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "9e34e055-da9b-5660-a56f-37e9d99567c0",
+        "control-id": "ra-2",
+        "description": "Records the information types and their impact. Use case: Categorize information and systems by impact. Evidence: FIPS 199 categorization.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-2",
+          "rel": "reference",
+          "text": "Use case for RA-2"
+         }
+        ]
+       },
+       {
+        "uuid": "a72e278e-4a02-5624-9ac0-571e8be047fb",
+        "control-id": "ac-16",
+        "description": "Labels data with its category. Use case: Attach attributes that access rules can use. Evidence: Attribute definitions; label coverage; rules that use both.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-16",
+          "rel": "reference",
+          "text": "Use case for AC-16"
+         }
+        ]
+       },
+       {
+        "uuid": "fe74cf6b-a60a-5741-b441-bc5adc58161d",
+        "control-id": "cm-12",
+        "description": "Discovers and records the locations of sensitive data. Use case: Know where sensitive information lives. Evidence: Data location inventory.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-12",
+          "rel": "reference",
+          "text": "Use case for CM-12"
+         }
+        ]
+       },
+       {
+        "uuid": "f7494b6d-5c50-5f5f-96fe-92408ce1e10d",
+        "control-id": "mp-3",
+        "description": "Applies the required marking. Use case: Mark controlled unclassified information. Evidence: Marking practices; samples.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-3",
+          "rel": "reference",
+          "text": "Use case for MP-3"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "uuid": "329cef18-bd28-53ee-9eeb-137012fa0158",
+    "type": "service",
+    "title": "Data access protection and encryption",
+    "description": "Enforces attribute-based access at the data layer, prevents exfiltration and encrypts data at rest and in transit, with PQC for data that must stay protected long term.",
+    "purpose": "Defined in: SP 1800-35 data security: access protection and exfiltration; encryption; DoW ZT capabilities 4.5, 4.6 and 4.7",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data and protection"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pep"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.DS-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.DS-02"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data: Data Access"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data: Data Encryption"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dprot",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://www.ecfr.gov/current/title-32/subtitle-B/chapter-XX/part-2002",
+      "rel": "reference",
+      "text": "Requires it: 32 CFR Part 2002, CUI Program. Requires safeguarding CUI at the moderate confidentiality level"
+     },
+     {
+      "href": "https://csrc.nist.gov/Projects/protecting-cui",
+      "rel": "reference",
+      "text": "Requires it: SP 800-171 Rev 3 + 800-171A Rev 3. Required protections for CUI on contractor systems"
+     },
+     {
+      "href": "https://dodcio.defense.gov/CMMC/About/",
+      "rel": "reference",
+      "text": "Requires it: DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR). Requires defense contractors to protect CUI per SP 800-171"
+     },
+     {
+      "href": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+      "rel": "reference",
+      "text": "Requires it: EO 14412, Advanced Cryptographic Attacks. Sets PQC deadlines, including for data needing long-term protection"
+     },
+     {
+      "href": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+      "rel": "reference",
+      "text": "Requires it: M-26-15, Execution of the Migration to PQC. Prioritizes migration for data that must stay confidential long term"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/sp/800/172/r3/final",
+      "rel": "reference",
+      "text": "Guides it: SP 800-172 Rev 3 + 800-172A Rev 3. Enhanced protections for CUI in critical programs"
+     },
+     {
+      "href": "https://csrc.nist.gov/news/2026/transition-to-pqc-standards-nist-ir-8547",
+      "rel": "reference",
+      "text": "Guides it: IR 8547, Transition to PQC Standards. Transition schedule for quantum-vulnerable key establishment"
+     },
+     {
+      "href": "https://dodcio.defense.gov/CMMC/About/",
+      "rel": "reference",
+      "text": "Measures it: CMMC program status. Assessment of contractor CUI protection"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "39626e1b-ea74-5626-955c-b4e39f9463da",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": [
+       {
+        "uuid": "78854797-1807-507c-97b7-d71883b3bef5",
+        "control-id": "ac-3",
+        "description": "Enforces at the data layer. Use case: Enforce access decisions at every resource. Evidence: Policy definitions; enforcement point coverage; denied-request logs.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-3",
+          "rel": "reference",
+          "text": "Use case for AC-3"
+         }
+        ]
+       },
+       {
+        "uuid": "a24e6ef7-7063-5ab3-a552-a81c3929bdea",
+        "control-id": "ac-4",
+        "description": "Blocks release of data beyond its category. Use case: Control where information can flow. Evidence: Flow policies; blocked flows.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-4",
+          "rel": "reference",
+          "text": "Use case for AC-4"
+         }
+        ]
+       },
+       {
+        "uuid": "5a5902ec-7673-58e3-a3af-c29a0fd98ec8",
+        "control-id": "sc-8",
+        "description": "Encrypts data flows to and from stores. Use case: Protect data in transit. Evidence: Protocols and cipher settings per interface.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-8",
+          "rel": "reference",
+          "text": "Use case for SC-8"
+         }
+        ]
+       },
+       {
+        "uuid": "19e98939-b811-5300-8b25-3f2dac35af18",
+        "control-id": "sc-28",
+        "description": "Protects stored data by category. Use case: Protect data at rest. Evidence: At-rest protection per data store.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-28",
+          "rel": "reference",
+          "text": "Use case for SC-28"
+         }
+        ]
+       },
+       {
+        "uuid": "a0728c47-734b-5a9e-874e-16517c136c06",
+        "control-id": "sc-28.1",
+        "description": "Encrypts with approved cryptography. Use case: Encrypt stored data that must stay confidential. Evidence: Encryption coverage; data needing long-term protection identified.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-28(1)",
+          "rel": "reference",
+          "text": "Use case for SC-28(1)"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

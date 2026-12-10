@@ -1,0 +1,28 @@
+name: Check data and built pages
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Data checks
+        run: python3 build/build.py --check
+      - name: Pages and downloads are up to date with /data
+        run: |
+          cp downloads/federal-identity-security.xlsx /tmp/committed.xlsx
+          python3 build/build.py
+          git diff --exit-code -- reference architecture use-cases downloads ':!downloads/*.xlsx'
+          # compare the workbook by its cell values: its XML bytes vary with library versions
+          python3 - <<'PY'
+          import sys, openpyxl
+          def cells(f):
+              wb = openpyxl.load_workbook(f)
+              return {ws.title: [list(r) for r in ws.iter_rows(values_only=True)] for ws in wb}
+          a, b = cells("/tmp/committed.xlsx"), cells("downloads/federal-identity-security.xlsx")
+          bad = [s for s in set(a) | set(b) if a.get(s) != b.get(s)]
+          sys.exit(f"workbook out of date: {bad}") if bad else print("workbook up to date")
+          PY

@@ -1,0 +1,192 @@
+"""Downloads built from /data: CSV tables, one Excel workbook and an OSCAL component definition."""
+import csv, json, hashlib, uuid, datetime, pathlib
+
+SITE = "https://frankiebrig-cis.github.io/federal-identity-security/"
+NS = SITE + "ns"
+UUID_NS = uuid.UUID("6f1d2c1e-6a43-4b9a-9c55-6a0b4c1f1e01")
+CATALOG = "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json"
+OSCAL_VERSION = "1.1.3"
+
+
+def uid(*parts):
+    return str(uuid.uuid5(UUID_NS, "|".join(parts)))
+
+
+def oscal_id(ctl):  # "IA-2(1)" -> "ia-2.1"
+    base, _, enh = ctl.partition("(")
+    fam, num = base.split("-")
+    return f"{fam.lower()}-{int(num)}" + (f".{int(enh.rstrip(')'))}" if enh else "")
+
+
+def tables(ref, arch, ctl, uc):
+    docs = {d["id"]: d for d in ref["documents"]}
+    tiers = {t[0]: t[1] for t in ref["tiers"]}
+    themes = {t[0]: t[1] for t in ref["themes"]}
+    comps = {c["id"]: c for c in arch["components"]}
+    planes = {p[0]: p[1] for p in arch["planes"]}
+    groups = {g[0]: g[1] for g in arch["groups"]}
+    fic = {f[0]: f[1] for f in arch["ficamServices"]}
+    t53, b53, tcsf = ctl["sp80053"]["titles"], ctl["sp80053"]["baselines"], ctl["csf"]["titles"]
+    ct = arch["citationTypes"]
+    scope = {"p": "People", "n": "Non-human identities", "a": "AI agents"}
+    src = ref["milestoneSources"]
+
+    def bl(x):
+        if x.startswith("PM-"): return "Org-wide (program management)"
+        return " ".join(b53.get(x, "")) or "No baseline"
+
+    T = {}
+    T["Documents"] = (["ID", "Tier", "Name", "Issuer", "Date", "Status", "Identity-critical", "Verified", "Topics", "What it does", "Source URL"],
+        [[d["id"], tiers[d["t"]], d["n"], d["w"], d["d"], ref["statusLabels"].get(d["s"], d["s"]), "Yes" if d.get("k") else "", "Yes" if d.get("v") else "",
+          "; ".join(d.get("tp", [])), d.get("x", ""), d.get("u", "")] for d in ref["documents"]])
+    T["Links"] = (["Child ID", "Child", "Link type", "Parent ID", "Parent", "Basis"],
+        [[l["child"], docs[l["child"]]["n"], ref["linkTypes"][l["type"]], l["parent"], docs[l["parent"]]["n"], l["basis"]] for l in ref["links"]])
+    T["Milestones"] = (["Date", "Milestone", "Document ID", "Document", "Applies to", "Identity themes", "Date source"],
+        [[m["d"], m["t"], m.get("doc", ""), docs[m["doc"]]["n"] if m.get("doc") in docs else "", m.get("app", ""),
+          "; ".join(themes.get(t, t) for t in m.get("th", [])), src.get(m.get("src"), [m.get("src", "")])[0]] for m in ref["milestones"]])
+    T["Components"] = (["ID", "Component", "Plane", "Layer", "What it does", "Defined in", "SP 800-53", "CSF 2.0", "ZTMM 2.0", "DoW ZT capabilities", "FICAM services", "FICAM playbooks", "Identity themes"],
+        [[c["id"], c["n"], planes[c["plane"]], groups[c["g"]], c["x"], "; ".join(c["def"]), "; ".join(c["s53"]), "; ".join(c["csf"]),
+          "; ".join(f"{arch['ztmmPillars'][p]}: {f}" for p, f in c["ztmm"]), "; ".join(c["dow"]),
+          "; ".join(f"{fic[a]}: {s}" for a, s in c["ficam"]) if "ficam" in c else "Outside ICAM scope: " + c["ficamOutside"],
+          "; ".join(arch["ficamPlaybooks"][p][0] for p in c.get("playbooks", [])), "; ".join(themes[t] for t in c["th"])] for c in arch["components"]])
+    T["Citations"] = (["Component ID", "Component", "Citation type", "Reference ID", "Reference", "Reason"],
+        [[c["id"], c["n"], ct[t], r, docs[r]["n"], b] for c in arch["components"] for r, t, b in c["cites"]])
+    rows = []
+    for c in arch["components"]:
+        rows += [[c["id"], c["n"], "SP 800-53", x, t53[x], bl(x)] for x in c["s53"]]
+        rows += [[c["id"], c["n"], "CSF 2.0", x, tcsf[x], ""] for x in c["csf"]]
+        rows += [[c["id"], c["n"], "FICAM v3.3", f"{fic[a]}: {s}", "", ""] for a, s in c.get("ficam", [])]
+    T["Component controls"] = (["Component ID", "Component", "Framework", "Item", "Title", "SP 800-53B baseline"], rows)
+    urow, srow = [], []
+    for u in uc["useCases"]:
+        cs = list(dict.fromkeys(s[0] for s in u["st"]))
+        fs = list(dict.fromkeys(f"{fic[a]}: {s}" for c in cs for a, s in comps[c].get("ficam", [])))
+        urow.append([u["control"], t53[u["control"]], bl(u["control"]), u["t"], themes[u["th"]], "; ".join(scope[k] for k in u["sc"]),
+                     u["ac"], u["tr"], " ".join(f"{i}. {comps[c]['n']}: {a}." for i, (c, a) in enumerate(u["st"], 1)),
+                     "; ".join(comps[c]["n"] for c in cs), "; ".join(dict.fromkeys(planes[comps[c]["plane"]] for c in cs)),
+                     u["out"], u["ev"], "; ".join(u["csf"]), "; ".join(fs) or "Outside ICAM scope", "; ".join(docs[r]["n"] for r in u["r"])])
+        srow += [[u["control"], i, c, comps[c]["n"], planes[comps[c]["plane"]], a] for i, (c, a) in enumerate(u["st"], 1)]
+    T["Use cases"] = (["Control", "Control title", "SP 800-53B baseline", "Use case", "Identity theme", "Applies to", "Actors", "Trigger", "Steps",
+                       "Components", "Planes", "Outcome", "Evidence", "CSF 2.0", "FICAM services", "Driving references"], urow)
+    T["Use case steps"] = (["Control", "Step", "Component ID", "Component", "Plane", "Action"], srow)
+    return T
+
+
+FILES = {"Documents": "reference-documents", "Links": "reference-links", "Milestones": "milestones", "Components": "components",
+         "Citations": "component-citations", "Component controls": "component-controls", "Use cases": "use-cases", "Use case steps": "use-case-steps"}
+
+
+def write_csv(out, T):
+    for sheet, (head, rows) in T.items():
+        with open(out / f"{FILES[sheet]}.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f); w.writerow(head); w.writerows(rows)
+
+
+def write_xlsx(out, T, counts):
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, Alignment, PatternFill
+    from openpyxl.utils import get_column_letter
+    wb = Workbook(); ws = wb.active; ws.title = "About"
+    F, B = Font(name="Arial", size=10), Font(name="Arial", size=10, bold=True)
+    about = [
+        ("Federal Identity Security: explorer data", True),
+        ("Vendor-neutral data behind the Reference, Architecture and Use Case Explorers.", False),
+        (SITE, False), ("", False),
+        ("Sheets", True),
+        ("Documents: the policy map, from statutes to oversight.", False),
+        ("Links: typed lineage between documents (implements, authority, required by, amends, builds on, oversees), each with its basis.", False),
+        ("Milestones: dated requirements; Date source says whether a date is verified, secondary or computed.", False),
+        ("Components: the 28 architecture components with their plane, frameworks and FICAM services.", False),
+        ("Citations: why each component cites each reference document.", False),
+        ("Component controls: one row per component and SP 800-53, CSF 2.0 or FICAM item.", False),
+        ("Use cases: one per SP 800-53 control; Use case steps: one row per step.", False), ("", False),
+        ("Provenance", True),
+        ("SP 800-53 titles and baselines: NIST SP 800-53 Release 5.2.0 and SP 800-53B, from NIST OSCAL content.", False),
+        ("FICAM services: FICAM Architecture v3.3 (June 2023); component assignments are alignments.", False),
+        ("CSF 2.0 mappings and use case scenarios are analyst alignments and illustrations: review before relying on them.", False), ("", False),
+        ("Counts: " + ", ".join(f"{v} {k.lower()}" for k, v in counts.items()), False),
+    ]
+    for i, (t, bold) in enumerate(about, 1):
+        c = ws.cell(row=i, column=1, value=t); c.font = B if bold else F
+    ws.column_dimensions["A"].width = 120
+    fill = PatternFill("solid", fgColor="E9EAEC")
+    long_cols = {"What it does", "Basis", "Reason", "Steps", "Outcome", "Evidence", "Milestone", "Defined in", "Actors", "Trigger", "Action", "FICAM services", "Driving references", "ZTMM 2.0"}
+    for sheet, (head, rows) in T.items():
+        ws = wb.create_sheet(sheet)
+        ws.append(head); [ws.append(r) for r in rows]
+        for c in ws[1]:
+            c.font = B; c.fill = fill; c.alignment = Alignment(vertical="top", wrap_text=True)
+        for row in ws.iter_rows(min_row=2):
+            for c in row:
+                c.font = F; c.alignment = Alignment(vertical="top", wrap_text=head[c.column - 1] in long_cols)
+        for i, h in enumerate(head, 1):
+            vals = [len(str(r[i - 1])) for r in rows] + [len(h)]
+            ws.column_dimensions[get_column_letter(i)].width = 60 if h in long_cols else min(max(vals) + 2, 40)
+        ws.freeze_panes = "A2"; ws.auto_filter.ref = ws.dimensions
+    # Save deterministically, so the file changes only when the data does
+    import io, re, zipfile
+    buf = io.BytesIO(); wb.save(buf)
+    src = zipfile.ZipFile(io.BytesIO(buf.getvalue()))
+    with zipfile.ZipFile(out / "federal-identity-security.xlsx", "w", zipfile.ZIP_DEFLATED) as z:
+        for n in src.namelist():
+            data = src.read(n)
+            if n == "docProps/core.xml":
+                data = re.sub(rb"(<dcterms:(created|modified)[^>]*>)[^<]*", rb"\g<1>2026-01-01T00:00:00Z", data)
+            zi = zipfile.ZipInfo(n, (1980, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(zi, data)
+
+
+def oscal(root, ref, arch, ctl, uc):
+    docs = {d["id"]: d for d in ref["documents"]}
+    planes = {p[0]: p[1] for p in arch["planes"]}
+    fic = {f[0]: f[1] for f in arch["ficamServices"]}
+    ucs = {u["control"]: u for u in uc["useCases"]}
+    comps = []
+    for c in arch["components"]:
+        reqs = []
+        for x in c["s53"]:
+            u = ucs.get(x)
+            steps = [a for s, a in (u["st"] if u else []) if s == c["id"]]
+            desc = (" ".join(a.rstrip(".") + "." for a in steps) if steps else f"Supports: {u['t']}.") if u else "Carries this control."
+            if u: desc += f" Use case: {u['t']}. Evidence: {u['ev']}."
+            reqs.append({"uuid": uid("req", c["id"], x), "control-id": oscal_id(x), "description": desc,
+                         "links": [{"href": f"{SITE}use-cases/#uc={x}", "rel": "reference", "text": f"Use case for {x}"}]})
+        props = [{"name": "plane", "ns": NS, "value": planes[c["plane"]]}]
+        props += [{"name": "sp800-207-role", "ns": NS, "value": r} for r in c["r"]]
+        props += [{"name": "ficam-service", "ns": NS, "value": f"{fic[a]}: {s}"} for a, s in c.get("ficam", [])]
+        if "ficamOutside" in c:
+            props.append({"name": "ficam-scope", "ns": NS, "value": "outside"})
+        props += [{"name": "csf-2.0", "ns": NS, "value": x} for x in c["csf"]]
+        props += [{"name": "ztmm-2.0", "ns": NS, "value": f"{arch['ztmmPillars'][p]}: {f}"} for p, f in c["ztmm"]]
+        links = [{"href": docs[r]["u"], "rel": "reference", "text": f"{arch['citationTypes'][t]}: {docs[r]['n']}. {b}"} for r, t, b in c["cites"] if docs[r].get("u")]
+        links.insert(0, {"href": f"{SITE}architecture/#c={c['id']}", "rel": "reference", "text": "Architecture Explorer"})
+        comps.append({"uuid": uid("component", c["id"]), "type": "service", "title": c["n"], "description": c["x"],
+                      "purpose": "Defined in: " + "; ".join(c["def"]), "props": props, "links": links,
+                      "control-implementations": [{"uuid": uid("ci", c["id"]), "source": CATALOG,
+                          "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+                          "implemented-requirements": reqs}]})
+    body = {"components": comps}
+    digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+    stamp_f = root / "build" / "oscal-stamp.json"
+    stamp = json.loads(stamp_f.read_text()) if stamp_f.exists() else {}
+    if stamp.get("hash") != digest:
+        stamp = {"hash": digest, "modified": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()}
+        stamp_f.write_text(json.dumps(stamp, indent=1) + "\n")
+    doc = {"component-definition": {"uuid": uid("component-definition"), "metadata": {
+        "title": "Federal Identity Security: zero trust identity architecture components",
+        "last-modified": stamp["modified"], "version": stamp["modified"][:10], "oscal-version": OSCAL_VERSION,
+        "remarks": "Vendor-neutral logical components from NIST SP 1800-35 and the FICAM Architecture, placed in their SP 800-207 roles. "
+                   "Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case "
+                   "Explorer, not statements about any product or system. Review before use in an authorization package."},
+        **body}}
+    return doc
+
+
+def write_all(root, ref, arch, ctl, uc):
+    out = root / "downloads"; out.mkdir(exist_ok=True)
+    T = tables(ref, arch, ctl, uc)
+    write_csv(out, T)
+    write_xlsx(out, T, {k: len(v[1]) for k, v in T.items()})
+    doc = oscal(root, ref, arch, ctl, uc)
+    (out / "federal-identity-architecture.oscal-component-definition.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    print("wrote downloads:", ", ".join(sorted(p.name for p in out.iterdir())))
