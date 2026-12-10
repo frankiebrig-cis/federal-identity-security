@@ -25,3 +25,16 @@ Vendor-neutral explorers for federal identity security, published with GitHub Pa
 ## Enabling GitHub Pages
 
 Settings → Pages → Build and deployment → Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)**.
+
+## How references link
+
+Every line on the Reference Explorer has a type and a one-line basis, shown when you hover a line or open a document:
+
+- **Implements**: the child carries out the parent.
+- **Authority**: the statute or role the child is issued under.
+- **Required by**: a policy requires agencies or contractors to use the child.
+- **Amends or supersedes**: the child changes, replaces or orders revision of the parent.
+- **Builds on**: the child extends or applies the parent.
+- **Oversees**: an audit or report on the parent's implementation.
+
+For implements, builds on, amends and oversees links, the parent must be no newer than the child's latest edition. Authority and required-by links are exempt, since a later law or policy can carry or require an older standard.
