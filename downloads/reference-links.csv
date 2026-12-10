@@ -1,0 +1,126 @@
+Child ID,Child,Link type,Parent ID,Parent,Basis
+ncs26,President Trump's Cyber Strategy for America,Builds on,nss,National Security Strategy,The 2026 Cyber Strategy states it directly supports the National Security Strategy
+ncs26,President Trump's Cyber Strategy for America,Amends or supersedes,ncs23,National Cybersecurity Strategy 2023 + NCSIP v2,Replaces the 2023 National Cybersecurity Strategy
+eo14144,"EO 14144, Strengthening and Promoting Innovation",Builds on,eo14028,"EO 14028, Improving the Nation's Cybersecurity","Extends the EO 14028 program (software, identity, PQC, logging)"
+eo14306,"EO 14306, Sustaining Select Efforts",Amends or supersedes,eo14144,"EO 14144, Strengthening and Promoting Innovation","Line-edits EO 14144, striking its digital identity and attestation provisions"
+eo14239,"EO 14239, State and Local Preparedness",Amends or supersedes,nsm22,"NSM-22, Critical Infrastructure Security and Resilience",Directs a review of NSM-22 and recommendations to revise or replace it
+eo14390,"EO 14390, Combating Cybercrime and Fraud",Implements,ncs26,President Trump's Cyber Strategy for America,Issued with the 2026 Cyber Strategy to act on its cybercrime and fraud priority
+eo14409,"EO 14409, Advanced AI Innovation and Security",Builds on,ncs26,President Trump's Cyber Strategy for America,Acts on the strategy's federal network defense pillar against AI-accelerated threats
+eo14409,"EO 14409, Advanced AI Innovation and Security",Builds on,aiap,America's AI Action Plan,Applies the AI Action Plan's security agenda to federal cyber defense
+eo14412,"EO 14412, Advanced Cryptographic Attacks",Builds on,nsm10,"NSM-10, Quantum Computing and Vulnerable Cryptographic Systems",Converts NSM-10's quantum-risk planning into 2030 and 2031 deadlines
+eo14412,"EO 14412, Advanced Cryptographic Attacks",Builds on,ncs26,President Trump's Cyber Strategy for America,Acts on the strategy's Pillar 3 call for post-quantum cryptography
+nspm11,"NSPM-11, AI in the National Security Enterprise",Builds on,aiap,America's AI Action Plan,Applies the AI Action Plan to the national security enterprise
+m1917,"M-19-17, ICAM Policy",Implements,hspd12,HSPD-12,"OMB's ICAM policy implementing HSPD-12 for federal identity, credentials and access"
+m1917,"M-19-17, ICAM Policy",Authority,fisma,FISMA 2014,Issued under OMB's FISMA authority
+m2209,"M-22-09, Federal Zero Trust Strategy",Implements,eo14028,"EO 14028, Improving the Nation's Cybersecurity",M-22-09 sets the zero trust strategy EO 14028 §3 required
+m2521,"M-25-21 / M-25-22, AI use and acquisition (+ M-26-04)",Implements,aigov20,AI in Government Act of 2020,"Issued under the AI in Government Act of 2020, which required this guidance"
+m2521,"M-25-21 / M-25-22, AI use and acquisition (+ M-26-04)",Implements,eo14179,"EO 14179, Removing Barriers to American Leadership in AI",Revises M-24-10 as EO 14179 directed
+m2605,"M-26-05, Risk-based Software and Hardware Security",Implements,eo14306,"EO 14306, Sustaining Select Efforts",Implements EO 14306's change to software attestation; rescinds M-22-18 and M-23-16
+m2614,"M-26-14, Logging and Network Visibility",Implements,eo14028,"EO 14028, Improving the Nation's Cybersecurity","Successor to M-21-31, the EO 14028 §8 logging memo it rescinds"
+m2615,"M-26-15, Execution of the Migration to PQC",Implements,eo14412,"EO 14412, Advanced Cryptographic Attacks",States that it implements EO 14412
+m2615,"M-26-15, Execution of the Migration to PQC",Implements,qccpa,Quantum Computing Cybersecurity Preparedness Act,Carries out the migration guidance QCCPA requires of OMB (successor to M-23-02)
+m2618,"M-26-18, Login.gov Universal Sign-on",Implements,eo14338,EO 14338,Cites EO 14338 as the basis for Login.gov as universal sign-on
+fismam,FY 2026–2027 CIO FISMA Metrics,Implements,fisma,FISMA 2014,Annual CIO metrics OMB and CISA issue for FISMA reporting
+fips201,"FIPS 201-3, PIV",Implements,hspd12,HSPD-12,FIPS 201 is the common identification standard HSPD-12 ordered
+pivpqc,"SP 800-73-6 / SP 800-78-6, PIV PQC working drafts",Builds on,fips201,"FIPS 201-3, PIV",Revisions of the PIV card specifications FIPS 201 depends on
+pivpqc,"SP 800-73-6 / SP 800-78-6, PIV PQC working drafts",Builds on,fips203,"FIPS 203, ML-KEM",Adds ML-KEM to the PIV algorithm tables
+pivpqc,"SP 800-73-6 / SP 800-78-6, PIV PQC working drafts",Builds on,fips204,"FIPS 204, ML-DSA",Adds ML-DSA to the PIV algorithm tables
+sp157,"SP 800-157r1 / SP 800-217, Derived PIV and PIV federation",Builds on,fips201,"FIPS 201-3, PIV",Derived PIV credentials and PIV federation extend FIPS 201
+sp80063,"SP 800-63-4, Digital Identity Guidelines",Authority,fisma,FISMA 2014,NIST guideline issued under its FISMA responsibilities
+sp80063,"SP 800-63-4, Digital Identity Guidelines",Required by,m1917,"M-19-17, ICAM Policy",M-19-17 requires agencies to follow SP 800-63 for digital identity
+sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Required by,fips200,"FIPS 200, Minimum Security Requirements",FIPS 200 requires agencies to meet its minimum requirements with SP 800-53 controls
+sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Required by,a130,"OMB Circular A-130, Managing Information as a Strategic Resource",A-130 requires agencies to implement NIST security and privacy controls
+sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Implements,eo14306,"EO 14306, Sustaining Select Efforts",Release 5.2.0 added the software update controls EO 14306 called for
+csf,Cybersecurity Framework 2.0,Authority,cea14,Cybersecurity Enhancement Act of 2014,The Cybersecurity Enhancement Act of 2014 directs NIST to maintain the framework
+sp800207,"SP 800-207, Zero Trust Architecture",Authority,fisma,FISMA 2014,NIST guideline issued under its FISMA responsibilities
+sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Builds on,sp800207,"SP 800-207, Zero Trust Architecture",NCCoE builds of the SP 800-207 architecture
+sp800207a,"SP 800-207A, ZTA Access Control for Cloud-Native Apps",Builds on,sp800207,"SP 800-207, Zero Trust Architecture","Extends SP 800-207 to cloud-native, multi-cloud applications"
+caissi,CAISSI (formerly CAISI) and the Agent Standards Initiative,Implements,aiap,America's AI Action Plan,The AI Action Plan assigns CAISI its standards and evaluation tasks
+caissi,CAISSI (formerly CAISI) and the Agent Standards Initiative,Implements,eo14434,"EO 14434, Era of Super Intelligence",Renamed for Super Intelligence under EO 14434's terminology
+sp2400,"SP 2400-801 (draft), Evaluating SI-Driven Uplift",Builds on,caissi,CAISSI (formerly CAISI) and the Agent Standards Initiative,CAISSI evaluation practice
+fips203,"FIPS 203, ML-KEM",Authority,fisma,FISMA 2014,"Federal standard issued under 40 U.S.C. 11331, as amended by FISMA"
+fips204,"FIPS 204, ML-DSA",Authority,fisma,FISMA 2014,"Federal standard issued under 40 U.S.C. 11331, as amended by FISMA"
+fips205,"FIPS 205, SLH-DSA",Authority,fisma,FISMA 2014,"Federal standard issued under 40 U.S.C. 11331, as amended by FISMA"
+fips206,"FIPS 206, FN-DSA",Authority,fisma,FISMA 2014,"Federal standard issued under 40 U.S.C. 11331, as amended by FISMA"
+ssdf,"SP 800-218, SSDF (Rev 1 / v1.2 draft)",Implements,eo14028,"EO 14028, Improving the Nation's Cybersecurity",NIST's secure software development guidance under EO 14028 §4
+ssdf,"SP 800-218, SSDF (Rev 1 / v1.2 draft)",Implements,eo14306,"EO 14306, Sustaining Select Efforts",The v1.2 draft was prepared under EO 14306
+airmf,NIST AI RMF 1.0 + Generative AI Profile,Implements,naiia,"National AI Initiative Act of 2020 (FY21 NDAA, Div. E)",Section 5301 of the National AI Initiative Act directs NIST to develop it
+nccoeagent,NCCoE Software and AI Agent Identity and Authorization,Builds on,sp800207a,"SP 800-207A, ZTA Access Control for Cloud-Native Apps",Applies the SP 800-207A workload identity pattern (SPIFFE/SPIRE) to agents
+nccoeagent,NCCoE Software and AI Agent Identity and Authorization,Builds on,caissi,CAISSI (formerly CAISI) and the Agent Standards Initiative,Part of NIST's agent standards work under CAISSI
+ir8587,"IR 8587, Protecting Tokens and Assertions",Implements,eo14306,"EO 14306, Sustaining Select Efforts",Delivers the token and credential protection tasking EO 14306 kept
+ir8587,"IR 8587, Protecting Tokens and Assertions",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Implementation guidance anchored on control IA-13
+ir8587,"IR 8587, Protecting Tokens and Assertions",Builds on,m2209,"M-22-09, Federal Zero Trust Strategy",Builds its token requirements on the M-22-09 identity floor
+ir8547,"IR 8547, Transition to PQC Standards",Implements,m2615,"M-26-15, Execution of the Migration to PQC",Rewritten to align with EO 14412 and M-26-15
+ir8547,"IR 8547, Transition to PQC Standards",Implements,eo14412,"EO 14412, Advanced Cryptographic Attacks",Rewritten to align with EO 14412 and M-26-15
+ir8547,"IR 8547, Transition to PQC Standards",Builds on,fips203,"FIPS 203, ML-KEM",Transition plan to the FIPS 203 key-establishment standard
+ir8547,"IR 8547, Transition to PQC Standards",Builds on,fips204,"FIPS 204, ML-DSA",Transition plan to the FIPS 204 signature standard
+ir8547,"IR 8547, Transition to PQC Standards",Builds on,fips205,"FIPS 205, SLH-DSA",Transition plan to the FIPS 205 signature standard
+ir8596,"IR 8596, Cyber AI Profile",Builds on,csf,Cybersecurity Framework 2.0,A CSF 2.0 community profile for AI
+ir8596,"IR 8596, Cyber AI Profile",Builds on,airmf,NIST AI RMF 1.0 + Generative AI Profile,Draws on the AI RMF for AI system risks
+ir8605,COSIS overlays (planned IR 8605 series),Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",SP 800-53 control overlays for AI systems
+ir8605,COSIS overlays (planned IR 8605 series),Implements,eo14434,"EO 14434, Era of Super Intelligence",Renamed COSIS under EO 14434's terminology
+ir8480,"IR 8480, Attribute Validation Services",Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Attribute validation services for SP 800-63 proofing and attribute-based access
+bod2501,"BOD 25-01, SCuBA",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
+bod2602,"BOD 26-02, End-of-Support Edge Devices",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
+bod2604,"BOD 26-04, Prioritizing Security Updates Based on Risk",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
+bod2604,"BOD 26-04, Prioritizing Security Updates Based on Risk",Implements,eo14409,"EO 14409, Advanced AI Innovation and Security",The first BOD EO 14409 directed CISA to issue
+bod1801,"BOD 18-01, Email and Web Security",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
+ztmm,Zero Trust Maturity Model v2.0,Required by,m2209,"M-22-09, Federal Zero Trust Strategy",M-22-09 points agencies to CISA's Zero Trust Maturity Model
+ztmm,Zero Trust Maturity Model v2.0,Builds on,sp800207,"SP 800-207, Zero Trust Architecture",Maturity model for the SP 800-207 architecture
+lra,Logging Reference Architecture,Implements,m2614,"M-26-14, Logging and Network Visibility",Implementation guidance for M-26-14; its dates start the memo's clock
+agentic,Careful Adoption of Agentic AI Services,Builds on,sp800207,"SP 800-207, Zero Trust Architecture",Folds agents into zero trust and least privilege
+zig,Zero Trust Implementation Guidelines,Implements,dodzt,DoW Zero Trust Strategy,Activity-level playbooks for reaching DoW Target-level zero trust
+nsauser,User Pillar CSI,Builds on,dodzt,DoW Zero Trust Strategy,Maturity recommendations for the User pillar of the DoW zero trust model
+cnsa,"CNSA 2.0 (FAQ Oct 2026; PQC CSA Dec 2, 2026)",Implements,nsm10,"NSM-10, Quantum Computing and Vulnerable Cryptographic Systems",NSA's suite for the national security system migration NSM-10 directed
+cnsa,"CNSA 2.0 (FAQ Oct 2026; PQC CSA Dec 2, 2026)",Authority,nspm12,"NSPM-12, National Manager for NSS","Issued by NSA as National Manager for NSS, the role NSPM-12 now assigns"
+cnsa,"CNSA 2.0 (FAQ Oct 2026; PQC CSA Dec 2, 2026)",Builds on,fips203,"FIPS 203, ML-KEM",Specifies ML-KEM-1024 from FIPS 203
+cnsa,"CNSA 2.0 (FAQ Oct 2026; PQC CSA Dec 2, 2026)",Builds on,fips204,"FIPS 204, ML-DSA",Specifies ML-DSA-87 from FIPS 204
+dodzt,DoW Zero Trust Strategy,Implements,eo14028,"EO 14028, Improving the Nation's Cybersecurity",DoW's zero trust strategy under the EO 14028 mandate
+ficam,FICAM Architecture Modernization + playbooks,Implements,m1917,"M-19-17, ICAM Policy",GSA's playbooks and architecture implementing M-19-17
+ficam,FICAM Architecture Modernization + playbooks,Implements,m2615,"M-26-15, Execution of the Migration to PQC",M-26-15 ordered the FICAM Architecture Modernization Working Group
+ficam,FICAM Architecture Modernization + playbooks,Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Playbooks realigned to SP 800-63-4
+fpki,Federal PKI trust infrastructure (FBCA G5),Builds on,fips201,"FIPS 201-3, PIV",Trust infrastructure that PIV certificates chain to
+fpkipqc,FPKI PQC certificate profiles and test lab,Builds on,fpki,Federal PKI trust infrastructure (FBCA G5),Experimental PQC profiles for the Federal PKI
+fpkipqc,FPKI PQC certificate profiles and test lab,Builds on,fips204,"FIPS 204, ML-DSA",ML-DSA-87 test root
+gaostrat,"GAO-24-106916, National strategy needs measures",Oversees,ncs23,National Cybersecurity Strategy 2023 + NCSIP v2,Assessed the 2023 strategy's implementation plan
+gaozt,"GAO-27-108661, Zero Trust Architecture",Oversees,m2209,"M-22-09, Federal Zero Trust Strategy",Assessed agency zero trust plans against M-22-09 and NIST guidance
+gaopqc,"GAO-27-108740, Post-quantum readiness",Oversees,qccpa,Quantum Computing Cybersecurity Preparedness Act,Assessed agency post-quantum preparation
+oigbod,"DHS OIG-26-30, BOD 25-01 compliance",Oversees,bod2501,"BOD 25-01, SCuBA",Audited agency compliance with BOD 25-01
+cui2002,"32 CFR Part 2002, CUI Program",Implements,eo13556,"EO 13556, Controlled Unclassified Information",32 CFR 2002 is NARA's rule implementing EO 13556 as CUI Executive Agent
+farcui,FAR CUI proposed rule (FAR 52.240-6/-7),Implements,cui2002,"32 CFR Part 2002, CUI Program",Would carry the 32 CFR 2002 CUI requirements into all federal contracts
+farcui,FAR CUI proposed rule (FAR 52.240-6/-7),Implements,eo14275,"EO 14275, Restoring Common Sense to Federal Procurement",Issued in the first tranche of the FAR overhaul EO 14275 ordered
+ofcio,OFCIO C-SCRM maturity review and data call,Implements,fascsa,FASCSA (SECURE Technology Act),Measures the agency supply chain risk duties FASCSA (41 U.S.C. 1326) assigns
+sp171,SP 800-171 Rev 3 + 800-171A Rev 3,Required by,cui2002,"32 CFR Part 2002, CUI Program",32 CFR 2002 requires agreements to apply SP 800-171 to nonfederal systems
+sp171,SP 800-171 Rev 3 + 800-171A Rev 3,Required by,dfars,"DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",DFARS 252.204-7012 requires defense contractors to implement SP 800-171
+sp171,SP 800-171 Rev 3 + 800-171A Rev 3,Required by,farcui,FAR CUI proposed rule (FAR 52.240-6/-7),Would require all contractors handling CUI to meet Rev. 3
+sp171,SP 800-171 Rev 3 + 800-171A Rev 3,Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Requirements derived from the SP 800-53 moderate baseline
+sp172,SP 800-172 Rev 3 + 800-172A Rev 3,Builds on,sp171,SP 800-171 Rev 3 + 800-171A Rev 3,"Enhanced requirements for CUI in critical programs, on top of SP 800-171"
+sp172,SP 800-172 Rev 3 + 800-172A Rev 3,Required by,dfars,"DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",CMMC Level 3 (32 CFR 170) draws its requirements from SP 800-172
+sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Implements,eo14028,"EO 14028, Improving the Nation's Cybersecurity",Rev. 1 was updated to address EO 14028 §4
+sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Implements,fascsa,FASCSA (SECURE Technology Act),Appendix E gives agencies FASCSA implementation guidance
+sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Tailors SP 800-53 controls for supply chain risk
+sp18,"SP 800-18 Rev 2, Security, Privacy and C-SCRM Plans",Builds on,sp80037,"SP 800-37 Rev. 2, Risk Management Framework",System plans document the RMF Select and Implement steps
+sp18,"SP 800-18 Rev 2, Security, Privacy and C-SCRM Plans",Builds on,sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Rev. 2 adds C-SCRM plans based on SP 800-161
+sbom,2026 Minimum Elements for an SBOM,Implements,eo14028,"EO 14028, Improving the Nation's Cybersecurity",Updates the minimum elements first set under EO 14028 §4
+fasco,"FASCSA orders: Acronis, DeepSeek",Implements,fascsa,FASCSA (SECURE Technology Act),Exclusion and removal orders issued under FASCSA
+cmmc,CMMC program status,Implements,dfars,"DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)","Program status of the CMMC rules (32 CFR 170, DFARS 252.204-7021/-7025)"
+cpg,Cross-Sector Cybersecurity Performance Goals 2.0,Builds on,csf,Cybersecurity Framework 2.0,Voluntary baseline aligned to CSF 2.0
+gaowater,"GAO-26-109159, Water sector cybersecurity",Oversees,nsm22,"NSM-22, Critical Infrastructure Security and Resilience",Assessed water sector cybersecurity; cites NSM-22 as current policy
+a130,"OMB Circular A-130, Managing Information as a Strategic Resource",Implements,fisma,FISMA 2014,OMB's governing policy for carrying out FISMA across agency information resources
+m2415,"M-24-15, Modernizing FedRAMP",Implements,fedrampact,FedRAMP Authorization Act (44 U.S.C. 3607–3616),The OMB guidance the FedRAMP Authorization Act requires (44 U.S.C. 3614)
+sp80037,"SP 800-37 Rev. 2, Risk Management Framework",Required by,a130,"OMB Circular A-130, Managing Information as a Strategic Resource",A-130 Appendix I requires agencies to use the RMF in SP 800-37
+sp80037,"SP 800-37 Rev. 2, Risk Management Framework",Authority,fisma,FISMA 2014,NIST guideline issued under its FISMA responsibilities
+sp80037,"SP 800-37 Rev. 2, Risk Management Framework",Builds on,sp80039,"SP 800-39, Managing Information Security Risk",Applies the SP 800-39 risk management process to systems and organizations
+sp80037,"SP 800-37 Rev. 2, Risk Management Framework",Builds on,sp80137,"SP 800-137, Information Security Continuous Monitoring",The RMF Monitor step uses the SP 800-137 continuous monitoring program
+fips199,"FIPS 199, Security Categorization",Authority,fisma,FISMA 2014,"Federal standard issued under 40 U.S.C. 11331, as amended by FISMA"
+fips200,"FIPS 200, Minimum Security Requirements",Authority,fisma,FISMA 2014,"Federal standard issued under 40 U.S.C. 11331, as amended by FISMA"
+fips200,"FIPS 200, Minimum Security Requirements",Builds on,fips199,"FIPS 199, Security Categorization",Minimum requirements are applied at the FIPS 199 impact level
+sp80053b,"SP 800-53B, Control Baselines",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0","Low, moderate, high and privacy baselines selected from SP 800-53"
+sp80053b,"SP 800-53B, Control Baselines",Builds on,fips199,"FIPS 199, Security Categorization",Baselines are keyed to the FIPS 199 impact level
+sp80053a,"SP 800-53A Rev. 5, Assessing Controls",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Assessment procedures for each SP 800-53 control
+sp80137,"SP 800-137, Information Security Continuous Monitoring",Builds on,sp80039,"SP 800-39, Managing Information Security Risk",Continuous monitoring as part of the SP 800-39 risk management process
+sp80137,"SP 800-137, Information Security Continuous Monitoring",Authority,fisma,FISMA 2014,NIST guideline issued under its FISMA responsibilities
+sp80039,"SP 800-39, Managing Information Security Risk",Authority,fisma,FISMA 2014,NIST guideline issued under its FISMA responsibilities
+sp80030,"SP 800-30 Rev. 1, Guide for Conducting Risk Assessments",Builds on,sp80039,"SP 800-39, Managing Information Security Risk",Risk assessment method for the risk management process SP 800-39 defines
+fedramp,FedRAMP 20x and the 2026 Consolidated Rules,Implements,m2415,"M-24-15, Modernizing FedRAMP",FedRAMP rules carrying out M-24-15
+fedramp,FedRAMP 20x and the 2026 Consolidated Rules,Implements,fedrampact,FedRAMP Authorization Act (44 U.S.C. 3607–3616),Program operated under the FedRAMP Authorization Act

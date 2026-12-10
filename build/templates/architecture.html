@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Explorer · Federal Identity Security</title>
+<meta name="description" content="A standards-based federal zero trust identity architecture: components from NIST SP 1800-35 and the FICAM Architecture, each placed in its SP 800-207 role and tied to its reference documents and controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#0d0e10,#ecedef);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--accs:light-dark(#fff0e8,#3a1d0e);--ok:light-dark(#1f6f43,#5fd197)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(18px,2.6vw,36px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute)}
+.apphd{padding:clamp(20px,2.6vw,36px) max(4vw,16px) 0}
+.eyebrow{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.eyebrow a{text-decoration:none}.eyebrow a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
+.hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.lede{margin:0;max-width:66ch;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.tally div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tally b{display:block;font-size:28px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.tally span{font-size:13px;color:var(--mute)}
+.tally .k b{color:var(--acc)}
+.viewsw{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.viewsw button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);cursor:pointer}
+.viewsw button[aria-pressed=true]{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.fbar{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.fgrid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.fld{display:grid;gap:4px}
+.fld label{font-size:13px;font-weight:600;color:var(--mute)}
+.fld input,.fld select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.fld select.on{border:2px solid var(--acc);background-color:var(--accs)}
+.btn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.status{max-width:1320px;margin:8px auto 0;font-size:14px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;margin-bottom:10px}
+.gh h3{margin:0;font-size:15px;font-weight:600}
+.gh p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.4}
+.gc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.cc{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.cc b{font-size:14.5px;font-weight:600;line-height:1.25}
+.cc:hover{border-color:var(--ink)}
+.cc.hit{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.cc.dim{opacity:.4}
+.cc.sel{outline:2px solid var(--acc);outline-offset:1px;background:var(--accs)}
+.rs{display:flex;flex-wrap:wrap;gap:4px}
+p.rs{margin:0}
+.r{font-style:normal;font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.r-pe,.r-pa,.r-pep{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));color:var(--ink)}
+.fx{display:flex;flex-wrap:wrap;gap:3px}
+.fx i{font-style:normal;font-size:11.5px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:4px;padding:0 5px}
+.det{position:sticky;top:132px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:calc(100vh - 148px);overflow:auto}
+.det h3{margin:0 0 6px;font-size:21px;line-height:1.2;font-weight:600}
+.det .k{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.det p{margin:0 0 10px;font-size:14.5px}
+.det h5{margin:16px 0 6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);display:flex;gap:6px;align-items:center}
+.det dl{margin:0;display:grid;gap:6px;font-size:14px}.det dd{margin:0}
+.dl{margin:0;padding-left:18px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{font:inherit;font-size:13px;min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctab table{border-collapse:collapse;width:100%;font-size:13.5px}
+.ctab th{text-align:left;vertical-align:top;padding:6px 8px 6px 0;width:34%;font-weight:600;border-top:1px solid var(--line)}
+.ctab th .pv{display:inline-block;margin-top:2px}
+.ctab td{padding:6px 0;border-top:1px solid var(--line)}
+.ci{display:block;line-height:1.4;margin-bottom:3px}
+.ci b{font-variant-numeric:tabular-nums;margin-right:4px}
+.refl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.g207{font-size:12.5px;color:var(--acc);font-weight:600;margin-top:6px}
+.bl{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mute);vertical-align:1px;white-space:nowrap}
+.bl-none{border-style:dashed;color:var(--acc);border-color:var(--acc)}
+.ctk{margin:12px 0 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ctk.ct-req{color:var(--ink)}
+.refl .why{color:var(--ink);font-size:13px;margin:2px 0}
+.dct{display:block;font-size:10.5px;font-weight:500;color:var(--mute);margin-top:1px}
+.refl li{font-size:14px;line-height:1.35}
+.refl a{font-weight:600}
+.refl span{display:block;font-size:12.5px;color:var(--mute)}
+.anote{font-size:12.5px;color:var(--mute);margin-top:12px}
+.pv{font-style:normal;font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;letter-spacing:0;text-transform:none}
+.pv-src{background:color-mix(in srgb,#2f8f4e 16%,transparent);color:light-dark(#1f6b39,#8fd6a6)}
+.pv-map{background:color-mix(in srgb,#c28a00 18%,transparent);color:light-dark(#7a5600,#f0cf7a)}
+.ix{margin-bottom:18px}
+.ix h3{font-size:17px;margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ix h3 .n{font-size:12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);padding:0 8px}
+.ix table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:8px;font-size:14px;min-width:560px}
+.ix th,.ix td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ix thead th{font-size:12px;color:var(--mute);font-weight:600}
+.ix tbody th{width:38%;font-weight:400}
+.ix tbody th b{font-variant-numeric:tabular-nums}
+.ix tbody th span{display:block;font-size:12.5px;color:var(--mute)}
+.ix tbody th a{font-weight:600}
+.dchip{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:3px 8px;margin:2px 4px 2px 0;cursor:pointer;min-height:30px}
+.dchip:hover{border-color:var(--acc)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 12px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+footer{padding:20px max(4vw,16px) 32px;font-size:13px;color:var(--mute)}
+footer .wrap{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:1100px){.lay{grid-template-columns:1fr}.det{position:static;max-height:none}.fgrid{grid-template-columns:1fr 1fr}.fgrid .fld:first-child{grid-column:1/-1}}
+@media(max-width:760px){.hd{grid-template-columns:1fr}.grp{grid-template-columns:1fr}.fbar{position:static}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="apphd"><div class="wrap"><p class="eyebrow"><a href="../">Federal Identity Security</a></p><h1>Architecture Explorer</h1></div></header>
+<section class="band" style="padding-bottom:12px">
+  <div class="wrap hd">
+    <p class="lede">A standards-based zero trust identity architecture. Components come from <b>NIST SP 1800-35</b>'s general reference architecture and the <b>FICAM Architecture</b> services, each placed in its <b>SP 800-207</b> role, with <b>SP 800-207A</b> for workloads and the NIST and Five Eyes agent identity guidance for AI agents. Every component ties back to the reference documents that apply to it and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities.</p>
+    <div class="tally" id="tally"></div>
+  </div>
+  <div class="wrap viewsw" role="group" aria-label="View"><button type="button" data-view="map" aria-pressed="true">Architecture</button><button type="button" data-view="controls" aria-pressed="false">Control index</button><button type="button" data-view="refs" aria-pressed="false">Reference index</button></div>
+</section>
+<div class="fbar" id="fbar">
+  <div class="fgrid">
+    <div class="fld"><label for="q">Search</label><input id="q" type="search" placeholder="Component, AC-6, PR.AA-05, PIV…" autocomplete="off"></div>
+    <div class="fld"><label for="lens">Group by</label><select id="lens"><option value="plane">Plane (SP 800-207)</option><option value="layer">Architecture layer</option><option value="r207">SP 800-207 role</option><option value="ztmm">ZTMM 2.0 pillar</option></select></div>
+    <div class="fld"><label for="theme">Identity theme</label><select id="theme"></select></div>
+    <div class="fld"><label for="fw">Show on cards</label><select id="fw"><option value="s53">SP 800-53 controls</option><option value="csf">CSF 2.0 subcategories</option><option value="ztmm">ZTMM 2.0 functions</option><option value="dow">DoW ZT capabilities</option><option value="ficam">FICAM services</option><option value="">Nothing</option></select></div>
+    <div class="fld"><label for="ref">Reference document</label><select id="ref"></select></div>
+    <button type="button" class="btn" id="reset">Reset</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+</div>
+<main>
+<section class="band" id="v-map"><div class="wrap lay"><div id="map"></div><aside class="det" id="det" aria-live="polite"></aside></div></section>
+<section class="band" id="v-controls" hidden><div class="wrap"><p class="lede" style="margin-bottom:16px">Every control, subcategory, function and capability the architecture carries, with the components that carry it. SP 800-53 and CSF 2.0 entries are alignments by control intent; ZTMM 2.0 functions and DoW capabilities use their published names and numbers.</p><div id="ctlidx"></div></div></section>
+<section class="band" id="v-refs" hidden><div class="wrap"><p class="lede" style="margin-bottom:12px">Every reference document the architecture cites, grouped by tier, with the components that cite it.</p><label class="chk"><input type="checkbox" id="unref"> Show documents no component cites</label><p class="mute" id="refcount"></p><div id="refidx"></div></div></section>
+</main>
+<footer><div class="wrap">Vendor-neutral. Component definitions from NIST SP 1800-35 (June 2025), the FICAM Architecture, SP 800-207, SP 800-207A and the DoW Zero Trust Capabilities list; reference documents from the Reference Explorer, validated December 9, 2026.</div></footer>
+<script>
+const DATA=/*@DATA@*/null;
+{
+const REFS=DATA.REFS;
+/* ===== Architecture Explorer data =====
+   Component taxonomy: NIST SP 1800-35 (June 2025) general ZTA reference architecture (core components plus ICAM,
+   endpoint security, security analytics, data security and resource protection), refined by the FICAM Architecture
+   services (identity, credential and access management, federation, governance), SP 800-207 logical roles,
+   SP 800-207A identity tier, and the NIST/NCCoE and Five Eyes agent identity guidance.
+   def: where the component is defined (source names). ztmm, dow: framework items from their published lists.
+   s53, csf: control alignments; these are analyst mappings by control intent (prov "map"), to review. */
+const GROUPS=DATA.GROUPS;
+const R207=DATA.R207;
+const DS207=DATA.DS207;
+const PILL=DATA.PILL;
+const THN=DATA.THN;
+const C=DATA.C;
+const T53=DATA.T53;
+/* SP 800-53B baselines for each control (L, M, H); empty = not in a security baseline. From NIST OSCAL content, SP 800-53 Release 5.2.0. */
+const B53=DATA.B53;
+const TCSF=DATA.TCSF;
+const TDOW=DATA.TDOW;
+
+/* Typed citations: CT names the types; CIT[component][reference] = [type, basis]. Generated from cites.py. */
+const CT=DATA.CT;
+const CIT=DATA.CIT;
+
+/* Planes: the entry-point view. SP 800-207 (section 3, Fig. 2) splits zero trust into a control plane, where the policy
+   engine and administrator decide, and a data plane, where subjects, enforcement points and resources act, both fed by
+   policy information sources. The five planes refine that split: governance and observability are the information
+   sources, access runtime is the control plane, execution and data protection are the data plane. */
+const PLANES=DATA.PLANES;
+const PLANE_OF=DATA.PLANE_OF;
+
+/* FICAM alignment: FICAM Architecture v3.3 (GSA, June 2023) Services Framework, service names as published.
+   The component-to-service assignment is an analyst alignment. Components that FICAM does not cover are marked
+   outside ICAM scope. To be updated when the FICAM Architecture Modernization Working Group publishes. */
+const FICAM_VER=DATA.FICAM_VER;
+const FICAM=DATA.FICAM;
+const FIC_OF=DATA.FIC_OF;
+const FIC_OUT=DATA.FIC_OUT;
+/* FICAM playbooks on IDManagement.gov that guide each component */
+const FPB=DATA.FPB;
+const FPB_OF=DATA.FPB_OF;
+
+/* ===== Architecture Explorer app ===== */
+const $=id=>document.getElementById(id);
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RB=Object.fromEntries(REFS.map(r=>[r.id,r]));
+const BY=Object.fromEntries(C.map(c=>[c.id,c]));
+const ON_SITE=location.pathname.includes("/architecture");
+const refHref=id=>ON_SITE?`../reference/#doc=${encodeURIComponent(id)}`:(RB[id]&&RB[id].u)||"#";
+const TIERN=DATA.TIERN;
+const FWN={s53:"SP 800-53",csf:"CSF 2.0",ztmm:"ZTMM 2.0",dow:"DoW ZT capability"};
+const S={sel:"",q:"",lens:"plane",theme:"",fw:"s53",ref:"",view:"map",unref:false};
+const roleTag=r=>`<i class="r r-${r}">${R207[r]}</i>`;
+const rolesOf=c=>c.r.map(r=>r==="ds"?(c.ds||[]).map(d=>`<i class="r">Data source · ${DS207[d]}</i>`).join(""):roleTag(r)).join("");
+const ficItems=c=>(FIC_OF[c.id]||[]).map(([k,s])=>s);
+const fwItems=(c,fw)=>fw==="ficam"?(FIC_OF[c.id]?ficItems(c):["Outside ICAM scope"]):fw==="s53"?c.s53:fw==="csf"?c.csf:fw==="dow"?c.dow:fw==="ztmm"?c.ztmm.map(z=>z[1]):[];
+const fwTitle=(fw,x)=>fw==="s53"?T53[x]:fw==="csf"?TCSF[x]:fw==="dow"?TDOW[x]:x;
+function match(c){
+  if(S.theme&&!c.th.includes(S.theme))return false;
+  if(S.ref&&!c.refs.includes(S.ref))return false;
+  if(S.q){const q=S.q.toLowerCase(),hay=[c.n,c.x,...c.def,...c.s53,...c.s53.map(x=>T53[x]),...c.csf,...c.dow.map(d=>"dow "+d+" "+TDOW[d]),...c.ztmm.map(z=>z[1]),...c.refs.map(r=>RB[r]?RB[r].n:r),...(FIC_OF[c.id]||[]).map(([k,s])=>"ficam "+s),...(FPB_OF[c.id]||[]).map(p=>FPB[p][0])].join(" ").toLowerCase();if(!hay.includes(q))return false}
+  return true}
+const filtered=()=>S.theme||S.ref||S.q;
+/* grouping lenses */
+function lensGroups(){
+  if(S.lens==="plane")return PLANES.map(([k,n,d,r])=>({n,d,r,items:C.filter(c=>PLANE_OF[c.id]===k)}));
+  if(S.lens==="layer")return GROUPS.map(([k,n,d])=>({n,d,items:C.filter(c=>c.g===k)}));
+  if(S.lens==="r207"){const out=[["pe","Policy engine","Decides: grant, deny or revoke"],["pa","Policy administrator","Opens, refreshes and ends sessions; issues session credentials"],["pep","Policy enforcement points","Enable, monitor and terminate connections to resources"]].map(([k,n,d])=>({n,d,items:C.filter(c=>c.r[0]===k)}));
+    Object.entries(DS207).forEach(([k,n])=>{const items=C.filter(c=>c.r[0]==="ds"&&(c.ds||[])[0]===k);if(items.length)out.push({n:"Data source: "+n,d:"Feeds the policy engine (SP 800-207 Figure 2)",items})});return out}
+  if(S.lens==="ztmm")return Object.entries(PILL).map(([k,n])=>({n:k==="xc"?"Cross-cutting capabilities":n+" pillar",d:"Components with a ZTMM 2.0 "+(k==="xc"?"cross-cutting capability":"function in this pillar"),items:C.filter(c=>c.ztmm.some(z=>z[0]===k))})).filter(g=>g.items.length);
+}
+function card(c){const m=match(c),items=fwItems(c,S.fw);
+  return `<button type="button" class="cc${m?"":" dim"}${filtered()&&m?" hit":""}${S.sel===c.id?" sel":""}" data-id="${c.id}" aria-pressed="${S.sel===c.id}"><b>${e(c.n)}</b><span class="rs">${rolesOf(c)}</span>${S.fw?`<span class="fx">${items.slice(0,6).map(x=>`<i>${e(x)}</i>`).join("")}</span>`:""}</button>`}
+function renderMap(){
+  $("map").innerHTML=lensGroups().map(g=>`<section class="grp"><div class="gh"><h3>${e(g.n)}</h3><p>${e(g.d)}</p>${g.r?`<p class="g207">SP 800-207 · ${e(g.r)}</p>`:""}</div><div class="gc">${g.items.map(card).join("")}</div></section>`).join("");
+  const n=C.filter(match).length;
+  $("status").innerHTML=`<b>${filtered()?n:C.length}</b> of ${C.length} components${S.theme?` · theme: ${e(THN[S.theme])}`:""}${S.ref?` · cited by: ${e(RB[S.ref].n)}`:""}${S.q?` · search: “${e(S.q)}”`:""}`;
+}
+function chips(list){return list.join("")}
+function renderDetail(){
+  const d=$("det");if(!S.sel){d.innerHTML=`<p class="k">How to read it</p><h3>Pick a component</h3><p>Components come from <b>NIST SP 1800-35</b>'s general zero trust reference architecture, refined by the <b>FICAM Architecture</b> services, with each one placed in its <b>SP 800-207</b> role. Click a component for where it is defined, the controls it carries in each framework, and every reference document that applies to it.</p><h5>Planes</h5><p>The default view sorts components into five planes that refine the SP 800-207 control plane and data plane: governance and observability feed the decision, access runtime makes it, execution and data protection act on it.</p><h5>Lenses</h5><p>Regroup the same components by plane, architecture layer, SP 800-207 role or ZTMM 2.0 pillar. Filter by identity theme or reference document, or search for a control such as AC-6 or PR.AA-05.</p><h5>Why a document is cited</h5><p>Each component lists its reference documents by type: <b>Defines it</b> (the source defines the component), <b>Requires it</b> (a binding policy or rule requires agencies to have or do it), <b>Guides it</b> (how to build or run it), <b>Measures it</b> (maturity model, metric, outcome or audit) and <b>Authorizes it</b> (a law that permits what it does). Each citation carries a one-line reason.</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">Defined in source</span> component definitions, ZTMM 2.0 functions and DoW capabilities, from the published lists</dd><dd><span class="pv pv-map">Control alignment</span> SP 800-53 and CSF 2.0 mappings by control intent; review before relying on them. SP 800-53 titles and baselines are checked against Release 5.2.0. Tags show the SP 800-53B baselines a control sits in (L, M, H); <b>No baseline</b> means an agency adds it by tailoring.</dd></dl>`;return}
+  const c=BY[S.sel];
+  const g=GROUPS.find(x=>x[0]===c.g);
+  const refs=c.refs.map(id=>RB[id]).filter(Boolean);const CORD=Object.keys(CT);const tierI=t=>Object.keys(TIERN).indexOf(t);
+  d.innerHTML=`<p class="k">${e(g[1])}</p><h3>${e(c.n)}</h3><p>${e(c.x)}</p>
+  <h5>Plane</h5><p class="rs">${e((PLANES.find(p=>p[0]===PLANE_OF[c.id])||["","—"])[1])} <span class="mute">· SP 800-207 ${e((PLANES.find(p=>p[0]===PLANE_OF[c.id])||["","","",""])[3])}</span></p>
+  <h5>SP 800-207 role</h5><p class="rs">${rolesOf(c)}</p>
+  <h5>Defined in <span class="pv pv-src">Defined in source</span></h5><ul class="dl">${c.def.map(x=>`<li>${e(x)}</li>`).join("")}</ul>
+  <h5>Identity themes</h5><div class="chips">${c.th.map(t=>`<button type="button" class="tchip${S.theme===t?" on":""}" data-th="${t}">${e(THN[t])}</button>`).join("")}</div>
+  <h5>Controls</h5>
+  <div class="ctab"><table><tbody>
+   <tr><th scope="row">SP 800-53 <span class="pv pv-map">alignment</span></th><td>${c.s53.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(T53[x])}${blTag(x)}</span>`).join("")}</td></tr>
+   <tr><th scope="row">CSF 2.0 <span class="pv pv-map">alignment</span></th><td>${c.csf.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TCSF[x])}</span>`).join("")}</td></tr>
+   <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${FIC_OF[c.id]?FICAM.filter(([k])=>FIC_OF[c.id].some(x=>x[0]===k)).map(([k,n])=>`<span class="ci"><b>${e(n)}</b> ${e(FIC_OF[c.id].filter(x=>x[0]===k).map(x=>x[1]).join(", "))}</span>`).join(""):`<span class="ci mute">Outside ICAM scope: ${e(FIC_OUT[c.id]||"")}</span>`}${(FPB_OF[c.id]||[]).length?`<span class="ci">Playbooks: ${FPB_OF[c.id].map(p=>`<a href="${e(FPB[p][1])}" target="_blank" rel="noopener">${e(FPB[p][0])}</a>`).join(", ")}</span>`:""}</td></tr>
+   <tr><th scope="row">ZTMM 2.0</th><td>${c.ztmm.map(([p,f])=>`<span class="ci"><b>${e(PILL[p])}</b> ${e(f)}</span>`).join("")}</td></tr>
+   <tr><th scope="row">DoW ZT capability</th><td>${c.dow.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TDOW[x])}</span>`).join("")}</td></tr>
+  </tbody></table></div>
+  <h5>Reference documents (${refs.length})</h5>${CORD.map(t=>{const rs=refs.filter(r=>CIT[c.id][r.id][0]===t).sort((a,b)=>tierI(a.t)-tierI(b.t));return rs.length?`<p class="ctk ct-${t}">${e(CT[t])}</p><ul class="refl">${rs.map(r=>`<li><a href="${e(refHref(r.id))}"${ON_SITE?"":` target="_blank" rel="noopener"`}>${e(r.n)}</a><span class="why">${e(CIT[c.id][r.id][1])}</span><span>${e(TIERN[r.t])} · ${e(r.w)} · ${e(r.d)}</span></li>`).join("")}</ul>`:""}).join("")}
+  <p class="anote">${ON_SITE?"Reference links open the document's card and lineage in the Reference Explorer.":"Reference links open the official source."}</p>`;
+}
+function blTag(x){if(!(x in B53))return "";if(x.startsWith("PM-"))return ` <span class="bl bl-org" title="Program management controls apply organization-wide and sit outside the system baselines">Org-wide</span>`;const b=B53[x];return b?` <span class="bl" title="In the SP 800-53B ${[...b].map(k=>({L:"low",M:"moderate",H:"high"})[k]).join(", ")} baseline${b.length>1?"s":""}">${[...b].join(" ")}</span>`:` <span class="bl bl-none" title="Not in any SP 800-53B baseline: add it by tailoring">No baseline</span>`}
+/* indexes */
+function renderControls(){
+  const fws=[["s53","SP 800-53 Rev. 5",T53,c=>c.s53,true],["csf","CSF 2.0",TCSF,c=>c.csf,true],["ztmm","ZTMM 2.0",null,c=>c.ztmm.map(z=>PILL[z[0]]+": "+z[1]),false],["dow","DoW ZT capabilities",TDOW,c=>c.dow,false],["ficam",FICAM_VER+": services",null,c=>(FIC_OF[c.id]||[]).map(([k,s])=>FICAM.find(f=>f[0]===k)[1]+": "+s),true]];
+  $("ctlidx").innerHTML=fws.map(([k,n,T,get,mapped])=>{const ids=[...new Set(C.flatMap(get))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
+    return `<section class="ix"><h3>${n} ${mapped?'<span class="pv pv-map">Control alignment</span>':'<span class="pv pv-src">From the published list</span>'} <span class="n">${ids.length}</span></h3><div class="scroll"><table><thead><tr><th>Item</th><th>Components</th></tr></thead><tbody>${ids.map(id=>{const cs=C.filter(c=>get(c).includes(id));return `<tr><th scope="row"><b>${e(id)}</b>${k==="s53"?blTag(id):""}${T&&T[id]?`<span>${e(T[id])}</span>`:""}</th><td>${cs.map(c=>`<button type="button" class="dchip" data-go="${c.id}">${e(c.n)}</button>`).join("")}</td></tr>`}).join("")}</tbody></table></div></section>`}).join("");
+}
+function renderRefs(){
+  const used=new Set(C.flatMap(c=>c.refs));
+  const list=REFS.filter(r=>S.unref?!used.has(r.id):used.has(r.id));
+  $("refcount").textContent=S.unref?`${list.length} reference documents no component cites. Most are law, strategy, oversight or sector documents that set requirements without naming an architecture function.`:`${list.length} of ${REFS.length} reference documents are cited by at least one component.`;
+  $("refidx").innerHTML=Object.entries(TIERN).map(([t,tn])=>{const rs=list.filter(r=>r.t===t);if(!rs.length)return "";
+    return `<section class="ix"><h3>${tn} <span class="n">${rs.length}</span></h3><div class="scroll"><table><thead><tr><th>Document</th><th>Components that cite it</th></tr></thead><tbody>${rs.map(r=>{const cs=C.filter(c=>c.refs.includes(r.id));return `<tr><th scope="row"><a href="${e(refHref(r.id))}"${ON_SITE?"":` target="_blank" rel="noopener"`}>${e(r.n)}</a><span>${e(r.w)} · ${e(r.d)}</span></th><td>${cs.map(c=>`<button type="button" class="dchip" data-go="${c.id}" title="${e(CIT[c.id][r.id][1])}">${e(c.n)}<span class="dct ct-${CIT[c.id][r.id][0]}">${e(CT[CIT[c.id][r.id][0]])}</span></button>`).join("")||'<span class="mute">None</span>'}</td></tr>`}).join("")}</tbody></table></div></section>`}).join("");
+}
+/* controls bar */
+$("theme").innerHTML='<option value="">All identity themes</option>'+Object.entries(THN).map(([k,n])=>`<option value="${k}">${e(n)} (${C.filter(c=>c.th.includes(k)).length})</option>`).join("");
+const usedRefs=REFS.filter(r=>C.some(c=>c.refs.includes(r.id)));
+$("ref").innerHTML='<option value="">Any reference document</option>'+Object.entries(TIERN).map(([t,tn])=>{const rs=usedRefs.filter(r=>r.t===t);return rs.length?`<optgroup label="${e(tn)}">${rs.map(r=>`<option value="${r.id}">${e(r.n)} (${C.filter(c=>c.refs.includes(r.id)).length})</option>`).join("")}</optgroup>`:""}).join("");
+$("tally").innerHTML=`<div class="k"><b>${C.length}</b><span>components</span></div><div><b>${usedRefs.length}</b><span>reference documents cited</span></div><div><b>${new Set(C.flatMap(c=>c.s53)).size}</b><span>SP 800-53 controls</span></div><div><b>${new Set(C.flatMap(c=>c.dow)).size}</b><span>DoW ZT capabilities</span></div>`;
+function sync(){$("q").value=S.q;$("lens").value=S.lens;$("theme").value=S.theme;$("fw").value=S.fw;$("ref").value=S.ref;
+  ["theme","ref"].forEach(k=>$(k).classList.toggle("on",!!S[k]));
+  document.querySelectorAll(".viewsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.view));
+  ["map","controls","refs"].forEach(v=>$("v-"+v).hidden=S.view!==v);
+  $("fbar").hidden=S.view!=="map";
+  if(S.view==="map"){renderMap();renderDetail()}if(S.view==="controls")renderControls();if(S.view==="refs")renderRefs();
+  const p=new URLSearchParams();if(S.view!=="map")p.set("view",S.view);if(S.sel)p.set("c",S.sel);if(S.theme)p.set("theme",S.theme);if(S.ref)p.set("ref",S.ref);if(S.lens!=="plane")p.set("lens",S.lens);
+  const h=p.toString()?"#"+p:"";if(location.hash!==h)history.replaceState(null,"",h||location.pathname+location.search)}
+$("q").addEventListener("input",ev=>{S.q=ev.target.value.trim();sync()});
+["lens","theme","fw","ref"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync()}));
+$("reset").addEventListener("click",()=>{Object.assign(S,{sel:"",q:"",theme:"",ref:"",lens:"plane",fw:"s53"});sync()});
+$("map").addEventListener("click",ev=>{const b=ev.target.closest(".cc");if(!b)return;S.sel=S.sel===b.dataset.id?"":b.dataset.id;sync();if(innerWidth<=1100&&S.sel)$("det").scrollIntoView({block:"start",behavior:"smooth"})});
+$("det").addEventListener("click",ev=>{const t=ev.target.closest("[data-th]");if(t){S.theme=S.theme===t.dataset.th?"":t.dataset.th;sync()}});
+document.querySelector(".viewsw").addEventListener("click",ev=>{const b=ev.target.closest("[data-view]");if(b){S.view=b.dataset.view;sync()}});
+document.addEventListener("click",ev=>{const g=ev.target.closest("[data-go]");if(g){S.view="map";S.sel=g.dataset.go;sync();$("det").scrollIntoView({block:"nearest"})}});
+$("unref").addEventListener("change",ev=>{S.unref=ev.target.checked;renderRefs()});
+function fromHash(){const p=new URLSearchParams(location.hash.slice(1));S.view=["controls","refs"].includes(p.get("view"))?p.get("view"):"map";S.sel=BY[p.get("c")]?p.get("c"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.ref=RB[p.get("ref")]?p.get("ref"):"";S.lens=["layer","r207","ztmm"].includes(p.get("lens"))?p.get("lens"):"plane";sync()}
+fromHash();addEventListener("hashchange",fromHash);
+window.__arch={C,S,sync};
+if(!ON_SITE){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
+}
+</script>
+</body>
+</html>

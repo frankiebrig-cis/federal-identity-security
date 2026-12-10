@@ -1,0 +1,2145 @@
+{
+ "$about": "Use Case Explorer data: one use case per SP 800-53 control. Fields: control, t title, th theme, csf, sc scope (p people, n non-human, a agents), ac actors, tr trigger, st steps [component, action], out outcome, ev evidence, r driving reference ids. Edit here; run build/build.py.",
+ "themeDescriptions": {
+  "lc": "Create, change, proof and remove identities and their accounts",
+  "mfa": "Authenticate people with phishing-resistant credentials",
+  "pam": "Grant the least access needed and control privileged access",
+  "npe": "Give services and AI agents their own identities, scope and tokens",
+  "fed": "Trust across domains: assertions, tokens, sessions and signing keys",
+  "log": "Record identity activity, detect misuse and respond",
+  "pqc": "Keys, certificates and the move to post-quantum cryptography",
+  "inv": "Know every asset, configuration, flaw and data location"
+ },
+ "useCases": [
+  {
+   "control": "AC-2",
+   "t": "Manage every account from request to removal",
+   "th": "lc",
+   "csf": [
+    "PR.AA-01",
+    "PR.AA-05"
+   ],
+   "sc": "pna",
+   "ac": "Account manager, supervisor, identity governance team",
+   "tr": "A person joins, an application owner requests a service account, or an agent is registered",
+   "st": [
+    [
+     "idstore",
+     "Creates the identity from the authoritative source and assigns an accountable manager"
+    ],
+    [
+     "iga",
+     "Routes the account request for approval against defined roles and conditions"
+    ],
+    [
+     "nhi",
+     "Records service accounts and agents with an owner, purpose and expiry"
+    ],
+    [
+     "iga",
+     "Reviews accounts on a schedule and removes those no longer needed"
+    ]
+   ],
+   "out": "Every account, human or not, has an approved purpose, an owner and a removal path",
+   "ev": "Account inventory with owners; approval records; review results; removed-account log",
+   "r": [
+    "m1917",
+    "ficam",
+    "sp80053"
+   ]
+  },
+  {
+   "control": "AC-2(1)",
+   "t": "Automate joiner, mover and leaver changes",
+   "th": "lc",
+   "csf": [
+    "PR.AA-01"
+   ],
+   "sc": "pn",
+   "ac": "HR system, identity store, application owners",
+   "tr": "An HR record changes: hire, transfer, status change or separation",
+   "st": [
+    [
+     "idstore",
+     "Receives the HR event and updates the identity automatically"
+    ],
+    [
+     "iga",
+     "Provisions or removes access through connectors, not tickets"
+    ],
+    [
+     "logs",
+     "Records each automated change"
+    ]
+   ],
+   "out": "Account changes follow the authoritative record without manual steps",
+   "ev": "Connector configuration; sample of HR events matched to account changes and timestamps",
+   "r": [
+    "m1917",
+    "ficam",
+    "zig"
+   ]
+  },
+  {
+   "control": "AC-2(3)",
+   "t": "Disable accounts that expire, go unused or are no longer needed",
+   "th": "lc",
+   "csf": [
+    "PR.AA-01"
+   ],
+   "sc": "pna",
+   "ac": "Identity store, identity governance",
+   "tr": "An account passes its expiry, sits unused past the agency-defined period, or loses its business need",
+   "st": [
+    [
+     "idstore",
+     "Flags inactive and expired accounts against the agency-defined period"
+    ],
+    [
+     "iga",
+     "Confirms with the owner, then disables"
+    ],
+    [
+     "nhi",
+     "Applies the same rule to service accounts and agents past their expiry"
+    ]
+   ],
+   "out": "Dormant accounts cannot be used by an attacker or a forgotten agent",
+   "ev": "Inactivity rule settings; list of disabled accounts with dates; exceptions approved by owners",
+   "r": [
+    "m1917",
+    "ficam",
+    "nsauser"
+   ]
+  },
+  {
+   "control": "IA-4",
+   "t": "Assign each identity a unique identifier that is never reused",
+   "th": "lc",
+   "csf": [
+    "PR.AA-01"
+   ],
+   "sc": "pna",
+   "ac": "Identity store, agent registry",
+   "tr": "A new person, service or agent needs an identity",
+   "st": [
+    [
+     "idstore",
+     "Issues a unique identifier after authorization by the designated official"
+    ],
+    [
+     "nhi",
+     "Issues agents their own identifier, distinct from the person who launched them"
+    ],
+    [
+     "idstore",
+     "Prevents reuse of identifiers for the agency-defined period"
+    ]
+   ],
+   "out": "Every action traces to exactly one identity",
+   "ev": "Identifier policy; uniqueness check; sample showing agents with their own identifiers",
+   "r": [
+    "hspd12",
+    "m1917",
+    "nccoeagent"
+   ]
+  },
+  {
+   "control": "IA-4(4)",
+   "t": "Mark each person's status: employee, contractor, partner",
+   "th": "lc",
+   "csf": [
+    "PR.AA-01"
+   ],
+   "sc": "p",
+   "ac": "Identity store, HR and contracting sources",
+   "tr": "An identity is created or its affiliation changes",
+   "st": [
+    [
+     "idstore",
+     "Records affiliation from the authoritative source"
+    ],
+    [
+     "authz",
+     "Uses status as an attribute in access decisions"
+    ]
+   ],
+   "out": "Access rules can treat contractors and partners differently from employees",
+   "ev": "Status attribute populated for all identities; policy rules that use it",
+   "r": [
+    "m1917",
+    "ficam"
+   ]
+  },
+  {
+   "control": "PS-4",
+   "t": "Remove access when a person leaves",
+   "th": "lc",
+   "csf": [
+    "PR.AA-01"
+   ],
+   "sc": "p",
+   "ac": "HR, supervisor, identity store",
+   "tr": "Separation is recorded",
+   "st": [
+    [
+     "idstore",
+     "Receives the separation event and disables the identity"
+    ],
+    [
+     "cred",
+     "Revokes PIV and other credentials"
+    ],
+    [
+     "iga",
+     "Removes remaining entitlements and reassigns owned service accounts and agents"
+    ]
+   ],
+   "out": "A departed person retains no access, and nothing they owned is left without an owner",
+   "ev": "Separation records matched to disable and revocation times; reassignment of owned non-human identities",
+   "r": [
+    "hspd12",
+    "m1917",
+    "fips201"
+   ]
+  },
+  {
+   "control": "PS-5",
+   "t": "Adjust access when a person changes roles",
+   "th": "lc",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "p",
+   "ac": "HR, gaining and losing supervisors",
+   "tr": "A transfer or reassignment is recorded",
+   "st": [
+    [
+     "idstore",
+     "Receives the mover event"
+    ],
+    [
+     "iga",
+     "Removes access the new role does not need and requests what it does"
+    ]
+   ],
+   "out": "Movers do not accumulate access across roles",
+   "ev": "Mover events with access removed and granted; review of long-tenure accumulation",
+   "r": [
+    "m1917",
+    "ficam"
+   ]
+  },
+  {
+   "control": "IA-12",
+   "t": "Proof a person's identity before issuing credentials",
+   "th": "lc",
+   "csf": [
+    "PR.AA-02"
+   ],
+   "sc": "p",
+   "ac": "Applicant, registrar or proofing service",
+   "tr": "A new employee, contractor or member of the public enrolls",
+   "st": [
+    [
+     "proof",
+     "Verifies the claimed identity at the assurance level the risk assessment sets"
+    ],
+    [
+     "cred",
+     "Binds the verified identity to the credential issued"
+    ]
+   ],
+   "out": "Credentials are issued only to verified people",
+   "ev": "Proofing records at the required assurance level; binding of record to credential",
+   "r": [
+    "sp80063",
+    "hspd12",
+    "fips201"
+   ]
+  },
+  {
+   "control": "IA-12(2)",
+   "t": "Collect identity evidence at the right strength",
+   "th": "lc",
+   "csf": [
+    "PR.AA-02"
+   ],
+   "sc": "p",
+   "ac": "Applicant, proofing service",
+   "tr": "Proofing begins",
+   "st": [
+    [
+     "proof",
+     "Collects evidence of the strength the assurance level requires"
+    ],
+    [
+     "proof",
+     "Records which evidence was used"
+    ]
+   ],
+   "out": "Evidence matches the assurance level, not a single weak document",
+   "ev": "Evidence types per enrollment against SP 800-63A-4 requirements",
+   "r": [
+    "sp80063",
+    "ficam"
+   ]
+  },
+  {
+   "control": "IA-12(3)",
+   "t": "Validate and verify identity evidence",
+   "th": "lc",
+   "csf": [
+    "PR.AA-02"
+   ],
+   "sc": "p",
+   "ac": "Proofing service, issuing sources",
+   "tr": "Evidence is presented",
+   "st": [
+    [
+     "proof",
+     "Validates the evidence against the issuing source"
+    ],
+    [
+     "proof",
+     "Verifies the applicant is its rightful holder"
+    ]
+   ],
+   "out": "Forged or borrowed evidence is caught before a credential exists",
+   "ev": "Validation and verification results; failure handling",
+   "r": [
+    "sp80063",
+    "m2618"
+   ]
+  },
+  {
+   "control": "IA-2",
+   "t": "Authenticate every user before access",
+   "th": "mfa",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "Employee or contractor, identity provider",
+   "tr": "A user signs in to any agency resource",
+   "st": [
+    [
+     "idp",
+     "Identifies and authenticates the user"
+    ],
+    [
+     "pe",
+     "Receives authentication strength as a decision input"
+    ]
+   ],
+   "out": "No anonymous access by organizational users",
+   "ev": "Identity provider coverage of agency applications; exceptions",
+   "r": [
+    "m2209",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-2(1)",
+   "t": "Require MFA for privileged accounts",
+   "th": "mfa",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "Administrator, identity provider",
+   "tr": "A privileged user signs in",
+   "st": [
+    [
+     "idp",
+     "Requires a phishing-resistant multi-factor authenticator"
+    ],
+    [
+     "pam",
+     "Elevates only after strong authentication"
+    ]
+   ],
+   "out": "A stolen password alone cannot reach administrative access",
+   "ev": "Authentication policy for privileged roles; sign-in logs showing MFA",
+   "r": [
+    "m2209",
+    "bod2501",
+    "fips201"
+   ]
+  },
+  {
+   "control": "IA-2(2)",
+   "t": "Require MFA for every user",
+   "th": "mfa",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "All users, identity provider",
+   "tr": "A non-privileged user signs in",
+   "st": [
+    [
+     "idp",
+     "Requires multi-factor authentication for all accounts"
+    ],
+    [
+     "idp",
+     "Offers a phishing-resistant option at every assurance level"
+    ]
+   ],
+   "out": "MFA is the floor, not an option",
+   "ev": "MFA enrollment and enforcement coverage; FISMA metric results",
+   "r": [
+    "m2209",
+    "sp80063",
+    "fismam"
+   ]
+  },
+  {
+   "control": "IA-2(8)",
+   "t": "Use replay-resistant authentication",
+   "th": "mfa",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "User, identity provider",
+   "tr": "Any sign-in to a network account",
+   "st": [
+    [
+     "idp",
+     "Accepts only authenticators that resist replay (PIV, FIDO2)"
+    ],
+    [
+     "itdr",
+     "Watches for replayed or relayed sign-ins"
+    ]
+   ],
+   "out": "Captured authentication data cannot be reused",
+   "ev": "Allowed authenticator types; blocked legacy protocols",
+   "r": [
+    "m2209",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-2(12)",
+   "t": "Accept PIV credentials",
+   "th": "mfa",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "Federal employee or contractor, relying application",
+   "tr": "A user presents a PIV card or derived PIV credential",
+   "st": [
+    [
+     "cred",
+     "Issues and maintains the PIV or derived PIV credential"
+    ],
+    [
+     "idp",
+     "Validates it electronically"
+    ],
+    [
+     "pki",
+     "Checks the certificate path and revocation"
+    ]
+   ],
+   "out": "The government-wide credential works everywhere it should",
+   "ev": "Applications accepting PIV; certificate validation settings",
+   "r": [
+    "hspd12",
+    "fips201",
+    "sp157"
+   ]
+  },
+  {
+   "control": "IA-5",
+   "t": "Manage authenticators through their whole life",
+   "th": "mfa",
+   "csf": [
+    "PR.AA-01"
+   ],
+   "sc": "pna",
+   "ac": "Credential service, user, workload identity service",
+   "tr": "An authenticator is issued, renewed, lost or compromised",
+   "st": [
+    [
+     "cred",
+     "Issues, renews and revokes user authenticators, with recovery that does not fall back to weaker factors"
+    ],
+    [
+     "wid",
+     "Issues short-lived credentials to workloads and agents in place of static secrets"
+    ]
+   ],
+   "out": "No authenticator outlives its purpose or its holder",
+   "ev": "Issuance and revocation records; recovery procedure; secret lifetimes for workloads",
+   "r": [
+    "sp80063",
+    "fips201",
+    "ir8587"
+   ]
+  },
+  {
+   "control": "IA-11",
+   "t": "Re-authenticate when risk or context changes",
+   "th": "mfa",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "User, identity provider, continuous access evaluation",
+   "tr": "Session age, a privilege change or a risk signal",
+   "st": [
+    [
+     "cae",
+     "Detects the change"
+    ],
+    [
+     "idp",
+     "Prompts for fresh authentication"
+    ]
+   ],
+   "out": "A long-lived session does not carry yesterday's trust",
+   "ev": "Re-authentication rules; events that triggered them",
+   "r": [
+    "sp80063",
+    "zig"
+   ]
+  },
+  {
+   "control": "AC-17",
+   "t": "Control remote access without a VPN-only perimeter",
+   "th": "mfa",
+   "csf": [
+    "PR.IR-01"
+   ],
+   "sc": "p",
+   "ac": "Remote user, network enforcement point",
+   "tr": "A user connects from outside agency facilities",
+   "st": [
+    [
+     "idp",
+     "Authenticates with phishing-resistant MFA"
+    ],
+    [
+     "pe",
+     "Decides with identity and device signals"
+    ],
+    [
+     "pepnet",
+     "Opens a path to the one application, not the network"
+    ]
+   ],
+   "out": "Remote users reach applications, not networks",
+   "ev": "Remote access methods; enforcement point policies; connection logs",
+   "r": [
+    "m2209",
+    "sp800207"
+   ]
+  },
+  {
+   "control": "AC-19",
+   "t": "Allow mobile devices only when they meet policy",
+   "th": "mfa",
+   "csf": [
+    "PR.PS-01"
+   ],
+   "sc": "p",
+   "ac": "User, device management",
+   "tr": "A phone or tablet requests agency access",
+   "st": [
+    [
+     "uem",
+     "Checks enrollment and configuration"
+    ],
+    [
+     "pe",
+     "Uses device compliance as a decision input"
+    ]
+   ],
+   "out": "Unmanaged or out-of-policy devices are denied or limited",
+   "ev": "Mobile device policy; compliance reports; denied-access records",
+   "r": [
+    "m2209",
+    "sp1835"
+   ]
+  },
+  {
+   "control": "AC-3",
+   "t": "Enforce access decisions at every resource",
+   "th": "pam",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "pna",
+   "ac": "Policy engine, enforcement points",
+   "tr": "Any request to any resource",
+   "st": [
+    [
+     "pe",
+     "Decides from identity, device, resource and policy"
+    ],
+    [
+     "authz",
+     "Supplies the rules"
+    ],
+    [
+     "pepid",
+     "Enforces on service and agent calls"
+    ],
+    [
+     "dprot",
+     "Enforces at the data layer"
+    ]
+   ],
+   "out": "Only approved access succeeds, however the request arrives",
+   "ev": "Policy definitions; enforcement point coverage; denied-request logs",
+   "r": [
+    "sp800207",
+    "m2209",
+    "sp80053"
+   ]
+  },
+  {
+   "control": "AC-5",
+   "t": "Separate duties that should not sit with one person",
+   "th": "pam",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "pn",
+   "ac": "Identity governance, process owners",
+   "tr": "An access request would combine conflicting duties",
+   "st": [
+    [
+     "iga",
+     "Checks the request against separation-of-duties rules"
+    ],
+    [
+     "iga",
+     "Blocks it or routes it for documented exception"
+    ]
+   ],
+   "out": "No one identity can both make and approve a sensitive change",
+   "ev": "Defined conflict rules; violations found and resolved",
+   "r": [
+    "m1917",
+    "ficam"
+   ]
+  },
+  {
+   "control": "AC-6",
+   "t": "Grant only the access each identity needs",
+   "th": "pam",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "pna",
+   "ac": "Authorization policy, identity governance, agent owners",
+   "tr": "Access is requested or reviewed",
+   "st": [
+    [
+     "authz",
+     "Defaults to deny"
+    ],
+    [
+     "iga",
+     "Grants the narrowest role that fits"
+    ],
+    [
+     "nhi",
+     "Caps each agent at a defined scope, no broader than its owner's"
+    ]
+   ],
+   "out": "Access matches need, for people, services and agents",
+   "ev": "Role definitions; entitlement sizes; agent scope ceilings",
+   "r": [
+    "sp80053",
+    "zig",
+    "nccoeagent"
+   ]
+  },
+  {
+   "control": "AC-6(2)",
+   "t": "Use separate accounts for administration",
+   "th": "pam",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "p",
+   "ac": "Administrator, privileged access management",
+   "tr": "An administrator does everyday work",
+   "st": [
+    [
+     "pam",
+     "Keeps administrative rights off the everyday account"
+    ],
+    [
+     "pam",
+     "Brokers the administrative account only when needed"
+    ]
+   ],
+   "out": "Email and browsing never run with admin rights",
+   "ev": "Administrator account pairs; absence of admin rights on daily accounts",
+   "r": [
+    "zig",
+    "adcomp"
+   ]
+  },
+  {
+   "control": "AC-6(5)",
+   "t": "Limit privileged accounts to defined roles",
+   "th": "pam",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "p",
+   "ac": "Privileged access management, system owners",
+   "tr": "A privileged role is requested",
+   "st": [
+    [
+     "pam",
+     "Restricts the role to named personnel"
+    ],
+    [
+     "pam",
+     "Grants it just in time and removes it after use"
+    ]
+   ],
+   "out": "No standing privilege",
+   "ev": "Privileged role holders; elevation records and durations",
+   "r": [
+    "bod2501",
+    "zig",
+    "dodzt"
+   ]
+  },
+  {
+   "control": "AC-6(7)",
+   "t": "Review user privileges on a schedule",
+   "th": "pam",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "pna",
+   "ac": "Identity governance, supervisors, agent owners",
+   "tr": "The review cycle opens",
+   "st": [
+    [
+     "iga",
+     "Sends each reviewer the access to confirm or remove"
+    ],
+    [
+     "iga",
+     "Removes what reviewers reject"
+    ]
+   ],
+   "out": "Access shrinks back to need",
+   "ev": "Review campaigns, completion rates and removals",
+   "r": [
+    "m1917",
+    "fismam"
+   ]
+  },
+  {
+   "control": "AC-6(9)",
+   "t": "Log every use of privileged functions",
+   "th": "pam",
+   "csf": [
+    "PR.PS-04"
+   ],
+   "sc": "p",
+   "ac": "Privileged access management, logging pipeline",
+   "tr": "A privileged function runs",
+   "st": [
+    [
+     "pam",
+     "Records the session and commands"
+    ],
+    [
+     "logs",
+     "Collects the records with identity context"
+    ]
+   ],
+   "out": "Every administrative action is attributable",
+   "ev": "Privileged session logs; sample traced to a named person",
+   "r": [
+    "m2614",
+    "bod2501"
+   ]
+  },
+  {
+   "control": "AC-2(7)",
+   "t": "Manage privileged accounts by role",
+   "th": "pam",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "p",
+   "ac": "Privileged access management",
+   "tr": "A privileged account is created or changed",
+   "st": [
+    [
+     "pam",
+     "Establishes privileged access by role"
+    ],
+    [
+     "pam",
+     "Monitors role assignments and revokes when the role ends"
+    ]
+   ],
+   "out": "Privileged access follows roles, not individual favors",
+   "ev": "Privileged role scheme; assignment and revocation history",
+   "r": [
+    "zig",
+    "nsauser",
+    "oigbod"
+   ]
+  },
+  {
+   "control": "AC-16",
+   "t": "Attach attributes that access rules can use",
+   "th": "pam",
+   "csf": [
+    "PR.AA-05",
+    "ID.AM-07"
+   ],
+   "sc": "pna",
+   "ac": "Authorization policy, data classification",
+   "tr": "Data is labeled or an identity attribute changes",
+   "st": [
+    [
+     "dclass",
+     "Labels data with its category"
+    ],
+    [
+     "authz",
+     "Matches labels against identity attributes"
+    ]
+   ],
+   "out": "Access follows what the data is and who the person or agent is",
+   "ev": "Attribute definitions; label coverage; rules that use both",
+   "r": [
+    "ir8480",
+    "sp800207"
+   ]
+  },
+  {
+   "control": "AC-2(9)",
+   "t": "End shared accounts for services and agents",
+   "th": "npe",
+   "csf": [
+    "PR.AA-01"
+   ],
+   "sc": "na",
+   "ac": "Agent registry, application owners",
+   "tr": "A shared or group account is found or requested",
+   "st": [
+    [
+     "nhi",
+     "Identifies shared accounts and who uses them"
+    ],
+    [
+     "nhi",
+     "Replaces them with individual identities, or documents the condition that allows sharing"
+    ]
+   ],
+   "out": "No agent runs under a person's account or a shared login",
+   "ev": "Shared account list with approved conditions; migrations to individual identities",
+   "r": [
+    "agentic",
+    "nccoeagent"
+   ]
+  },
+  {
+   "control": "IA-9",
+   "t": "Authenticate every service before it connects",
+   "th": "npe",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "na",
+   "ac": "Workload identity service, identity-tier enforcement point",
+   "tr": "A service or agent calls another service",
+   "st": [
+    [
+     "wid",
+     "Issues the caller an attested, short-lived identity"
+    ],
+    [
+     "pepid",
+     "Authenticates the caller on every call"
+    ]
+   ],
+   "out": "Services trust identities, not network locations",
+   "ev": "Service authentication method per interface; calls without identity rejected",
+   "r": [
+    "sp800207a",
+    "nccoeagent"
+   ]
+  },
+  {
+   "control": "IA-13(3)",
+   "t": "Issue delegated, short-lived tokens to agents",
+   "th": "npe",
+   "csf": [
+    "PR.AA-04"
+   ],
+   "sc": "na",
+   "ac": "Token service, agent, the person it acts for",
+   "tr": "An agent needs to act on a person's behalf",
+   "st": [
+    [
+     "sts",
+     "Exchanges the person's token for a delegated one naming both"
+    ],
+    [
+     "sts",
+     "Restricts audience and lifetime"
+    ],
+    [
+     "pepid",
+     "Accepts only the delegated token at the tool"
+    ]
+   ],
+   "out": "An agent's authority is visible, bounded and expires",
+   "ev": "Token lifetimes and audiences; delegated token samples",
+   "r": [
+    "ir8587",
+    "nccoeagent",
+    "agentic"
+   ]
+  },
+  {
+   "control": "AC-24",
+   "t": "Decide each agent tool call, not just the session",
+   "th": "npe",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "na",
+   "ac": "Policy engine, agent, identity-tier enforcement point",
+   "tr": "An agent calls a tool or data source",
+   "st": [
+    [
+     "pepid",
+     "Sends the call to the policy engine"
+    ],
+    [
+     "pe",
+     "Decides against the agent's scope and the person's rights"
+    ]
+   ],
+   "out": "Each step an agent takes is authorized on its own",
+   "ev": "Decision logs per call; denied calls",
+   "r": [
+    "sp800207",
+    "nccoeagent"
+   ]
+  },
+  {
+   "control": "IA-8",
+   "t": "Authenticate users from outside the agency",
+   "th": "fed",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "Public user or partner, federation broker",
+   "tr": "A non-organizational user signs in",
+   "st": [
+    [
+     "fed",
+     "Brokers authentication through approved providers"
+    ],
+    [
+     "idp",
+     "Applies the required assurance level"
+    ]
+   ],
+   "out": "Outside users are authenticated to the right level",
+   "ev": "Accepted providers; assurance levels per application",
+   "r": [
+    "m2618",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-8(1)",
+   "t": "Accept other agencies' PIV credentials",
+   "th": "fed",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "Visiting federal employee, relying application",
+   "tr": "A user from another agency presents PIV",
+   "st": [
+    [
+     "fed",
+     "Accepts the credential through Federal PKI trust"
+    ],
+    [
+     "pki",
+     "Validates the path and status"
+    ]
+   ],
+   "out": "Federal staff work across agencies with one credential",
+   "ev": "Cross-agency PIV acceptance tests",
+   "r": [
+    "fpki",
+    "m1917"
+   ]
+  },
+  {
+   "control": "IA-8(2)",
+   "t": "Accept approved external authenticators",
+   "th": "fed",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "p",
+   "ac": "Public user, federation broker",
+   "tr": "A user presents an external credential",
+   "st": [
+    [
+     "fed",
+     "Accepts only authenticators that meet the assurance requirements"
+    ]
+   ],
+   "out": "External credentials are trusted only when strong enough",
+   "ev": "List of accepted external authenticators",
+   "r": [
+    "m2618",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-8(4)",
+   "t": "Use defined federation profiles",
+   "th": "fed",
+   "csf": [
+    "PR.AA-04"
+   ],
+   "sc": "p",
+   "ac": "Federation broker, relying parties",
+   "tr": "A new federation connection is set up",
+   "st": [
+    [
+     "fed",
+     "Applies the agency's defined profiles for assertions and attributes"
+    ]
+   ],
+   "out": "Federation connections are consistent and reviewable",
+   "ev": "Profiles in use; connections that deviate",
+   "r": [
+    "sp80063",
+    "sp157"
+   ]
+  },
+  {
+   "control": "IA-13",
+   "t": "Run identity providers and authorization servers as critical infrastructure",
+   "th": "fed",
+   "csf": [
+    "PR.AA-04"
+   ],
+   "sc": "pna",
+   "ac": "Identity provider, token service, their operators",
+   "tr": "Applications rely on the identity provider for authentication and authorization",
+   "st": [
+    [
+     "idp",
+     "Issues identity assertions"
+    ],
+    [
+     "sts",
+     "Issues access tokens"
+    ],
+    [
+     "fed",
+     "Conveys assertions across domains"
+    ]
+   ],
+   "out": "Authentication and authorization run through managed, protected services, not each application",
+   "ev": "Inventory of identity providers and authorization servers; their protection plans",
+   "r": [
+    "ir8587",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-13(1)",
+   "t": "Protect token-signing keys",
+   "th": "fed",
+   "csf": [
+    "PR.DS-01"
+   ],
+   "sc": "pna",
+   "ac": "Key management, token service",
+   "tr": "A signing key is created, used or rotated",
+   "st": [
+    [
+     "kms",
+     "Holds signing keys in hardware, scoped to one purpose"
+    ],
+    [
+     "sts",
+     "Signs through key management, never with exported keys"
+    ],
+    [
+     "kms",
+     "Rotates keys on schedule and on suspicion"
+    ]
+   ],
+   "out": "A stolen signing key cannot mint tokens for the whole agency",
+   "ev": "Key storage, scope and rotation records",
+   "r": [
+    "ir8587",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-13(2)",
+   "t": "Verify every assertion and token received",
+   "th": "fed",
+   "csf": [
+    "PR.AA-04"
+   ],
+   "sc": "pna",
+   "ac": "Identity-tier enforcement point, relying application",
+   "tr": "A token or assertion is presented",
+   "st": [
+    [
+     "pepid",
+     "Checks signature, issuer, audience, lifetime and binding"
+    ],
+    [
+     "pepid",
+     "Rejects tokens minted outside approved environments"
+    ]
+   ],
+   "out": "Forged or replayed tokens fail at the door",
+   "ev": "Verification settings; rejected-token logs",
+   "r": [
+    "ir8587",
+    "sp800207a"
+   ]
+  },
+  {
+   "control": "SC-23",
+   "t": "Protect session authenticity",
+   "th": "fed",
+   "csf": [
+    "PR.AA-04"
+   ],
+   "sc": "pna",
+   "ac": "Policy administrator, token service, enforcement points",
+   "tr": "A session is established",
+   "st": [
+    [
+     "pa",
+     "Issues a session credential bound to the session"
+    ],
+    [
+     "sts",
+     "Restricts audience and lifetime"
+    ],
+    [
+     "pepid",
+     "Rejects session hijacking and replay"
+    ]
+   ],
+   "out": "Sessions cannot be stolen and reused",
+   "ev": "Session binding method; token lifetimes",
+   "r": [
+    "ir8587",
+    "sp800207"
+   ]
+  },
+  {
+   "control": "AC-12",
+   "t": "End sessions when conditions are no longer met",
+   "th": "fed",
+   "csf": [
+    "PR.AA-05"
+   ],
+   "sc": "pna",
+   "ac": "Policy administrator, continuous access evaluation",
+   "tr": "Inactivity, a risk change or a revoked entitlement",
+   "st": [
+    [
+     "cae",
+     "Detects the change"
+    ],
+    [
+     "pa",
+     "Terminates the session"
+    ],
+    [
+     "sts",
+     "Revokes the tokens tied to it"
+    ]
+   ],
+   "out": "Revocation takes effect in the live session, not at next sign-in",
+   "ev": "Termination events with time from trigger to cutoff",
+   "r": [
+    "sp1835",
+    "ir8587"
+   ]
+  },
+  {
+   "control": "AU-2",
+   "t": "Decide which identity events to log",
+   "th": "log",
+   "csf": [
+    "PR.PS-04"
+   ],
+   "sc": "pna",
+   "ac": "Logging pipeline, system owners",
+   "tr": "Logging requirements are set or reviewed",
+   "st": [
+    [
+     "logs",
+     "Defines the identity, token and privileged-session events every component must log"
+    ]
+   ],
+   "out": "The events detection needs are captured",
+   "ev": "Event list mapped to components; coverage gaps",
+   "r": [
+    "m2614",
+    "lra"
+   ]
+  },
+  {
+   "control": "AU-3",
+   "t": "Make every log record answer who, what, when and where",
+   "th": "log",
+   "csf": [
+    "PR.PS-04"
+   ],
+   "sc": "pna",
+   "ac": "Logging pipeline",
+   "tr": "A record is written",
+   "st": [
+    [
+     "logs",
+     "Captures identity, action, time, source and outcome, including the person behind an agent"
+    ]
+   ],
+   "out": "Records are usable in an investigation",
+   "ev": "Sample records with required fields",
+   "r": [
+    "m2614",
+    "lra"
+   ]
+  },
+  {
+   "control": "AU-12",
+   "t": "Generate audit records in every component",
+   "th": "log",
+   "csf": [
+    "PR.PS-04"
+   ],
+   "sc": "pna",
+   "ac": "All components, logging pipeline",
+   "tr": "A logged event occurs",
+   "st": [
+    [
+     "idp",
+     "Logs sign-ins"
+    ],
+    [
+     "sts",
+     "Logs token issuance"
+    ],
+    [
+     "pam",
+     "Logs privileged sessions"
+    ],
+    [
+     "logs",
+     "Collects them centrally"
+    ]
+   ],
+   "out": "No component is a blind spot",
+   "ev": "Components sending logs; missing sources",
+   "r": [
+    "m2614",
+    "eo14028"
+   ]
+  },
+  {
+   "control": "AU-11",
+   "t": "Retain logs as long as policy requires",
+   "th": "log",
+   "csf": [
+    "PR.PS-04"
+   ],
+   "sc": "pna",
+   "ac": "Logging pipeline",
+   "tr": "Records age",
+   "st": [
+    [
+     "logs",
+     "Keeps records for the required retention period"
+    ]
+   ],
+   "out": "Evidence exists when an investigation looks back",
+   "ev": "Retention settings against the required periods",
+   "r": [
+    "m2614",
+    "eo14028"
+   ]
+  },
+  {
+   "control": "SA-15(13)",
+   "t": "Use a defined logging format",
+   "th": "log",
+   "csf": [
+    "PR.PS-04"
+   ],
+   "sc": "pna",
+   "ac": "Developers, logging pipeline",
+   "tr": "A system is built or updated",
+   "st": [
+    [
+     "logs",
+     "Requires the defined electronic format for security events"
+    ]
+   ],
+   "out": "Logs from different systems can be correlated automatically",
+   "ev": "Format specification; systems conforming",
+   "r": [
+    "m2614",
+    "lra"
+   ]
+  },
+  {
+   "control": "AU-6",
+   "t": "Review and analyze identity activity",
+   "th": "log",
+   "csf": [
+    "DE.AE-02"
+   ],
+   "sc": "pna",
+   "ac": "Security operations",
+   "tr": "Records arrive",
+   "st": [
+    [
+     "siem",
+     "Analyzes records for signs of compromise"
+    ],
+    [
+     "itdr",
+     "Focuses on identity misuse"
+    ]
+   ],
+   "out": "Suspicious identity activity is found and reported",
+   "ev": "Review procedures; findings and escalations",
+   "r": [
+    "m2614",
+    "adcomp"
+   ]
+  },
+  {
+   "control": "AU-6(3)",
+   "t": "Correlate logs across repositories",
+   "th": "log",
+   "csf": [
+    "DE.AE-03"
+   ],
+   "sc": "pna",
+   "ac": "Security operations",
+   "tr": "Related events sit in different systems",
+   "st": [
+    [
+     "siem",
+     "Correlates identity provider, token, endpoint and application records"
+    ]
+   ],
+   "out": "An attack path across systems becomes one picture",
+   "ev": "Correlation rules; cross-source investigations",
+   "r": [
+    "m2614",
+    "lra"
+   ]
+  },
+  {
+   "control": "AC-2(12)",
+   "t": "Monitor accounts for atypical use",
+   "th": "log",
+   "csf": [
+    "DE.CM-03"
+   ],
+   "sc": "pna",
+   "ac": "Identity threat detection",
+   "tr": "An account behaves differently from its pattern",
+   "st": [
+    [
+     "itdr",
+     "Compares activity with the account's baseline"
+    ],
+    [
+     "siem",
+     "Raises an alert for review"
+    ]
+   ],
+   "out": "Misused accounts, including agents acting outside their purpose, are noticed",
+   "ev": "Detection rules; alerts and dispositions",
+   "r": [
+    "adcomp",
+    "agentic"
+   ]
+  },
+  {
+   "control": "AC-2(13)",
+   "t": "Disable accounts that pose high risk",
+   "th": "log",
+   "csf": [
+    "DE.CM-03",
+    "RS.MI-01"
+   ],
+   "sc": "pna",
+   "ac": "Identity threat detection, security operations",
+   "tr": "An account is assessed as high risk",
+   "st": [
+    [
+     "itdr",
+     "Identifies the risk"
+    ],
+    [
+     "idstore",
+     "Disables the account"
+    ],
+    [
+     "cae",
+     "Ends its live sessions"
+    ]
+   ],
+   "out": "A compromised identity is cut off quickly",
+   "ev": "High-risk disable events and timing",
+   "r": [
+    "adcomp",
+    "zig"
+   ]
+  },
+  {
+   "control": "SI-4",
+   "t": "Monitor systems for attacks and misuse",
+   "th": "log",
+   "csf": [
+    "DE.CM-03",
+    "DE.CM-09"
+   ],
+   "sc": "pna",
+   "ac": "Security operations",
+   "tr": "Continuous",
+   "st": [
+    [
+     "edr",
+     "Monitors endpoints"
+    ],
+    [
+     "itdr",
+     "Monitors identities and tokens"
+    ],
+    [
+     "siem",
+     "Brings signals together"
+    ],
+    [
+     "cae",
+     "Feeds risk back to access decisions"
+    ]
+   ],
+   "out": "Detection feeds the control plane, not only a dashboard",
+   "ev": "Monitoring coverage; signals used in access policy",
+   "r": [
+    "m2614",
+    "zig"
+   ]
+  },
+  {
+   "control": "IR-4",
+   "t": "Handle identity incidents end to end",
+   "th": "log",
+   "csf": [
+    "RS.MI-01"
+   ],
+   "sc": "pna",
+   "ac": "Incident responders",
+   "tr": "An identity compromise is confirmed",
+   "st": [
+    [
+     "siem",
+     "Runs the response playbook"
+    ],
+    [
+     "sts",
+     "Revokes tokens"
+    ],
+    [
+     "kms",
+     "Rotates affected keys"
+    ],
+    [
+     "idstore",
+     "Disables affected identities"
+    ]
+   ],
+   "out": "Containment reaches every credential the attacker could use",
+   "ev": "Playbooks; incident records with containment steps",
+   "r": [
+    "adcomp",
+    "cpg"
+   ]
+  },
+  {
+   "control": "SI-3",
+   "t": "Block malicious code on endpoints",
+   "th": "log",
+   "csf": [
+    "DE.CM-09"
+   ],
+   "sc": "p",
+   "ac": "Endpoint protection",
+   "tr": "Code runs on an endpoint",
+   "st": [
+    [
+     "edr",
+     "Detects and blocks malicious code"
+    ],
+    [
+     "pe",
+     "Uses endpoint risk in access decisions"
+    ]
+   ],
+   "out": "An infected device does not keep its access",
+   "ev": "Endpoint coverage; detections; risk-based denials",
+   "r": [
+    "eo14028",
+    "m2209"
+   ]
+  },
+  {
+   "control": "SI-5",
+   "t": "Act on security alerts and directives",
+   "th": "log",
+   "csf": [
+    "ID.RA-02"
+   ],
+   "sc": "pna",
+   "ac": "Threat intelligence, security operations",
+   "tr": "An advisory or directive is issued",
+   "st": [
+    [
+     "ti",
+     "Receives and distributes the alert"
+    ],
+    [
+     "siem",
+     "Turns it into detections"
+    ]
+   ],
+   "out": "New threats change detection the same day",
+   "ev": "Alerts received and actions taken",
+   "r": [
+    "cpg",
+    "sp1835"
+   ]
+  },
+  {
+   "control": "PM-16",
+   "t": "Run a threat awareness program",
+   "th": "log",
+   "csf": [
+    "ID.RA-02"
+   ],
+   "sc": "pna",
+   "ac": "Agency security program",
+   "tr": "Ongoing",
+   "st": [
+    [
+     "ti",
+     "Shares threat information with partners"
+    ],
+    [
+     "pe",
+     "Uses intelligence such as compromised credentials in decisions"
+    ]
+   ],
+   "out": "The agency learns from others' incidents",
+   "ev": "Sharing agreements; intelligence used in policy",
+   "r": [
+    "cisa15",
+    "cpg"
+   ]
+  },
+  {
+   "control": "SC-12",
+   "t": "Manage cryptographic keys through their life",
+   "th": "pqc",
+   "csf": [
+    "PR.DS-01"
+   ],
+   "sc": "pna",
+   "ac": "Key management, workload identity service",
+   "tr": "A key is generated, distributed, rotated or retired",
+   "st": [
+    [
+     "kms",
+     "Generates and stores keys under policy"
+    ],
+    [
+     "wid",
+     "Uses short-lived keys for workloads"
+    ],
+    [
+     "kms",
+     "Records each key in the cryptographic inventory"
+    ]
+   ],
+   "out": "Every key has an owner, a purpose and a migration plan",
+   "ev": "Key inventory; rotation records",
+   "r": [
+    "m2615",
+    "nsm10",
+    "ir8587"
+   ]
+  },
+  {
+   "control": "SC-13",
+   "t": "Use approved cryptography, including post-quantum",
+   "th": "pqc",
+   "csf": [
+    "PR.DS-01",
+    "PR.DS-02"
+   ],
+   "sc": "pna",
+   "ac": "Key management, system owners",
+   "tr": "A system uses cryptography",
+   "st": [
+    [
+     "kms",
+     "Uses FIPS-validated algorithms"
+    ],
+    [
+     "kms",
+     "Plans migration to ML-KEM and ML-DSA on the required dates"
+    ]
+   ],
+   "out": "Cryptography meets today's rules and tomorrow's deadlines",
+   "ev": "Algorithms in use; migration plan",
+   "r": [
+    "eo14412",
+    "m2615",
+    "ir8547"
+   ]
+  },
+  {
+   "control": "SC-17",
+   "t": "Issue certificates under an approved policy",
+   "th": "pqc",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "pna",
+   "ac": "PKI, relying parties",
+   "tr": "A certificate is requested or validated",
+   "st": [
+    [
+     "pki",
+     "Issues under Federal PKI policy"
+    ],
+    [
+     "pki",
+     "Keeps trust anchors current"
+    ]
+   ],
+   "out": "Certificates chain to trusted anchors that are kept current",
+   "ev": "Certificate policies; trust store contents",
+   "r": [
+    "fpki",
+    "fips201"
+   ]
+  },
+  {
+   "control": "IA-5(2)",
+   "t": "Validate public key authentication",
+   "th": "pqc",
+   "csf": [
+    "PR.AA-03"
+   ],
+   "sc": "pna",
+   "ac": "Relying application, PKI",
+   "tr": "A certificate is presented for authentication",
+   "st": [
+    [
+     "pki",
+     "Validates path and revocation status"
+    ],
+    [
+     "cred",
+     "Maps the certificate to the identity"
+    ]
+   ],
+   "out": "Revoked or untrusted certificates fail",
+   "ev": "Path validation settings; revocation checking",
+   "r": [
+    "fpki",
+    "fips201"
+   ]
+  },
+  {
+   "control": "SC-8",
+   "t": "Protect data in transit",
+   "th": "pqc",
+   "csf": [
+    "PR.DS-02"
+   ],
+   "sc": "pna",
+   "ac": "Enforcement points, data protection",
+   "tr": "Data moves between components",
+   "st": [
+    [
+     "pepid",
+     "Encrypts and authenticates service-to-service traffic"
+    ],
+    [
+     "dprot",
+     "Encrypts data flows to and from stores"
+    ]
+   ],
+   "out": "Intercepted traffic is unreadable and tamper-evident",
+   "ev": "Protocols and cipher settings per interface",
+   "r": [
+    "sp800207a",
+    "sp171"
+   ]
+  },
+  {
+   "control": "SC-8(1)",
+   "t": "Encrypt traffic with approved cryptography",
+   "th": "pqc",
+   "csf": [
+    "PR.DS-02"
+   ],
+   "sc": "pna",
+   "ac": "Network enforcement points",
+   "tr": "A connection is established",
+   "st": [
+    [
+     "pepnet",
+     "Requires approved encryption on every connection"
+    ],
+    [
+     "kms",
+     "Supplies keys and certificates"
+    ]
+   ],
+   "out": "No plaintext path to a resource",
+   "ev": "Encryption settings; exceptions",
+   "r": [
+    "m2209",
+    "ir8547"
+   ]
+  },
+  {
+   "control": "SC-28",
+   "t": "Protect data at rest",
+   "th": "pqc",
+   "csf": [
+    "PR.DS-01"
+   ],
+   "sc": "pna",
+   "ac": "Data protection",
+   "tr": "Data is stored",
+   "st": [
+    [
+     "dprot",
+     "Protects stored data by category"
+    ]
+   ],
+   "out": "Stored data stays protected if media or storage is taken",
+   "ev": "At-rest protection per data store",
+   "r": [
+    "cui2002",
+    "sp171"
+   ]
+  },
+  {
+   "control": "SC-28(1)",
+   "t": "Encrypt stored data that must stay confidential",
+   "th": "pqc",
+   "csf": [
+    "PR.DS-01"
+   ],
+   "sc": "pna",
+   "ac": "Data protection, key management",
+   "tr": "Sensitive or long-lived data is stored",
+   "st": [
+    [
+     "dprot",
+     "Encrypts with approved cryptography"
+    ],
+    [
+     "kms",
+     "Holds the keys, with priority for data needing long-term protection"
+    ]
+   ],
+   "out": "Data captured today cannot be read after a quantum break",
+   "ev": "Encryption coverage; data needing long-term protection identified",
+   "r": [
+    "m2615",
+    "eo14412"
+   ]
+  },
+  {
+   "control": "CM-8",
+   "t": "Inventory every component, agents included",
+   "th": "inv",
+   "csf": [
+    "ID.AM-01",
+    "ID.AM-02"
+   ],
+   "sc": "pna",
+   "ac": "Asset management, agent registry",
+   "tr": "A device, service or agent appears",
+   "st": [
+    [
+     "cdm",
+     "Discovers hardware, software and cloud tenants"
+    ],
+    [
+     "nhi",
+     "Adds agents and service identities with owners"
+    ]
+   ],
+   "out": "What isn't inventoried can't be governed, and now everything is",
+   "ev": "Inventory completeness against discovery",
+   "r": [
+    "m2209",
+    "bod2501",
+    "sp80137"
+   ]
+  },
+  {
+   "control": "PM-5",
+   "t": "Keep an agency-wide system inventory",
+   "th": "inv",
+   "csf": [
+    "ID.AM-02"
+   ],
+   "sc": "pna",
+   "ac": "Agency CIO",
+   "tr": "Ongoing",
+   "st": [
+    [
+     "cdm",
+     "Maintains the system inventory and reports it"
+    ]
+   ],
+   "out": "FISMA reporting rests on a complete inventory",
+   "ev": "System inventory; reconciliation with CDM",
+   "r": [
+    "fismam",
+    "sp80137"
+   ]
+  },
+  {
+   "control": "CA-7",
+   "t": "Monitor controls continuously",
+   "th": "inv",
+   "csf": [
+    "DE.CM-09"
+   ],
+   "sc": "pna",
+   "ac": "CDM, system owners, authorizing official",
+   "tr": "Ongoing",
+   "st": [
+    [
+     "cdm",
+     "Collects control and asset state"
+    ],
+    [
+     "vuln",
+     "Adds vulnerability and configuration findings"
+    ],
+    [
+     "siem",
+     "Adds security events"
+    ]
+   ],
+   "out": "Authorization decisions rest on current data, not a three-year snapshot",
+   "ev": "Continuous monitoring strategy; dashboards; ongoing authorization decisions",
+   "r": [
+    "sp80137",
+    "fismam"
+   ]
+  },
+  {
+   "control": "CM-2",
+   "t": "Maintain baseline configurations",
+   "th": "inv",
+   "csf": [
+    "PR.PS-01"
+   ],
+   "sc": "p",
+   "ac": "Device management",
+   "tr": "A device is enrolled or its baseline is updated",
+   "st": [
+    [
+     "uem",
+     "Applies the approved baseline"
+    ],
+    [
+     "uem",
+     "Reports drift"
+    ]
+   ],
+   "out": "Devices start and stay in a known state",
+   "ev": "Baselines; drift reports",
+   "r": [
+    "sp1835",
+    "m2209"
+   ]
+  },
+  {
+   "control": "CM-6",
+   "t": "Enforce secure configuration settings, identity systems included",
+   "th": "inv",
+   "csf": [
+    "PR.PS-01"
+   ],
+   "sc": "pna",
+   "ac": "Device management, posture management",
+   "tr": "Settings are set or checked",
+   "st": [
+    [
+     "uem",
+     "Enforces device settings"
+    ],
+    [
+     "vuln",
+     "Checks cloud tenants and identity systems against secure baselines"
+    ]
+   ],
+   "out": "Misconfigured identity tenants are found before attackers find them",
+   "ev": "Configuration scans; SCuBA results",
+   "r": [
+    "bod2501",
+    "adcomp"
+   ]
+  },
+  {
+   "control": "RA-5",
+   "t": "Scan for vulnerabilities, identity infrastructure included",
+   "th": "inv",
+   "csf": [
+    "ID.RA-01"
+   ],
+   "sc": "pna",
+   "ac": "Vulnerability management",
+   "tr": "Scan schedule or a new disclosure",
+   "st": [
+    [
+     "vuln",
+     "Scans endpoints, servers, cloud and directory services"
+    ],
+    [
+     "cdm",
+     "Ties findings to inventory"
+    ]
+   ],
+   "out": "Known weaknesses are found where they matter",
+   "ev": "Scan coverage and results",
+   "r": [
+    "bod2604",
+    "sp80137"
+   ]
+  },
+  {
+   "control": "SI-2",
+   "t": "Remediate flaws in risk order",
+   "th": "inv",
+   "csf": [
+    "ID.RA-01",
+    "PR.PS-02"
+   ],
+   "sc": "pna",
+   "ac": "System owners, vulnerability management",
+   "tr": "A flaw is found",
+   "st": [
+    [
+     "vuln",
+     "Prioritizes by risk"
+    ],
+    [
+     "vuln",
+     "Tracks the fix or the removal of unsupported devices"
+    ]
+   ],
+   "out": "The riskiest flaws are fixed first",
+   "ev": "Remediation timelines; risk ranking",
+   "r": [
+    "bod2604",
+    "bod2602"
+   ]
+  },
+  {
+   "control": "SI-2(7)",
+   "t": "Find the root cause of recurring flaws",
+   "th": "inv",
+   "csf": [
+    "ID.RA-01"
+   ],
+   "sc": "pna",
+   "ac": "Developers, vulnerability management",
+   "tr": "A flaw recurs or is severe",
+   "st": [
+    [
+     "vuln",
+     "Analyzes why it happened"
+    ],
+    [
+     "vuln",
+     "Feeds the cause back into development"
+    ]
+   ],
+   "out": "The same class of flaw stops coming back",
+   "ev": "Root cause analyses and resulting changes",
+   "r": [
+    "ssdf",
+    "sbom"
+   ]
+  },
+  {
+   "control": "RA-2",
+   "t": "Categorize information and systems by impact",
+   "th": "inv",
+   "csf": [
+    "ID.AM-07"
+   ],
+   "sc": "pna",
+   "ac": "System owner, authorizing official",
+   "tr": "A system is planned or changes",
+   "st": [
+    [
+     "dclass",
+     "Records the information types and their impact"
+    ]
+   ],
+   "out": "Controls match the stakes",
+   "ev": "FIPS 199 categorization",
+   "r": [
+    "fips199",
+    "cui2002"
+   ]
+  },
+  {
+   "control": "CM-12",
+   "t": "Know where sensitive information lives",
+   "th": "inv",
+   "csf": [
+    "ID.AM-07"
+   ],
+   "sc": "pna",
+   "ac": "Data classification",
+   "tr": "Data is created or moved",
+   "st": [
+    [
+     "dclass",
+     "Discovers and records the locations of sensitive data"
+    ]
+   ],
+   "out": "Access policy can follow the data",
+   "ev": "Data location inventory",
+   "r": [
+    "cui2002",
+    "fips199"
+   ]
+  },
+  {
+   "control": "MP-3",
+   "t": "Mark controlled unclassified information",
+   "th": "inv",
+   "csf": [
+    "ID.AM-07"
+   ],
+   "sc": "pna",
+   "ac": "Data classification, data owners",
+   "tr": "CUI is created",
+   "st": [
+    [
+     "dclass",
+     "Applies the required marking"
+    ],
+    [
+     "dprot",
+     "Enforces handling based on the marking"
+    ]
+   ],
+   "out": "CUI is recognizable and handled correctly wherever it goes",
+   "ev": "Marking practices; samples",
+   "r": [
+    "cui2002",
+    "eo13556"
+   ]
+  },
+  {
+   "control": "AC-4",
+   "t": "Control where information can flow",
+   "th": "inv",
+   "csf": [
+    "PR.IR-01",
+    "PR.DS-02"
+   ],
+   "sc": "pna",
+   "ac": "Network enforcement points, data protection",
+   "tr": "Information moves between domains",
+   "st": [
+    [
+     "pepnet",
+     "Restricts flows between network segments"
+    ],
+    [
+     "dprot",
+     "Blocks release of data beyond its category"
+    ]
+   ],
+   "out": "Data leaves only through approved paths",
+   "ev": "Flow policies; blocked flows",
+   "r": [
+    "m2209",
+    "cui2002"
+   ]
+  },
+  {
+   "control": "SC-7",
+   "t": "Protect boundaries around each resource",
+   "th": "inv",
+   "csf": [
+    "PR.IR-01"
+   ],
+   "sc": "pna",
+   "ac": "Network enforcement points",
+   "tr": "Traffic reaches a resource",
+   "st": [
+    [
+     "pepnet",
+     "Keeps the resource unreachable until access is granted"
+    ]
+   ],
+   "out": "The boundary is per resource, not one perimeter",
+   "ev": "Enforcement point placement; exposed services",
+   "r": [
+    "sp800207",
+    "m2209"
+   ]
+  }
+ ]
+}

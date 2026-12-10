@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference Explorer · Federal Identity Security</title>
+<meta name="claude:search" content="An interactive reference map, filtered with dropdowns, of US federal cybersecurity and identity policy, tiered from law and national strategy down through executive orders, OMB memos, NIST standards and interagency reports (NISTIRs), CUI and supply chain rules, CISA and NSA guidance, and oversight reports, with identity theme filters. Click any document to trace what it implements and what implements it; filter by topic, status or search. Works like a policy lineage chart or authority hierarchy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference instrument for a strategy team
+   IDEA a chain-of-authority chart, read top to bottom like a legal citation ladder
+   PICTURE the tiered map itself; selecting a document lights its lineage with connector lines
+   COLOUR aluminium ground, black ink, orange pointer for the selected lineage and binding items
+   TYPE Geist 600 display + Geist text
+   LAYOUT laptop: map left, sticky detail panel right; phone: stacked tiers, detail as bottom sheet */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#0d0e10,#ecedef);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--accs:light-dark(#fff0e8,#3a1d0e);--ok:light-dark(#1f6f43,#5fd197)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(22px,3vw,44px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:600;text-wrap:balance}
+.lede{margin:0;max-width:64ch;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.tally div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tally b{display:block;font-size:28px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.tally span{font-size:13px;color:var(--mute)}
+.tally .k b{color:var(--acc)}
+@media(max-width:760px){.hd{grid-template-columns:1fr}}
+</style>
+<style>
+.apphd{padding:clamp(20px,2.6vw,36px) max(4vw,16px) 0}
+.apphd .wrap{display:grid;gap:4px}
+.apphd .eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.apphd h1{margin:0}
+.apphd .eyebrow a{text-decoration:none}
+.apphd .eyebrow a:hover{text-decoration:underline}
+.intro{padding-top:clamp(14px,2vw,24px);padding-bottom:12px}
+</style>
+<style>
+.tchip{font:inherit;font-size:13px;min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+.tchip.sm{min-height:30px;font-size:12px;padding:2px 9px}
+.tchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pv{font-style:normal;font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;vertical-align:middle;letter-spacing:0;text-transform:none}
+.mute{color:var(--mute)}
+.rql{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rql .yr{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.rql .today{display:flex;align-items:center;gap:10px;color:var(--acc);font-size:13px;font-weight:600}
+.rql .today::before,.rql .today::after{content:"";height:2px;background:var(--acc);flex:1}
+.rq{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rqd b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.sb{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;border:1px solid var(--line);color:var(--mute)}
+.sb-soon{border-color:var(--acc);color:var(--acc)}
+.rqt{margin:0 0 6px;font-weight:600}
+.rqm{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px;font-size:13px;color:var(--mute);align-items:center}
+#dlview{display:none}
+#ref.dl-on>#dlview{display:block}
+#ref.dl-on>:not(.intro):not(#dlview):not(style){display:none!important}
+.viewsw{display:flex;gap:4px;margin-top:14px}
+.viewsw button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);cursor:pointer}
+.viewsw button[aria-pressed=true][aria-pressed=true]{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.rq.nx{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.rq.past{opacity:.7}
+.sb-past{color:var(--mute)}
+.sb-watch{border-color:var(--acc);color:var(--acc)}
+.pv-s-map{background:color-mix(in srgb,#2f8f4e 16%,transparent);color:light-dark(#1f6b39,#8fd6a6)}
+.pv-s-sec{background:color-mix(in srgb,#c28a00 18%,transparent);color:light-dark(#7a5600,#f0cf7a)}
+.pv-s-calc{background:color-mix(in srgb,#3b6fd8 16%,transparent);color:light-dark(#2853a8,#9fbcf5)}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}
+.dchip{font:inherit;font-size:13px;text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:5px 8px;cursor:pointer;min-height:36px}
+.dchip:hover{border-color:var(--acc)}
+.dlv h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;font-weight:600}
+.dlv .lede{margin-bottom:14px}
+.dlthemes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.dlthemes .gl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.dchip:focus-visible,.tchip:focus-visible,.viewsw button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:720px){.rq{grid-template-columns:1fr;gap:6px}}
+</style>
+<header class="apphd">
+  <div class="wrap">
+    <p class="eyebrow"><a href="../">Federal Identity Security</a></p>
+    <h1>Reference Explorer</h1>
+  </div>
+</header>
+<main id="ref">
+<section class="band intro">
+  <div class="wrap hd">
+    <div>
+      <p class="lede">Read it top to bottom: the <b>March 2026 Cyber Strategy for America</b> sits under law, and executive orders, OMB memos, NIST standards and CISA/NSA/GSA guidance carry it down to agency controls. Click any document to light up what it implements and what implements it; pick an identity theme to drill from law down to oversight, or a control framework to go from its identity themes down to controls. Validated against sources December 9, 2026; ✓ marks entries rechecked against an official source in that pass.</p>
+    </div>
+    <div class="tally" id="tally"></div>
+  </div>
+  <div class="wrap viewsw" role="group" aria-label="Reference view"><button type="button" data-view="map" aria-pressed="true">Policy map</button><button type="button" data-view="milestones" aria-pressed="false">Dated milestones</button></div>
+</section>
+
+
+<style>
+.fbar{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.fgrid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.fld{display:grid;gap:4px}
+.fld label{font-size:13px;font-weight:600;color:var(--mute)}
+.fld input,.fld select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.fld select.on{border:2px solid var(--acc);background-color:var(--accs)}
+.btn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.status{max-width:1320px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px}
+.status b{font-weight:600}
+.pillx{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:999px;border:1px solid var(--acc);background:var(--accs);color:var(--ink);cursor:pointer;min-height:30px}
+.pillx span{font-size:15px;line-height:1;color:var(--acc)}
+.crumbs{color:var(--mute);margin-left:auto}
+.crumbs em{font-style:normal;color:var(--ink);font-weight:600}
+.lks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lks li{font-size:14px;line-height:1.35}
+.lks li button{font-weight:600}
+.lks .lt{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--mute);white-space:nowrap}
+.lks .lt-impl,.lks .lt-auth{color:var(--ink);border-color:var(--ink)}
+.lks .lt-req{border-style:dashed;color:var(--ink)}
+.lks .lb{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.lgl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:10px}
+.lgl svg{vertical-align:middle;margin-right:6px;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+details.lg{max-width:1320px;margin:6px auto 0;font-size:13px}
+details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:28px}
+.fld select:focus-visible,.fld input:focus-visible,.btn:focus-visible,.pillx:focus-visible,.card:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:8px;margin:12px 0 4px}
+.tile{font:inherit;text-align:left;cursor:pointer;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:64px}
+.tile b{display:block;font-size:14px;line-height:1.25}
+.tile span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.tile.gap span{color:var(--acc)}
+.tile.gap{border-style:dashed}
+.tile[aria-pressed=true]{border:2px solid var(--acc);background:var(--accs)}
+.fwsec{border-top:1px solid var(--line);padding:12px 0 4px}
+.fwsec h3{font-size:16px;margin:0 0 4px;font-weight:600}
+.lnk{font:inherit;font-size:14px;font-weight:600;color:var(--acc);background:none;border:0;padding:4px 0;cursor:pointer}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid .fld:first-child{grid-column:1/-1}.crumbs{margin-left:0;width:100%}}
+@media(max-width:520px){.fbar{position:static}.fgrid{grid-template-columns:1fr}}
+</style>
+<div class="fbar" id="fbar" role="search">
+  <div class="fgrid">
+    <div class="fld"><label for="q">Search</label><input id="q" type="search" placeholder="M-22-09, PIV, tokens…"></div>
+    <div class="fld"><label for="topics">Topic</label><select id="topics"></select></div>
+    <div class="fld"><label for="fws">Control framework</label><select id="fws"></select></div>
+    <div class="fld"><label for="themes">Identity theme</label><select id="themes"></select></div>
+    <button class="btn" id="reset" type="button">Reset</button>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</div>
+<section class="band" style="padding-block:4px 10px">
+  <details class="lg" open><summary>Legend</summary>
+    <div class="legend">
+      <span><i style="background:var(--acc)"></i>Binding (law, order, memo, directive)</span>
+      <span><i style="background:var(--ink)"></i>Strategy or standard</span>
+      <span><i style="background:var(--mute)"></i>Guidance</span>
+      <span><i style="border:1.5px dashed var(--mute)"></i>Draft, pending or verify</span>
+      <span><i style="background:var(--line)"></i>Superseded or amended</span>
+      <span>★ Identity-critical</span><span>Dashed card: outside the filter, kept to complete the selected lineage</span><span>"controls": framework with control-level detail</span><span>✓ Rechecked against source Dec 9, 2026</span>
+    </div>
+    <div class="lgl"><b style="color:var(--ink)">Links</b><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Implements</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Authority (statute or role it is issued under)</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 4"/></svg>Required by (a policy requires its use)</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="10 3 2 3"/></svg>Amends, supersedes or orders revision</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 3"/></svg>Builds on</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 4"/></svg>Oversees (audit or report)</span><span>Hover a line, or open a document, to see the basis for each link.</span></div>
+  </details>
+</section>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.map{position:relative}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.tier{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tier:first-child{border-top:0}
+.tl b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.tl span{font-size:13px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:3}
+.card{position:relative;text-align:left;font:inherit;cursor:pointer;width:184px;padding:8px 10px 9px;border-radius:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--mute);transition:opacity .2s,box-shadow .2s}
+.card .t{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.card .m{display:block;font-size:13px;color:var(--mute);margin-top:3px;line-height:1.3}
+.card.binding{border-left-color:var(--acc)}
+.card.std,.card.strategy{border-left-color:var(--ink)}
+.card.draft{border-left:4px dashed var(--mute)}
+.card.super{border-left-color:var(--line);background:color-mix(in srgb,var(--panel) 60%,var(--bg))}
+.card.super .t{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:var(--mute)}
+.card .id{position:absolute;top:6px;right:8px;font-size:13px;color:var(--acc)}
+.map.sel .card{opacity:.32}
+.map.sel .card.lin{opacity:1}
+.map.sel .card.on{opacity:1;box-shadow:0 0 0 2px var(--acc);background:var(--accs)}
+.card.hide{display:none}
+.card.ghost{border-style:dashed;background:transparent}
+.map.sel .card.ghost{opacity:.62}
+.map.sel .card.ghost.lin{opacity:.62}
+.c3{grid-column:1/-1;list-style:none;margin:2px 0 4px;padding:6px 0 6px 12px;border-left:2px solid var(--acc);display:grid;gap:3px;font-size:13px}
+.c3 li{display:block!important}
+.c3 code{font:600 13px/1.4 Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-right:6px}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+@media(max-width:1100px){.main{grid-template-columns:1fr}}
+@media(max-width:640px){.tier{grid-template-columns:1fr;gap:8px}.card{width:calc(50% - 4px)}}
+@media(max-width:380px){.card{width:100%}}
+</style>
+<style>
+.drill{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.drill h2{font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0 0 4px;font-weight:600}
+.drill>p{margin:0 0 12px;color:var(--mute);max-width:80ch}
+.dt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.dt>b{font-size:14px}
+.dt ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dt li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;font-size:14px}
+.dt li button{font:inherit;font-weight:600;background:none;border:0;padding:2px 0;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.dt li em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.dt li em.binding{color:var(--acc)}
+.dfoot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px}
+.dfoot a,.dfoot button{color:var(--acc);font:inherit;font-weight:600;background:none;border:0;padding:0;cursor:pointer}
+@media(max-width:700px){.dt{grid-template-columns:1fr;gap:4px}.dt li{grid-template-columns:1fr auto}.dt li span{grid-column:1/-1;color:var(--mute)}}
+</style>
+<section class="band" style="padding-block:0 8px"><div class="wrap"><div class="drill" id="drill" hidden aria-live="polite"></div></div></section>
+<section class="band" style="padding-top:0">
+  <div class="wrap main">
+    <div class="map" id="map"><svg id="wires" aria-hidden="true"></svg><div id="tiers"></div></div>
+
+<style>
+.det{position:sticky;top:calc(var(--fbh,0px) + 12px);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 20px;max-height:calc(100vh - 32px);overflow:auto}
+.det h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px;font-weight:600}
+.det .who{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);margin:8px 6px 0 0}
+.pill.binding{background:var(--acc);border-color:var(--acc);color:#fff}
+.det h3{font-size:13px;color:var(--mute);font-weight:500;margin:16px 0 4px}
+.det p{margin:0;font-size:15px}
+.det ul{margin:0;padding:0;list-style:none}
+.det li{margin:4px 0}
+.det li button{font:inherit;font-size:14px;background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer;text-align:left;min-height:32px}
+.det .src{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--acc)}
+.x{display:none}
+@media(max-width:1100px){
+.det{position:fixed;left:8px;right:8px;bottom:8px;top:auto;max-height:52vh;z-index:20;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none}
+.det.open{display:block}
+.x{display:block;position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:24px;cursor:pointer}}
+</style>
+    <aside class="det" id="det" aria-live="polite"></aside>
+  </div>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border-radius:8px}
+.tbl th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:nth-child(3){white-space:nowrap}
+.tbl tr.grp td{background:var(--bg);font-weight:600;font-size:13px;padding-top:14px}
+h2.sec{font-size:24px;letter-spacing:-.01em;margin:0 0 6px;font-weight:600}
+.note{font-size:14px;color:var(--mute);margin:0 0 14px;max-width:80ch}
+@media(max-width:600px){.tbl{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 10px;white-space:normal!important}.stack td::before{content:attr(data-l);color:var(--mute)}.stack tr.grp td::before{content:none}}
+</style>
+
+
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <h2 class="sec">Every reference, by tier</h2>
+    <p class="note">Same filters as the map. Status reflects what's in force for federal civilian agencies as of Dec 9, 2026. "✓ checked" means the date and status were rechecked against an official source in this pass; others carry over from the project baseline.</p>
+    <div class="scroll"><table class="tbl stack" id="tbl"><thead><tr><th>Document</th><th>Issuer</th><th>Date</th><th>Status</th><th>Why it matters for identity security</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<script>
+const DATA=/*@DATA@*/null;
+{
+const TIERS=DATA.TIERS;
+const TOP=DATA.TOP;
+// s: binding | strategy | std | guidance | draft | super ; k: identity-critical ; v: 1 = rechecked against an official source Dec 9, 2026
+const D=DATA.D;
+const THEMES=DATA.THEMES;
+const THN=Object.fromEntries(THEMES.map(t=>[t[0],t[1]]));
+const TH=DATA.TH;
+const FW=DATA.FW;
+
+
+const CTRL=DATA.CTRL;
+CTRL.airmf={lc:[["GOVERN 1.6","Mechanisms are in place to inventory AI systems"],["GOVERN 1.7","Processes are in place to decommission and phase out AI systems safely"]],npe:[["GOVERN 1.6","Mechanisms are in place to inventory AI systems"],["GOVERN 3.2","Roles and responsibilities for human-AI configurations and oversight are defined"],["MANAGE 2.4","Mechanisms exist to supersede, disengage or deactivate AI systems that act outside intended use"]],log:[["MEASURE 2.4","AI system functionality and behavior are monitored in production"],["MANAGE 4.1","Post-deployment monitoring plans are implemented"]],inv:[["GOVERN 1.6","Mechanisms are in place to inventory AI systems"],["GOVERN 6.1","Policies address AI risks from third-party entities"]]};
+CTRL.ir8596=Object.fromEntries(Object.entries(CTRL.csf).map(([k,v])=>[k,v.map(c=>[c[0],c[1]+" (applied to AI systems)"])]));
+CTRL.ir8605={npe:[["AC-2","Account Management (interim, until overlays publish)"],["AC-6","Least Privilege (interim)"],["IA-9","Service Identification and Authentication (interim)"],["IA-13","Identity Providers and Authorization Servers (interim)"]]};
+const FWS=DATA.FWS;
+const FWKEY=DATA.FWKEY;
+const LT=DATA.LT;
+const LTN=DATA.LTN;
+const LDASH=DATA.LDASH;
+const SL=DATA.SL;
+const by=Object.fromEntries(D.map(o=>[o.id,o]));
+const kids={};D.forEach(o=>o.p.forEach(p=>(kids[p]=kids[p]||[]).push(o.id)));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sel="ncs26",topic="All",q="",theme="",fw="";
+const $=id=>document.getElementById(id);
+const map=$("map"),wires=$("wires"),det=$("det");
+function vis(o){if(theme&&!(TH[o.id]&&TH[o.id][theme]))return false;if(topic==="Identity-critical"&&!o.k)return false;if(topic!=="All"&&topic!=="Identity-critical"&&!o.tp.includes(topic))return false;if(q){const h=(o.n+" "+o.w+" "+o.x+" "+o.d).toLowerCase();if(!h.includes(q))return false}return true}
+function up(id,acc){(by[id]?.p||[]).forEach(p=>{if(!acc.has(p)){acc.add(p);up(p,acc)}});return acc}
+function down(id,acc){(kids[id]||[]).forEach(c=>{if(!acc.has(c)){acc.add(c);down(c,acc)}});return acc}
+function tally(){const v=D.filter(vis);const c=s=>v.filter(o=>o.s===s).length;$("tally").innerHTML=[["k",v.filter(o=>o.k).length,"identity-critical"],["k",c("binding"),"binding"],["",c("std")+c("guidance"),"standards and guidance"],["",c("draft"),"draft or pending"],["",v.filter(o=>o.v).length,"rechecked Dec 9"]].map(a=>`<div class="${a[0]}"><b>${a[1]}</b><span>${a[2]}</span></div>`).join("")}
+function withState(p,fn){const o={topic,theme,fw,q};Object.assign(G,p);const r=fn();Object.assign(G,o);return r}
+const G={set topic(v){topic=v},set theme(v){theme=v},set fw(v){fw=v},set q(v){q=v}};
+function cnt(p){return withState(p,()=>D.filter(vis).length)}
+function opt(v,l,cur,n){return `<option value="${esc(v)}"${v===cur?" selected":""}>${esc(l)}${n!=null?` (${n})`:""}</option>`}
+function chips(){
+ $("topics").innerHTML=`<optgroup label="Scope">${opt("All","All topics",topic,cnt({topic:"All"}))}${opt("Identity-critical","Identity-critical ★",topic,cnt({topic:"Identity-critical"}))}</optgroup><optgroup label="Topic">${TOP.map(t=>opt(t,t,topic,cnt({topic:t}))).join("")}</optgroup>`;
+ $("fws").innerHTML=opt("","Any framework",fw)+FWS.map(f=>opt(f[0],f[1],fw)).join("");
+ $("themes").innerHTML=opt("","All identity themes",theme,cnt({theme:""}))+THEMES.map(t=>opt(t[0],t[1],theme,cnt({theme:t[0]}))).join("");
+ $("topics").classList.toggle("on",topic!=="All");$("fws").classList.toggle("on",!!fw);$("themes").classList.toggle("on",!!theme);status()}
+function status(){const n=D.filter(vis).length;const pills=[];
+ if(q)pills.push(["q",`Search: “${q}”`]);if(topic!=="All")pills.push(["topic","Topic: "+topic]);if(fw)pills.push(["fw","Framework: "+FWS.find(f=>f[0]===fw)[1]]);if(theme)pills.push(["theme","Theme: "+THN[theme]]);
+ const path=["Topic","Framework","Identity theme","Controls"];const at=fw&&theme?3:fw?1:theme?2:topic!=="All"?0:-1;
+ $("status").innerHTML=`<span><b>${n}</b> of ${D.length} documents</span>${pills.map(p=>`<button class="pillx" data-x="${p[0]}" aria-label="Remove ${esc(p[1])}">${esc(p[1])}<span aria-hidden="true">×</span></button>`).join("")}<span class="crumbs">Drill path: ${path.map((p,i)=>i<=at?`<em>${p}</em>`:p).join(" › ")}</span>`}
+function lineage(id){if(!id)return new Set();const L=new Set([id,...up(id,new Set())]);const memo={};const keep=d=>{if(d in memo)return memo[d];memo[d]=false;return memo[d]=vis(by[d])||(kids[d]||[]).some(keep)};const walk=i=>(kids[i]||[]).forEach(c=>{if(!L.has(c)&&keep(c)){L.add(c);walk(c)}});walk(id);return L}
+function pickSel(){if(fw){sel=FWS.find(f=>f[0]===fw)[2][0];return}if(sel&&by[sel]&&vis(by[sel]))return;let best=null,n=-1;D.filter(vis).forEach(o=>{const c=[...lineage(o.id)].filter(i=>vis(by[i])).length;if(c>n){n=c;best=o.id}});sel=best}
+function render(){
+ const L=lineage(sel);
+ $("tiers").innerHTML=TIERS.map(([k,l,s])=>{const cs=D.filter(o=>o.t===k);const shown=cs.filter(o=>vis(o)||L.has(o.id));return `<div class="tier"><div class="tl"><b>${l}</b><span>${s}</span></div><div class="cards">${cs.map(o=>`<button class="card ${o.s}${vis(o)?"":L.has(o.id)?" ghost":" hide"}" data-id="${o.id}" aria-pressed="${o.id===sel}" ${!vis(o)&&L.has(o.id)?'title="Outside the current filter; shown because it is in the selected lineage"':""}>${o.k?'<span class="id" title="Identity-critical">★</span>':""}<span class="t">${esc(o.n)}</span><span class="m">${esc(o.w)} · ${esc(o.d)}${o.v?" ✓":""}${CTRL[o.id]?" · controls":""}</span></button>`).join("")}${shown.length?"":'<div class="empty">Nothing in this tier matches.</div>'}</div></div>`}).join("");
+ const rows=[];TIERS.forEach(([k,l])=>{const v=D.filter(o=>o.t===k&&vis(o));if(!v.length)return;rows.push(`<tr class="grp"><td colspan="5">${l}</td></tr>`);v.forEach(o=>rows.push(`<tr><td>${o.u?`<a href="${esc(o.u)}">${esc(o.n)}</a>`:esc(o.n)}${o.k?" ★":""}</td><td>${esc(o.w)}</td><td>${esc(o.d)}</td><td>${SL[o.s]}${o.v?" · ✓ checked":""}</td><td>${esc(o.x)}</td></tr>`))});
+ $("tbl").tBodies[0].innerHTML=rows.join("")||'<tr><td colspan="5">No documents match.</td></tr>';
+ tally();mark();detail();drill();}
+function mark(){
+ const cards=[...map.querySelectorAll(".card")];
+ if(!sel){map.classList.remove("sel");cards.forEach(c=>c.classList.remove("on","lin"));wires.innerHTML="";return}
+ const lin=lineage(sel);
+ map.classList.add("sel");cards.forEach(c=>{c.classList.toggle("on",c.dataset.id===sel);c.classList.toggle("lin",lin.has(c.dataset.id));c.setAttribute("aria-pressed",c.dataset.id===sel)});
+ draw(lin);}
+function draw(lin){
+ const mr=map.getBoundingClientRect();const R={};
+ map.querySelectorAll(".card:not(.hide)").forEach(c=>{const r=c.getBoundingClientRect();R[c.dataset.id]={x:r.left-mr.left+r.width/2,t:r.top-mr.top,b:r.bottom-mr.top,l:r.left-mr.left,r:r.right-mr.left}});
+ let out="";
+ lin.forEach(id=>{(by[id].p||[]).forEach(p=>{if(!lin.has(p)||!R[p]||!R[id])return;const a=R[p],b=R[id];let d;
+  if(Math.abs(a.b-b.b)<4){const y=a.t+12;d=a.r<b.l?`M${a.r},${y} L${b.l},${y}`:`M${a.l},${y} L${b.r},${y}`}
+  else{const y1=a.b,y2=b.t,m=(y1+y2)/2;d=`M${a.x},${y1} C${a.x},${m} ${b.x},${m} ${b.x},${y2}`}
+  const hot=p===sel||id===sel,lt=(LT[id+"|"+p]||["build"])[0],da=LDASH[lt];out+=`<path d="${d}" fill="none" stroke="${hot?"#ff4f00":"currentColor"}" stroke-width="${hot?(lt==="impl"||lt==="auth"?2.4:2):(lt==="impl"?1.6:1.25)}" opacity="${hot?1:.5}"${da?` stroke-dasharray="${da}"`:""} stroke-linecap="round"><title>${esc(LTN[lt])}: ${esc((LT[id+"|"+p]||["",""])[1])}</title></path>`})});
+ wires.setAttribute("viewBox",`0 0 ${mr.width} ${mr.height}`);wires.style.color="var(--mute)";wires.innerHTML=out;}
+function fwPanel(el){const f=FWS.find(x=>x[0]===fw);const C=CTRL[f[3]]||{};el.hidden=false;
+ const tiles=THEMES.map(t=>{const c=(C[t[0]]||[]).length;return `<button class="tile${c?"":" gap"}" data-tile="${t[0]}" aria-pressed="${t[0]===theme}"><b>${esc(t[1])}</b><span>${c?c+" "+(({airmf:"outcome",csf:"outcome",cyberai:"outcome",ztmm:"function",sp80063:"level",r3:"requirement",r2:"requirement"})[fw]||"control")+(c>1?"s":""):"No direct requirement"}</span></button>`}).join("");
+ const list=(theme?[THEMES.find(t=>t[0]===theme)]:THEMES.filter(t=>C[t[0]])).map(t=>{const v=C[t[0]]||[];return `<div class="fwsec"><h3>${esc(t[1])}</h3>${v.length?`<ol class="c3">${v.map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}</ol>`:`<p style="color:var(--acc);margin:4px 0">${esc(f[1])} has no direct requirement for this theme. ${esc(f[5][t[0]]||"")}</p>`}<button class="lnk" data-alldocs="${t[0]}">All documents on this theme →</button></div>`}).join("");
+ el.innerHTML=`<h2>${esc(f[1])}</h2><p>${esc(f[4])} Carried on the map by ${f[2].map(i=>`<button class="lnk" data-go="${i}">${esc(by[i].n)}</button>`).join(" and ")}. Pick a theme to see its controls; dashed tiles are gaps.</p><div class="tiles">${tiles}</div>${list}<div class="dfoot"><button data-clearfw>Clear framework</button>${theme?"<button data-clear>Clear theme</button>":""}</div>`}
+function drill(){const el=$("drill");if(fw){fwPanel(el);return}if(!theme){el.hidden=true;return}el.hidden=false;const t=THEMES.find(x=>x[0]===theme);let n=0;
+ const rows=TIERS.map(([k,l])=>{const v=D.filter(o=>o.t===k&&vis(o));n+=v.length;if(!v.length)return"";return `<div class="dt"><b>${l}</b><ul>${v.map(o=>`<li><button data-go="${o.id}">${esc(o.n)}</button><span>${esc(TH[o.id][theme])}</span><em class="${o.s}">${SL[o.s]}${o.v?" ✓":""}</em>${CTRL[o.id]&&CTRL[o.id][theme]?`<ol class="c3" aria-label="${esc(FW[o.id])}s">${CTRL[o.id][theme].map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}${FWKEY[o.id]?`<li><button class="lnk" data-fwopen="${FWKEY[o.id]}">Open the full ${esc(FWS.find(f=>f[0]===FWKEY[o.id])[1])} view →</button></li>`:""}</ol>`:""}</li>`).join("")}</ul></div>`}).join("");
+ el.innerHTML=`<h2>${esc(t[1])}</h2><p>${esc(t[2])} ${n} documents on the map set requirements or guidance for it, read top to bottom from law to oversight. Control frameworks list the specific controls for this theme.</p>${rows||'<p>No documents match the current search or topic.</p>'}<div class="dfoot"><button data-clear>Clear theme</button></div>`}
+function go(id){sel=id;if(!vis(by[sel])){topic="All";q="";theme="";$("q").value="";chips()}render();det.classList.add("open");map.querySelector(`.card[data-id="${sel}"]`)?.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function setTheme(t){theme=t;pickSel();chips();render()}
+function setFw(k){fw=k;if(fw){topic="All";q="";$("q").value=""}pickSel();chips();render();if(fw)$("drill").scrollIntoView({block:"nearest",behavior:"smooth"})}
+function lk(id,dir){const L=(dir==="up"?(by[id].p||[]).map(p=>[p,LT[id+"|"+p]]):(kids[id]||[]).map(c=>[c,LT[c+"|"+id]]));if(!L.length)return `<p style="color:var(--mute);font-size:14px">${dir==="up"?"No parent on this map: a root document.":"Nothing on this map builds on it yet."}</p>`;const ord=["auth","impl","req","amend","build","over"];L.sort((a,b)=>ord.indexOf(a[1][0])-ord.indexOf(b[1][0]));return `<ul class="lks">${L.map(([o,[t,b]])=>`<li><span class="lt lt-${t}">${esc(dir==="up"?LTN[t]:LTUP[t])}</span><button data-go="${o}">${esc(by[o].n)}</button><span class="lb">${esc(b)}</span></li>`).join("")}</ul>`}
+const LTUP={auth:"Authority for",impl:"Implemented by",req:"Requires",build:"Built on by",amend:"Amended or replaced by",over:"Overseen by"};
+function li(ids){return ids.length?`<ul>${ids.map(i=>`<li><button data-go="${i}">${esc(by[i].n)}</button></li>`).join("")}</ul>`:`<p style="color:var(--mute);font-size:14px">None on this map.</p>`}
+function detail(){
+ const o=by[sel];if(!o){det.innerHTML='<p style="color:var(--mute)">Select a document on the map.</p>';return}
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="who">${esc(TIERS.find(t=>t[0]===o.t)[1])} · ${esc(o.w)}</div><h2>${esc(o.n)}</h2><div class="who">${esc(o.d)}</div><span class="pill ${o.s}">${SL[o.s]}</span>${o.k?'<span class="pill">★ Identity-critical</span>':""}${o.tp.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}<h3>What it does</h3><p>${esc(o.x)}</p>${TH[o.id]?`<h3>Identity themes</h3><ul>${Object.entries(TH[o.id]).map(([k,v])=>`<li style="font-size:14px;margin:6px 0"><b>${esc(THN[k])}:</b> ${esc(v)}</li>`).join("")}</ul>`:""}${FWKEY[o.id]?`<p><button class="lnk" data-fwopen="${FWKEY[o.id]}">Open framework view: themes to controls →</button></p>`:""}${CTRL[o.id]?`<h3>${esc(FW[o.id])}s${theme?" for "+esc(THN[theme]):" by theme"}</h3>${Object.entries(CTRL[o.id]).filter(([k])=>!theme||k===theme).map(([k,v])=>`${theme?"":`<p style="font-size:13px;color:var(--mute);margin:8px 0 2px">${esc(THN[k])}</p>`}<ul class="c3">${v.map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}</ul>`).join("")}`:""}<h3>Links up: where it comes from</h3>${lk(o.id,"up")}<h3>Links down: what comes from it</h3>${lk(o.id,"down")}<h3>Source check</h3><p style="font-size:14px">${o.v?"✓ Rechecked against an official or primary source on Dec 9, 2026.":"Carried from the project baseline; not rechecked in this pass."}</p>${o.u?`<a class="src" href="${esc(o.u)}">Open source document ↗</a>`:""}`;}
+map.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id===sel&&window.innerWidth>1100?null:c.dataset.id;render();det.classList.add("open")});
+det.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}const fo=e.target.closest("[data-fwopen]");if(fo){setFw(fo.dataset.fwopen);return}if(e.target.closest(".x"))det.classList.remove("open")});
+$("drill").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}const tl=e.target.closest("[data-tile]");if(tl){setTheme(tl.dataset.tile===theme?"":tl.dataset.tile);return}const ad=e.target.closest("[data-alldocs]");if(ad){fw="";setTheme(ad.dataset.alldocs);return}const fo=e.target.closest("[data-fwopen]");if(fo){setFw(fo.dataset.fwopen);return}if(e.target.closest("[data-clearfw]")){setFw("");return}if(e.target.closest("[data-clear]"))setTheme("")});
+$("fws").addEventListener("change",e=>setFw(e.target.value));
+$("themes").addEventListener("change",e=>setTheme(e.target.value));
+
+$("topics").addEventListener("change",e=>{topic=e.target.value;fw="";pickSel();chips();render()});
+$("reset").addEventListener("click",()=>{topic="All";fw="";theme="";q="";$("q").value="";sel="ncs26";chips();render()});
+$("status").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;const k=b.dataset.x;if(k==="q"){q="";$("q").value=""}if(k==="topic")topic="All";if(k==="fw")fw="";if(k==="theme")theme="";pickSel();chips();render()});
+{const fb=$("fbar");const ob=new ResizeObserver(()=>document.documentElement.style.setProperty("--fbh",fb.offsetHeight+"px"));ob.observe(fb)}
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();pickSel();chips();render()});
+window.__refmap={D,by,kids,lineage,vis,go,state:()=>({sel,topic,theme,fw})};
+const ro=new ResizeObserver(()=>mark());ro.observe(map);
+chips();render();
+}
+</script>
+<section class="band dlv" id="dlview">
+  <div class="wrap">
+    <h2>Dated milestones</h2>
+    <p class="lede">Every dated action in the reference documents, past and upcoming, filtered by identity theme. Each row links to its card in the policy map and says where the date comes from: a verified map card, a secondary source to confirm, or a date computed from signing or publication.</p>
+    <div class="dlthemes" id="dlthemes" aria-label="Identity theme"></div>
+    <p class="mute" id="dlcount"></p>
+    <ol class="rql" id="dllist"></ol>
+  </div>
+</section>
+</main>
+<script>
+{
+/* dated milestones (src: map = verified map card; sec = secondary source; calc = computed from a signing or publication date) */
+const DL=DATA.DL;
+/* ---------- reference explorer: policy map / dated milestones ---------- */
+const RM=window.__refmap,$=id=>document.getElementById(id),mapSel=$("themes");
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const THEMES=[...mapSel.options].filter(o=>o.value).map(o=>[o.value,o.textContent.replace(/\s*\(\d+\)\s*$/,"")]);
+const tname=k=>(THEMES.find(t=>t[0]===k)||[k,k])[1];
+const SRC=DATA.SRC;
+const srcTag=k=>`<span class="pv pv-s-${k}" title="${e(SRC[k][1])}">${SRC[k][0]}</span>`;
+const docBtn=id=>RM.by[id]?`<button type="button" class="dchip" data-doc="${id}">${e(RM.by[id].n)}</button>`:"";
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+let view="map";
+function setView(v,push){view=v==="milestones"?"milestones":"map";$("ref").classList.toggle("dl-on",view==="milestones");
+  document.querySelectorAll(".viewsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
+  if(view==="milestones")renderDL();const h=view==="milestones"?"#milestones":"";if(push!==false&&location.hash!==h)history.replaceState(null,"",h||location.pathname+location.search)}
+function setTheme(k){if(mapSel.value!==k){mapSel.value=k;mapSel.dispatchEvent(new Event("change"))}renderDL()}
+function renderDL(){
+  const th=mapSel.value,L=DL.filter(r=>!th||r.th.includes(th)),todayISO=TODAY.toISOString().slice(0,10);
+  const dated=L.filter(r=>r.d),und=L.filter(r=>!r.d),next=dated.find(r=>r.d>=todayISO&&!r.watch);
+  $("dlthemes").innerHTML=`<span class="gl">Identity theme</span><button type="button" class="tchip${th?"":" on"}" data-th="">All</button>`+THEMES.map(([k,n])=>`<button type="button" class="tchip${th===k?" on":""}" data-th="${k}">${e(n)}</button>`).join("");
+  let html="",yr="",todayDone=false;
+  const item=r=>{const days=r.d?Math.round((new Date(r.d+"T00:00:00")-TODAY)/864e5):null;
+    const st=r.watch?(days!==null&&days<0?"Recheck now":"Watch"):days===null?"":days<0?"Passed":days<=90?`In ${days} days`:"";
+    const cls=r.watch?"watch":days===null?"":days<0?"past":days<=90?"soon":"";
+    return `<li class="rq ${cls}${next===r?" nx":""}"><div class="rqd"><b>${r.d?(r.dl||fmt(r.d)):"No date"}</b>${st?`<span class="sb sb-${cls}">${st}</span>`:""}</div><div class="rqb"><p class="rqt">${e(r.t)}</p><p class="rqm"><span>${e(r.app)}</span>${srcTag(r.src)}</p><div class="dchips">${docBtn(r.doc)}${r.th.map(k=>`<button type="button" class="tchip sm${th===k?" on":""}" data-th="${k}">${e(tname(k))}</button>`).join("")}</div></div></li>`};
+  dated.forEach(r=>{const y=r.d.slice(0,4);if(!todayDone&&r.d>=todayISO){html+=`<li class="today"><span>Today · ${fmt(todayISO)}</span></li>`;todayDone=true}if(y!==yr){html+=`<li class="yr">${y}</li>`;yr=y}html+=item(r)});
+  if(!todayDone&&dated.length)html+=`<li class="today"><span>Today · ${fmt(todayISO)}</span></li>`;
+  if(und.length)html+=`<li class="yr">Open, with no date</li>`+und.map(item).join("");
+  $("dllist").innerHTML=html||'<li class="rq"><p class="rqt">No dated milestones for this theme.</p></li>';
+  $("dlcount").textContent=`${L.length} milestones${th?" · "+tname(th):""} · next: ${next?`${next.dl||fmt(next.d)}, ${next.t.split(":")[0]}`:"none"}`;
+}
+document.querySelector(".viewsw").addEventListener("click",ev=>{const b=ev.target.closest("[data-view]");if(b)setView(b.dataset.view)});
+$("dlview").addEventListener("click",ev=>{const t=ev.target.closest("[data-th]"),d=ev.target.closest("[data-doc]");
+  if(t)setTheme(t.dataset.th);if(d){setView("map");RM.go(d.dataset.doc);$("fbar").scrollIntoView({block:"start"})}});
+mapSel.addEventListener("change",()=>{if(view==="milestones")renderDL()});
+function fromHash(){const h=location.hash;if(h.startsWith("#doc=")){const id=decodeURIComponent(h.slice(5));setView("map",false);if(RM.by[id]){RM.go(id);requestAnimationFrame(()=>document.querySelector(`.card[data-id="${id}"]`)?.scrollIntoView({block:"center"}))}return}setView(h==="#milestones"?"milestones":"map",false)}
+addEventListener("hashchange",fromHash);
+fromHash();
+
+}
+if(!location.pathname.includes("/reference")){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+Date,Milestone,Document ID,Document,Applies to,Identity themes,Date source
+2025-06-20,BOD 25-01: earlier deadline for all mandatory SCuBA policies (88 of 102 agencies missed it),bod2501,"BOD 25-01, SCuBA",FCEB,Phishing-resistant MFA; Least privilege and privileged access,Verified
+2026-04-15,M-25-21: minimum practices for high-impact AI in place,m2521,"M-25-21 / M-25-22, AI use and acquisition (+ M-26-04)",FCEB,Non-person identities,Verified
+2026-07-22,EO 14412: each agency designates a PQC Migration Lead,eo14412,"EO 14412, Advanced Cryptographic Attacks",FCEB,"Cryptography, PKI and PQC",Secondary source
+2026-08-12,FICAM Architecture Modernization Working Group first meets (M-26-15 required it within 60 days),ficam,FICAM Architecture Modernization + playbooks,All federal,"Account and identity lifecycle; Non-person identities; Cryptography, PKI and PQC",Verified
+2026-08-27,Federal Bridge CA G5 migration Phase 1: relying parties update trust stores,fpki,Federal PKI trust infrastructure (FBCA G5),Relying parties,"Federation, tokens and IdP keys; Cryptography, PKI and PQC",Verified
+2026-09-03,NSPM-11: CNSS and OMB implementing guidance due,nspm11,"NSPM-11, AI in the National Security Enterprise",NSS,Non-person identities,Computed
+2026-10-10,"NSPM-12: incident reporting, cloud, policy harmonization and NSS inventory actions",nspm12,"NSPM-12, National Manager for NSS",NSS,Asset and software inventory,Computed
+2026-10-22,M-26-15: agency PQC migration plans to OMB and ONCD,m2615,"M-26-15, Execution of the Migration to PQC",FCEB,"Cryptography, PKI and PQC; Asset and software inventory",Secondary source
+2026-10-30,M-26-18: inventory in-scope public-facing sign-on,m2618,"M-26-18, Login.gov Universal Sign-on",FCEB,"Federation, tokens and IdP keys",Computed
+2026-11-18,M-26-14: Agency Logging Plan submitted through CyberScope,lra,Logging Reference Architecture,FCEB,Identity logging and detection,Verified
+2026-12-01,Federal Bridge CA G4 decommissioning begins,fpki,Federal PKI trust infrastructure (FBCA G5),Relying parties,"Federation, tokens and IdP keys; Cryptography, PKI and PQC",Secondary source
+2026-12-07,BOD 26-04: risk-tiered patch timelines take effect (top tier 3 days),bod2604,"BOD 26-04, Prioritizing Security Updates Based on Risk",FCEB,Asset and software inventory,Verified
+2026-12-11,Cybersecurity Information Sharing Act of 2015 expires unless extended,cisa15,Cybersecurity Information Sharing Act of 2015,Information sharing,Identity logging and detection,Verified
+2026-12-18,M-26-14: Level 1 (Basic) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Verified
+2026-12-19,"EO 14412: first FAR rule due (covered contractors to use NIST PQC algorithms by Dec 31, 2030)",eo14412,"EO 14412, Advanced Cryptographic Attacks",Contractors,"Cryptography, PKI and PQC",Secondary source
+2026-12-31,"BOD 25-01: all mandatory SCuBA policies, incl. phishing-resistant MFA for privileged roles, no permanent privileged assignments, block risky AI agents",bod2501,"BOD 25-01, SCuBA",FCEB,Phishing-resistant MFA; Least privilege and privileged access; Non-person identities,Verified
+2027-01-01,CNSA 2.0: new national security system acquisitions must comply,cnsa,"CNSA 2.0 (FAQ Oct 2026; PQC CSA Dec 2, 2026)",NSS,"Cryptography, PKI and PQC",Verified
+2027-01-29,FY27 Q1 FISMA CIO metrics due,fismam,FY 2026–2027 CIO FISMA Metrics,FCEB,Phishing-resistant MFA; Identity logging and detection; Account and identity lifecycle,Verified
+2027-02-16,M-26-14: Level 2 (Intermediate) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Verified
+2027-03-19,EO 14412: second FAR rule due (contractor disclosure of cryptographic vulnerabilities),eo14412,"EO 14412, Advanced Cryptographic Attacks",Contractors,"Cryptography, PKI and PQC",Secondary source
+2027-03-31,Example agency commitment: HHS department-wide zero trust strategy (GAO-27-108661),gaozt,"GAO-27-108661, Zero Trust Architecture",HHS,Account and identity lifecycle,Verified
+2027-07-06,M-26-14: Level 3 (Advanced) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Verified
+2027-08-31,M-26-18: High Impact Service Providers on Login.gov,m2618,"M-26-18, Login.gov Universal Sign-on",FCEB,"Federation, tokens and IdP keys",Computed
+2027-09-30,DoW zero trust Target level (91 activities),dodzt,DoW Zero Trust Strategy,DoW,"Account and identity lifecycle; Phishing-resistant MFA; Least privilege and privileged access; Federation, tokens and IdP keys; Identity logging and detection; Asset and software inventory",Verified
+2027-12-31,"M-26-15 Phase 1 ends: strategy, planning and discovery, incl. crypto inventory with PIV, Federal PKI and identity signing keys",m2615,"M-26-15, Execution of the Migration to PQC",FCEB,"Cryptography, PKI and PQC; Asset and software inventory",Secondary source
+2028-08-31,M-26-18: remaining in-scope public sites on Login.gov,m2618,"M-26-18, Login.gov Universal Sign-on",FCEB,"Federation, tokens and IdP keys",Computed
+2028-12-31,M-26-15 Phase 2: pilots and early migration,m2615,"M-26-15, Execution of the Migration to PQC",FCEB,"Cryptography, PKI and PQC",Secondary source
+2030-01-02,TLS 1.3 or a successor supported (EO 14144 as amended),eo14144,"EO 14144, Strengthening and Promoting Innovation",FCEB,"Cryptography, PKI and PQC",Verified
+2030-12-31,EO 14412 / M-26-15 Phase 3: PQC key establishment for high-value assets and high-impact systems; covered contractors on NIST PQC algorithms,eo14412,"EO 14412, Advanced Cryptographic Attacks",FCEB and contractors,"Cryptography, PKI and PQC",Verified
+2030-12-31,IR 8547: RSA and ECC deprecated at all strengths,ir8547,"IR 8547, Transition to PQC Standards",All federal,"Cryptography, PKI and PQC",Verified
+2031-12-31,EO 14412 / M-26-15 Phase 4: PQC digital signatures for high-value assets and high-impact systems,eo14412,"EO 14412, Advanced Cryptographic Attacks",FCEB,"Cryptography, PKI and PQC; Federation, tokens and IdP keys",Verified
+2035-12-31,M-26-15 Phase 5 and IR 8547: full migration; RSA and ECC disallowed,ir8547,"IR 8547, Transition to PQC Standards",All federal,"Cryptography, PKI and PQC",Verified
+,"FICAM architecture rewrite (PQC, non-human identities, automation): no delivery date published",ficam,FICAM Architecture Modernization + playbooks,All federal,"Account and identity lifecycle; Non-person identities; Cryptography, PKI and PQC",Verified
+,CIRCIA final rule at OIRA; reporting voluntary until it takes effect,circia,CIRCIA,Critical infrastructure,Identity logging and detection,Verified
+,FIPS 206 (FN-DSA) final standard,fips206,"FIPS 206, FN-DSA",All federal,"Cryptography, PKI and PQC",Verified
+,COSIS SP 800-53 overlays for AI (SI) systems: no public draft,ir8605,COSIS overlays (planned IR 8605 series),All federal,Non-person identities,Verified

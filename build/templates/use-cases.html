@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case Explorer · Federal Identity Security</title>
+<meta name="description" content="One use case per SP 800-53 control in the federal identity architecture, grouped by identity theme, with CSF 2.0, architecture components, planes, evidence and driving references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#0d0e10,#ecedef);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--accs:light-dark(#fff0e8,#3a1d0e);--ok:light-dark(#1f6f43,#5fd197)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(18px,2.6vw,36px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute)}
+.apphd{padding:clamp(20px,2.6vw,36px) max(4vw,16px) 0}
+.eyebrow{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.eyebrow a{text-decoration:none}.eyebrow a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
+.hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.lede{margin:0;max-width:66ch;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.tally div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tally b{display:block;font-size:28px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.tally span{font-size:13px;color:var(--mute)}
+.tally .k b{color:var(--acc)}
+.viewsw{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.viewsw button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);cursor:pointer}
+.viewsw button[aria-pressed=true]{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.fbar{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.fgrid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.fld{display:grid;gap:4px}
+.fld label{font-size:13px;font-weight:600;color:var(--mute)}
+.fld input,.fld select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.fld select.on{border:2px solid var(--acc);background-color:var(--accs)}
+.btn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.status{max-width:1320px;margin:8px auto 0;font-size:14px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;margin-bottom:10px}
+.gh h3{margin:0;font-size:15px;font-weight:600}
+.gh p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.4}
+.gc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.cc{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.cc b{font-size:14.5px;font-weight:600;line-height:1.25}
+.cc:hover{border-color:var(--ink)}
+.cc.hit{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.cc.dim{opacity:.4}
+.cc.sel{outline:2px solid var(--acc);outline-offset:1px;background:var(--accs)}
+.rs{display:flex;flex-wrap:wrap;gap:4px}
+p.rs{margin:0}
+.r{font-style:normal;font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.r-pe,.r-pa,.r-pep{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));color:var(--ink)}
+.fx{display:flex;flex-wrap:wrap;gap:3px}
+.fx i{font-style:normal;font-size:11.5px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:4px;padding:0 5px}
+.det{position:sticky;top:132px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:calc(100vh - 148px);overflow:auto}
+.det h3{margin:0 0 6px;font-size:21px;line-height:1.2;font-weight:600}
+.det .k{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.det p{margin:0 0 10px;font-size:14.5px}
+.det h5{margin:16px 0 6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);display:flex;gap:6px;align-items:center}
+.det dl{margin:0;display:grid;gap:6px;font-size:14px}.det dd{margin:0}
+.dl{margin:0;padding-left:18px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{font:inherit;font-size:13px;min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctab table{border-collapse:collapse;width:100%;font-size:13.5px}
+.ctab th{text-align:left;vertical-align:top;padding:6px 8px 6px 0;width:34%;font-weight:600;border-top:1px solid var(--line)}
+.ctab th .pv{display:inline-block;margin-top:2px}
+.ctab td{padding:6px 0;border-top:1px solid var(--line)}
+.ci{display:block;line-height:1.4;margin-bottom:3px}
+.ci b{font-variant-numeric:tabular-nums;margin-right:4px}
+.refl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.g207{font-size:12.5px;color:var(--acc);font-weight:600;margin-top:6px}
+.bl{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mute);vertical-align:1px;white-space:nowrap}
+.bl-none{border-style:dashed;color:var(--acc);border-color:var(--acc)}
+.ctk{margin:12px 0 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ctk.ct-req{color:var(--ink)}
+.refl .why{color:var(--ink);font-size:13px;margin:2px 0}
+.dct{display:block;font-size:10.5px;font-weight:500;color:var(--mute);margin-top:1px}
+.refl li{font-size:14px;line-height:1.35}
+.refl a{font-weight:600}
+.refl span{display:block;font-size:12.5px;color:var(--mute)}
+.anote{font-size:12.5px;color:var(--mute);margin-top:12px}
+.pv{font-style:normal;font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;letter-spacing:0;text-transform:none}
+.pv-src{background:color-mix(in srgb,#2f8f4e 16%,transparent);color:light-dark(#1f6b39,#8fd6a6)}
+.pv-map{background:color-mix(in srgb,#c28a00 18%,transparent);color:light-dark(#7a5600,#f0cf7a)}
+.ix{margin-bottom:18px}
+.ix h3{font-size:17px;margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ix h3 .n{font-size:12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);padding:0 8px}
+.ix table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:8px;font-size:14px;min-width:560px}
+.ix th,.ix td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ix thead th{font-size:12px;color:var(--mute);font-weight:600}
+.ix tbody th{width:38%;font-weight:400}
+.ix tbody th b{font-variant-numeric:tabular-nums}
+.ix tbody th span{display:block;font-size:12.5px;color:var(--mute)}
+.ix tbody th a{font-weight:600}
+.dchip{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:3px 8px;margin:2px 4px 2px 0;cursor:pointer;min-height:30px}
+.dchip:hover{border-color:var(--acc)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 12px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+footer{padding:20px max(4vw,16px) 32px;font-size:13px;color:var(--mute)}
+footer .wrap{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:1100px){.lay{grid-template-columns:1fr}.det{position:static;max-height:none}.fgrid{grid-template-columns:1fr 1fr}.fgrid .fld:first-child{grid-column:1/-1}}
+@media(max-width:760px){.hd{grid-template-columns:1fr}.grp{grid-template-columns:1fr}.fbar{position:static}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+[hidden]{display:none!important}
+.cc .cid{display:flex;align-items:center;gap:2px}
+.cc .ctl{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--acc)}
+.cc .pl{font-size:11.5px;color:var(--mute)}
+.gh .n{font-size:12px;margin-top:6px}
+.sc-a{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))!important;color:var(--ink)!important}
+.ctlline{font-size:14px}.ctlline b{color:var(--acc);font-variant-numeric:tabular-nums}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0 0 4px}
+.meta dt{font-weight:600;color:var(--mute);font-size:12.5px;padding-top:2px}.meta dd{margin:0}
+.flow{margin:0;padding-left:22px;display:grid;gap:8px;font-size:14px}
+.flow li{line-height:1.4}.flow li::marker{color:var(--acc);font-weight:600}
+.flow .fc{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.flow .fc a,.flow .fc b{font-weight:600}
+.flow .pt{font-style:normal;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.flow li>span:last-child{display:block;color:var(--ink)}
+.dchip b{color:var(--acc);font-variant-numeric:tabular-nums}
+.ixh{font-size:15px;color:var(--mute);margin:0 0 12px;max-width:70ch}
+</style>
+</head>
+<body>
+<header class="apphd"><div class="wrap"><p class="eyebrow"><a href="../">Federal Identity Security</a></p><h1>Use Case Explorer</h1></div></header>
+<section class="band" style="padding-bottom:12px">
+  <div class="wrap hd">
+    <p class="lede">One use case for every <b>SP 800-53</b> control the architecture carries, grouped by identity theme. Each shows who acts, what starts it, how it flows through the <b>Architecture Explorer</b>'s components and planes, the outcome, the evidence an assessor would examine, the <b>CSF 2.0</b> subcategories it meets and the <b>reference documents</b> that drive it.</p>
+    <div class="tally" id="tally"></div>
+  </div>
+  <div class="wrap viewsw" role="group" aria-label="View"><button type="button" data-view="uc" aria-pressed="true">Use cases</button><button type="button" data-view="s53" aria-pressed="false">SP 800-53 index</button><button type="button" data-view="csf" aria-pressed="false">CSF 2.0 index</button><button type="button" data-view="fic" aria-pressed="false">FICAM index</button></div>
+</section>
+<div class="fbar" id="fbar">
+  <div class="fgrid">
+    <div class="fld"><label for="q">Search</label><input id="q" type="search" placeholder="AC-2, PR.AA-05, token, PIV…" autocomplete="off"></div>
+    <div class="fld"><label for="theme">Identity theme</label><select id="theme"></select></div>
+    <div class="fld"><label for="plane">Plane</label><select id="plane"></select></div>
+    <div class="fld"><label for="bl">SP 800-53B baseline</label><select id="bl"></select></div>
+    <div class="fld"><label for="sc">Applies to</label><select id="sc"></select></div>
+    <div class="fld"><label for="fic">FICAM area</label><select id="fic"></select></div>
+    <button type="button" class="btn" id="reset">Reset</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+</div>
+<main class="band"><div class="wrap">
+  <div id="v-uc" class="lay"><div id="map"></div><aside class="det" id="det" aria-live="polite"></aside></div>
+  <section id="v-53" class="ix" hidden><p class="ixh">Every SP 800-53 control in the architecture, with its SP 800-53B baselines and its use case.</p><div id="ix53"></div></section>
+  <section id="v-fic" class="ix" hidden><p class="ixh">Every service in the FICAM Architecture v3.3 Services Framework, the architecture components that provide it, and the use cases that exercise it. Service names are FICAM’s; the component assignment is an alignment, to update when the FICAM Architecture Modernization Working Group publishes.</p><div id="ixfic"></div></section>
+  <section id="v-csf" class="ix" hidden><p class="ixh">Every CSF 2.0 subcategory the architecture aligns to, with the use cases that meet it. CSF alignments are analyst mappings by intent.</p><div id="ixcsf"></div></section>
+</div></main>
+<footer><div class="wrap">Vendor-neutral. FICAM services from the FICAM Architecture v3.3 (June 2023). Controls, titles and baselines from NIST SP 800-53 Release 5.2.0 and SP 800-53B (NIST OSCAL content). Components, planes and citations from the Architecture Explorer; reference documents from the Reference Explorer. Scenarios are illustrations of each control, not agency requirements.</div></footer>
+<script>
+const DATA=/*@DATA@*/null;
+{
+const REFS=DATA.REFS;
+/* ===== Architecture Explorer data =====
+   Component taxonomy: NIST SP 1800-35 (June 2025) general ZTA reference architecture (core components plus ICAM,
+   endpoint security, security analytics, data security and resource protection), refined by the FICAM Architecture
+   services (identity, credential and access management, federation, governance), SP 800-207 logical roles,
+   SP 800-207A identity tier, and the NIST/NCCoE and Five Eyes agent identity guidance.
+   def: where the component is defined (source names). ztmm, dow: framework items from their published lists.
+   s53, csf: control alignments; these are analyst mappings by control intent (prov "map"), to review. */
+const GROUPS=DATA.GROUPS;
+const R207=DATA.R207;
+const DS207=DATA.DS207;
+const PILL=DATA.PILL;
+const THN=DATA.THN;
+const C=DATA.C;
+const T53=DATA.T53;
+/* SP 800-53B baselines for each control (L, M, H); empty = not in a security baseline. From NIST OSCAL content, SP 800-53 Release 5.2.0. */
+const B53=DATA.B53;
+const TCSF=DATA.TCSF;
+const TDOW=DATA.TDOW;
+
+/* Typed citations: CT names the types; CIT[component][reference] = [type, basis]. Generated from cites.py. */
+const CT=DATA.CT;
+const CIT=DATA.CIT;
+
+/* Planes: the entry-point view. SP 800-207 (section 3, Fig. 2) splits zero trust into a control plane, where the policy
+   engine and administrator decide, and a data plane, where subjects, enforcement points and resources act, both fed by
+   policy information sources. The five planes refine that split: governance and observability are the information
+   sources, access runtime is the control plane, execution and data protection are the data plane. */
+const PLANES=DATA.PLANES;
+const PLANE_OF=DATA.PLANE_OF;
+
+/* FICAM alignment: FICAM Architecture v3.3 (GSA, June 2023) Services Framework, service names as published.
+   The component-to-service assignment is an analyst alignment. Components that FICAM does not cover are marked
+   outside ICAM scope. To be updated when the FICAM Architecture Modernization Working Group publishes. */
+const FICAM_VER=DATA.FICAM_VER;
+const FICAM=DATA.FICAM;
+const FIC_OF=DATA.FIC_OF;
+const FIC_OUT=DATA.FIC_OUT;
+/* FICAM playbooks on IDManagement.gov that guide each component */
+const FPB=DATA.FPB;
+const FPB_OF=DATA.FPB_OF;
+
+/* ===== Use Case Explorer data =====
+   One use case per SP 800-53 control carried by the Architecture Explorer. Each use case names:
+   t   title (what the agency does)            th  identity theme (THN key)
+   csf CSF 2.0 subcategories it meets          sc  scope: p people, n non-human identities, a AI agents
+   ac  actors                                  tr  trigger
+   st  steps: [architecture component id, what it does]
+   out outcome                                 ev  evidence an assessor would examine (SP 800-53A style)
+   r   reference documents that drive it (ids in the Reference Explorer)
+   Planes, ZTMM functions, baselines and the components' own citations are derived, not restated.
+   Scenarios are vendor-neutral illustrations of the control, written for this explorer: review before reuse. */
+const UC=DATA.UC;
+
+const $=id=>document.getElementById(id);
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const RB=Object.fromEntries(REFS.map(r=>[r.id,r]));
+const BY=Object.fromEntries(C.map(c=>[c.id,c]));
+const ON_SITE=location.pathname.includes("/use-cases");
+const refHref=id=>ON_SITE?`../reference/#doc=${encodeURIComponent(id)}`:(RB[id]&&RB[id].u)||"#";
+const compLink=id=>ON_SITE?`<a href="../architecture/#c=${encodeURIComponent(id)}">${e(BY[id].n)}</a>`:`<b>${e(BY[id].n)}</b>`;
+const SCN={p:"People",n:"Non-human identities",a:"AI agents"};
+const PLN=Object.fromEntries(PLANES.map(p=>[p[0],p[1]]));
+const THORD=["lc","mfa","pam","npe","fed","log","pqc","inv"];
+const THD=DATA.THD;
+const ids=Object.keys(UC).sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
+const comps=u=>[...new Set(u.st.map(s=>s[0]))];
+const planesOf=u=>[...new Set(comps(u).map(c=>PLANE_OF[c]))].sort((a,b)=>PLANES.findIndex(p=>p[0]===a)-PLANES.findIndex(p=>p[0]===b));
+const ztmmOf=u=>{const s=new Map();comps(u).forEach(c=>BY[c].ztmm.forEach(([p,f])=>s.set(p+"|"+f,[p,f])));return [...s.values()]};
+const FAN=Object.fromEntries(FICAM.map(f=>[f[0],f[1]]));
+const ficOf=u=>{const m=new Map();comps(u).forEach(c=>(FIC_OF[c]||[]).forEach(([k,s])=>m.set(k+"|"+s,[k,s])));return [...m.values()].sort((x,y)=>FICAM.findIndex(f=>f[0]===x[0])-FICAM.findIndex(f=>f[0]===y[0]))};
+const pbOf=u=>[...new Set(comps(u).flatMap(c=>FPB_OF[c]||[]))];
+const blOf=x=>x.startsWith("PM-")?"org":(B53[x]||"none");
+function blTag(x){const b=blOf(x);if(b==="org")return `<span class="bl" title="Program management: applies organization-wide, outside system baselines">Org-wide</span>`;if(b==="none")return `<span class="bl bl-none" title="Not in any SP 800-53B baseline: add by tailoring">No baseline</span>`;return `<span class="bl" title="SP 800-53B baselines">${[...b].join(" ")}</span>`}
+const S={sel:"",q:"",theme:"",plane:"",bl:"",sc:"",fic:"",view:"uc"};
+function match(id){const u=UC[id];
+  if(S.theme&&u.th!==S.theme)return false;
+  if(S.plane&&!planesOf(u).includes(S.plane))return false;
+  if(S.bl){const b=blOf(id);if(S.bl==="none"?b!=="none":S.bl==="org"?b!=="org":!(b!=="none"&&b!=="org"&&b.includes(S.bl)))return false}
+  if(S.sc&&!u.sc.includes(S.sc))return false;
+  if(S.fic){const f=ficOf(u);if(S.fic==="out"?f.length:!f.some(x=>x[0]===S.fic))return false}
+  if(S.q){const q=S.q.toLowerCase();const hay=[id,T53[id],u.t,u.ac,u.tr,u.out,u.ev,...u.csf,...u.csf.map(x=>TCSF[x]),...u.st.flatMap(s=>[BY[s[0]].n,s[1]]),...u.r.map(r=>RB[r].n),...ficOf(u).map(x=>"ficam "+x[1]),...pbOf(u).map(p=>FPB[p][0])].join(" ").toLowerCase();if(!hay.includes(q))return false}
+  return true}
+function card(id){const u=UC[id];return `<button type="button" class="cc${S.sel===id?" sel":""}" data-uc="${e(id)}"><span class="cid"><b class="ctl">${e(id)}</b>${blTag(id)}</span><b>${e(u.t)}</b><span class="rs">${[...u.sc].map(k=>`<em class="r sc-${k}">${e(SCN[k])}</em>`).join("")}</span><span class="pl">${planesOf(u).map(p=>e(PLN[p])).join(" · ")}</span></button>`}
+function renderMap(){const list=ids.filter(match);
+  $("status").innerHTML=`<b>${list.length}</b> of ${ids.length} use cases${S.theme?` · theme: ${e(THN[S.theme])}`:""}${S.plane?` · plane: ${e(PLN[S.plane])}`:""}${S.bl?` · baseline: ${e({L:"Low",M:"Moderate",H:"High",none:"No baseline",org:"Org-wide"}[S.bl])}`:""}${S.sc?` · applies to: ${e(SCN[S.sc])}`:""}${S.fic?` · FICAM: ${e(S.fic==="out"?"outside ICAM scope":FAN[S.fic])}`:""}${S.q?` · search: “${e(S.q)}”`:""}`;
+  $("map").innerHTML=THORD.map(t=>{const its=list.filter(id=>UC[id].th===t);return its.length?`<section class="grp"><div class="gh"><h3>${e(THN[t])}</h3><p>${e(THD[t])}</p><p class="n">${its.length} use case${its.length>1?"s":""}</p></div><div class="gc">${its.map(card).join("")}</div></section>`:""}).join("")||`<p class="mute">No use case matches. <button type="button" class="btn" data-reset>Reset filters</button></p>`}
+function renderDetail(){const d=$("det");if(!S.sel){d.innerHTML=`<p class="k">How to read it</p><h3>Pick a use case</h3><p>Each use case shows one SP 800-53 control at work in the architecture: who acts, what starts it, how it flows through the architecture components, what it achieves and the evidence an assessor would look for.</p><h5>Derived, not restated</h5><p>Planes, ZTMM 2.0 functions and baselines come from the Architecture Explorer's components and NIST's SP 800-53B baselines. Driving references show why each component cites them.</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">From source</span> control titles and baselines (SP 800-53 Release 5.2.0), component definitions and citations</dd><dd><span class="pv pv-map">Illustration</span> scenario, steps and evidence are vendor-neutral illustrations of the control; review before reuse</dd></dl>`;return}
+  const u=UC[S.sel],cs=comps(u);
+  const refs=u.r.map(r=>{const who=cs.filter(c=>CIT[c]&&CIT[c][r]);return {r,who}});
+  d.innerHTML=`<p class="k">${e(THN[u.th])}</p><h3>${e(u.t)}</h3>
+  <p class="ctlline"><b>${e(S.sel)}</b> ${e(T53[S.sel])} ${blTag(S.sel)}</p>
+  <dl class="meta"><dt>Applies to</dt><dd>${[...u.sc].map(k=>e(SCN[k])).join(", ")}</dd><dt>Actors</dt><dd>${e(u.ac)}</dd><dt>Trigger</dt><dd>${e(u.tr)}</dd></dl>
+  <h5>Flow through the architecture <span class="pv pv-map">Illustration</span></h5>
+  <ol class="flow">${u.st.map(([c,a])=>`<li><span class="fc">${compLink(c)}<em class="pt">${e(PLN[PLANE_OF[c]])}</em></span><span>${e(a)}</span></li>`).join("")}</ol>
+  <h5>Outcome</h5><p>${e(u.out)}</p>
+  <h5>Evidence</h5><p>${e(u.ev)}</p>
+  <h5>Controls</h5><div class="ctab"><table><tbody>
+   <tr><th scope="row">SP 800-53</th><td><span class="ci"><b>${e(S.sel)}</b> ${e(T53[S.sel])}</span></td></tr>
+   <tr><th scope="row">CSF 2.0 <span class="pv pv-map">alignment</span></th><td>${u.csf.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TCSF[x])}</span>`).join("")}</td></tr>
+   <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${(()=>{const f=ficOf(u);if(!f.length)return `<span class="ci mute">Outside ICAM scope</span>`;return FICAM.filter(([k])=>f.some(x=>x[0]===k)).map(([k,n])=>`<span class="ci"><b>${e(n)}</b> ${e(f.filter(x=>x[0]===k).map(x=>x[1]).join(", "))}</span>`).join("")})()}${pbOf(u).length?`<span class="ci">Playbooks: ${pbOf(u).map(p=>`<a href="${e(FPB[p][1])}" target="_blank" rel="noopener">${e(FPB[p][0])}</a>`).join(", ")}</span>`:""}</td></tr>
+   <tr><th scope="row">ZTMM 2.0 <span class="pv pv-src">from components</span></th><td>${ztmmOf(u).map(([p,f])=>`<span class="ci"><b>${e(PILL[p])}</b> ${e(f)}</span>`).join("")}</td></tr>
+   <tr><th scope="row">Planes</th><td>${planesOf(u).map(p=>`<span class="ci">${e(PLN[p])}</span>`).join("")}</td></tr>
+  </tbody></table></div>
+  <h5>Driving references (${refs.length})</h5><ul class="refl">${refs.map(({r,who})=>`<li><a href="${e(refHref(r))}"${ON_SITE?"":` target="_blank" rel="noopener"`}>${e(RB[r].n)}</a>${who.map(c=>`<span class="why">${e(CT[CIT[c][r][0]])} for ${e(BY[c].n)}: ${e(CIT[c][r][1])}</span>`).join("")}<span>${e(RB[r].w)} · ${e(RB[r].d)}</span></li>`).join("")}</ul>
+  <p class="anote">${ON_SITE?"Component links open the Architecture Explorer; reference links open the Reference Explorer.":"Reference links open the official source."}</p>`}
+function renderIndex(kind){const T=kind==="s53"?T53:TCSF;const keys=Object.keys(T).sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
+  const rows=keys.map(k=>{const us=ids.filter(id=>kind==="s53"?id===k:UC[id].csf.includes(k));return `<tr><th scope="row"><b>${e(k)}</b>${kind==="s53"?blTag(k):""}<span>${e(T[k])}</span></th><td>${us.map(id=>`<button type="button" class="dchip" data-uc="${e(id)}">${kind==="s53"?"":`<b>${e(id)}</b> `}${e(UC[id].t)}</button>`).join("")||'<span class="mute">None</span>'}</td></tr>`}).join("");
+  $(kind==="s53"?"ix53":"ixcsf").innerHTML=`<div class="scroll"><table><thead><tr><th>${kind==="s53"?"Control":"Subcategory"}</th><th>Use cases</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+function renderFicIndex(){const rows=FICAM.flatMap(([k,n,ss])=>ss.map(s=>{const us=ids.filter(id=>ficOf(UC[id]).some(x=>x[0]===k&&x[1]===s));const cs=C.filter(c=>(FIC_OF[c.id]||[]).some(x=>x[0]===k&&x[1]===s));return `<tr><th scope="row"><b>${e(n)}</b><span>${e(s)}</span><span>${cs.map(c=>e(c.n)).join(" · ")}</span></th><td>${us.map(id=>`<button type="button" class="dchip" data-uc="${e(id)}"><b>${e(id)}</b> ${e(UC[id].t)}</button>`).join("")||'<span class="mute">None</span>'}</td></tr>`}));
+  const out=ids.filter(id=>!ficOf(UC[id]).length);
+  $("ixfic").innerHTML=`<div class="scroll"><table><thead><tr><th>FICAM service and the components that provide it</th><th>Use cases</th></tr></thead><tbody>${rows.join("")}<tr><th scope="row"><b>Outside ICAM scope</b><span>Use cases whose components FICAM does not cover</span></th><td>${out.map(id=>`<button type="button" class="dchip" data-uc="${e(id)}"><b>${e(id)}</b> ${e(UC[id].t)}</button>`).join("")}</td></tr></tbody></table></div>`}
+function sync(){["q","theme","plane","bl","sc","fic"].forEach(k=>{$(k).value=S[k];if(k!=="q")$(k).classList.toggle("on",!!S[k])});
+  document.querySelectorAll(".viewsw button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===S.view)));
+  $("v-uc").hidden=S.view!=="uc";$("v-53").hidden=S.view!=="s53";$("v-csf").hidden=S.view!=="csf";$("v-fic").hidden=S.view!=="fic";$("fbar").hidden=S.view!=="uc";
+  renderMap();renderDetail();
+  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.sel)p.set("uc",S.sel);["theme","plane","bl","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.q)p.set("q",S.q);
+  const h=p.toString();if(location.hash.slice(1)!==h)history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}
+$("theme").innerHTML='<option value="">All themes</option>'+THORD.map(t=>`<option value="${t}">${e(THN[t])} (${ids.filter(id=>UC[id].th===t).length})</option>`).join("");
+$("plane").innerHTML='<option value="">All planes</option>'+PLANES.map(([k,n])=>`<option value="${k}">${e(n)} (${ids.filter(id=>planesOf(UC[id]).includes(k)).length})</option>`).join("");
+$("bl").innerHTML='<option value="">Any baseline</option>'+[["L","Low"],["M","Moderate"],["H","High"],["none","No baseline (tailor in)"],["org","Org-wide (program management)"]].map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+$("sc").innerHTML='<option value="">Anyone</option>'+Object.entries(SCN).map(([k,n])=>`<option value="${k}">${n} (${ids.filter(id=>UC[id].sc.includes(k)).length})</option>`).join("");
+const nb=ids.filter(id=>blOf(id)==="none").length;
+$("tally").innerHTML=`<div class="k"><b>${ids.length}</b><span>use cases</span></div><div><b>${Object.keys(TCSF).length}</b><span>CSF 2.0 subcategories</span></div><div><b>${C.length}</b><span>architecture components</span></div><div><b>${nb}</b><span>controls outside baselines</span></div>`;
+renderIndex("s53");renderIndex("csf");renderFicIndex();
+$("fic").innerHTML='<option value="">Any FICAM area</option>'+FICAM.map(([k,n])=>`<option value="${k}">${e(n)} (${ids.filter(id=>ficOf(UC[id]).some(x=>x[0]===k)).length})</option>`).join("")+`<option value="out">Outside ICAM scope (${ids.filter(id=>!ficOf(UC[id]).length).length})</option>`;
+$("q").addEventListener("input",ev=>{S.q=ev.target.value;sync()});
+["theme","plane","bl","sc","fic"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync()}));
+$("reset").addEventListener("click",()=>{Object.assign(S,{sel:"",q:"",theme:"",plane:"",bl:"",sc:"",fic:""});sync()});
+document.addEventListener("click",ev=>{const r=ev.target.closest("[data-reset]");if(r){$("reset").click();return}
+  const b=ev.target.closest("[data-uc]");if(b){S.sel=b.dataset.uc;S.view="uc";sync();if(matchMedia("(max-width:1100px)").matches)$("det").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const v=ev.target.closest(".viewsw [data-view]");if(v){S.view=v.dataset.view;sync()}});
+function fromHash(){const p=new URLSearchParams(location.hash.slice(1));S.view=["s53","csf","fic"].includes(p.get("view"))?p.get("view"):"uc";S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";S.bl=["L","M","H","none","org"].includes(p.get("bl"))?p.get("bl"):"";S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
+fromHash();addEventListener("hashchange",fromHash);
+if(!ON_SITE){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
+window.__uc={UC,S,sync};
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+Control,Step,Component ID,Component,Plane,Action
+AC-2,1,idstore,Authoritative identity store and lifecycle,Governance,Creates the identity from the authoritative source and assigns an accountable manager
+AC-2,2,iga,Identity governance,Governance,Routes the account request for approval against defined roles and conditions
+AC-2,3,nhi,Non-human identity and agent registry,Governance,"Records service accounts and agents with an owner, purpose and expiry"
+AC-2,4,iga,Identity governance,Governance,Reviews accounts on a schedule and removes those no longer needed
+AC-2(1),1,idstore,Authoritative identity store and lifecycle,Governance,Receives the HR event and updates the identity automatically
+AC-2(1),2,iga,Identity governance,Governance,"Provisions or removes access through connectors, not tickets"
+AC-2(1),3,logs,Logging pipeline,Observability,Records each automated change
+AC-2(3),1,idstore,Authoritative identity store and lifecycle,Governance,Flags inactive and expired accounts against the agency-defined period
+AC-2(3),2,iga,Identity governance,Governance,"Confirms with the owner, then disables"
+AC-2(3),3,nhi,Non-human identity and agent registry,Governance,Applies the same rule to service accounts and agents past their expiry
+IA-4,1,idstore,Authoritative identity store and lifecycle,Governance,Issues a unique identifier after authorization by the designated official
+IA-4,2,nhi,Non-human identity and agent registry,Governance,"Issues agents their own identifier, distinct from the person who launched them"
+IA-4,3,idstore,Authoritative identity store and lifecycle,Governance,Prevents reuse of identifiers for the agency-defined period
+IA-4(4),1,idstore,Authoritative identity store and lifecycle,Governance,Records affiliation from the authoritative source
+IA-4(4),2,authz,Authorization policy,Governance,Uses status as an attribute in access decisions
+PS-4,1,idstore,Authoritative identity store and lifecycle,Governance,Receives the separation event and disables the identity
+PS-4,2,cred,Credential and authenticator management,Access runtime,Revokes PIV and other credentials
+PS-4,3,iga,Identity governance,Governance,Removes remaining entitlements and reassigns owned service accounts and agents
+PS-5,1,idstore,Authoritative identity store and lifecycle,Governance,Receives the mover event
+PS-5,2,iga,Identity governance,Governance,Removes access the new role does not need and requests what it does
+IA-12,1,proof,Identity proofing,Governance,Verifies the claimed identity at the assurance level the risk assessment sets
+IA-12,2,cred,Credential and authenticator management,Access runtime,Binds the verified identity to the credential issued
+IA-12(2),1,proof,Identity proofing,Governance,Collects evidence of the strength the assurance level requires
+IA-12(2),2,proof,Identity proofing,Governance,Records which evidence was used
+IA-12(3),1,proof,Identity proofing,Governance,Validates the evidence against the issuing source
+IA-12(3),2,proof,Identity proofing,Governance,Verifies the applicant is its rightful holder
+IA-2,1,idp,Identity provider and authentication,Access runtime,Identifies and authenticates the user
+IA-2,2,pe,Policy engine,Access runtime,Receives authentication strength as a decision input
+IA-2(1),1,idp,Identity provider and authentication,Access runtime,Requires a phishing-resistant multi-factor authenticator
+IA-2(1),2,pam,Privileged access management,Access runtime,Elevates only after strong authentication
+IA-2(2),1,idp,Identity provider and authentication,Access runtime,Requires multi-factor authentication for all accounts
+IA-2(2),2,idp,Identity provider and authentication,Access runtime,Offers a phishing-resistant option at every assurance level
+IA-2(8),1,idp,Identity provider and authentication,Access runtime,"Accepts only authenticators that resist replay (PIV, FIDO2)"
+IA-2(8),2,itdr,Identity threat detection and behavior analytics,Observability,Watches for replayed or relayed sign-ins
+IA-2(12),1,cred,Credential and authenticator management,Access runtime,Issues and maintains the PIV or derived PIV credential
+IA-2(12),2,idp,Identity provider and authentication,Access runtime,Validates it electronically
+IA-2(12),3,pki,Public key infrastructure and trust stores,Access runtime,Checks the certificate path and revocation
+IA-5,1,cred,Credential and authenticator management,Access runtime,"Issues, renews and revokes user authenticators, with recovery that does not fall back to weaker factors"
+IA-5,2,wid,Workload identity,Execution,Issues short-lived credentials to workloads and agents in place of static secrets
+IA-11,1,cae,Continuous access evaluation,Access runtime,Detects the change
+IA-11,2,idp,Identity provider and authentication,Access runtime,Prompts for fresh authentication
+AC-17,1,idp,Identity provider and authentication,Access runtime,Authenticates with phishing-resistant MFA
+AC-17,2,pe,Policy engine,Access runtime,Decides with identity and device signals
+AC-17,3,pepnet,Network-tier enforcement point,Data and protection,"Opens a path to the one application, not the network"
+AC-19,1,uem,Device management and compliance (UEM/MDM),Execution,Checks enrollment and configuration
+AC-19,2,pe,Policy engine,Access runtime,Uses device compliance as a decision input
+AC-3,1,pe,Policy engine,Access runtime,"Decides from identity, device, resource and policy"
+AC-3,2,authz,Authorization policy,Governance,Supplies the rules
+AC-3,3,pepid,Identity-tier enforcement point,Data and protection,Enforces on service and agent calls
+AC-3,4,dprot,Data access protection and encryption,Data and protection,Enforces at the data layer
+AC-5,1,iga,Identity governance,Governance,Checks the request against separation-of-duties rules
+AC-5,2,iga,Identity governance,Governance,Blocks it or routes it for documented exception
+AC-6,1,authz,Authorization policy,Governance,Defaults to deny
+AC-6,2,iga,Identity governance,Governance,Grants the narrowest role that fits
+AC-6,3,nhi,Non-human identity and agent registry,Governance,"Caps each agent at a defined scope, no broader than its owner's"
+AC-6(2),1,pam,Privileged access management,Access runtime,Keeps administrative rights off the everyday account
+AC-6(2),2,pam,Privileged access management,Access runtime,Brokers the administrative account only when needed
+AC-6(5),1,pam,Privileged access management,Access runtime,Restricts the role to named personnel
+AC-6(5),2,pam,Privileged access management,Access runtime,Grants it just in time and removes it after use
+AC-6(7),1,iga,Identity governance,Governance,Sends each reviewer the access to confirm or remove
+AC-6(7),2,iga,Identity governance,Governance,Removes what reviewers reject
+AC-6(9),1,pam,Privileged access management,Access runtime,Records the session and commands
+AC-6(9),2,logs,Logging pipeline,Observability,Collects the records with identity context
+AC-2(7),1,pam,Privileged access management,Access runtime,Establishes privileged access by role
+AC-2(7),2,pam,Privileged access management,Access runtime,Monitors role assignments and revokes when the role ends
+AC-16,1,dclass,Data discovery and classification,Governance,Labels data with its category
+AC-16,2,authz,Authorization policy,Governance,Matches labels against identity attributes
+AC-2(9),1,nhi,Non-human identity and agent registry,Governance,Identifies shared accounts and who uses them
+AC-2(9),2,nhi,Non-human identity and agent registry,Governance,"Replaces them with individual identities, or documents the condition that allows sharing"
+IA-9,1,wid,Workload identity,Execution,"Issues the caller an attested, short-lived identity"
+IA-9,2,pepid,Identity-tier enforcement point,Data and protection,Authenticates the caller on every call
+IA-13(3),1,sts,Token and authorization service,Access runtime,Exchanges the person's token for a delegated one naming both
+IA-13(3),2,sts,Token and authorization service,Access runtime,Restricts audience and lifetime
+IA-13(3),3,pepid,Identity-tier enforcement point,Data and protection,Accepts only the delegated token at the tool
+AC-24,1,pepid,Identity-tier enforcement point,Data and protection,Sends the call to the policy engine
+AC-24,2,pe,Policy engine,Access runtime,Decides against the agent's scope and the person's rights
+IA-8,1,fed,Federation and authentication broker,Access runtime,Brokers authentication through approved providers
+IA-8,2,idp,Identity provider and authentication,Access runtime,Applies the required assurance level
+IA-8(1),1,fed,Federation and authentication broker,Access runtime,Accepts the credential through Federal PKI trust
+IA-8(1),2,pki,Public key infrastructure and trust stores,Access runtime,Validates the path and status
+IA-8(2),1,fed,Federation and authentication broker,Access runtime,Accepts only authenticators that meet the assurance requirements
+IA-8(4),1,fed,Federation and authentication broker,Access runtime,Applies the agency's defined profiles for assertions and attributes
+IA-13,1,idp,Identity provider and authentication,Access runtime,Issues identity assertions
+IA-13,2,sts,Token and authorization service,Access runtime,Issues access tokens
+IA-13,3,fed,Federation and authentication broker,Access runtime,Conveys assertions across domains
+IA-13(1),1,kms,Key management and HSM,Access runtime,"Holds signing keys in hardware, scoped to one purpose"
+IA-13(1),2,sts,Token and authorization service,Access runtime,"Signs through key management, never with exported keys"
+IA-13(1),3,kms,Key management and HSM,Access runtime,Rotates keys on schedule and on suspicion
+IA-13(2),1,pepid,Identity-tier enforcement point,Data and protection,"Checks signature, issuer, audience, lifetime and binding"
+IA-13(2),2,pepid,Identity-tier enforcement point,Data and protection,Rejects tokens minted outside approved environments
+SC-23,1,pa,Policy administrator,Access runtime,Issues a session credential bound to the session
+SC-23,2,sts,Token and authorization service,Access runtime,Restricts audience and lifetime
+SC-23,3,pepid,Identity-tier enforcement point,Data and protection,Rejects session hijacking and replay
+AC-12,1,cae,Continuous access evaluation,Access runtime,Detects the change
+AC-12,2,pa,Policy administrator,Access runtime,Terminates the session
+AC-12,3,sts,Token and authorization service,Access runtime,Revokes the tokens tied to it
+AU-2,1,logs,Logging pipeline,Observability,"Defines the identity, token and privileged-session events every component must log"
+AU-3,1,logs,Logging pipeline,Observability,"Captures identity, action, time, source and outcome, including the person behind an agent"
+AU-12,1,idp,Identity provider and authentication,Access runtime,Logs sign-ins
+AU-12,2,sts,Token and authorization service,Access runtime,Logs token issuance
+AU-12,3,pam,Privileged access management,Access runtime,Logs privileged sessions
+AU-12,4,logs,Logging pipeline,Observability,Collects them centrally
+AU-11,1,logs,Logging pipeline,Observability,Keeps records for the required retention period
+SA-15(13),1,logs,Logging pipeline,Observability,Requires the defined electronic format for security events
+AU-6,1,siem,SIEM and SOAR,Observability,Analyzes records for signs of compromise
+AU-6,2,itdr,Identity threat detection and behavior analytics,Observability,Focuses on identity misuse
+AU-6(3),1,siem,SIEM and SOAR,Observability,"Correlates identity provider, token, endpoint and application records"
+AC-2(12),1,itdr,Identity threat detection and behavior analytics,Observability,Compares activity with the account's baseline
+AC-2(12),2,siem,SIEM and SOAR,Observability,Raises an alert for review
+AC-2(13),1,itdr,Identity threat detection and behavior analytics,Observability,Identifies the risk
+AC-2(13),2,idstore,Authoritative identity store and lifecycle,Governance,Disables the account
+AC-2(13),3,cae,Continuous access evaluation,Access runtime,Ends its live sessions
+SI-4,1,edr,Endpoint detection and protection (EDR/EPP),Execution,Monitors endpoints
+SI-4,2,itdr,Identity threat detection and behavior analytics,Observability,Monitors identities and tokens
+SI-4,3,siem,SIEM and SOAR,Observability,Brings signals together
+SI-4,4,cae,Continuous access evaluation,Access runtime,Feeds risk back to access decisions
+IR-4,1,siem,SIEM and SOAR,Observability,Runs the response playbook
+IR-4,2,sts,Token and authorization service,Access runtime,Revokes tokens
+IR-4,3,kms,Key management and HSM,Access runtime,Rotates affected keys
+IR-4,4,idstore,Authoritative identity store and lifecycle,Governance,Disables affected identities
+SI-3,1,edr,Endpoint detection and protection (EDR/EPP),Execution,Detects and blocks malicious code
+SI-3,2,pe,Policy engine,Access runtime,Uses endpoint risk in access decisions
+SI-5,1,ti,Threat intelligence,Observability,Receives and distributes the alert
+SI-5,2,siem,SIEM and SOAR,Observability,Turns it into detections
+PM-16,1,ti,Threat intelligence,Observability,Shares threat information with partners
+PM-16,2,pe,Policy engine,Access runtime,Uses intelligence such as compromised credentials in decisions
+SC-12,1,kms,Key management and HSM,Access runtime,Generates and stores keys under policy
+SC-12,2,wid,Workload identity,Execution,Uses short-lived keys for workloads
+SC-12,3,kms,Key management and HSM,Access runtime,Records each key in the cryptographic inventory
+SC-13,1,kms,Key management and HSM,Access runtime,Uses FIPS-validated algorithms
+SC-13,2,kms,Key management and HSM,Access runtime,Plans migration to ML-KEM and ML-DSA on the required dates
+SC-17,1,pki,Public key infrastructure and trust stores,Access runtime,Issues under Federal PKI policy
+SC-17,2,pki,Public key infrastructure and trust stores,Access runtime,Keeps trust anchors current
+IA-5(2),1,pki,Public key infrastructure and trust stores,Access runtime,Validates path and revocation status
+IA-5(2),2,cred,Credential and authenticator management,Access runtime,Maps the certificate to the identity
+SC-8,1,pepid,Identity-tier enforcement point,Data and protection,Encrypts and authenticates service-to-service traffic
+SC-8,2,dprot,Data access protection and encryption,Data and protection,Encrypts data flows to and from stores
+SC-8(1),1,pepnet,Network-tier enforcement point,Data and protection,Requires approved encryption on every connection
+SC-8(1),2,kms,Key management and HSM,Access runtime,Supplies keys and certificates
+SC-28,1,dprot,Data access protection and encryption,Data and protection,Protects stored data by category
+SC-28(1),1,dprot,Data access protection and encryption,Data and protection,Encrypts with approved cryptography
+SC-28(1),2,kms,Key management and HSM,Access runtime,"Holds the keys, with priority for data needing long-term protection"
+CM-8,1,cdm,Asset inventory and CDM,Observability,"Discovers hardware, software and cloud tenants"
+CM-8,2,nhi,Non-human identity and agent registry,Governance,Adds agents and service identities with owners
+PM-5,1,cdm,Asset inventory and CDM,Observability,Maintains the system inventory and reports it
+CA-7,1,cdm,Asset inventory and CDM,Observability,Collects control and asset state
+CA-7,2,vuln,Vulnerability and posture management,Observability,Adds vulnerability and configuration findings
+CA-7,3,siem,SIEM and SOAR,Observability,Adds security events
+CM-2,1,uem,Device management and compliance (UEM/MDM),Execution,Applies the approved baseline
+CM-2,2,uem,Device management and compliance (UEM/MDM),Execution,Reports drift
+CM-6,1,uem,Device management and compliance (UEM/MDM),Execution,Enforces device settings
+CM-6,2,vuln,Vulnerability and posture management,Observability,Checks cloud tenants and identity systems against secure baselines
+RA-5,1,vuln,Vulnerability and posture management,Observability,"Scans endpoints, servers, cloud and directory services"
+RA-5,2,cdm,Asset inventory and CDM,Observability,Ties findings to inventory
+SI-2,1,vuln,Vulnerability and posture management,Observability,Prioritizes by risk
+SI-2,2,vuln,Vulnerability and posture management,Observability,Tracks the fix or the removal of unsupported devices
+SI-2(7),1,vuln,Vulnerability and posture management,Observability,Analyzes why it happened
+SI-2(7),2,vuln,Vulnerability and posture management,Observability,Feeds the cause back into development
+RA-2,1,dclass,Data discovery and classification,Governance,Records the information types and their impact
+CM-12,1,dclass,Data discovery and classification,Governance,Discovers and records the locations of sensitive data
+MP-3,1,dclass,Data discovery and classification,Governance,Applies the required marking
+MP-3,2,dprot,Data access protection and encryption,Data and protection,Enforces handling based on the marking
+AC-4,1,pepnet,Network-tier enforcement point,Data and protection,Restricts flows between network segments
+AC-4,2,dprot,Data access protection and encryption,Data and protection,Blocks release of data beyond its category
+SC-7,1,pepnet,Network-tier enforcement point,Data and protection,Keeps the resource unreachable until access is granted
