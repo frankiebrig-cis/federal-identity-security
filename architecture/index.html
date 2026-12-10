@@ -126,7 +126,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
     <div class="fld"><label for="q">Search</label><input id="q" type="search" placeholder="Component, AC-6, PR.AA-05, PIV…" autocomplete="off"></div>
     <div class="fld"><label for="lens">Group by</label><select id="lens"><option value="plane">Plane (SP 800-207)</option><option value="layer">Architecture layer</option><option value="r207">SP 800-207 role</option><option value="ztmm">ZTMM 2.0 pillar</option></select></div>
     <div class="fld"><label for="theme">Identity theme</label><select id="theme"></select></div>
-    <div class="fld"><label for="fw">Show on cards</label><select id="fw"><option value="s53">SP 800-53 controls</option><option value="csf">CSF 2.0 subcategories</option><option value="ztmm">ZTMM 2.0 functions</option><option value="dow">DoW ZT capabilities</option><option value="">Nothing</option></select></div>
+    <div class="fld"><label for="fw">Show on cards</label><select id="fw"><option value="s53">SP 800-53 controls</option><option value="csf">CSF 2.0 subcategories</option><option value="ztmm">ZTMM 2.0 functions</option><option value="dow">DoW ZT capabilities</option><option value="ficam">FICAM services</option><option value="">Nothing</option></select></div>
     <div class="fld"><label for="ref">Reference document</label><select id="ref"></select></div>
     <button type="button" class="btn" id="reset">Reset</button>
   </div>
@@ -225,6 +225,50 @@ const PLANE_OF={idstore:"gov",proof:"gov",nhi:"gov",iga:"gov",authz:"gov",dclass
  pepnet:"dat",pepid:"dat",dprot:"dat",
  cdm:"obs",vuln:"obs",logs:"obs",siem:"obs",itdr:"obs",ti:"obs"};
 
+/* FICAM alignment: FICAM Architecture v3.3 (GSA, June 2023) Services Framework, service names as published.
+   The component-to-service assignment is an analyst alignment. Components that FICAM does not cover are marked
+   outside ICAM scope. To be updated when the FICAM Architecture Modernization Working Group publishes. */
+const FICAM_VER="FICAM Architecture v3.3 (June 2023)";
+const FICAM=[
+ ["idm","Identity Management",["Creation","Identity Proofing","Provisioning","Maintenance","Identity Aggregation","Deactivation"]],
+ ["crm","Credential Management",["Sponsorship","Registration","Generation & Issuance","Maintenance","Revocation"]],
+ ["acm","Access Management",["Digital Policy Administration","Authentication","Authorization","Privileged Access Management"]],
+ ["fed","Federation",["Policy Alignment","Authentication Broker","Attribute Exchange"]],
+ ["gov","Governance",["Identity Governance","Analytics","Mitigation"]],
+];
+const FIC_OF={
+ idstore:[["idm","Creation"],["idm","Provisioning"],["idm","Maintenance"],["idm","Identity Aggregation"],["idm","Deactivation"]],
+ proof:[["idm","Identity Proofing"]],
+ nhi:[["idm","Creation"],["idm","Maintenance"],["idm","Deactivation"],["gov","Identity Governance"]],
+ wid:[["crm","Generation & Issuance"],["crm","Maintenance"],["crm","Revocation"]],
+ cred:[["crm","Sponsorship"],["crm","Registration"],["crm","Generation & Issuance"],["crm","Maintenance"],["crm","Revocation"]],
+ pki:[["crm","Generation & Issuance"],["crm","Revocation"]],
+ idp:[["acm","Authentication"]],
+ fed:[["fed","Policy Alignment"],["fed","Authentication Broker"],["fed","Attribute Exchange"]],
+ sts:[["acm","Authorization"],["fed","Authentication Broker"]],
+ authz:[["acm","Digital Policy Administration"],["acm","Authorization"]],
+ pam:[["acm","Privileged Access Management"]],
+ iga:[["gov","Identity Governance"],["gov","Analytics"],["gov","Mitigation"],["idm","Provisioning"]],
+ pe:[["acm","Authorization"]],
+ pa:[["acm","Authorization"]],
+ pepid:[["acm","Authorization"]],
+ cae:[["acm","Authentication"],["acm","Authorization"]],
+ itdr:[["gov","Analytics"],["gov","Mitigation"]],
+};
+const FIC_OUT={kms:"Supports Credential Management (keys behind credentials and tokens); FICAM v3.3 names no key management service",pepnet:"Network-tier enforcement; FICAM covers access management, not network paths",cdm:"Asset inventory and continuous monitoring",uem:"Device management",edr:"Endpoint protection",vuln:"Vulnerability and posture management",logs:"Enterprise logging; identity events feed FICAM governance analytics",siem:"Enterprise detection and response",ti:"Threat intelligence",dclass:"Data security; labels feed access policy",dprot:"Data security"};
+/* FICAM playbooks on IDManagement.gov that guide each component */
+const FPB={
+ ilm:["Identity Lifecycle Management Playbook","https://www.idmanagement.gov/playbooks/ilm/"],
+ dw:["Digital Worker Identity Playbook","https://www.idmanagement.gov/playbooks/dw/"],
+ pam:["Privileged Identity Playbook","https://www.idmanagement.gov/playbooks/pam/"],
+ altauthn:["Phishing-Resistant Authenticator Playbook","https://www.idmanagement.gov/playbooks/altauthn/"],
+ cloud:["Cloud Identity Playbook","https://www.idmanagement.gov/playbooks/cloud/"],
+ sso:["Enterprise Single Sign-On Playbook","https://www.idmanagement.gov/playbooks/"],
+ dira:["Digital Identity Risk Assessment Playbook","https://www.idmanagement.gov/playbooks/"],
+ govfw:["ICAM Governance Framework","https://www.idmanagement.gov/playbooks/"],
+};
+const FPB_OF={idstore:["ilm","cloud"],proof:["dira"],nhi:["dw"],wid:["dw"],cred:["altauthn"],idp:["altauthn","sso","cloud"],fed:["sso","cloud"],pam:["pam"],iga:["govfw","ilm"],authz:["cloud"],cae:["cloud"]};
+
 /* ===== Architecture Explorer app ===== */
 const $=id=>document.getElementById(id);
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -237,12 +281,13 @@ const FWN={s53:"SP 800-53",csf:"CSF 2.0",ztmm:"ZTMM 2.0",dow:"DoW ZT capability"
 const S={sel:"",q:"",lens:"plane",theme:"",fw:"s53",ref:"",view:"map",unref:false};
 const roleTag=r=>`<i class="r r-${r}">${R207[r]}</i>`;
 const rolesOf=c=>c.r.map(r=>r==="ds"?(c.ds||[]).map(d=>`<i class="r">Data source · ${DS207[d]}</i>`).join(""):roleTag(r)).join("");
-const fwItems=(c,fw)=>fw==="s53"?c.s53:fw==="csf"?c.csf:fw==="dow"?c.dow:fw==="ztmm"?c.ztmm.map(z=>z[1]):[];
+const ficItems=c=>(FIC_OF[c.id]||[]).map(([k,s])=>s);
+const fwItems=(c,fw)=>fw==="ficam"?(FIC_OF[c.id]?ficItems(c):["Outside ICAM scope"]):fw==="s53"?c.s53:fw==="csf"?c.csf:fw==="dow"?c.dow:fw==="ztmm"?c.ztmm.map(z=>z[1]):[];
 const fwTitle=(fw,x)=>fw==="s53"?T53[x]:fw==="csf"?TCSF[x]:fw==="dow"?TDOW[x]:x;
 function match(c){
   if(S.theme&&!c.th.includes(S.theme))return false;
   if(S.ref&&!c.refs.includes(S.ref))return false;
-  if(S.q){const q=S.q.toLowerCase(),hay=[c.n,c.x,...c.def,...c.s53,...c.s53.map(x=>T53[x]),...c.csf,...c.dow.map(d=>"dow "+d+" "+TDOW[d]),...c.ztmm.map(z=>z[1]),...c.refs.map(r=>RB[r]?RB[r].n:r)].join(" ").toLowerCase();if(!hay.includes(q))return false}
+  if(S.q){const q=S.q.toLowerCase(),hay=[c.n,c.x,...c.def,...c.s53,...c.s53.map(x=>T53[x]),...c.csf,...c.dow.map(d=>"dow "+d+" "+TDOW[d]),...c.ztmm.map(z=>z[1]),...c.refs.map(r=>RB[r]?RB[r].n:r),...(FIC_OF[c.id]||[]).map(([k,s])=>"ficam "+s),...(FPB_OF[c.id]||[]).map(p=>FPB[p][0])].join(" ").toLowerCase();if(!hay.includes(q))return false}
   return true}
 const filtered=()=>S.theme||S.ref||S.q;
 /* grouping lenses */
@@ -275,6 +320,7 @@ function renderDetail(){
   <div class="ctab"><table><tbody>
    <tr><th scope="row">SP 800-53 <span class="pv pv-map">alignment</span></th><td>${c.s53.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(T53[x])}${blTag(x)}</span>`).join("")}</td></tr>
    <tr><th scope="row">CSF 2.0 <span class="pv pv-map">alignment</span></th><td>${c.csf.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TCSF[x])}</span>`).join("")}</td></tr>
+   <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${FIC_OF[c.id]?FICAM.filter(([k])=>FIC_OF[c.id].some(x=>x[0]===k)).map(([k,n])=>`<span class="ci"><b>${e(n)}</b> ${e(FIC_OF[c.id].filter(x=>x[0]===k).map(x=>x[1]).join(", "))}</span>`).join(""):`<span class="ci mute">Outside ICAM scope: ${e(FIC_OUT[c.id]||"")}</span>`}${(FPB_OF[c.id]||[]).length?`<span class="ci">Playbooks: ${FPB_OF[c.id].map(p=>`<a href="${e(FPB[p][1])}" target="_blank" rel="noopener">${e(FPB[p][0])}</a>`).join(", ")}</span>`:""}</td></tr>
    <tr><th scope="row">ZTMM 2.0</th><td>${c.ztmm.map(([p,f])=>`<span class="ci"><b>${e(PILL[p])}</b> ${e(f)}</span>`).join("")}</td></tr>
    <tr><th scope="row">DoW ZT capability</th><td>${c.dow.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TDOW[x])}</span>`).join("")}</td></tr>
   </tbody></table></div>
@@ -284,7 +330,7 @@ function renderDetail(){
 function blTag(x){if(!(x in B53))return "";if(x.startsWith("PM-"))return ` <span class="bl bl-org" title="Program management controls apply organization-wide and sit outside the system baselines">Org-wide</span>`;const b=B53[x];return b?` <span class="bl" title="In the SP 800-53B ${[...b].map(k=>({L:"low",M:"moderate",H:"high"})[k]).join(", ")} baseline${b.length>1?"s":""}">${[...b].join(" ")}</span>`:` <span class="bl bl-none" title="Not in any SP 800-53B baseline: add it by tailoring">No baseline</span>`}
 /* indexes */
 function renderControls(){
-  const fws=[["s53","SP 800-53 Rev. 5",T53,c=>c.s53,true],["csf","CSF 2.0",TCSF,c=>c.csf,true],["ztmm","ZTMM 2.0",null,c=>c.ztmm.map(z=>PILL[z[0]]+": "+z[1]),false],["dow","DoW ZT capabilities",TDOW,c=>c.dow,false]];
+  const fws=[["s53","SP 800-53 Rev. 5",T53,c=>c.s53,true],["csf","CSF 2.0",TCSF,c=>c.csf,true],["ztmm","ZTMM 2.0",null,c=>c.ztmm.map(z=>PILL[z[0]]+": "+z[1]),false],["dow","DoW ZT capabilities",TDOW,c=>c.dow,false],["ficam",FICAM_VER+": services",null,c=>(FIC_OF[c.id]||[]).map(([k,s])=>FICAM.find(f=>f[0]===k)[1]+": "+s),true]];
   $("ctlidx").innerHTML=fws.map(([k,n,T,get,mapped])=>{const ids=[...new Set(C.flatMap(get))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
     return `<section class="ix"><h3>${n} ${mapped?'<span class="pv pv-map">Control alignment</span>':'<span class="pv pv-src">From the published list</span>'} <span class="n">${ids.length}</span></h3><div class="scroll"><table><thead><tr><th>Item</th><th>Components</th></tr></thead><tbody>${ids.map(id=>{const cs=C.filter(c=>get(c).includes(id));return `<tr><th scope="row"><b>${e(id)}</b>${k==="s53"?blTag(id):""}${T&&T[id]?`<span>${e(T[id])}</span>`:""}</th><td>${cs.map(c=>`<button type="button" class="dchip" data-go="${c.id}">${e(c.n)}</button>`).join("")}</td></tr>`}).join("")}</tbody></table></div></section>`}).join("");
 }
