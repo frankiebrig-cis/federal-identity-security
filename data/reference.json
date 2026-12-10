@@ -1,5 +1,6 @@
 {
  "$about": "Reference Explorer data. documents: the policy map (fields: id, t tier, n name, w issuer, d date, s status, k identity-critical, v verified, tp topics, x description, u source URL, themeNotes). links: typed lineage, child to parent. milestones: dated milestones. Edit here; run build/build.py.",
+ "asOf": "2026-12-10",
  "tiers": [
   [
    "law",

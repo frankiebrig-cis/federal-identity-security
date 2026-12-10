@@ -1,5 +1,6 @@
 {
  "$about": "Control titles and baselines used by the architecture and use cases. Baselines: L, M, H letters; empty string means in no SP 800-53B baseline.",
+ "asOf": "2026-12-10",
  "sp80053": {
   "source": "NIST SP 800-53 Release 5.2.0 and SP 800-53B (NIST OSCAL content)",
   "titles": {

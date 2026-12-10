@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federal Identity Security</title>
+<meta name="description" content="Explorers for federal identity security: the policy reference, a standards-based zero trust identity architecture and use cases for every control, with downloads and an OSCAL export.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#0d0e10,#ecedef);--mute:light-dark(#5b5f66,#a2a6ad);--line:light-dark(#cfd2d6,#33363b);--acc:#ff4f00;--accs:light-dark(#fff0e8,#3a1d0e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,56px) max(4vw,16px)}
+.eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px;font-weight:600;text-wrap:balance}
+h2.sec{font-size:22px;line-height:1.2;font-weight:600;margin:0 0 4px}
+p.sub{margin:0 0 14px;color:var(--mute);font-size:15px;max-width:70ch}
+section.blk{margin-top:44px}
+.lede{margin:0 0 24px;max-width:66ch;color:var(--mute);font-size:17px}
+.lede b{color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* search */
+.srch{position:relative}
+.srch label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.srch input{font:inherit;font-size:18px;width:100%;min-height:56px;padding:12px 16px 12px 46px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.srch input:focus{border-color:var(--acc)}
+.srch svg{position:absolute;left:16px;top:44px;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.hint button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;cursor:pointer;min-height:28px}
+.hint button:hover{border-color:var(--acc)}
+kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--panel)}
+.res{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px 14px}
+.res h3{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px;display:flex;gap:8px;align-items:baseline}
+.res h3 a{font-size:12px;text-transform:none;letter-spacing:0;color:var(--acc);text-decoration:none;margin-left:auto}
+.res ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.res li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-decoration:none;padding:6px 8px;border-radius:8px}
+.res li a:hover,.res li a:focus-visible{background:var(--accs)}
+.res .t{font-weight:600;font-size:15px}
+.res .t b{color:var(--acc);font-variant-numeric:tabular-nums;margin-right:6px}
+.res .m{font-size:13px;color:var(--mute);grid-column:1}
+.res .k{grid-row:1/3;grid-column:2;align-self:center;font-size:12px;color:var(--mute);white-space:nowrap}
+.res .none{color:var(--mute);font-size:15px;padding:12px 0 0}
+/* explorer cards */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:step}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;padding:20px 22px 20px;text-decoration:none;counter-increment:step}
+.card::before{content:counter(step);font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.card:hover{border-color:var(--acc)}
+.card h2{margin:0;font-size:22px;line-height:1.2;font-weight:600}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .nums{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:auto;padding-top:10px}
+.card .nums b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums;margin-right:3px}
+.card .st{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--acc);padding-top:6px;border-top:1px solid var(--line)}
+.card .st span{color:var(--mute);font-weight:500}
+/* chain */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc);background:var(--accs)}
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.chain li{position:relative;background:var(--panel);border:1px solid var(--line);padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.chain li:first-child{border-radius:12px 0 0 12px}.chain li:last-child{border-radius:0 12px 12px 0}
+.chain li+li{border-left:0}
+.chain li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;background:var(--panel);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:1}
+.chain .lbl{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+.chain a.nm{font-weight:600;font-size:16px;line-height:1.3}
+.chain .why{font-size:14px;color:var(--mute);line-height:1.45}
+.chain .tag{align-self:flex-start;font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--mute)}
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.role{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none}
+.role:hover{border-color:var(--acc)}
+.role b{font-size:15.5px}
+.role span{font-size:14px;color:var(--mute)}
+.role i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc);margin-top:auto;padding-top:4px}
+/* two columns: milestones + changes */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.pane h2{font-size:19px;margin:0 0 2px;font-weight:600}
+.pane>p{margin:0 0 10px;font-size:13.5px;color:var(--mute)}
+.ml{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ml li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 12px;font-size:14.5px;line-height:1.4}
+.ml .dt{font-weight:600;font-variant-numeric:tabular-nums}
+.ml .in{font-size:12.5px;color:var(--mute);grid-column:1}
+.ml .src{font-size:11.5px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.ml .src.sec{border-style:dashed;color:var(--acc);border-color:var(--acc)}
+.ml a{text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--acc);text-decoration:none}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px;line-height:1.45}
+.cl .a{display:inline-block;font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--mute)}
+.cl time{font-size:12.5px;color:var(--mute);display:block}
+/* downloads */
+.dl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.dlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px}
+.dlg h3{margin:0 0 4px;font-size:14px;font-weight:600}
+.dlg ul{margin:0;padding:0;list-style:none;font-size:14.5px;display:grid;gap:4px}
+.dlg li span{color:var(--mute);font-size:13px}
+.notes{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;font-size:14.5px;color:var(--mute)}
+.notes h3{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--ink)}
+.notes p{margin:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:900px){.flow,.roles,.two,.dlg,.notes{grid-template-columns:1fr}.chain{grid-template-columns:1fr 1fr}.chain li{border-radius:0!important;border-left:1px solid var(--line)!important}.chain li:not(:last-child)::after{display:none}}
+@media(max-width:560px){.chain{grid-template-columns:1fr}.res li a{grid-template-columns:1fr}.res .k{grid-row:auto;grid-column:1}.ml li{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Federal Identity Security</p>
+  <h1>From federal policy to architecture to use cases</h1>
+  <p class="lede">Three connected explorers for federal identity programs. The <b>reference</b> maps the laws, orders, OMB memos, NIST standards and agency guidance that set the requirements. The <b>architecture</b> places them on a standards-based zero trust identity architecture. The <b>use cases</b> show each control at work, with the evidence an assessor would examine.</p>
+
+  <div class="srch" role="search">
+    <label for="q">Search all three explorers</label>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="AC-2, M-26-15, PIV, token, agent…" autocomplete="off" aria-describedby="qhint" aria-controls="res">
+    <p class="hint" id="qhint">Try <span id="tries"></span> · press <kbd>/</kbd> to search</p>
+  </div>
+  <div class="res" id="res" aria-live="polite" hidden></div>
+
+  <section class="blk" aria-labelledby="exh">
+    <h2 class="sec" id="exh">The explorers</h2>
+    <p class="sub">Each one links to the others: documents open their lineage, components open their architecture card, controls open their use case.</p>
+    <ol class="flow" id="cards"></ol>
+  </section>
+
+  <section class="blk" aria-labelledby="chh">
+    <h2 class="sec" id="chh">Follow a requirement through</h2>
+    <p class="sub">Every step below is a real link in the data: a document a component cites, the control that component carries, and the use case and evidence for it.</p>
+    <div class="tabs" role="tablist" id="ctabs" aria-label="Example requirement"></div>
+    <ol class="chain" id="chain" role="tabpanel"></ol>
+  </section>
+
+  <section class="blk" aria-labelledby="rlh">
+    <h2 class="sec" id="rlh">Start from your role</h2>
+    <p class="sub">Pick the question you came with.</p>
+    <div class="roles" id="roles"></div>
+  </section>
+
+  <section class="blk two">
+    <div class="pane" aria-labelledby="mlh"><h2 id="mlh">Coming up</h2><p id="mlsub"></p><ol class="ml" id="ml"></ol><a class="more" href="reference/#milestones">All dated milestones →</a></div>
+    <div class="pane" aria-labelledby="clh"><h2 id="clh">What changed</h2><p id="clsub"></p><ol class="cl" id="cl"></ol></div>
+  </section>
+
+  <section class="blk dl" id="downloads" aria-labelledby="dlh">
+    <h2 class="sec" id="dlh">Downloads</h2>
+    <p class="sub">The data behind all three explorers, for a spreadsheet, a GRC tool or your own code. Everything is built from the same source files, so the downloads always match the pages.</p>
+    <div class="dlg">
+      <div><h3>Workbook and tables</h3><ul>
+        <li><a href="downloads/federal-identity-security.xlsx">Excel workbook</a> <span>all tables, one sheet each</span></li>
+        <li><a href="downloads/reference-documents.csv">Reference documents</a> <span>CSV</span></li>
+        <li><a href="downloads/reference-links.csv">Typed links with basis</a> <span>CSV</span></li>
+        <li><a href="downloads/milestones.csv">Dated milestones</a> <span>CSV</span></li>
+      </ul></div>
+      <div><h3>Architecture and use cases</h3><ul>
+        <li><a href="downloads/components.csv">Components</a> <span>CSV</span></li>
+        <li><a href="downloads/component-controls.csv">Component controls</a> <span>SP 800-53, CSF 2.0, FICAM</span></li>
+        <li><a href="downloads/component-citations.csv">Component citations</a> <span>CSV</span></li>
+        <li><a href="downloads/use-cases.csv">Use cases</a> and <a href="downloads/use-case-steps.csv">steps</a> <span>CSV</span></li>
+      </ul></div>
+      <div><h3>Machine-readable</h3><ul>
+        <li><a href="downloads/federal-identity-architecture.oscal-component-definition.json">OSCAL component definition</a> <span>OSCAL 1.1.3, SP 800-53 Rev. 5</span></li>
+        <li><a href="data/reference.json">reference.json</a>, <a href="data/architecture.json">architecture.json</a>, <a href="data/controls.json">controls.json</a>, <a href="data/use-cases.json">use-cases.json</a> <span>source data</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <div class="notes">
+    <div><h3>Sources</h3><p>Entries trace to official sources: whitehouse.gov, NIST, CISA, NSA, GSA (IDManagement.gov), DoW, GAO and agency inspectors general. Each reference card links to its source and shows when it was last rechecked.</p></div>
+    <div><h3>Provenance</h3><p>Dates are labeled verified, secondary or computed. Control titles and baselines come from NIST SP 800-53 Release 5.2.0. CSF 2.0 and FICAM mappings are alignments, and use case scenarios are illustrations: review before relying on them.</p></div>
+  </div>
+  <footer id="foot">Vendor-neutral reference.</footer>
+</main>
+<script>
+const DATA=/*@DATA@*/null;
+{
+const $=id=>document.getElementById(id);
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const {IDX,CARDS,CHAINS,ROLES,MILES,SRCS,CHANGES,ASOF}=DATA;
+const fmtD=s=>{const d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+/* ---------- search ---------- */
+const KIND={u:["Use cases","use-cases/"],c:["Architecture components","architecture/"],d:["Reference documents","reference/"],m:["Milestones","reference/#milestones"],f:["Frameworks","use-cases/#view=csf"]};
+const norm=s=>s.toLowerCase().replace(/[‐-―]/g,"-").replace(/\s+/g," ").trim();
+const IX=IDX.map(r=>({...r,ki:norm(r.key||""),ti:norm(r.t),bi:norm(r.b||"")}));
+function score(r,q){
+  if(r.ki&&r.ki===q)return 100;
+  if(r.ti===q)return 95;
+  if(r.ki&&r.ki.startsWith(q))return 80-(r.ki.length-q.length);
+  if(r.ti.startsWith(q))return 70;
+  if(r.ki&&r.ki.includes(q))return 60;
+  if(new RegExp("(^|[^a-z0-9])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(r.ti))return 50;
+  if(r.ti.includes(q))return 40;
+  if(r.bi.includes(q))return 15;
+  return 0}
+function search(raw){const q=norm(raw);const box=$("res");
+  if(q.length<2){box.hidden=true;box.innerHTML="";return}
+  const words=q.split(" ").filter(Boolean);
+  const hits=IX.map(r=>{let s=score(r,q);if(!s&&words.length>1&&words.every(w=>r.ti.includes(w)||r.bi.includes(w)||r.ki.includes(w)))s=10;return [s,r]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+  box.hidden=false;
+  if(!hits.length){box.innerHTML=`<p class="none">Nothing matches “${e(raw)}”. Try a control (AC-2), a memo (M-22-09) or a word (token, PIV, agent).</p>`;return}
+  const order=Object.keys(KIND).map(k=>[k,Math.max(0,...hits.filter(h=>h[1].k===k).map(h=>h[0]))]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  box.innerHTML=order.map(k=>{const [n,all]=KIND[k];const hs=hits.filter(h=>h[1].k===k);if(!hs.length)return "";
+    return `<h3>${n} <span>${hs.length}</span>${hs.length>6?`<a href="${all}">Open the explorer →</a>`:""}</h3><ul>${hs.slice(0,6).map(([,r])=>`<li><a href="${e(r.h)}"><span class="t">${r.key&&r.k!=="d"&&r.k!=="m"?`<b>${e(r.key)}</b>`:""}${e(r.t)}</span><span class="m">${e(r.m)}</span><span class="k">${e(r.x||"")}</span></a></li>`).join("")}</ul>`}).join("")}
+const q=$("q");let tmr;q.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{search(q.value);const u=new URL(location);q.value?u.searchParams.set("q",q.value):u.searchParams.delete("q");history.replaceState(null,"",u)},120)});
+addEventListener("keydown",ev=>{if(ev.key==="/"&&document.activeElement!==q&&!/input|textarea|select/i.test(document.activeElement.tagName)){ev.preventDefault();q.focus()}if(ev.key==="Escape"&&document.activeElement===q){q.value="";search("")}});
+$("tries").innerHTML=["AC-2","M-26-15","PR.AA-05","token","agent","PIV"].map(t=>`<button type="button" data-try="${t}">${t}</button>`).join("");
+$("qhint").addEventListener("click",ev=>{const b=ev.target.closest("[data-try]");if(b){q.value=b.dataset.try;q.dispatchEvent(new Event("input"));q.focus()}});
+const q0=new URLSearchParams(location.search).get("q");if(q0){q.value=q0;search(q0)}
+/* ---------- explorer cards ---------- */
+$("cards").innerHTML=CARDS.map(c=>`<li><a class="card" href="${c.h}"><h2>${e(c.n)}</h2><p>${e(c.p)}</p><span class="nums">${c.nums.map(([v,l])=>`<span><b>${v}</b>${e(l)}</span>`).join("")}</span><span class="st">Open the explorer →<span>Data as of ${e(fmtD(c.asOf))}</span></span></a></li>`).join("");
+/* ---------- chains ---------- */
+function showChain(i){const c=CHAINS[i];
+  document.querySelectorAll("#ctabs button").forEach((b,j)=>b.setAttribute("aria-selected",String(j===i)));
+  $("chain").innerHTML=[
+   ["Policy",c.doc.h,c.doc.n,`${c.doc.tier} · ${c.doc.d}`,c.doc.why],
+   ["Architecture",c.comp.h,c.comp.n,`${c.comp.plane} plane · cites it: ${c.cite.type.toLowerCase()}`,c.cite.why],
+   ["Control and use case",c.uc.h,`${c.uc.ctl} ${c.uc.ctlT}`,c.uc.bl,c.uc.t],
+   ["Evidence",c.uc.h,"What an assessor examines","Illustration",c.uc.ev]
+  ].map(([l,h,n,tag,why])=>`<li><span class="lbl">${e(l)}</span><a class="nm" href="${e(h)}">${e(n)}</a><span class="tag">${e(tag)}</span><span class="why">${e(why)}</span></li>`).join("")}
+$("ctabs").innerHTML=CHAINS.map((c,i)=>`<button type="button" role="tab" data-i="${i}">${e(c.label)}</button>`).join("");
+$("ctabs").addEventListener("click",ev=>{const b=ev.target.closest("[data-i]");if(b)showChain(+b.dataset.i)});
+$("ctabs").addEventListener("keydown",ev=>{if(!/Arrow(Left|Right)/.test(ev.key))return;const bs=[...document.querySelectorAll("#ctabs button")];const i=bs.indexOf(document.activeElement);const n=(i+(ev.key==="ArrowRight"?1:-1)+bs.length)%bs.length;bs[n].focus();showChain(n)});
+showChain(0);
+/* ---------- roles ---------- */
+$("roles").innerHTML=ROLES.map(r=>`<a class="role" href="${r.h}"><b>${e(r.who)}</b><span>${e(r.q)}</span><i>${e(r.go)} →</i></a>`).join("");
+/* ---------- milestones ---------- */
+const today=new Date();today.setHours(0,0,0,0);
+const up=MILES.filter(m=>new Date(m.d+"T00:00:00")>=today).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
+$("mlsub").textContent=up.length?`Next ${up.length} dated milestones from ${fmtD(today.toISOString().slice(0,10))}.`:"No upcoming milestones on the map.";
+$("ml").innerHTML=up.map(m=>{const days=Math.round((new Date(m.d+"T00:00:00")-today)/864e5);return `<li><span class="dt">${e(fmtD(m.d).replace(/, \d{4}$/,""))}</span><span>${m.doc?`<a href="reference/#doc=${encodeURIComponent(m.doc)}">${e(m.t)}</a>`:e(m.t)}<span class="src${m.src==="sec"?" sec":""}" title="${e((SRCS[m.src]||["",""])[1])}">${e((SRCS[m.src]||[m.src])[0])}</span></span><span class="in">${days===0?"today":days===1?"tomorrow":`in ${days} days`}</span></li>`}).join("");
+/* ---------- changes ---------- */
+const AREA={reference:"Reference",architecture:"Architecture","use-cases":"Use cases",data:"Data",site:"Site"};
+$("clsub").textContent=`Latest updates; source data as of ${fmtD(ASOF)}.`;
+$("cl").innerHTML=CHANGES.slice(0,7).map(([d,a,t])=>`<li><time datetime="${d}">${e(fmtD(d))}</time><span class="a">${e(AREA[a]||a)}</span>${e(t)}</li>`).join("");
+$("foot").textContent=`Vendor-neutral reference. Source data as of ${fmtD(ASOF)}. Built from the shared data in /data.`;
+window.__home={search,IX};
+}
+</script>
+</body>
+</html>

@@ -21,8 +21,9 @@ All content lives in `/data` as JSON. Edit the data there, never in the pages:
 | `data/architecture.json` | The 28 components with plane, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
 | `data/controls.json` | SP 800-53 titles and SP 800-53B baselines (Release 5.2.0), CSF 2.0 titles |
 | `data/use-cases.json` | One use case per SP 800-53 control |
+| `data/changelog.json` | The change log on the landing page, newest first |
 
-Then run `python3 build/build.py`. It checks the data (unknown ids, links with no basis, a parent newer than its child, controls with no use case, use case steps that miss the control, references a use case's components don't cite) and stops on any error. If the data is clean it writes the three pages from `build/templates/` and regenerates `/downloads`:
+Then run `python3 build/build.py`. It checks the data (unknown ids, links with no basis, a parent newer than its child, controls with no use case, use case steps that miss the control, references a use case's components don't cite) and stops on any error. If the data is clean it writes the landing page and the three explorers from `build/templates/` and regenerates `/downloads`:
 
 - `federal-identity-security.xlsx` and one CSV per table
 - `federal-identity-architecture.oscal-component-definition.json`: an OSCAL 1.1.3 component definition, validated against NIST's schema, with one component per architecture component and its SP 800-53 controls; implementation descriptions come from the use cases

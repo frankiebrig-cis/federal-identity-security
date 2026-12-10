@@ -15,7 +15,7 @@ jobs:
         run: |
           cp downloads/federal-identity-security.xlsx /tmp/committed.xlsx
           python3 build/build.py
-          git diff --exit-code -- reference architecture use-cases downloads ':!downloads/*.xlsx'
+          git diff --exit-code -- index.html reference architecture use-cases downloads ':!downloads/*.xlsx'
           # compare the workbook by its cell values: its XML bytes vary with library versions
           python3 - <<'PY'
           import sys, openpyxl
