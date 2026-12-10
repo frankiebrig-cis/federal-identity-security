@@ -7,7 +7,7 @@
 Each page is a template in build/templates with one placeholder, /*@DATA@*/, that receives the data
 the page needs. Pages stay single, self-contained files, so they work on GitHub Pages and as artifacts.
 """
-import json, re, sys, pathlib
+import json, re, sys, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -166,6 +166,115 @@ def uc_data(ref, arch, ctl, uc):
     return d
 
 
+CHAINS = [  # label, document, component, control: each step must be a real link in the data (checked below)
+    ("Phishing-resistant MFA", "m2209", "idp", "IA-2(1)"),
+    ("Account lifecycle", "m1917", "idstore", "AC-2"),
+    ("AI agent tokens", "nccoeagent", "sts", "IA-13(3)"),
+    ("Post-quantum keys", "m2615", "kms", "SC-12"),
+    ("Identity logging", "m2614", "logs", "AU-11"),
+]
+ROLES = [
+    ("Policy lead", "What does this policy require, what does it build on, and what implements it?", "Reference Explorer", "reference/"),
+    ("Assessor or ISSO", "Which controls apply, in which baseline, and what evidence shows them working?", "SP 800-53 index", "use-cases/#view=s53"),
+    ("Enterprise architect", "Where does each identity function sit in zero trust, and what defines it?", "Architecture planes", "architecture/"),
+    ("ICAM program manager", "Which FICAM services and playbooks does each use case rely on?", "FICAM index", "use-cases/#view=fic"),
+    ("Planner", "What is due when, and how sure are the dates?", "Dated milestones", "reference/#milestones"),
+    ("GRC or tooling engineer", "Can I load this into my own tools?", "Downloads and OSCAL", "#downloads"),
+]
+
+
+def first_sentence(s, n=220):
+    s = (s or "").strip()
+    m = re.match(r"(.+?[.!?])(\s|$)", s)
+    s = m.group(1) if m else s
+    return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def home_data(ref, arch, ctl, uc, changelog):
+    docs = {d["id"]: d for d in ref["documents"]}
+    tiers = {t[0]: t[1] for t in ref["tiers"]}
+    themes = {t[0]: t[1] for t in ref["themes"]}
+    planes = {p[0]: p[1] for p in arch["planes"]}
+    groups = {g[0]: g[1] for g in arch["groups"]}
+    comps = {c["id"]: c for c in arch["components"]}
+    fic = {f[0]: f[1] for f in arch["ficamServices"]}
+    t53, b53, tcsf = ctl["sp80053"]["titles"], ctl["sp80053"]["baselines"], ctl["csf"]["titles"]
+    ucs = {u["control"]: u for u in uc["useCases"]}
+    src = ref["milestoneSources"]
+
+    def bl(x):
+        if x.startswith("PM-"): return "Org-wide"
+        return ("Baseline " + " ".join(b53[x])) if b53.get(x) else "No baseline"
+
+    idx = []
+    for u in uc["useCases"]:
+        x = u["control"]
+        idx.append({"k": "u", "key": x, "t": u["t"], "m": f"{t53[x]} · {themes[u['th']]}", "x": bl(x),
+                    "b": " ".join([u["ac"], u["tr"], u["out"], u["ev"], *u["csf"], *(comps[s]["n"] + " " + a for s, a in u["st"])]),
+                    "h": f"use-cases/#uc={x}"})
+    for c in arch["components"]:
+        idx.append({"k": "c", "key": "", "t": c["n"], "m": f"{planes[c['plane']]} plane · {groups[c['g']]}", "x": "Component",
+                    "b": " ".join([c["x"], *c["def"], *c["s53"], *c["csf"], *(s for a, s in c.get("ficam", []))]),
+                    "h": f"architecture/#c={c['id']}"})
+    for d in ref["documents"]:
+        idx.append({"k": "d", "key": d["id"], "t": d["n"], "m": f"{d['w']} · {d['d']}", "x": tiers[d["t"]],
+                    "b": " ".join([d.get("x", ""), *d.get("tp", [])]), "h": f"reference/#doc={d['id']}"})
+    for m in ref["milestones"]:
+        dd = datetime.date.fromisoformat(m["d"]) if m.get("d") else None
+        when = f"{dd:%b} {dd.day}, {dd.year}" if dd else "No date published (watch)"
+        idx.append({"k": "m", "key": "", "t": m["t"], "m": f"{when} · {m.get('app', '')}", "x": src.get(m.get("src"), [""])[0],
+                    "b": docs[m["doc"]]["n"] if m.get("doc") in docs else "", "h": f"reference/#doc={m['doc']}" if m.get("doc") else "reference/#milestones"})
+    for x, t in tcsf.items():
+        n = sum(1 for u in uc["useCases"] if x in u["csf"])
+        idx.append({"k": "f", "key": x, "t": t, "m": f"CSF 2.0 subcategory · {n} use case{'s' if n != 1 else ''}", "x": "CSF 2.0", "b": "", "h": f"use-cases/#q={x}"})
+    for area, name, svcs in arch["ficamServices"]:
+        for s in svcs:
+            idx.append({"k": "f", "key": "", "t": f"{name}: {s}", "m": "FICAM Architecture v3.3 service", "x": "FICAM", "b": "ficam", "h": f"use-cases/#fic={area}"})
+
+    chains = []
+    for label, did, cid, x in CHAINS:
+        c, u, d = comps[cid], ucs[x], docs[did]
+        cite = next((t, b) for r, t, b in c["cites"] if r == did)
+        chains.append({"label": label,
+            "doc": {"n": d["n"], "h": f"reference/#doc={did}", "tier": tiers[d["t"]], "d": d["d"], "why": first_sentence(d.get("x", ""))},
+            "comp": {"n": c["n"], "h": f"architecture/#c={cid}", "plane": planes[c["plane"]]},
+            "cite": {"type": arch["citationTypes"][cite[0]], "why": cite[1]},
+            "uc": {"ctl": x, "ctlT": t53[x], "bl": bl(x), "t": u["t"], "ev": u["ev"], "h": f"use-cases/#uc={x}"}})
+
+    n_ctl = len({x for c in arch["components"] for x in c["s53"]})
+    cards = [
+        {"n": "Reference Explorer", "h": "reference/", "asOf": ref.get("asOf", ""),
+         "p": "The policy map from statutes to oversight, with typed lineage, identity themes, framework controls and every dated milestone.",
+         "nums": [[len(ref["documents"]), "documents"], [len(ref["links"]), "typed links"], [len(ref["milestones"]), "milestones"]]},
+        {"n": "Architecture Explorer", "h": "architecture/", "asOf": arch.get("asOf", ""),
+         "p": "A zero trust identity architecture from SP 1800-35 and FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW and FICAM.",
+         "nums": [[len(arch["components"]), "components"], [len(arch["planes"]), "planes"], [n_ctl, "SP 800-53 controls"]]},
+        {"n": "Use Case Explorer", "h": "use-cases/", "asOf": uc.get("asOf", ""),
+         "p": "One use case for every control in the architecture: who acts, how it flows through the components, the outcome and the evidence.",
+         "nums": [[len(uc["useCases"]), "use cases"], [len(tcsf), "CSF subcategories"], [sum(len(f[2]) for f in arch["ficamServices"]), "FICAM services"]]},
+    ]
+    asof = max(x for x in (ref.get("asOf"), arch.get("asOf"), uc.get("asOf"), ctl.get("asOf")) if x)
+    return {"IDX": idx, "CARDS": cards, "CHAINS": chains,
+            "ROLES": [{"who": a, "q": b, "go": c, "h": d} for a, b, c, d in ROLES],
+            "MILES": [{k: m.get(k) for k in ("d", "t", "doc", "src")} for m in ref["milestones"] if m.get("d")], "SRCS": src,
+            "CHANGES": changelog["entries"], "ASOF": asof}
+
+
+def check_home(ref, arch, uc):
+    errs = []
+    docs = {d["id"] for d in ref["documents"]}
+    comps = {c["id"]: c for c in arch["components"]}
+    ucs = {u["control"]: u for u in uc["useCases"]}
+    for label, did, cid, x in CHAINS:
+        if did not in docs or cid not in comps or x not in ucs:
+            errs.append(f"chain {label}: unknown id"); continue
+        if not any(r == did for r, t, b in comps[cid]["cites"]): errs.append(f"chain {label}: {cid} does not cite {did}")
+        if x not in comps[cid]["s53"]: errs.append(f"chain {label}: {cid} does not carry {x}")
+        if cid not in [s for s, a in ucs[x]["st"]]: errs.append(f"chain {label}: use case {x} has no step through {cid}")
+        if did not in ucs[x]["r"]: errs.append(f"chain {label}: use case {x} does not list {did}")
+    return errs
+
+
 def render(template, data):
     html = (TPL / template).read_text()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -175,7 +284,9 @@ def render(template, data):
 
 def main():
     ref, arch, ctl, uc = load("reference"), load("architecture"), load("controls"), load("use-cases")
+    changelog = load("changelog")
     errs, warns = check(ref, arch, ctl, uc)
+    errs += check_home(ref, arch, uc)
     for w in warns: print("warning:", w)
     if errs:
         for e in errs: print("error:", e)
@@ -188,6 +299,7 @@ def main():
         "reference/index.html": render("reference.html", reference_data(ref)),
         "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl)),
         "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc)),
+        "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog)),
     }
     for path, html in pages.items():
         (ROOT / path).write_text(html)

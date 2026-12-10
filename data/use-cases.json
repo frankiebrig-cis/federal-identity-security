@@ -1,5 +1,6 @@
 {
  "$about": "Use Case Explorer data: one use case per SP 800-53 control. Fields: control, t title, th theme, csf, sc scope (p people, n non-human, a agents), ac actors, tr trigger, st steps [component, action], out outcome, ev evidence, r driving reference ids. Edit here; run build/build.py.",
+ "asOf": "2026-12-10",
  "themeDescriptions": {
   "lc": "Create, change, proof and remove identities and their accounts",
   "mfa": "Authenticate people with phishing-resistant credentials",
