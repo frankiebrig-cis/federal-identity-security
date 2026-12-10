@@ -123,7 +123,17 @@ def write_xlsx(out, T, counts):
             vals = [len(str(r[i - 1])) for r in rows] + [len(h)]
             ws.column_dimensions[get_column_letter(i)].width = 60 if h in long_cols else min(max(vals) + 2, 40)
         ws.freeze_panes = "A2"; ws.auto_filter.ref = ws.dimensions
-    wb.save(out / "federal-identity-security.xlsx")
+    # Save deterministically, so the file changes only when the data does
+    import io, re, zipfile
+    buf = io.BytesIO(); wb.save(buf)
+    src = zipfile.ZipFile(io.BytesIO(buf.getvalue()))
+    with zipfile.ZipFile(out / "federal-identity-security.xlsx", "w", zipfile.ZIP_DEFLATED) as z:
+        for n in src.namelist():
+            data = src.read(n)
+            if n == "docProps/core.xml":
+                data = re.sub(rb"(<dcterms:(created|modified)[^>]*>)[^<]*", rb"\g<1>2026-01-01T00:00:00Z", data)
+            zi = zipfile.ZipInfo(n, (1980, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(zi, data)
 
 
 def oscal(root, ref, arch, ctl, uc):
