@@ -215,7 +215,7 @@ function showChain(i){const c=CHAINS[i];
   document.querySelectorAll("#ctabs button").forEach((b,j)=>b.setAttribute("aria-selected",String(j===i)));
   $("chain").innerHTML=[
    ["Policy",c.doc.h,c.doc.n,`${c.doc.tier} · ${c.doc.d}`,c.doc.why],
-   ["Architecture",c.comp.h,c.comp.n,c.comp.plane+" plane",`${c.cite.type}: ${c.cite.why}`],
+   ["Architecture",c.comp.h,c.comp.n,`${c.comp.plane} plane · cites it: ${c.cite.type.toLowerCase()}`,c.cite.why],
    ["Control and use case",c.uc.h,`${c.uc.ctl} ${c.uc.ctlT}`,c.uc.bl,c.uc.t],
    ["Evidence",c.uc.h,"What an assessor examines","Illustration",c.uc.ev]
   ].map(([l,h,n,tag,why])=>`<li><span class="lbl">${e(l)}</span><a class="nm" href="${e(h)}">${e(n)}</a><span class="tag">${e(tag)}</span><span class="why">${e(why)}</span></li>`).join("")}
