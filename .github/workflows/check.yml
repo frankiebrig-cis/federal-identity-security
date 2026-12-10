@@ -13,5 +13,13 @@ jobs:
         run: python3 build/build.py --check
       - name: Pages and downloads are up to date with /data
         run: |
+          cp downloads/federal-identity-security.xlsx /tmp/committed.xlsx
           python3 build/build.py
-          git diff --exit-code -- reference architecture use-cases downloads
+          git diff --exit-code -- reference architecture use-cases downloads ':!downloads/*.xlsx'
+          # compare the workbook by content: compressed bytes vary with the zlib version
+          python3 - <<'PY'
+          import sys, zipfile
+          a, b = zipfile.ZipFile("/tmp/committed.xlsx"), zipfile.ZipFile("downloads/federal-identity-security.xlsx")
+          diff = [n for n in sorted(set(a.namelist()) | set(b.namelist())) if n not in a.namelist() or n not in b.namelist() or a.read(n) != b.read(n)]
+          sys.exit(f"workbook out of date: {diff}") if diff else print("workbook up to date")
+          PY
