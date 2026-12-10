@@ -1,0 +1,42 @@
+/* Phone layout shared by the three explorers (injected by build/build.py). Desktop is untouched. */
+.sheetbar,.mfilt,.mmore{display:none}
+@media(max-width:760px){
+  .mmore{display:inline-block}
+  .mbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,12px) 8px;box-shadow:0 6px 16px -14px rgba(0,0,0,.5)}
+  .mbar .viewsw{margin:0 0 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0}
+  .mbar .viewsw::-webkit-scrollbar{display:none}
+  .mbar .viewsw button{flex:0 0 auto;min-height:38px;padding:4px 12px;font-size:13.5px}
+  .mbar .fbar{position:static!important;padding:0;border:0;background:none;box-shadow:none;top:auto}
+  .mbar .fgrid{grid-template-columns:minmax(0,1fr) auto!important;gap:8px;align-items:end}
+  .mbar .fgrid>.fld:first-child{grid-column:auto!important}
+  .mbar .fgrid>.fld:first-child label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .mbar .fgrid>:not(.fld:first-child):not(.mfilt){display:none}
+  .mbar .fbar.fopen .fgrid>:not(.fld:first-child):not(.mfilt){display:grid;grid-column:1/-1}
+  .mbar .fbar.fopen .fgrid>.btn{display:block}
+  .mbar .fld input{min-height:44px}
+  .mfilt{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+  .mfilt[aria-expanded=true]{border-color:var(--acc)}
+  .mfilt b{min-width:20px;height:20px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;display:inline-grid;place-items:center;padding:0 6px}
+  .mbar .status{margin:6px 0 0;font-size:13px}
+  /* detail as a full-screen sheet */
+  .det{display:none!important}
+  body.sheet{overflow:hidden}
+  body.sheet .det{display:block!important;position:fixed!important;inset:0!important;top:0!important;max-height:none!important;height:100dvh;border-radius:0!important;border:0!important;margin:0!important;z-index:60;overflow:auto;padding:64px 18px 32px!important;box-shadow:none!important;-webkit-overflow-scrolling:touch}
+  body.sheet .det .x{display:none}
+  .sheetbar{position:fixed;left:0;right:0;top:0;z-index:61;height:52px;align-items:center;gap:10px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+  body.sheet .sheetbar{display:flex}
+  .sheetbar button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .sheetbar span{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* lighter chrome: the first screen should reach the content */
+  .tally{display:none!important}
+  .lede.mclamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .mmore{justify-self:start;text-align:left;font:inherit;font-size:13.5px;font-weight:600;color:var(--acc);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer}
+  .apphd h1{font-size:30px!important}
+  #wires{display:none}
+  /* without lineage lines, dimming the rest of the map only hides it: open a card to see its lineage */
+  #map .card{opacity:1!important}
+  #map .card.ghost{opacity:.62!important}
+  /* the Reference Explorer hides everything but its intro in the milestones view: keep the bar, drop the filters */
+  #ref.dl-on>#mbar#mbar{display:block!important}
+  #ref.dl-on #fbar{display:none!important}
+}

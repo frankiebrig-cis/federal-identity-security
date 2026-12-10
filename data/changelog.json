@@ -4,6 +4,11 @@
   [
    "2026-12-10",
    "site",
+   "Phone navigation: tapping an item opens it full screen with a Back button (the phone's back button works too); filters fold behind one Filters button; view tabs and search stay pinned at the top; shorter intros."
+  ],
+  [
+   "2026-12-10",
+   "site",
    "New landing page: search across all three explorers, traced requirement chains, entry points by role, upcoming milestones and this change log."
   ],
   [

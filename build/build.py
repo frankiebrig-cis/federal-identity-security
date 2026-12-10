@@ -275,8 +275,12 @@ def check_home(ref, arch, uc):
     return errs
 
 
-def render(template, data):
+def render(template, data, mobile=False):
     html = (TPL / template).read_text()
+    if mobile:  # shared phone navigation for the explorers
+        css, js = (TPL / "shared" / "mobile.css").read_text(), (TPL / "shared" / "mobile.js").read_text()
+        assert html.count("</head>") == 1 and html.count("</body>") == 1, template
+        html = html.replace("</head>", f"<style>\n{css}</style>\n</head>").replace("</body>", f"<script>\n{js}</script>\n</body>")
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     assert html.count("/*@DATA@*/null") == 1, template
     return html.replace("/*@DATA@*/null", blob)
@@ -296,9 +300,9 @@ def main():
     if "--check" in sys.argv:
         return
     pages = {
-        "reference/index.html": render("reference.html", reference_data(ref)),
-        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl)),
-        "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc)),
+        "reference/index.html": render("reference.html", reference_data(ref), mobile=True),
+        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl), mobile=True),
+        "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc), mobile=True),
         "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog)),
     }
     for path, html in pages.items():
