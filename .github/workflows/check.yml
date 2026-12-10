@@ -16,10 +16,13 @@ jobs:
           cp downloads/federal-identity-security.xlsx /tmp/committed.xlsx
           python3 build/build.py
           git diff --exit-code -- reference architecture use-cases downloads ':!downloads/*.xlsx'
-          # compare the workbook by content: compressed bytes vary with the zlib version
+          # compare the workbook by its cell values: its XML bytes vary with library versions
           python3 - <<'PY'
-          import sys, zipfile
-          a, b = zipfile.ZipFile("/tmp/committed.xlsx"), zipfile.ZipFile("downloads/federal-identity-security.xlsx")
-          diff = [n for n in sorted(set(a.namelist()) | set(b.namelist())) if n not in a.namelist() or n not in b.namelist() or a.read(n) != b.read(n)]
-          sys.exit(f"workbook out of date: {diff}") if diff else print("workbook up to date")
+          import sys, openpyxl
+          def cells(f):
+              wb = openpyxl.load_workbook(f)
+              return {ws.title: [list(r) for r in ws.iter_rows(values_only=True)] for ws in wb}
+          a, b = cells("/tmp/committed.xlsx"), cells("downloads/federal-identity-security.xlsx")
+          bad = [s for s in set(a) | set(b) if a.get(s) != b.get(s)]
+          sys.exit(f"workbook out of date: {bad}") if bad else print("workbook up to date")
           PY
