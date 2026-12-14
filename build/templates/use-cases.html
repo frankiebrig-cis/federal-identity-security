@@ -21,13 +21,31 @@ a{color:inherit}
 .eyebrow{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 .eyebrow a{text-decoration:none}.eyebrow a:hover{text-decoration:underline}
 h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
-.hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.hd{display:block}
 .lede{margin:0;max-width:66ch;color:var(--mute)}
 .lede b{color:var(--ink);font-weight:600}
-.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
-.tally div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.tally b{display:block;font-size:28px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.tally{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 8px}
+.tally div{display:inline-flex;align-items:baseline;gap:6px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.tally b{font-size:15px;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums}
 .tally span{font-size:13px;color:var(--mute)}
+.tband{padding:10px max(4vw,16px) 0}
+.cbar{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:8px}
+@media(max-width:1100px){.cbar{grid-template-columns:1fr 1fr}.cbar .fld:first-child{grid-column:1/-1}}
+@media(max-width:480px){.cbar{grid-template-columns:1fr}}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.trail{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 2px;padding:0;list-style:none;counter-reset:t}
+.trail a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg);color:var(--ink)}
+.trail a i{font-style:normal;font-size:11px;color:#fff;background:var(--acc);border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center}
+.trail a span{color:var(--mute);font-weight:400}
+.det h4.lk{margin:20px 0 4px;padding-top:12px;border-top:2px solid var(--line);font-size:16px;display:flex;gap:8px;align-items:center}
+.det h4.lk i{font-style:normal;font-size:12px;color:#fff;background:var(--acc);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center}
+.det .lkd{font-size:13px;color:var(--mute);margin:0 0 8px}
+.ir{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ir li{font-size:14px;line-height:1.4}
+.ir b{display:block}
+.ix .bo{font-size:11px;color:var(--mute);margin-left:4px}
+.ix tbody th .bl{display:inline-block}
+.gapn{color:var(--acc);font-size:13px}
 .tally .k b{color:var(--acc)}
 .viewsw{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
 .viewsw button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);cursor:pointer}
@@ -98,7 +116,7 @@ p.rs{margin:0}
 .ix thead th{font-size:12px;color:var(--mute);font-weight:600}
 .ix tbody th{width:38%;font-weight:400}
 .ix tbody th b{font-variant-numeric:tabular-nums}
-.ix tbody th span{display:block;font-size:12.5px;color:var(--mute)}
+.ix tbody th span:not(.bl){display:block;font-size:12.5px;color:var(--mute)}
 .ix tbody th a{font-weight:600}
 .dchip{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:3px 8px;margin:2px 4px 2px 0;cursor:pointer;min-height:30px}
 .dchip:hover{border-color:var(--acc)}
@@ -134,10 +152,9 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 <header class="apphd"><div class="wrap"><p class="eyebrow"><a href="../">Federal Identity Security</a></p><h1>Use Case Explorer</h1></div></header>
 <section class="band" style="padding-bottom:12px">
   <div class="wrap hd">
-    <p class="lede">One use case for every <b>SP 800-53</b> control the architecture carries, grouped by identity theme. Each shows who acts, what starts it, how it flows through the <b>Architecture Explorer</b>'s components and planes, the outcome, the evidence an assessor would examine, the <b>CSF 2.0</b> subcategories it meets and the <b>reference documents</b> that drive it.</p>
-    <div class="tally" id="tally"></div>
+    <p class="lede">One use case for every <b>SP 800-53</b> control the architecture carries, grouped by identity theme. Each one follows four links: the <b>reference documents</b> that drive it, the <b>architecture</b> components it flows through, the <b>controls</b> it satisfies in every framework, and how each <b>identity</b> in it resolves to an accountable owner.</p>
   </div>
-  <div class="wrap viewsw" role="group" aria-label="View"><button type="button" data-view="uc" aria-pressed="true">Use cases</button><button type="button" data-view="s53" aria-pressed="false">SP 800-53 index</button><button type="button" data-view="csf" aria-pressed="false">CSF 2.0 index</button><button type="button" data-view="fic" aria-pressed="false">FICAM index</button></div>
+  <div class="wrap viewsw" role="group" aria-label="View"><button type="button" data-view="uc" aria-pressed="true">Use cases</button><button type="button" data-view="ix" aria-pressed="false">Control index</button></div>
 </section>
 <div class="fbar" id="fbar">
   <div class="fgrid">
@@ -151,11 +168,18 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
   </div>
   <p class="status" id="status" aria-live="polite"></p>
 </div>
+<div class="tband"><div class="tally" id="tally" aria-label="Counts for the current filters"></div></div>
 <main class="band"><div class="wrap">
   <div id="v-uc" class="lay"><div id="map"></div><aside class="det" id="det" aria-live="polite"></aside></div>
-  <section id="v-53" class="ix" hidden><p class="ixh">Every SP 800-53 control in the architecture, with its SP 800-53B baselines and its use case.</p><div id="ix53"></div></section>
-  <section id="v-fic" class="ix" hidden><p class="ixh">Every service in the FICAM Architecture v3.3 Services Framework, the architecture components that provide it, and the use cases that exercise it. Service names are FICAM’s; the component assignment is an alignment, to update when the FICAM Architecture Modernization Working Group publishes.</p><div id="ixfic"></div></section>
-  <section id="v-csf" class="ix" hidden><p class="ixh">Every CSF 2.0 subcategory the architecture aligns to, with the use cases that meet it. CSF alignments are analyst mappings by intent.</p><div id="ixcsf"></div></section>
+  <section id="v-ix" hidden><p class="ixh">Every control, requirement, function and service the Architecture Explorer indexes, with the use cases that exercise it. SP 800-53 and CSF 2.0 come from the use cases themselves; SP 800-171 and SP 800-63-4 go through their SP 800-53 controls; ZTMM, DoW capabilities and FICAM services go through the components each use case flows through.</p>
+  <div class="cbar" role="search">
+    <div class="fld"><label for="cq">Search the index</label><input id="cq" type="search" placeholder="AC-6, PR.AA-05, 03.05.03, AAL3…" autocomplete="off"></div>
+    <div class="fld"><label for="cfw">Framework</label><select id="cfw"></select></div>
+    <div class="fld"><label for="cth">Identity theme</label><select id="cth"></select></div>
+    <div class="fld"><label class="chk" for="cgap" style="margin-top:20px"><input type="checkbox" id="cgap"> Only items with no use case</label></div>
+    <button type="button" class="btn" id="creset">Reset</button>
+  </div>
+  <p class="status" id="cstatus" aria-live="polite" style="margin:0 0 14px"></p><div id="ixall"></div></section>
 </div></main>
 <footer><div class="wrap">Vendor-neutral. FICAM services from the FICAM Architecture v3.3 (June 2023). Controls, titles and baselines from NIST SP 800-53 Release 5.2.0 and SP 800-53B (NIST OSCAL content). Components, planes and citations from the Architecture Explorer; reference documents from the Reference Explorer. Scenarios are illustrations of each control, not agency requirements.</div></footer>
 <script>
@@ -214,6 +238,7 @@ const FPB_OF=DATA.FPB_OF;
    Planes, ZTMM functions, baselines and the components' own citations are derived, not restated.
    Scenarios are vendor-neutral illustrations of the control, written for this explorer: review before reuse. */
 const UC=DATA.UC;
+const UCM=DATA.UCM,IR=DATA.IR,TREQ=DATA.TREQ;
 
 const $=id=>document.getElementById(id);
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -235,7 +260,11 @@ const ficOf=u=>{const m=new Map();comps(u).forEach(c=>(FIC_OF[c]||[]).forEach(([
 const pbOf=u=>[...new Set(comps(u).flatMap(c=>FPB_OF[c]||[]))];
 const blOf=x=>x.startsWith("PM-")?"org":(B53[x]||"none");
 function blTag(x){const b=blOf(x);if(b==="org")return `<span class="bl" title="Program management: applies organization-wide, outside system baselines">Org-wide</span>`;if(b==="none")return `<span class="bl bl-none" title="Not in any SP 800-53B baseline: add by tailoring">No baseline</span>`;return `<span class="bl" title="SP 800-53B baselines">${[...b].join(" ")}</span>`}
-const S={sel:"",q:"",theme:"",plane:"",bl:"",sc:"",fic:"",view:"uc"};
+const S={sel:"",q:"",theme:"",plane:"",bl:"",sc:"",fic:"",view:"uc",cq:"",cfw:"",cth:"",cgap:false};
+const reqsOf=(f,id)=>Object.keys(UCM[f]).filter(k=>UCM[f][k].some(x=>x[0]===id));
+const dowOf=u=>[...new Set(comps(u).flatMap(c=>BY[c].dow))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
+const IXF=[["s53","SP 800-53 Rev. 5",k=>[k,T53[k]],"src","the use case for that control"],["csf","CSF 2.0",k=>[k,TCSF[k]],"map","use cases that list the subcategory"],["r3","SP 800-171 Rev 3",k=>[k,TREQ.r3[k]],"der","use cases for its SP 800-53 source controls"],["r2","SP 800-171 Rev 2 / CMMC L2",k=>[k,TREQ.r2[k]],"der","through the matching Rev 3 requirements"],["sp80063","SP 800-63-4",k=>[k,TREQ.sp80063[k]],"map","use cases for the controls that apply each level"],["ztmm","ZTMM 2.0",k=>{const [p,f]=k.split("|");return [f,PILL[p]]},"cmp","through the components in each flow"],["dow","DoW ZT capabilities",k=>[k,TDOW[k]],"cmp","through the components in each flow"],["ficam",FICAM_VER+" services",k=>{const [a,f]=k.split("|");return [f,FAN[a]]},"cmp","through the components in each flow"]];
+const PVX={src:'<span class="pv pv-src">From the use cases</span>',map:'<span class="pv pv-map">Alignment</span>',der:'<span class="pv pv-map">Derived via SP 800-53</span>',cmp:'<span class="pv pv-map">Through components</span>'};
 function match(id){const u=UC[id];
   if(S.theme&&u.th!==S.theme)return false;
   if(S.plane&&!planesOf(u).includes(S.plane))return false;
@@ -249,51 +278,85 @@ function renderMap(){const list=ids.filter(match);
   $("status").innerHTML=`<b>${list.length}</b> of ${ids.length} use cases${S.theme?` · theme: ${e(THN[S.theme])}`:""}${S.plane?` · plane: ${e(PLN[S.plane])}`:""}${S.bl?` · baseline: ${e({L:"Low",M:"Moderate",H:"High",none:"No baseline",org:"Org-wide"}[S.bl])}`:""}${S.sc?` · applies to: ${e(SCN[S.sc])}`:""}${S.fic?` · FICAM: ${e(S.fic==="out"?"outside ICAM scope":FAN[S.fic])}`:""}${S.q?` · search: “${e(S.q)}”`:""}`;
   $("map").innerHTML=THORD.map(t=>{const its=list.filter(id=>UC[id].th===t);return its.length?`<section class="grp"><div class="gh"><h3>${e(THN[t])}</h3><p>${e(THD[t])}</p><p class="n">${its.length} use case${its.length>1?"s":""}</p></div><div class="gc">${its.map(card).join("")}</div></section>`:""}).join("")||`<p class="mute">No use case matches. <button type="button" class="btn" data-reset>Reset filters</button></p>`}
 function renderDetail(){const d=$("det");if(!S.sel){d.innerHTML=`<p class="k">How to read it</p><h3>Pick a use case</h3><p>Each use case shows one SP 800-53 control at work in the architecture: who acts, what starts it, how it flows through the architecture components, what it achieves and the evidence an assessor would look for.</p><h5>Derived, not restated</h5><p>Planes, ZTMM 2.0 functions and baselines come from the Architecture Explorer's components and NIST's SP 800-53B baselines. Driving references show why each component cites them.</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">From source</span> control titles and baselines (SP 800-53 Release 5.2.0), component definitions and citations</dd><dd><span class="pv pv-map">Illustration</span> scenario, steps and evidence are vendor-neutral illustrations of the control; review before reuse</dd></dl>`;return}
-  const u=UC[S.sel],cs=comps(u);
+  const u=UC[S.sel],cs=comps(u),id=S.sel;
   const refs=u.r.map(r=>{const who=cs.filter(c=>CIT[c]&&CIT[c][r]);return {r,who}});
+  const r3=reqsOf("r3",id),r2=reqsOf("r2",id),l63=reqsOf("sp80063",id),dow=dowOf(u),fic=ficOf(u),zt=ztmmOf(u);
+  const ctlN=1+u.csf.length+r3.length+r2.length+l63.length;
+  const row=(h,pv,items)=>items.length?`<tr><th scope="row">${h}${pv?` ${pv}`:""}</th><td>${items.join("")}</td></tr>`:"";
+  const ci=(k,t,extra)=>`<span class="ci"><b>${e(k)}</b> ${e(t||"")}${extra||""}</span>`;
+  const base=(f,k)=>(UCM[f][k]||[]).some(x=>x[0]===id&&x[1]==="b")?' <span class="mute">(through the base control)</span>':"";
   d.innerHTML=`<p class="k">${e(THN[u.th])}</p><h3>${e(u.t)}</h3>
-  <p class="ctlline"><b>${e(S.sel)}</b> ${e(T53[S.sel])} ${blTag(S.sel)}</p>
+  <p class="ctlline"><b>${e(id)}</b> ${e(T53[id])} ${blTag(id)}</p>
   <dl class="meta"><dt>Applies to</dt><dd>${[...u.sc].map(k=>e(SCN[k])).join(", ")}</dd><dt>Actors</dt><dd>${e(u.ac)}</dd><dt>Trigger</dt><dd>${e(u.tr)}</dd></dl>
+  <nav aria-label="Links for this use case"><ul class="trail">
+   <li><a href="#lk-ref" data-jump="lk-ref"><i>1</i>Reference <span>${refs.length}</span></a></li>
+   <li><a href="#lk-arc" data-jump="lk-arc"><i>2</i>Architecture <span>${cs.length}</span></a></li>
+   <li><a href="#lk-ctl" data-jump="lk-ctl"><i>3</i>Controls <span>${ctlN}</span></a></li>
+   <li><a href="#lk-idr" data-jump="lk-idr"><i>4</i>Identity resolution <span>${u.sc.length}</span></a></li></ul></nav>
   <h5>Flow through the architecture <span class="pv pv-map">Illustration</span></h5>
   <ol class="flow">${u.st.map(([c,a])=>`<li><span class="fc">${compLink(c)}<em class="pt">${e(PLN[PLANE_OF[c]])}</em></span><span>${e(a)}</span></li>`).join("")}</ol>
   <h5>Outcome</h5><p>${e(u.out)}</p>
   <h5>Evidence</h5><p>${e(u.ev)}</p>
-  <h5>Controls</h5><div class="ctab"><table><tbody>
-   <tr><th scope="row">SP 800-53</th><td><span class="ci"><b>${e(S.sel)}</b> ${e(T53[S.sel])}</span></td></tr>
-   <tr><th scope="row">CSF 2.0 <span class="pv pv-map">alignment</span></th><td>${u.csf.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TCSF[x])}</span>`).join("")}</td></tr>
-   <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${(()=>{const f=ficOf(u);if(!f.length)return `<span class="ci mute">Outside ICAM scope</span>`;return FICAM.filter(([k])=>f.some(x=>x[0]===k)).map(([k,n])=>`<span class="ci"><b>${e(n)}</b> ${e(f.filter(x=>x[0]===k).map(x=>x[1]).join(", "))}</span>`).join("")})()}${pbOf(u).length?`<span class="ci">Playbooks: ${pbOf(u).map(p=>`<a href="${e(FPB[p][1])}" target="_blank" rel="noopener">${e(FPB[p][0])}</a>`).join(", ")}</span>`:""}</td></tr>
-   <tr><th scope="row">ZTMM 2.0 <span class="pv pv-src">from components</span></th><td>${ztmmOf(u).map(([p,f])=>`<span class="ci"><b>${e(PILL[p])}</b> ${e(f)}</span>`).join("")}</td></tr>
-   <tr><th scope="row">Planes</th><td>${planesOf(u).map(p=>`<span class="ci">${e(PLN[p])}</span>`).join("")}</td></tr>
+  <h4 class="lk" id="lk-ref"><i>1</i>Reference</h4><p class="lkd">The documents that drive this use case, and why each component cites them.</p>
+  <ul class="refl">${refs.map(({r,who})=>`<li><a href="${e(refHref(r))}"${ON_SITE?"":` target="_blank" rel="noopener"`}>${e(RB[r].n)}</a>${who.map(c=>`<span class="why">${e(CT[CIT[c][r][0]])} for ${e(BY[c].n)}: ${e(CIT[c][r][1])}</span>`).join("")}<span>${e(RB[r].w)} · ${e(RB[r].d)}</span></li>`).join("")}</ul>
+  <h4 class="lk" id="lk-arc"><i>2</i>Architecture</h4><p class="lkd">The components the flow runs through, their planes, and the services and functions they deliver.</p>
+  <div class="ctab"><table><tbody>
+   ${row("Components","",cs.map(c=>`<span class="ci">${compLink(c)} <span class="mute">· ${e(PLN[PLANE_OF[c]])}</span></span>`))}
+   <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${fic.length?FICAM.filter(([k])=>fic.some(x=>x[0]===k)).map(([k,n])=>`<span class="ci"><b>${e(n)}</b> ${e(fic.filter(x=>x[0]===k).map(x=>x[1]).join(", "))}</span>`).join(""):`<span class="ci mute">Outside ICAM scope</span>`}${pbOf(u).length?`<span class="ci">Playbooks: ${pbOf(u).map(p=>`<a href="${e(FPB[p][1])}" target="_blank" rel="noopener">${e(FPB[p][0])}</a>`).join(", ")}</span>`:""}</td></tr>
+   ${row("ZTMM 2.0",'<span class="pv pv-src">from components</span>',zt.map(([p,f])=>ci(PILL[p],f)))}
+   ${row("DoW ZT capability",'<span class="pv pv-src">from components</span>',dow.map(x=>ci(x,TDOW[x])))}
   </tbody></table></div>
-  <h5>Driving references (${refs.length})</h5><ul class="refl">${refs.map(({r,who})=>`<li><a href="${e(refHref(r))}"${ON_SITE?"":` target="_blank" rel="noopener"`}>${e(RB[r].n)}</a>${who.map(c=>`<span class="why">${e(CT[CIT[c][r][0]])} for ${e(BY[c].n)}: ${e(CIT[c][r][1])}</span>`).join("")}<span>${e(RB[r].w)} · ${e(RB[r].d)}</span></li>`).join("")}</ul>
+  <h4 class="lk" id="lk-ctl"><i>3</i>Controls</h4><p class="lkd">What this use case satisfies in each framework the Architecture Explorer indexes.</p>
+  <div class="ctab"><table><tbody>
+   ${row("SP 800-53",'<span class="pv pv-src">from source</span>',[ci(id,T53[id],blTag(id))])}
+   ${row("CSF 2.0",'<span class="pv pv-map">alignment</span>',u.csf.map(x=>ci(x,TCSF[x])))}
+   ${row("SP 800-171 Rev 3",'<span class="pv pv-map">derived</span>',r3.map(k=>ci(k,TREQ.r3[k],base("r3",k))))}
+   ${row("SP 800-171 Rev 2 / CMMC L2",'<span class="pv pv-map">derived</span>',r2.map(k=>ci(k,TREQ.r2[k],base("r2",k))))}
+   ${row("SP 800-63-4",'<span class="pv pv-map">alignment</span>',l63.map(k=>ci(k,TREQ.sp80063[k])))}
+  </tbody></table></div>
+  <h4 class="lk" id="lk-idr"><i>4</i>Identity resolution</h4><p class="lkd">Which identities this use case acts on, and the record each one resolves to. <span class="pv pv-map">Illustration</span></p>
+  <ul class="ir">${u.sc.split("").map(k=>`<li><b>${e(SCN[k])} → ${compLink(IR[k][0])}</b>${e(IR[k][1])}</li>`).join("")}<li><b>Identity theme</b>${e(THN[u.th])}: ${e(THD[u.th])}</li></ul>
   <p class="anote">${ON_SITE?"Component links open the Architecture Explorer; reference links open the Reference Explorer.":"Reference links open the official source."}</p>`}
-function renderIndex(kind){const T=kind==="s53"?T53:TCSF;const keys=Object.keys(T).sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
-  const rows=keys.map(k=>{const us=ids.filter(id=>kind==="s53"?id===k:UC[id].csf.includes(k));return `<tr><th scope="row"><b>${e(k)}</b>${kind==="s53"?blTag(k):""}<span>${e(T[k])}</span></th><td>${us.map(id=>`<button type="button" class="dchip" data-uc="${e(id)}">${kind==="s53"?"":`<b>${e(id)}</b> `}${e(UC[id].t)}</button>`).join("")||'<span class="mute">None</span>'}</td></tr>`}).join("");
-  $(kind==="s53"?"ix53":"ixcsf").innerHTML=`<div class="scroll"><table><thead><tr><th>${kind==="s53"?"Control":"Subcategory"}</th><th>Use cases</th></tr></thead><tbody>${rows}</tbody></table></div>`}
-function renderFicIndex(){const rows=FICAM.flatMap(([k,n,ss])=>ss.map(s=>{const us=ids.filter(id=>ficOf(UC[id]).some(x=>x[0]===k&&x[1]===s));const cs=C.filter(c=>(FIC_OF[c.id]||[]).some(x=>x[0]===k&&x[1]===s));return `<tr><th scope="row"><b>${e(n)}</b><span>${e(s)}</span><span>${cs.map(c=>e(c.n)).join(" · ")}</span></th><td>${us.map(id=>`<button type="button" class="dchip" data-uc="${e(id)}"><b>${e(id)}</b> ${e(UC[id].t)}</button>`).join("")||'<span class="mute">None</span>'}</td></tr>`}));
-  const out=ids.filter(id=>!ficOf(UC[id]).length);
-  $("ixfic").innerHTML=`<div class="scroll"><table><thead><tr><th>FICAM service and the components that provide it</th><th>Use cases</th></tr></thead><tbody>${rows.join("")}<tr><th scope="row"><b>Outside ICAM scope</b><span>Use cases whose components FICAM does not cover</span></th><td>${out.map(id=>`<button type="button" class="dchip" data-uc="${e(id)}"><b>${e(id)}</b> ${e(UC[id].t)}</button>`).join("")}</td></tr></tbody></table></div>`}
+const ucPick=()=>new Set(ids.filter(id=>!S.cth||UC[id].th===S.cth));
+function ixRows(){const pick=ucPick(),q=S.cq.toLowerCase();
+  return IXF.filter(f=>!S.cfw||f[0]===S.cfw).map(([k,n,lab,pv,how])=>{const rows=Object.keys(UCM[k]).map(key=>{const [a,b]=lab(key);const us=UCM[k][key].filter(x=>pick.has(x[0]));return {key,a,b,all:UCM[k][key].length,us}})
+    .filter(r=>(S.cgap?!r.all:(!S.cth||r.us.length||!r.all)))
+    .filter(r=>!q||(r.a+" "+(r.b||"")+" "+n).toLowerCase().includes(q)||r.us.some(x=>(x[0]+" "+UC[x[0]].t).toLowerCase().includes(q)));return {k,n,pv,how,rows}}).filter(f=>f.rows.length)}
+function renderIx(){const F=ixRows(),n=F.reduce((a,f)=>a+f.rows.length,0),gaps=F.reduce((a,f)=>a+f.rows.filter(r=>!r.all).length,0);
+  ["cfw","cth"].forEach(k=>$(k).classList.toggle("on",!!S[k]));
+  $("cstatus").innerHTML=`<b>${n}</b> item${n===1?"":"s"} in ${F.length} framework${F.length===1?"":"s"}${gaps?` · <b>${gaps}</b> with no use case yet`:(S.cq||S.cfw||S.cth?"":" · every item has a use case")}${S.cfw?` · ${e(IXF.find(f=>f[0]===S.cfw)[1])}`:""}${S.cth?` · theme: ${e(THN[S.cth])}`:""}${S.cq?` · search: “${e(S.cq)}”`:""}`;
+  $("ixall").innerHTML=F.map(({k,n,pv,how,rows})=>`<section class="ix"><h3>${e(n)} ${PVX[pv]} <span class="n">${rows.length}</span></h3><p class="ixh" style="margin:0 0 6px;font-size:13px">Use cases: ${e(how)}.</p><div class="scroll"><table><thead><tr><th>Item</th><th>Use cases</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row"><b>${e(r.a)}</b>${k==="s53"?blTag(r.key):""}${r.b?`<span>${e(r.b)}</span>`:""}</th><td>${r.us.map(([id,h])=>`<button type="button" class="dchip" data-uc="${e(id)}"><b>${e(id)}</b> ${e(UC[id].t)}${h==="b"?'<span class="bo">base control</span>':""}</button>`).join("")||`<span class="${r.all?"mute":"gapn"}">${r.all?"None for this theme":"No use case yet: no architecture component carries it"}</span>`}</td></tr>`).join("")}</tbody></table></div></section>`).join("")||'<p class="mute">Nothing in the index matches.</p>';
+  tally()}
+function tally(){let us;if(S.view==="ix"){const F=ixRows();us=[...new Set(F.flatMap(f=>f.rows.flatMap(r=>r.us.map(x=>x[0]))))]}else us=ids.filter(match);
+  const cs=new Set(us.flatMap(id=>comps(UC[id]))),csf=new Set(us.flatMap(id=>UC[id].csf)),rf=new Set(us.flatMap(id=>UC[id].r)),nb=us.filter(id=>blOf(id)==="none").length;
+  $("tally").innerHTML=`<div class="k"><b>${us.length}</b><span>use cases</span></div><div><b>${cs.size}</b><span>architecture components</span></div><div><b>${csf.size}</b><span>CSF 2.0 subcategories</span></div><div><b>${rf.size}</b><span>reference documents</span></div><div><b>${nb}</b><span>controls outside baselines</span></div>`}
 function sync(){["q","theme","plane","bl","sc","fic"].forEach(k=>{$(k).value=S[k];if(k!=="q")$(k).classList.toggle("on",!!S[k])});
   document.querySelectorAll(".viewsw button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===S.view)));
-  $("v-uc").hidden=S.view!=="uc";$("v-53").hidden=S.view!=="s53";$("v-csf").hidden=S.view!=="csf";$("v-fic").hidden=S.view!=="fic";$("fbar").hidden=S.view!=="uc";
-  renderMap();renderDetail();
-  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.sel)p.set("uc",S.sel);["theme","plane","bl","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.q)p.set("q",S.q);
+  $("v-uc").hidden=S.view!=="uc";$("v-ix").hidden=S.view!=="ix";$("fbar").hidden=S.view!=="uc";
+  ["cq","cfw","cth"].forEach(k=>$(k).value=S[k]);$("cgap").checked=S.cgap;
+  if(S.view==="uc"){renderMap();renderDetail();tally()}else renderIx();
+  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.view==="ix"&&S.cfw)p.set("fw",S.cfw);if(S.sel)p.set("uc",S.sel);["theme","plane","bl","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.q)p.set("q",S.q);
   const h=p.toString();if(location.hash.slice(1)!==h)history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}
 $("theme").innerHTML='<option value="">All themes</option>'+THORD.map(t=>`<option value="${t}">${e(THN[t])} (${ids.filter(id=>UC[id].th===t).length})</option>`).join("");
 $("plane").innerHTML='<option value="">All planes</option>'+PLANES.map(([k,n])=>`<option value="${k}">${e(n)} (${ids.filter(id=>planesOf(UC[id]).includes(k)).length})</option>`).join("");
 $("bl").innerHTML='<option value="">Any baseline</option>'+[["L","Low"],["M","Moderate"],["H","High"],["none","No baseline (tailor in)"],["org","Org-wide (program management)"]].map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
 $("sc").innerHTML='<option value="">Anyone</option>'+Object.entries(SCN).map(([k,n])=>`<option value="${k}">${n} (${ids.filter(id=>UC[id].sc.includes(k)).length})</option>`).join("");
 const nb=ids.filter(id=>blOf(id)==="none").length;
-$("tally").innerHTML=`<div class="k"><b>${ids.length}</b><span>use cases</span></div><div><b>${Object.keys(TCSF).length}</b><span>CSF 2.0 subcategories</span></div><div><b>${C.length}</b><span>architecture components</span></div><div><b>${nb}</b><span>controls outside baselines</span></div>`;
-renderIndex("s53");renderIndex("csf");renderFicIndex();
+$("cfw").innerHTML='<option value="">All frameworks</option>'+IXF.map(f=>`<option value="${f[0]}">${e(f[1])}</option>`).join("");
+$("cth").innerHTML='<option value="">All identity themes</option>'+THORD.map(t=>`<option value="${t}">${e(THN[t])}</option>`).join("");
+["cfw","cth"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync()}));
+$("cq").addEventListener("input",ev=>{S.cq=ev.target.value.trim();renderIx()});
+$("cgap").addEventListener("change",ev=>{S.cgap=ev.target.checked;renderIx()});
+$("creset").addEventListener("click",()=>{Object.assign(S,{cq:"",cfw:"",cth:"",cgap:false});sync()});
 $("fic").innerHTML='<option value="">Any FICAM area</option>'+FICAM.map(([k,n])=>`<option value="${k}">${e(n)} (${ids.filter(id=>ficOf(UC[id]).some(x=>x[0]===k)).length})</option>`).join("")+`<option value="out">Outside ICAM scope (${ids.filter(id=>!ficOf(UC[id]).length).length})</option>`;
 $("q").addEventListener("input",ev=>{S.q=ev.target.value;sync()});
 ["theme","plane","bl","sc","fic"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync()}));
 $("reset").addEventListener("click",()=>{Object.assign(S,{sel:"",q:"",theme:"",plane:"",bl:"",sc:"",fic:""});sync()});
 document.addEventListener("click",ev=>{const r=ev.target.closest("[data-reset]");if(r){$("reset").click();return}
-  const b=ev.target.closest("[data-uc]");if(b){S.sel=b.dataset.uc;S.view="uc";sync();if(matchMedia("(max-width:1100px)").matches)$("det").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const b=ev.target.closest("[data-uc]");if(b){S.sel=b.dataset.uc;S.view="uc";if(!match(S.sel))Object.assign(S,{q:"",theme:"",plane:"",bl:"",sc:"",fic:""});sync();if(matchMedia("(max-width:1100px)").matches)$("det").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const j=ev.target.closest("[data-jump]");if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"});return}
   const v=ev.target.closest(".viewsw [data-view]");if(v){S.view=v.dataset.view;sync()}});
-function fromHash(){const p=new URLSearchParams(location.hash.slice(1));S.view=["s53","csf","fic"].includes(p.get("view"))?p.get("view"):"uc";S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";S.bl=["L","M","H","none","org"].includes(p.get("bl"))?p.get("bl"):"";S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
+function fromHash(){const p=new URLSearchParams(location.hash.slice(1));const vw=p.get("view"),old={s53:"s53",csf:"csf",fic:"ficam"};S.view=vw==="ix"||old[vw]?"ix":"uc";S.cfw=old[vw]||(IXF.some(f=>f[0]===p.get("fw"))?p.get("fw"):(vw==="ix"?S.cfw:""));S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";S.bl=["L","M","H","none","org"].includes(p.get("bl"))?p.get("bl"):"";S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
 fromHash();addEventListener("hashchange",fromHash);
 if(!ON_SITE){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
 window.__uc={UC,S,sync};
