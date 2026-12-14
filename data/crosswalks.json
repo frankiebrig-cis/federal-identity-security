@@ -1,5 +1,5 @@
 {
- "$about": "Official crosswalks used to place framework requirements on architecture components. sp171r3: SP 800-53 source controls for each SP 800-171 Rev 3 requirement, from NIST's OSCAL catalog. r2toR3: the Rev 3 requirement(s) that carry each Rev 2 requirement (used for DFARS 7012 and CMMC Level 2). sp80063: which component each SP 800-63-4 assurance level governs, from the volume that defines it. build/build.py computes the component mapping from these and data/architecture.json.",
+ "$about": "Official crosswalks used to place framework requirements on architecture components. sp171r3: SP 800-53 source controls for each SP 800-171 Rev 3 requirement, from NIST's OSCAL catalog. r2toR3: the Rev 3 requirement(s) that carry each Rev 2 requirement (used for DFARS 7012 and CMMC Level 2). sp80063: which component each SP 800-63-4 assurance level governs, from the volume that defines it. build/build.py computes the component mapping from these and data/architecture.json. sp80063Controls: the SP 800-53 controls whose use cases apply each SP 800-63-4 level (alignment by control intent: IA-12 cites SP 800-63A, IA-2 and IA-5 cite SP 800-63B, IA-8 and IA-13 cover federation and assertions).",
  "sources": {
   "sp171r3": [
    "NIST SP 800-171 Rev 3, OSCAL catalog v1.1.0 (Oct 22, 2026): source controls per requirement",
@@ -138,6 +138,35 @@
   "FAL1–FAL3": [
    "fed",
    "sts"
+  ]
+ },
+ "sp80063Controls": {
+  "IAL1–IAL3": [
+   "IA-12",
+   "IA-12(2)",
+   "IA-12(3)"
+  ],
+  "AAL2": [
+   "IA-2(1)",
+   "IA-2(2)",
+   "IA-2(8)",
+   "IA-5"
+  ],
+  "AAL3": [
+   "IA-2(1)",
+   "IA-2(2)",
+   "IA-2(8)",
+   "IA-2(12)",
+   "IA-5",
+   "IA-5(2)"
+  ],
+  "FAL1–FAL3": [
+   "IA-8",
+   "IA-13",
+   "IA-13(1)",
+   "IA-13(2)",
+   "IA-13(3)",
+   "SC-23"
   ]
  }
 }

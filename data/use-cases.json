@@ -1,5 +1,5 @@
 {
- "$about": "Use Case Explorer data: one use case per SP 800-53 control. Fields: control, t title, th theme, csf, sc scope (p people, n non-human, a agents), ac actors, tr trigger, st steps [component, action], out outcome, ev evidence, r driving reference ids. Edit here; run build/build.py.",
+ "$about": "Use Case Explorer data: one use case per SP 800-53 control. Fields: control, t title, th theme, csf, sc scope (p people, n non-human, a agents), ac actors, tr trigger, st steps [component, action], out outcome, ev evidence, r driving reference ids. identityResolution: for each scope, the component an identity resolves to and how (illustration). Edit here; run build/build.py.",
  "asOf": "2026-12-10",
  "themeDescriptions": {
   "lc": "Create, change, proof and remove identities and their accounts",
@@ -10,6 +10,20 @@
   "log": "Record identity activity, detect misuse and respond",
   "pqc": "Keys, certificates and the move to post-quantum cryptography",
   "inv": "Know every asset, configuration, flaw and data location"
+ },
+ "identityResolution": {
+  "p": [
+   "idstore",
+   "Each person resolves to one authoritative identity, built from HR or sponsor records, with a manager accountable for it. Every account and credential in the flow is correlated back to that identity."
+  ],
+  "n": [
+   "nhi",
+   "Each service, workload or device resolves to a registered non-human identity with a named owner, a purpose and an expiry. Its accounts, secrets and certificates are correlated back to that record."
+  ],
+  "a": [
+   "nhi",
+   "Each AI agent resolves to its own registered identity, never a shared or borrowed account, tied to an accountable human owner and to whoever delegated the task."
+  ]
  },
  "useCases": [
   {
