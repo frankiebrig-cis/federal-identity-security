@@ -4,6 +4,16 @@
   [
    "2026-12-14",
    "site",
+   "Follow a requirement through: each chain shows who its use case applies to (people, non-human identities, AI agents), and a Machine and workload identities example joins AI agent tokens (SP 800-207A → workload identity → IA-9)."
+  ],
+  [
+   "2026-12-14",
+   "site",
+   "Follow a requirement through: the example chips are labelled and now cover every identity theme, adding Least privilege (BOD 25-01 → privileged access management → AC-6(5)), Federation and tokens (IR 8587 → token and authorization service → IA-13(1)) and Identity and entitlement inventory (CIO FISMA metrics → identity governance → AC-6(7))."
+  ],
+  [
+   "2026-12-14",
+   "site",
    "Landing page: new How to use section with four steps (find the requirement, see where it lands, see it work, take the evidence). Follow a requirement through is now a live chain builder: start from a document, SP 800-53 control, CSF 2.0 subcategory, SP 800-171 requirement, SP 800-63-4 level or component; pickers switch each hop; the five examples remain as starting points."
   ],
   [

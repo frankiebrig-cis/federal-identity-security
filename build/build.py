@@ -267,12 +267,16 @@ def uc_data(ref, arch, ctl, uc):
     return d
 
 
-CHAINS = [  # label, document, component, control: each step must be a real link in the data (checked below)
-    ("Phishing-resistant MFA", "m2209", "idp", "IA-2(1)"),
+CHAINS = [  # label, document, component, control: one per identity theme; each step must be a real link in the data (checked below)
     ("Account lifecycle", "m1917", "idstore", "AC-2"),
+    ("Phishing-resistant MFA", "m2209", "idp", "IA-2(1)"),
+    ("Least privilege", "bod2501", "pam", "AC-6(5)"),
+    ("Machine and workload identities", "sp800207a", "wid", "IA-9"),
     ("AI agent tokens", "nccoeagent", "sts", "IA-13(3)"),
-    ("Post-quantum keys", "m2615", "kms", "SC-12"),
+    ("Federation and tokens", "ir8587", "sts", "IA-13(1)"),
     ("Identity logging", "m2614", "logs", "AU-11"),
+    ("Post-quantum keys", "m2615", "kms", "SC-12"),
+    ("Identity and entitlement inventory", "fismam", "iga", "AC-6(7)"),
 ]
 ROLES = [
     ("Policy lead", "What does this policy require, what does it build on, and what implements it?", "Reference Explorer", "reference/"),
@@ -356,7 +360,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
     used = {r for c in arch["components"] for r, t, b in c["cites"]}
     G = {"D": {d["id"]: [d["n"], tiers[d["t"]], d["d"], first_sentence(d.get("x", ""))] for d in ref["documents"] if d["id"] in used},
          "C": {c["id"]: [c["n"], planes[c["plane"]], [[r, t, b] for r, t, b in c["cites"]], c["s53"]] for c in arch["components"]},
-         "U": {u["control"]: [u["t"], t53[u["control"]], bl(u["control"]), u["ev"], list(dict.fromkeys(s for s, a in u["st"])), u["r"]] for u in uc["useCases"]},
+         "U": {u["control"]: [u["t"], t53[u["control"]], bl(u["control"]), u["ev"], list(dict.fromkeys(s for s, a in u["st"])), u["r"], u["sc"]] for u in uc["useCases"]},
          "CT": ctn, "X": {}}
     xt = {"r3": "SP 800-171 Rev 3", "r2": "SP 800-171 Rev 2 / CMMC L2", "sp80063": "SP 800-63-4", "csf": "CSF 2.0"}
     for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063")):
