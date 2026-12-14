@@ -4,6 +4,11 @@
   [
    "2026-12-14",
    "use-cases",
+   "The SP 800-53B baseline filter now opens on “No baseline”: the controls an agency must tailor in. Reset returns to it; links to a specific use case or filter open with any baseline."
+  ],
+  [
+   "2026-12-14",
+   "use-cases",
    "Each use case now follows four numbered links: Reference, Architecture, Controls (SP 800-53, CSF 2.0, SP 800-171 Rev 3, Rev 2 / CMMC L2, SP 800-63-4) and Identity resolution. One Control index replaces the SP 800-53, CSF and FICAM tabs and maps every item the Architecture Explorer indexes to its use cases, flagging any with none. Counts moved to a compact row that follows the filters."
   ],
   [
@@ -15,6 +20,21 @@
    "2026-12-14",
    "architecture",
    "New “Show on cards” options for SP 800-171 Rev 3, SP 800-171 Rev 2 / CMMC Level 2 and SP 800-63-4, derived from NIST's official SP 800-53 source controls (OSCAL), with a row for each in the component detail. Links accept #fw=."
+  ],
+  [
+   "2026-12-14",
+   "architecture",
+   "Control index is now filterable (search, framework, identity theme, plane) and includes SP 800-171 Rev 3, Rev 2 / CMMC L2 and SP 800-63-4. Count tiles became one compact row under the filters and follow the current filters."
+  ],
+  [
+   "2026-12-14",
+   "reference",
+   "Connection lines redraw whenever cards move (late font loads, reflow), and links to a document placed above its parent now run between the cards' facing edges instead of through them."
+  ],
+  [
+   "2026-12-14",
+   "reference",
+   "Count tiles moved out of the header into one compact row above the legend; the intro now uses the full width."
   ],
   [
    "2026-12-14",
