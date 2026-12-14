@@ -267,12 +267,15 @@ def uc_data(ref, arch, ctl, uc):
     return d
 
 
-CHAINS = [  # label, document, component, control: each step must be a real link in the data (checked below)
-    ("Phishing-resistant MFA", "m2209", "idp", "IA-2(1)"),
+CHAINS = [  # label, document, component, control: one per identity theme; each step must be a real link in the data (checked below)
     ("Account lifecycle", "m1917", "idstore", "AC-2"),
+    ("Phishing-resistant MFA", "m2209", "idp", "IA-2(1)"),
+    ("Least privilege", "bod2501", "pam", "AC-6(5)"),
     ("AI agent tokens", "nccoeagent", "sts", "IA-13(3)"),
-    ("Post-quantum keys", "m2615", "kms", "SC-12"),
+    ("Federation and tokens", "ir8587", "sts", "IA-13(1)"),
     ("Identity logging", "m2614", "logs", "AU-11"),
+    ("Post-quantum keys", "m2615", "kms", "SC-12"),
+    ("Identity and entitlement inventory", "fismam", "iga", "AC-6(7)"),
 ]
 ROLES = [
     ("Policy lead", "What does this policy require, what does it build on, and what implements it?", "Reference Explorer", "reference/"),

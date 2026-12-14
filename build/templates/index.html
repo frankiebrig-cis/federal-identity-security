@@ -65,6 +65,8 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;p
 .steps em{font-style:normal;color:var(--ink);font-weight:600}
 .steps u{text-decoration:none;margin-top:auto;padding-top:6px;font-size:13px;font-weight:600;color:var(--acc)}
 .sec2{font-size:20px;margin:0 0 4px;font-weight:600}
+.exl{font-size:13px;font-weight:600;color:var(--mute);margin:4px 0 6px}
+.exs .tabs{margin-bottom:0}
 .cb{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
 .cbq{position:relative;display:grid;gap:4px;max-width:640px}
 .cbq label{font-size:13px;font-weight:600;color:var(--mute)}
@@ -160,7 +162,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <p class="sub">Start from a document, an SP 800-53 control, a CSF 2.0 subcategory, an SP 800-171 requirement, an SP 800-63-4 level or a component. Every hop is a real link in the data: the component cites the document, carries the control, and the control’s use case runs through it. Use the pickers to try the other links.</p>
     <div class="cb">
       <div class="cbq"><label for="cbq">Start from</label><input id="cbq" type="search" placeholder="M-22-09, AC-2, PR.AA-05, 03.05.03, AAL3, PKI…" autocomplete="off" aria-controls="cbres"><ul class="cbres" id="cbres" role="listbox" hidden></ul></div>
-      <div class="tabs" role="group" id="ctabs" aria-label="Examples"></div>
+      <div class="exs"><p class="exl" id="exl">Or start from an example, one for each identity theme:</p>
+      <div class="tabs" role="group" id="ctabs" aria-labelledby="exl"></div></div>
     </div>
     <p class="via" id="cbvia" hidden></p>
     <ol class="chain" id="chain" aria-live="polite"></ol>
@@ -288,7 +291,7 @@ cbq.addEventListener("keydown",ev=>{const bs=[...cbres.querySelectorAll("button"
 cbres.addEventListener("click",ev=>{const b=ev.target.closest("[data-h]");if(b)cbGo(+b.dataset.h)});
 document.addEventListener("click",ev=>{if(!ev.target.closest(".cbq"))cbres.hidden=true});
 $("cbq").closest(".cbq").addEventListener("focusout",ev=>{if(!ev.currentTarget.contains(ev.relatedTarget))setTimeout(()=>{if(!document.activeElement.closest||!document.activeElement.closest(".cbq"))cbres.hidden=true},120)});
-{const k=CHAINS[0];CS={d:k.doc,c:k.comp,x:k.ctl};drawChain()}
+{const k=CHAINS.find(c=>c.label==="Phishing-resistant MFA")||CHAINS[0];CS={d:k.doc,c:k.comp,x:k.ctl};drawChain()}
 /* ---------- roles ---------- */
 $("roles").innerHTML=ROLES.map(r=>`<a class="role" href="${r.h}"><b>${e(r.who)}</b><span>${e(r.q)}</span><i>${e(r.go)} →</i></a>`).join("");
 /* ---------- milestones ---------- */
