@@ -3,6 +3,11 @@
  "entries": [
   [
    "2026-12-14",
+   "architecture",
+   "Control index is now filterable (search, framework, identity theme, plane) and includes SP 800-171 Rev 3, Rev 2 / CMMC L2 and SP 800-63-4. Count tiles became one compact row under the filters and follow the current filters."
+  ],
+  [
+   "2026-12-14",
    "reference",
    "Connection lines redraw whenever cards move (late font loads, reflow), and links to a document placed above its parent now run between the cards' facing edges instead of through them."
   ],
