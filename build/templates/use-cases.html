@@ -335,7 +335,7 @@ function sync(){["q","theme","plane","bl","sc","fic"].forEach(k=>{$(k).value=S[k
   $("v-uc").hidden=S.view!=="uc";$("v-ix").hidden=S.view!=="ix";$("fbar").hidden=S.view!=="uc";
   ["cq","cfw","cth"].forEach(k=>$(k).value=S[k]);$("cgap").checked=S.cgap;
   if(S.view==="uc"){renderMap();renderDetail();tally()}else renderIx();
-  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.view==="ix"&&S.cfw)p.set("fw",S.cfw);if(S.sel)p.set("uc",S.sel);["theme","plane","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.bl!=="none")p.set("bl",S.bl||"any");if(S.q)p.set("q",S.q);
+  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.view==="ix"&&S.cfw)p.set("fw",S.cfw);if(S.view==="ix"&&S.cq)p.set("cq",S.cq);if(S.sel)p.set("uc",S.sel);["theme","plane","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.bl!=="none")p.set("bl",S.bl||"any");if(S.q)p.set("q",S.q);
   const h=p.toString();if(location.hash.slice(1)!==h)history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}
 $("theme").innerHTML='<option value="">All themes</option>'+THORD.map(t=>`<option value="${t}">${e(THN[t])} (${ids.filter(id=>UC[id].th===t).length})</option>`).join("");
 $("plane").innerHTML='<option value="">All planes</option>'+PLANES.map(([k,n])=>`<option value="${k}">${e(n)} (${ids.filter(id=>planesOf(UC[id]).includes(k)).length})</option>`).join("");
@@ -356,7 +356,7 @@ document.addEventListener("click",ev=>{const r=ev.target.closest("[data-reset]")
   const b=ev.target.closest("[data-uc]");if(b){S.sel=b.dataset.uc;S.view="uc";if(!match(S.sel))Object.assign(S,{q:"",theme:"",plane:"",bl:"",sc:"",fic:""});sync();if(matchMedia("(max-width:1100px)").matches)$("det").scrollIntoView({behavior:"smooth",block:"start"});return}
   const j=ev.target.closest("[data-jump]");if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"});return}
   const v=ev.target.closest(".viewsw [data-view]");if(v){S.view=v.dataset.view;sync()}});
-function fromHash(){const p=new URLSearchParams(location.hash.slice(1));const vw=p.get("view"),old={s53:"s53",csf:"csf",fic:"ficam"};S.view=vw==="ix"||old[vw]?"ix":"uc";S.cfw=old[vw]||(IXF.some(f=>f[0]===p.get("fw"))?p.get("fw"):(vw==="ix"?S.cfw:""));S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";{const b=p.get("bl"),bare=![...p.keys()].some(k=>k!=="view");S.bl=["L","M","H","none","org"].includes(b)?b:b==="any"?"":(bare?"none":"")}S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
+function fromHash(){const p=new URLSearchParams(location.hash.slice(1));const vw=p.get("view"),old={s53:"s53",csf:"csf",fic:"ficam"};S.view=vw==="ix"||old[vw]?"ix":"uc";S.cfw=old[vw]||(IXF.some(f=>f[0]===p.get("fw"))?p.get("fw"):(vw==="ix"?S.cfw:""));S.cq=S.view==="ix"?(p.get("cq")||""):S.cq;S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";{const b=p.get("bl"),bare=![...p.keys()].some(k=>k!=="view");S.bl=["L","M","H","none","org"].includes(b)?b:b==="any"?"":(bare?"none":"")}S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
 fromHash();addEventListener("hashchange",fromHash);
 if(!ON_SITE){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
 window.__uc={UC,S,sync};

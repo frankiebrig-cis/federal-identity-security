@@ -18,7 +18,7 @@ def oscal_id(ctl):  # "IA-2(1)" -> "ia-2.1"
     return f"{fam.lower()}-{int(num)}" + (f".{int(enh.rstrip(')'))}" if enh else "")
 
 
-def tables(ref, arch, ctl, uc):
+def tables(ref, arch, ctl, uc, A=None, M=None):
     docs = {d["id"]: d for d in ref["documents"]}
     tiers = {t[0]: t[1] for t in ref["tiers"]}
     themes = {t[0]: t[1] for t in ref["themes"]}
@@ -69,11 +69,62 @@ def tables(ref, arch, ctl, uc):
     T["Use cases"] = (["Control", "Control title", "SP 800-53B baseline", "Use case", "Identity theme", "Applies to", "Actors", "Trigger", "Steps",
                        "Components", "Planes", "Outcome", "Evidence", "CSF 2.0", "FICAM services", "Driving references"], urow)
     T["Use case steps"] = (["Control", "Step", "Component ID", "Component", "Plane", "Action"], srow)
+    if A is None or M is None:
+        return T
+    # framework requirement -> architecture component (what the Reference Explorer's framework panel shows)
+    fs = {f[0]: f for f in ref["frameworkSets"]}
+    src_key = {"sp80053": "sp80053", "csf": "csf", "ztmm": "ztmm", "r3": "sp171", "r2": "dfars", "sp80063": "sp80063"}
+    title = {}
+    for k, sk in src_key.items():
+        for v in ref["frameworkControls"][sk].values():
+            for r in v:
+                title[(k, r[0] if k != "ztmm" else f"{r[0]}|{r[1]}")] = r[1]
+    rows = []
+    for k, reqs in A.items():
+        for req, v in reqs.items():
+            shown = req.replace("|", ": ") if k == "ztmm" else req
+            via = "; ".join(v["via"]) if k not in ("sp80053", "csf", "ztmm", "sp80063") else ""
+            for cid, how in v["c"] or [["", ""]]:
+                rows.append([fs[k][1], shown, title.get((k, req), "") if k != "ztmm" else "", cid, comps[cid]["n"] if cid else "No component yet",
+                             {"d": "Direct", "b": "Base control only", "": ""}[how], via])
+    T["Framework requirements"] = (["Framework", "Requirement", "Title", "Component ID", "Component", "Match", "Via SP 800-53"], rows)
+    # every item the Architecture Explorer indexes -> use cases
+    fn = {"s53": "SP 800-53 Rev. 5", "csf": "CSF 2.0", "r3": "SP 800-171 Rev 3", "r2": "SP 800-171 Rev 2 / CMMC L2", "sp80063": "SP 800-63-4",
+          "ztmm": "ZTMM 2.0", "dow": "DoW ZT capabilities", "ficam": "FICAM v3.3 services"}
+    how = {"s53": "Use case for the control", "csf": "Listed by the use case", "r3": "Via SP 800-53 source controls", "r2": "Via matching Rev 3 requirements",
+           "sp80063": "Via the controls that apply the level", "ztmm": "Through a component in the flow", "dow": "Through a component in the flow", "ficam": "Through a component in the flow"}
+    def label(k, key):
+        if k == "s53": return key, t53.get(key, "")
+        if k == "csf": return key, tcsf.get(key, "")
+        if k in ("r3", "r2", "sp80063"): return key, title.get((k, key), "")
+        if k == "ztmm": p_, f_ = key.split("|"); return f"{arch['ztmmPillars'][p_]}: {f_}", ""
+        if k == "dow": return key, arch["dowCapabilities"].get(key, "")
+        a_, s_ = key.split("|"); return f"{fic[a_]}: {s_}", ""
+    ucs = {u["control"]: u for u in uc["useCases"]}
+    rows = []
+    for k, items in M.items():
+        for key, us in items.items():
+            item, t = label(k, key)
+            for ctl_, h in us or [["", ""]]:
+                rows.append([fn[k], item, t, ctl_, ucs[ctl_]["t"] if ctl_ else "No use case yet", ("Base control" if h == "b" else how[k]) if ctl_ else ""])
+    T["Control use cases"] = (["Framework", "Item", "Title", "Use case control", "Use case", "How it maps"], rows)
+    # use case: derived controls and identity resolution, appended to the Use cases table
+    inv = {f: {} for f in ("r3", "r2", "sp80063")}
+    for f in inv:
+        for key, us in M[f].items():
+            for ctl_, _ in us:
+                inv[f].setdefault(ctl_, []).append(key)
+    ir = uc["identityResolution"]
+    head, urows = T["Use cases"]
+    T["Use cases"] = (head + ["SP 800-171 Rev 3", "SP 800-171 Rev 2 / CMMC L2", "SP 800-63-4", "Identity resolution"],
+        [r + ["; ".join(inv["r3"].get(r[0], [])), "; ".join(inv["r2"].get(r[0], [])), "; ".join(inv["sp80063"].get(r[0], [])),
+              "; ".join(f"{scope[k]} → {comps[ir[k][0]]['n']}" for k in ucs[r[0]]["sc"])] for r in urows])
     return T
 
 
 FILES = {"Documents": "reference-documents", "Links": "reference-links", "Milestones": "milestones", "Components": "components",
-         "Citations": "component-citations", "Component controls": "component-controls", "Use cases": "use-cases", "Use case steps": "use-case-steps"}
+         "Citations": "component-citations", "Component controls": "component-controls", "Use cases": "use-cases", "Use case steps": "use-case-steps",
+         "Framework requirements": "framework-requirements", "Control use cases": "control-use-cases"}
 
 
 def write_csv(out, T):
@@ -99,10 +150,14 @@ def write_xlsx(out, T, counts):
         ("Components: the 28 architecture components with their plane, frameworks and FICAM services.", False),
         ("Citations: why each component cites each reference document.", False),
         ("Component controls: one row per component and SP 800-53, CSF 2.0 or FICAM item.", False),
-        ("Use cases: one per SP 800-53 control; Use case steps: one row per step.", False), ("", False),
+        ("Use cases: one per SP 800-53 control, with the SP 800-171, SP 800-63-4 and identity resolution it maps to; Use case steps: one row per step.", False),
+        ("Framework requirements: each requirement in the Reference Explorer's control frameworks, with the architecture components that carry it.", False),
+        ("Control use cases: every item the Architecture Explorer indexes (8 frameworks), with the use cases that exercise it.", False), ("", False),
         ("Provenance", True),
         ("SP 800-53 titles and baselines: NIST SP 800-53 Release 5.2.0 and SP 800-53B, from NIST OSCAL content.", False),
         ("FICAM services: FICAM Architecture v3.3 (June 2023); component assignments are alignments.", False),
+        ("SP 800-171 Rev 3: SP 800-53 source controls per requirement from NIST's OSCAL catalog; Rev 2 / CMMC through the matching Rev 3 requirements.", False),
+        ("SP 800-63-4: levels placed on components and controls by alignment (IAL: 63A-4, AAL: 63B-4, FAL: 63C-4).", False),
         ("CSF 2.0 mappings and use case scenarios are analyst alignments and illustrations: review before relying on them.", False), ("", False),
         ("Counts: " + ", ".join(f"{v} {k.lower()}" for k, v in counts.items()), False),
     ]
@@ -110,7 +165,7 @@ def write_xlsx(out, T, counts):
         c = ws.cell(row=i, column=1, value=t); c.font = B if bold else F
     ws.column_dimensions["A"].width = 120
     fill = PatternFill("solid", fgColor="E9EAEC")
-    long_cols = {"What it does", "Basis", "Reason", "Steps", "Outcome", "Evidence", "Milestone", "Defined in", "Actors", "Trigger", "Action", "FICAM services", "Driving references", "ZTMM 2.0"}
+    long_cols = {"Use case", "Title", "Identity resolution", "What it does", "Basis", "Reason", "Steps", "Outcome", "Evidence", "Milestone", "Defined in", "Actors", "Trigger", "Action", "FICAM services", "Driving references", "ZTMM 2.0"}
     for sheet, (head, rows) in T.items():
         ws = wb.create_sheet(sheet)
         ws.append(head); [ws.append(r) for r in rows]
@@ -182,9 +237,9 @@ def oscal(root, ref, arch, ctl, uc):
     return doc
 
 
-def write_all(root, ref, arch, ctl, uc):
+def write_all(root, ref, arch, ctl, uc, A=None, M=None):
     out = root / "downloads"; out.mkdir(exist_ok=True)
-    T = tables(ref, arch, ctl, uc)
+    T = tables(ref, arch, ctl, uc, A, M)
     write_csv(out, T)
     write_xlsx(out, T, {k: len(v[1]) for k, v in T.items()})
     doc = oscal(root, ref, arch, ctl, uc)

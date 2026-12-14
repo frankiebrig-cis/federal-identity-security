@@ -1,0 +1,207 @@
+Framework,Requirement,Title,Component ID,Component,Match,Via SP 800-53
+SP 800-53 Rel. 5.2.0,AC-2,Account Management,idstore,Authoritative identity store and lifecycle,Direct,
+SP 800-53 Rel. 5.2.0,AC-2,Account Management,nhi,Non-human identity and agent registry,Direct,
+SP 800-53 Rel. 5.2.0,AC-2,Account Management,iga,Identity governance,Direct,
+SP 800-53 Rel. 5.2.0,IA-4,Identifier Management,idstore,Authoritative identity store and lifecycle,Direct,
+SP 800-53 Rel. 5.2.0,IA-4,Identifier Management,nhi,Non-human identity and agent registry,Direct,
+SP 800-53 Rel. 5.2.0,IA-12,Identity Proofing,proof,Identity proofing,Direct,
+SP 800-53 Rel. 5.2.0,PS-4,Personnel Termination,idstore,Authoritative identity store and lifecycle,Direct,
+SP 800-53 Rel. 5.2.0,PS-5,Personnel Transfer,idstore,Authoritative identity store and lifecycle,Direct,
+SP 800-53 Rel. 5.2.0,IA-2(1),Multi-factor Authentication to Privileged Accounts,idp,Identity provider and authentication,Direct,
+SP 800-53 Rel. 5.2.0,IA-2(2),Multi-factor Authentication to Non-privileged Accounts,idp,Identity provider and authentication,Direct,
+SP 800-53 Rel. 5.2.0,IA-2(8),Access to Accounts — Replay Resistant,idp,Identity provider and authentication,Direct,
+SP 800-53 Rel. 5.2.0,IA-2(12),Acceptance of PIV Credentials,cred,Credential and authenticator management,Direct,
+SP 800-53 Rel. 5.2.0,IA-2(12),Acceptance of PIV Credentials,idp,Identity provider and authentication,Base control only,
+SP 800-53 Rel. 5.2.0,IA-5,Authenticator Management,wid,Workload identity,Direct,
+SP 800-53 Rel. 5.2.0,IA-5,Authenticator Management,cred,Credential and authenticator management,Direct,
+SP 800-53 Rel. 5.2.0,IA-11,Re-authentication,idp,Identity provider and authentication,Direct,
+SP 800-53 Rel. 5.2.0,IA-11,Re-authentication,cae,Continuous access evaluation,Direct,
+SP 800-53 Rel. 5.2.0,AC-6(1),Authorize Access to Security Functions,nhi,Non-human identity and agent registry,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(1),Authorize Access to Security Functions,authz,Authorization policy,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(1),Authorize Access to Security Functions,iga,Identity governance,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(2),Non-privileged Access for Nonsecurity Functions,pam,Privileged access management,Direct,
+SP 800-53 Rel. 5.2.0,AC-6(2),Non-privileged Access for Nonsecurity Functions,nhi,Non-human identity and agent registry,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(2),Non-privileged Access for Nonsecurity Functions,authz,Authorization policy,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(2),Non-privileged Access for Nonsecurity Functions,iga,Identity governance,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(5),Privileged Accounts,pam,Privileged access management,Direct,
+SP 800-53 Rel. 5.2.0,AC-6(5),Privileged Accounts,nhi,Non-human identity and agent registry,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(5),Privileged Accounts,authz,Authorization policy,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(5),Privileged Accounts,iga,Identity governance,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(9),Log Use of Privileged Functions,pam,Privileged access management,Direct,
+SP 800-53 Rel. 5.2.0,AC-6(9),Log Use of Privileged Functions,nhi,Non-human identity and agent registry,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(9),Log Use of Privileged Functions,authz,Authorization policy,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(9),Log Use of Privileged Functions,iga,Identity governance,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(10),Prohibit Non-privileged Users from Executing Privileged Functions,nhi,Non-human identity and agent registry,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(10),Prohibit Non-privileged Users from Executing Privileged Functions,authz,Authorization policy,Base control only,
+SP 800-53 Rel. 5.2.0,AC-6(10),Prohibit Non-privileged Users from Executing Privileged Functions,iga,Identity governance,Base control only,
+SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,pam,Privileged access management,Direct,
+SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,idstore,Authoritative identity store and lifecycle,Base control only,
+SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,nhi,Non-human identity and agent registry,Base control only,
+SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,iga,Identity governance,Base control only,
+SP 800-53 Rel. 5.2.0,AC-5,Separation of Duties,iga,Identity governance,Direct,
+SP 800-53 Rel. 5.2.0,IA-3,Device Identification and Authentication,,No component yet,,
+SP 800-53 Rel. 5.2.0,IA-9,Service Identification and Authentication,pepid,Identity-tier enforcement point,Direct,
+SP 800-53 Rel. 5.2.0,IA-9,Service Identification and Authentication,nhi,Non-human identity and agent registry,Direct,
+SP 800-53 Rel. 5.2.0,IA-9,Service Identification and Authentication,wid,Workload identity,Direct,
+SP 800-53 Rel. 5.2.0,IA-13,Identity Providers and Authorization Servers,idp,Identity provider and authentication,Direct,
+SP 800-53 Rel. 5.2.0,IA-13,Identity Providers and Authorization Servers,fed,Federation and authentication broker,Direct,
+SP 800-53 Rel. 5.2.0,IA-13,Identity Providers and Authorization Servers,sts,Token and authorization service,Direct,
+SP 800-53 Rel. 5.2.0,CM-14,Signed Components,,No component yet,,
+SP 800-53 Rel. 5.2.0,IA-8,Identification and Authentication (Non-organizational Users),idp,Identity provider and authentication,Direct,
+SP 800-53 Rel. 5.2.0,IA-8,Identification and Authentication (Non-organizational Users),fed,Federation and authentication broker,Direct,
+SP 800-53 Rel. 5.2.0,SC-12,Cryptographic Key Establishment and Management,wid,Workload identity,Direct,
+SP 800-53 Rel. 5.2.0,SC-12,Cryptographic Key Establishment and Management,kms,Key management and HSM,Direct,
+SP 800-53 Rel. 5.2.0,SC-23,Session Authenticity,pa,Policy administrator,Direct,
+SP 800-53 Rel. 5.2.0,SC-23,Session Authenticity,pepid,Identity-tier enforcement point,Direct,
+SP 800-53 Rel. 5.2.0,SC-23,Session Authenticity,sts,Token and authorization service,Direct,
+SP 800-53 Rel. 5.2.0,AU-2,Event Logging,logs,Logging pipeline,Direct,
+SP 800-53 Rel. 5.2.0,AU-6,"Audit Record Review, Analysis, and Reporting",siem,SIEM and SOAR,Direct,
+SP 800-53 Rel. 5.2.0,AU-6,"Audit Record Review, Analysis, and Reporting",itdr,Identity threat detection and behavior analytics,Direct,
+SP 800-53 Rel. 5.2.0,AU-12,Audit Record Generation,logs,Logging pipeline,Direct,
+SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,edr,Endpoint detection and protection (EDR/EPP),Direct,
+SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,siem,SIEM and SOAR,Direct,
+SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,itdr,Identity threat detection and behavior analytics,Direct,
+SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,cae,Continuous access evaluation,Direct,
+SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,siem,SIEM and SOAR,Direct,
+SP 800-53 Rel. 5.2.0,SC-13,Cryptographic Protection,kms,Key management and HSM,Direct,
+SP 800-53 Rel. 5.2.0,SC-17,Public Key Infrastructure Certificates,pki,Public key infrastructure and trust stores,Direct,
+SP 800-53 Rel. 5.2.0,IA-5(2),Public Key-based Authentication,pki,Public key infrastructure and trust stores,Direct,
+SP 800-53 Rel. 5.2.0,IA-5(2),Public Key-based Authentication,wid,Workload identity,Base control only,
+SP 800-53 Rel. 5.2.0,IA-5(2),Public Key-based Authentication,cred,Credential and authenticator management,Base control only,
+SP 800-53 Rel. 5.2.0,CM-8,System Component Inventory,nhi,Non-human identity and agent registry,Direct,
+SP 800-53 Rel. 5.2.0,CM-8,System Component Inventory,cdm,Asset inventory and CDM,Direct,
+SP 800-53 Rel. 5.2.0,PM-5,System Inventory,cdm,Asset inventory and CDM,Direct,
+CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,idstore,Authoritative identity store and lifecycle,Direct,
+CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,nhi,Non-human identity and agent registry,Direct,
+CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,wid,Workload identity,Direct,
+CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,cred,Credential and authenticator management,Direct,
+CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,iga,Identity governance,Direct,
+CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,proof,Identity proofing,Direct,
+CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,cred,Credential and authenticator management,Direct,
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",pepid,Identity-tier enforcement point,Direct,
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",wid,Workload identity,Direct,
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",pki,Public key infrastructure and trust stores,Direct,
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",idp,Identity provider and authentication,Direct,
+CSF 2.0,PR.AA-05,"Access permissions, entitlements and authorizations follow least privilege and separation of duties",pe,Policy engine,Direct,
+CSF 2.0,PR.AA-05,"Access permissions, entitlements and authorizations follow least privilege and separation of duties",pa,Policy administrator,Direct,
+CSF 2.0,PR.AA-05,"Access permissions, entitlements and authorizations follow least privilege and separation of duties",pepid,Identity-tier enforcement point,Direct,
+CSF 2.0,PR.AA-05,"Access permissions, entitlements and authorizations follow least privilege and separation of duties",sts,Token and authorization service,Direct,
+CSF 2.0,PR.AA-05,"Access permissions, entitlements and authorizations follow least privilege and separation of duties",authz,Authorization policy,Direct,
+CSF 2.0,PR.AA-05,"Access permissions, entitlements and authorizations follow least privilege and separation of duties",pam,Privileged access management,Direct,
+CSF 2.0,PR.AA-05,"Access permissions, entitlements and authorizations follow least privilege and separation of duties",iga,Identity governance,Direct,
+CSF 2.0,PR.AA-05,"Access permissions, entitlements and authorizations follow least privilege and separation of duties",cae,Continuous access evaluation,Direct,
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",pepid,Identity-tier enforcement point,Direct,
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",fed,Federation and authentication broker,Direct,
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",sts,Token and authorization service,Direct,
+CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,itdr,Identity threat detection and behavior analytics,Direct,
+CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,cae,Continuous access evaluation,Direct,
+CSF 2.0,DE.CM-09,"Computing hardware, software and runtime environments are monitored",edr,Endpoint detection and protection (EDR/EPP),Direct,
+CSF 2.0,PR.DS-01,Data-at-rest is protected,kms,Key management and HSM,Direct,
+CSF 2.0,PR.DS-01,Data-at-rest is protected,dprot,Data access protection and encryption,Direct,
+CSF 2.0,PR.DS-02,Data-in-transit is protected,pepnet,Network-tier enforcement point,Direct,
+CSF 2.0,PR.DS-02,Data-in-transit is protected,pepid,Identity-tier enforcement point,Direct,
+CSF 2.0,PR.DS-02,Data-in-transit is protected,pki,Public key infrastructure and trust stores,Direct,
+CSF 2.0,PR.DS-02,Data-in-transit is protected,kms,Key management and HSM,Direct,
+CSF 2.0,PR.DS-02,Data-in-transit is protected,dprot,Data access protection and encryption,Direct,
+CSF 2.0,ID.AM-01,Inventories of hardware are maintained,cdm,Asset inventory and CDM,Direct,
+CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",nhi,Non-human identity and agent registry,Direct,
+CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",cdm,Asset inventory and CDM,Direct,
+CISA ZTMM v2,Identity: Identity Stores,,idstore,Authoritative identity store and lifecycle,Direct,
+CISA ZTMM v2,Identity: Identity Stores,,proof,Identity proofing,Direct,
+CISA ZTMM v2,Identity: Identity Stores,,nhi,Non-human identity and agent registry,Direct,
+CISA ZTMM v2,Identity: Identity Stores,,fed,Federation and authentication broker,Direct,
+CISA ZTMM v2,Cross-cutting: Governance,,iga,Identity governance,Direct,
+CISA ZTMM v2,Identity: Authentication,,wid,Workload identity,Direct,
+CISA ZTMM v2,Identity: Authentication,,cred,Credential and authenticator management,Direct,
+CISA ZTMM v2,Identity: Authentication,,pki,Public key infrastructure and trust stores,Direct,
+CISA ZTMM v2,Identity: Authentication,,idp,Identity provider and authentication,Direct,
+CISA ZTMM v2,Identity: Authentication,,fed,Federation and authentication broker,Direct,
+CISA ZTMM v2,Identity: Authentication,,cae,Continuous access evaluation,Direct,
+CISA ZTMM v2,Identity: Access Management,,pe,Policy engine,Direct,
+CISA ZTMM v2,Identity: Access Management,,sts,Token and authorization service,Direct,
+CISA ZTMM v2,Identity: Access Management,,authz,Authorization policy,Direct,
+CISA ZTMM v2,Identity: Access Management,,pam,Privileged access management,Direct,
+CISA ZTMM v2,Identity: Access Management,,iga,Identity governance,Direct,
+CISA ZTMM v2,Applications & Workloads: Application Access,,pepid,Identity-tier enforcement point,Direct,
+CISA ZTMM v2,Applications & Workloads: Application Access,,nhi,Non-human identity and agent registry,Direct,
+CISA ZTMM v2,Applications & Workloads: Application Access,,wid,Workload identity,Direct,
+CISA ZTMM v2,Applications & Workloads: Application Access,,sts,Token and authorization service,Direct,
+CISA ZTMM v2,Devices: Asset & Supply Chain Risk Management,,cdm,Asset inventory and CDM,Direct,
+CISA ZTMM v2,Devices: Asset & Supply Chain Risk Management,,vuln,Vulnerability and posture management,Direct,
+CISA ZTMM v2,Identity: Risk Assessments,,itdr,Identity threat detection and behavior analytics,Direct,
+CISA ZTMM v2,Identity: Risk Assessments,,cae,Continuous access evaluation,Direct,
+CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,logs,Logging pipeline,Direct,
+CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,siem,SIEM and SOAR,Direct,
+CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,itdr,Identity threat detection and behavior analytics,Direct,
+CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,ti,Threat intelligence,Direct,
+CISA ZTMM v2,Networks: Traffic Encryption,,pki,Public key infrastructure and trust stores,Direct,
+CISA ZTMM v2,Networks: Traffic Encryption,,kms,Key management and HSM,Direct,
+CISA ZTMM v2,Data: Data Encryption,,kms,Key management and HSM,Direct,
+CISA ZTMM v2,Data: Data Encryption,,dprot,Data access protection and encryption,Direct,
+CISA ZTMM v2,Data: Data Inventory Management,,dclass,Data discovery and classification,Direct,
+SP 800-171 Rev 3,03.01.01,Account Management,idstore,Authoritative identity store and lifecycle,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 3,03.01.01,Account Management,nhi,Non-human identity and agent registry,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 3,03.01.01,Account Management,iga,Identity governance,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 3,03.01.01,Account Management,itdr,Identity threat detection and behavior analytics,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 3,03.05.05,Identifier Management,idstore,Authoritative identity store and lifecycle,Direct,IA-4; IA-4(4)
+SP 800-171 Rev 3,03.05.05,Identifier Management,nhi,Non-human identity and agent registry,Direct,IA-4; IA-4(4)
+SP 800-171 Rev 3,03.09.02,Personnel Termination and Transfer,idstore,Authoritative identity store and lifecycle,Direct,PS-4; PS-5
+SP 800-171 Rev 3,03.05.03,Multi-Factor Authentication,idp,Identity provider and authentication,Direct,IA-2(1); IA-2(2)
+SP 800-171 Rev 3,03.05.04,Replay-Resistant Authentication,idp,Identity provider and authentication,Direct,IA-2(8)
+SP 800-171 Rev 3,03.01.05,Least Privilege,nhi,Non-human identity and agent registry,Direct,AC-6; AC-6(1); AC-6(7); AU-9(4)
+SP 800-171 Rev 3,03.01.05,Least Privilege,authz,Authorization policy,Direct,AC-6; AC-6(1); AC-6(7); AU-9(4)
+SP 800-171 Rev 3,03.01.05,Least Privilege,iga,Identity governance,Direct,AC-6; AC-6(1); AC-6(7); AU-9(4)
+SP 800-171 Rev 3,03.01.06,Least Privilege – Privileged Accounts,pam,Privileged access management,Direct,AC-6(2); AC-6(5)
+SP 800-171 Rev 3,03.01.06,Least Privilege – Privileged Accounts,nhi,Non-human identity and agent registry,Base control only,AC-6(2); AC-6(5)
+SP 800-171 Rev 3,03.01.06,Least Privilege – Privileged Accounts,authz,Authorization policy,Base control only,AC-6(2); AC-6(5)
+SP 800-171 Rev 3,03.01.06,Least Privilege – Privileged Accounts,iga,Identity governance,Base control only,AC-6(2); AC-6(5)
+SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,pam,Privileged access management,Direct,AC-6(9); AC-6(10)
+SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,nhi,Non-human identity and agent registry,Base control only,AC-6(9); AC-6(10)
+SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,authz,Authorization policy,Base control only,AC-6(9); AC-6(10)
+SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,iga,Identity governance,Base control only,AC-6(9); AC-6(10)
+SP 800-171 Rev 3,03.05.02,Device Identification and Authentication,,No component yet,,IA-3
+SP 800-171 Rev 3,03.03.01,Event Logging,logs,Logging pipeline,Direct,AU-2
+SP 800-171 Rev 3,03.03.05,"Audit Record Review, Analysis, and Reporting",siem,SIEM and SOAR,Direct,AU-6; AU-6(3)
+SP 800-171 Rev 3,03.03.05,"Audit Record Review, Analysis, and Reporting",itdr,Identity threat detection and behavior analytics,Direct,AU-6; AU-6(3)
+SP 800-171 Rev 3,03.13.11,Cryptographic Protection,kms,Key management and HSM,Direct,SC-13
+SP 800-171 Rev 3,03.04.10,System Component Inventory,nhi,Non-human identity and agent registry,Direct,CM-8; CM-8(1)
+SP 800-171 Rev 3,03.04.10,System Component Inventory,cdm,Asset inventory and CDM,Direct,CM-8; CM-8(1)
+SP 800-171 Rev 2 / CMMC L2,3.1.1,"Limit system access to authorized users, processes and devices",idstore,Authoritative identity store and lifecycle,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 2 / CMMC L2,3.1.1,"Limit system access to authorized users, processes and devices",nhi,Non-human identity and agent registry,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 2 / CMMC L2,3.1.1,"Limit system access to authorized users, processes and devices",iga,Identity governance,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 2 / CMMC L2,3.1.1,"Limit system access to authorized users, processes and devices",itdr,Identity threat detection and behavior analytics,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 2 / CMMC L2,3.5.5,Prevent reuse of identifiers for a defined period,idstore,Authoritative identity store and lifecycle,Direct,IA-4; IA-4(4)
+SP 800-171 Rev 2 / CMMC L2,3.5.5,Prevent reuse of identifiers for a defined period,nhi,Non-human identity and agent registry,Direct,IA-4; IA-4(4)
+SP 800-171 Rev 2 / CMMC L2,3.9.2,Protect CUI during and after personnel actions,idstore,Authoritative identity store and lifecycle,Direct,PS-4; PS-5
+SP 800-171 Rev 2 / CMMC L2,3.5.3,Use MFA for privileged accounts and for network access to non-privileged accounts,idp,Identity provider and authentication,Direct,IA-2(1); IA-2(2)
+SP 800-171 Rev 2 / CMMC L2,3.5.4,Use replay-resistant authentication,idp,Identity provider and authentication,Direct,IA-2(8)
+SP 800-171 Rev 2 / CMMC L2,3.1.5,"Employ least privilege, including for privileged accounts",nhi,Non-human identity and agent registry,Direct,AC-6; AC-6(1); AC-6(7); AU-9(4); AC-6(2); AC-6(5)
+SP 800-171 Rev 2 / CMMC L2,3.1.5,"Employ least privilege, including for privileged accounts",authz,Authorization policy,Direct,AC-6; AC-6(1); AC-6(7); AU-9(4); AC-6(2); AC-6(5)
+SP 800-171 Rev 2 / CMMC L2,3.1.5,"Employ least privilege, including for privileged accounts",pam,Privileged access management,Direct,AC-6; AC-6(1); AC-6(7); AU-9(4); AC-6(2); AC-6(5)
+SP 800-171 Rev 2 / CMMC L2,3.1.5,"Employ least privilege, including for privileged accounts",iga,Identity governance,Direct,AC-6; AC-6(1); AC-6(7); AU-9(4); AC-6(2); AC-6(5)
+SP 800-171 Rev 2 / CMMC L2,3.1.6,Use non-privileged accounts for nonsecurity functions,pam,Privileged access management,Direct,AC-6(2); AC-6(5)
+SP 800-171 Rev 2 / CMMC L2,3.1.6,Use non-privileged accounts for nonsecurity functions,nhi,Non-human identity and agent registry,Base control only,AC-6(2); AC-6(5)
+SP 800-171 Rev 2 / CMMC L2,3.1.6,Use non-privileged accounts for nonsecurity functions,authz,Authorization policy,Base control only,AC-6(2); AC-6(5)
+SP 800-171 Rev 2 / CMMC L2,3.1.6,Use non-privileged accounts for nonsecurity functions,iga,Identity governance,Base control only,AC-6(2); AC-6(5)
+SP 800-171 Rev 2 / CMMC L2,3.1.7,Prevent non-privileged users from executing privileged functions,pam,Privileged access management,Direct,AC-6(9); AC-6(10)
+SP 800-171 Rev 2 / CMMC L2,3.1.7,Prevent non-privileged users from executing privileged functions,nhi,Non-human identity and agent registry,Base control only,AC-6(9); AC-6(10)
+SP 800-171 Rev 2 / CMMC L2,3.1.7,Prevent non-privileged users from executing privileged functions,authz,Authorization policy,Base control only,AC-6(9); AC-6(10)
+SP 800-171 Rev 2 / CMMC L2,3.1.7,Prevent non-privileged users from executing privileged functions,iga,Identity governance,Base control only,AC-6(9); AC-6(10)
+SP 800-171 Rev 2 / CMMC L2,3.5.1,"Identify users, processes and devices",idp,Identity provider and authentication,Direct,IA-2; IA-11; IA-3
+SP 800-171 Rev 2 / CMMC L2,3.5.1,"Identify users, processes and devices",cae,Continuous access evaluation,Direct,IA-2; IA-11; IA-3
+SP 800-171 Rev 2 / CMMC L2,3.5.2,"Authenticate users, processes and devices",idp,Identity provider and authentication,Direct,IA-2; IA-11; IA-3
+SP 800-171 Rev 2 / CMMC L2,3.5.2,"Authenticate users, processes and devices",cae,Continuous access evaluation,Direct,IA-2; IA-11; IA-3
+SP 800-171 Rev 2 / CMMC L2,3.3.1,Create and retain audit logs,logs,Logging pipeline,Direct,AU-2
+SP 800-171 Rev 2 / CMMC L2,3.3.5,"Correlate audit review, analysis and reporting",siem,SIEM and SOAR,Direct,AU-6; AU-6(3)
+SP 800-171 Rev 2 / CMMC L2,3.3.5,"Correlate audit review, analysis and reporting",itdr,Identity threat detection and behavior analytics,Direct,AU-6; AU-6(3)
+SP 800-171 Rev 2 / CMMC L2,3.13.11,Use FIPS-validated cryptography for CUI,kms,Key management and HSM,Direct,SC-13
+SP 800-171 Rev 2 / CMMC L2,3.4.1,Establish baseline configurations and inventories,nhi,Non-human identity and agent registry,Direct,CM-2; CM-8; CM-8(1)
+SP 800-171 Rev 2 / CMMC L2,3.4.1,Establish baseline configurations and inventories,cdm,Asset inventory and CDM,Direct,CM-2; CM-8; CM-8(1)
+SP 800-171 Rev 2 / CMMC L2,3.4.1,Establish baseline configurations and inventories,uem,Device management and compliance (UEM/MDM),Direct,CM-2; CM-8; CM-8(1)
+SP 800-63-4,IAL1–IAL3,Identity assurance levels for proofing (63A-4),proof,Identity proofing,Direct,
+SP 800-63-4,AAL2,Must offer a phishing-resistant option; syncable passkeys allowed,cred,Credential and authenticator management,Direct,
+SP 800-63-4,AAL2,Must offer a phishing-resistant option; syncable passkeys allowed,idp,Identity provider and authentication,Direct,
+SP 800-63-4,AAL3,"Phishing-resistant, non-exportable keys; syncable passkeys not allowed",cred,Credential and authenticator management,Direct,
+SP 800-63-4,AAL3,"Phishing-resistant, non-exportable keys; syncable passkeys not allowed",idp,Identity provider and authentication,Direct,
+SP 800-63-4,FAL1–FAL3,Federation assurance levels for assertions (63C-4),fed,Federation and authentication broker,Direct,
+SP 800-63-4,FAL1–FAL3,Federation assurance levels for assertions (63C-4),sts,Token and authorization service,Direct,
