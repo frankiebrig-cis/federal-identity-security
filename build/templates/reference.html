@@ -89,7 +89,7 @@ h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 </style>
 <header class="apphd">
   <div class="wrap">
-    <p class="eyebrow"><a href="../">Federal Identity Security</a></p>
+    <nav class="xnav" aria-label="Federal Identity Security explorers"><a class="home" href="../" data-nav="">Federal Identity Security</a><a href="../reference/" data-nav="reference/" aria-current="page">Reference</a><a href="../architecture/" data-nav="architecture/">Architecture</a><a href="../use-cases/" data-nav="use-cases/">Use cases</a></nav>
     <h1>Reference Explorer</h1>
   </div>
 </header>
@@ -438,7 +438,6 @@ addEventListener("hashchange",fromHash);
 fromHash();
 
 }
-if(!location.pathname.includes("/reference")){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
 </script>
 </body>
 </html>

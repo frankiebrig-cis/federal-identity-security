@@ -393,7 +393,8 @@ def check_home(ref, arch, uc):
 def render(template, data, mobile=False):
     html = (TPL / template).read_text()
     if mobile:  # shared phone navigation for the explorers
-        css, js = (TPL / "shared" / "mobile.css").read_text(), (TPL / "shared" / "mobile.js").read_text()
+        css = (TPL / "shared" / "nav.css").read_text() + (TPL / "shared" / "mobile.css").read_text()
+        js = (TPL / "shared" / "nav.js").read_text() + (TPL / "shared" / "mobile.js").read_text()
         assert html.count("</head>") == 1 and html.count("</body>") == 1, template
         html = html.replace("</head>", f"<style>\n{css}</style>\n</head>").replace("</body>", f"<script>\n{js}</script>\n</body>")
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
