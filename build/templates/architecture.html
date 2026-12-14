@@ -126,7 +126,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
     <div class="fld"><label for="q">Search</label><input id="q" type="search" placeholder="Component, AC-6, PR.AA-05, PIV…" autocomplete="off"></div>
     <div class="fld"><label for="lens">Group by</label><select id="lens"><option value="plane">Plane (SP 800-207)</option><option value="layer">Architecture layer</option><option value="r207">SP 800-207 role</option><option value="ztmm">ZTMM 2.0 pillar</option></select></div>
     <div class="fld"><label for="theme">Identity theme</label><select id="theme"></select></div>
-    <div class="fld"><label for="fw">Show on cards</label><select id="fw"><option value="s53">SP 800-53 controls</option><option value="csf">CSF 2.0 subcategories</option><option value="ztmm">ZTMM 2.0 functions</option><option value="dow">DoW ZT capabilities</option><option value="ficam">FICAM services</option><option value="">Nothing</option></select></div>
+    <div class="fld"><label for="fw">Show on cards</label><select id="fw"><option value="s53">SP 800-53 controls</option><option value="csf">CSF 2.0 subcategories</option><option value="ztmm">ZTMM 2.0 functions</option><option value="dow">DoW ZT capabilities</option><option value="ficam">FICAM services</option><option value="r3">SP 800-171 Rev 3 requirements</option><option value="r2">SP 800-171 Rev 2 / CMMC L2</option><option value="sp80063">SP 800-63-4 assurance levels</option><option value="">Nothing</option></select></div>
     <div class="fld"><label for="ref">Reference document</label><select id="ref"></select></div>
     <button type="button" class="btn" id="reset">Reset</button>
   </div>
@@ -142,6 +142,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 const DATA=/*@DATA@*/null;
 {
 const REFS=DATA.REFS;
+const FWC=DATA.FWC,TREQ=DATA.TREQ;
 /* ===== Architecture Explorer data =====
    Component taxonomy: NIST SP 1800-35 (June 2025) general ZTA reference architecture (core components plus ICAM,
    endpoint security, security analytics, data security and resource protection), refined by the FICAM Architecture
@@ -196,7 +197,8 @@ const S={sel:"",q:"",lens:"plane",theme:"",fw:"s53",ref:"",view:"map",unref:fals
 const roleTag=r=>`<i class="r r-${r}">${R207[r]}</i>`;
 const rolesOf=c=>c.r.map(r=>r==="ds"?(c.ds||[]).map(d=>`<i class="r">Data source · ${DS207[d]}</i>`).join(""):roleTag(r)).join("");
 const ficItems=c=>(FIC_OF[c.id]||[]).map(([k,s])=>s);
-const fwItems=(c,fw)=>fw==="ficam"?(FIC_OF[c.id]?ficItems(c):["Outside ICAM scope"]):fw==="s53"?c.s53:fw==="csf"?c.csf:fw==="dow"?c.dow:fw==="ztmm"?c.ztmm.map(z=>z[1]):[];
+const fwItems=(c,fw)=>fw==="ficam"?(FIC_OF[c.id]?ficItems(c):["Outside ICAM scope"]):fw==="s53"?c.s53:fw==="csf"?c.csf:fw==="dow"?c.dow:fw==="ztmm"?c.ztmm.map(z=>z[1]):FWC[fw]?(FWC[fw][c.id]||[]):[];
+const FWD={r3:"SP 800-171 Rev 3",r2:"SP 800-171 Rev 2 / CMMC L2",sp80063:"SP 800-63-4"};
 const fwTitle=(fw,x)=>fw==="s53"?T53[x]:fw==="csf"?TCSF[x]:fw==="dow"?TDOW[x]:x;
 function match(c){
   if(S.theme&&!c.th.includes(S.theme))return false;
@@ -212,16 +214,16 @@ function lensGroups(){
     Object.entries(DS207).forEach(([k,n])=>{const items=C.filter(c=>c.r[0]==="ds"&&(c.ds||[])[0]===k);if(items.length)out.push({n:"Data source: "+n,d:"Feeds the policy engine (SP 800-207 Figure 2)",items})});return out}
   if(S.lens==="ztmm")return Object.entries(PILL).map(([k,n])=>({n:k==="xc"?"Cross-cutting capabilities":n+" pillar",d:"Components with a ZTMM 2.0 "+(k==="xc"?"cross-cutting capability":"function in this pillar"),items:C.filter(c=>c.ztmm.some(z=>z[0]===k))})).filter(g=>g.items.length);
 }
-function card(c){const m=match(c),items=fwItems(c,S.fw);
-  return `<button type="button" class="cc${m?"":" dim"}${filtered()&&m?" hit":""}${S.sel===c.id?" sel":""}" data-id="${c.id}" aria-pressed="${S.sel===c.id}"><b>${e(c.n)}</b><span class="rs">${rolesOf(c)}</span>${S.fw?`<span class="fx">${items.slice(0,6).map(x=>`<i>${e(x)}</i>`).join("")}</span>`:""}</button>`}
+function card(c){const m=match(c),items=fwItems(c,S.fw),none=FWC[S.fw]&&!items.length;
+  return `<button type="button" class="cc${m&&!none?"":" dim"}${filtered()&&m?" hit":""}${S.sel===c.id?" sel":""}" data-id="${c.id}" aria-pressed="${S.sel===c.id}"><b>${e(c.n)}</b><span class="rs">${rolesOf(c)}</span>${S.fw?`<span class="fx">${items.slice(0,6).map(x=>`<i>${e(x)}</i>`).join("")}</span>`:""}</button>`}
 function renderMap(){
   $("map").innerHTML=lensGroups().map(g=>`<section class="grp"><div class="gh"><h3>${e(g.n)}</h3><p>${e(g.d)}</p>${g.r?`<p class="g207">SP 800-207 · ${e(g.r)}</p>`:""}</div><div class="gc">${g.items.map(card).join("")}</div></section>`).join("");
   const n=C.filter(match).length;
-  $("status").innerHTML=`<b>${filtered()?n:C.length}</b> of ${C.length} components${S.theme?` · theme: ${e(THN[S.theme])}`:""}${S.ref?` · cited by: ${e(RB[S.ref].n)}`:""}${S.q?` · search: “${e(S.q)}”`:""}`;
+  $("status").innerHTML=`<b>${filtered()?n:C.length}</b> of ${C.length} components${S.theme?` · theme: ${e(THN[S.theme])}`:""}${S.ref?` · cited by: ${e(RB[S.ref].n)}`:""}${FWC[S.fw]?` · ${C.filter(c=>(FWC[S.fw][c.id]||[]).length).length} carry ${e(FWD[S.fw])}`:""}${S.q?` · search: “${e(S.q)}”`:""}`;
 }
 function chips(list){return list.join("")}
 function renderDetail(){
-  const d=$("det");if(!S.sel){d.innerHTML=`<p class="k">How to read it</p><h3>Pick a component</h3><p>Components come from <b>NIST SP 1800-35</b>'s general zero trust reference architecture, refined by the <b>FICAM Architecture</b> services, with each one placed in its <b>SP 800-207</b> role. Click a component for where it is defined, the controls it carries in each framework, and every reference document that applies to it.</p><h5>Planes</h5><p>The default view sorts components into five planes that refine the SP 800-207 control plane and data plane: governance and observability feed the decision, access runtime makes it, execution and data protection act on it.</p><h5>Lenses</h5><p>Regroup the same components by plane, architecture layer, SP 800-207 role or ZTMM 2.0 pillar. Filter by identity theme or reference document, or search for a control such as AC-6 or PR.AA-05.</p><h5>Why a document is cited</h5><p>Each component lists its reference documents by type: <b>Defines it</b> (the source defines the component), <b>Requires it</b> (a binding policy or rule requires agencies to have or do it), <b>Guides it</b> (how to build or run it), <b>Measures it</b> (maturity model, metric, outcome or audit) and <b>Authorizes it</b> (a law that permits what it does). Each citation carries a one-line reason.</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">Defined in source</span> component definitions, ZTMM 2.0 functions and DoW capabilities, from the published lists</dd><dd><span class="pv pv-map">Control alignment</span> SP 800-53 and CSF 2.0 mappings by control intent; review before relying on them. SP 800-53 titles and baselines are checked against Release 5.2.0. Tags show the SP 800-53B baselines a control sits in (L, M, H); <b>No baseline</b> means an agency adds it by tailoring.</dd></dl>`;return}
+  const d=$("det");if(!S.sel){d.innerHTML=`<p class="k">How to read it</p><h3>Pick a component</h3><p>Components come from <b>NIST SP 1800-35</b>'s general zero trust reference architecture, refined by the <b>FICAM Architecture</b> services, with each one placed in its <b>SP 800-207</b> role. Click a component for where it is defined, the controls it carries in each framework, and every reference document that applies to it.</p><h5>Planes</h5><p>The default view sorts components into five planes that refine the SP 800-207 control plane and data plane: governance and observability feed the decision, access runtime makes it, execution and data protection act on it.</p><h5>Lenses</h5><p>Regroup the same components by plane, architecture layer, SP 800-207 role or ZTMM 2.0 pillar. Filter by identity theme or reference document, or search for a control such as AC-6 or PR.AA-05.</p><h5>Why a document is cited</h5><p>Each component lists its reference documents by type: <b>Defines it</b> (the source defines the component), <b>Requires it</b> (a binding policy or rule requires agencies to have or do it), <b>Guides it</b> (how to build or run it), <b>Measures it</b> (maturity model, metric, outcome or audit) and <b>Authorizes it</b> (a law that permits what it does). Each citation carries a one-line reason.</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">Defined in source</span> component definitions, ZTMM 2.0 functions and DoW capabilities, from the published lists</dd><dd><span class="pv pv-map">Control alignment</span> SP 800-53 and CSF 2.0 mappings by control intent; review before relying on them. SP 800-53 titles and baselines are checked against Release 5.2.0. Tags show the SP 800-53B baselines a control sits in (L, M, H); <b>No baseline</b> means an agency adds it by tailoring.</dd><dd><span class="pv pv-map">Derived</span> SP 800-171 Rev 3 through the SP 800-53 source controls NIST lists for each requirement; Rev 2 and CMMC Level 2 through the matching Rev 3 requirements; SP 800-63-4 by the component each assurance level governs. “Base control only” means the component carries the base control but not the enhancement the requirement names.</dd></dl>`;return}
   const c=BY[S.sel];
   const g=GROUPS.find(x=>x[0]===c.g);
   const refs=c.refs.map(id=>RB[id]).filter(Boolean);const CORD=Object.keys(CT);const tierI=t=>Object.keys(TIERN).indexOf(t);
@@ -236,6 +238,7 @@ function renderDetail(){
    <tr><th scope="row">CSF 2.0 <span class="pv pv-map">alignment</span></th><td>${c.csf.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TCSF[x])}</span>`).join("")}</td></tr>
    <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${FIC_OF[c.id]?FICAM.filter(([k])=>FIC_OF[c.id].some(x=>x[0]===k)).map(([k,n])=>`<span class="ci"><b>${e(n)}</b> ${e(FIC_OF[c.id].filter(x=>x[0]===k).map(x=>x[1]).join(", "))}</span>`).join(""):`<span class="ci mute">Outside ICAM scope: ${e(FIC_OUT[c.id]||"")}</span>`}${(FPB_OF[c.id]||[]).length?`<span class="ci">Playbooks: ${FPB_OF[c.id].map(p=>`<a href="${e(FPB[p][1])}" target="_blank" rel="noopener">${e(FPB[p][0])}</a>`).join(", ")}</span>`:""}</td></tr>
    <tr><th scope="row">ZTMM 2.0</th><td>${c.ztmm.map(([p,f])=>`<span class="ci"><b>${e(PILL[p])}</b> ${e(f)}</span>`).join("")}</td></tr>
+   ${Object.keys(FWD).filter(f=>(FWC[f][c.id]||[]).length).map(f=>`<tr><th scope="row">${FWD[f]} <span class="pv pv-map">derived</span></th><td>${FWC[f][c.id].map(x=>{const b=x.endsWith("*"),k=b?x.slice(0,-1):x;return `<span class="ci"><b>${e(k)}</b> ${e(TREQ[f][k]||"")}${b?' <span class="mute">(base control only)</span>':""}</span>`}).join("")}</td></tr>`).join("")}
    <tr><th scope="row">DoW ZT capability</th><td>${c.dow.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TDOW[x])}</span>`).join("")}</td></tr>
   </tbody></table></div>
   <h5>Reference documents (${refs.length})</h5>${CORD.map(t=>{const rs=refs.filter(r=>CIT[c.id][r.id][0]===t).sort((a,b)=>tierI(a.t)-tierI(b.t));return rs.length?`<p class="ctk ct-${t}">${e(CT[t])}</p><ul class="refl">${rs.map(r=>`<li><a href="${e(refHref(r.id))}"${ON_SITE?"":` target="_blank" rel="noopener"`}>${e(r.n)}</a><span class="why">${e(CIT[c.id][r.id][1])}</span><span>${e(TIERN[r.t])} · ${e(r.w)} · ${e(r.d)}</span></li>`).join("")}</ul>`:""}).join("")}
@@ -266,7 +269,7 @@ function sync(){$("q").value=S.q;$("lens").value=S.lens;$("theme").value=S.theme
   ["map","controls","refs"].forEach(v=>$("v-"+v).hidden=S.view!==v);
   $("fbar").hidden=S.view!=="map";
   if(S.view==="map"){renderMap();renderDetail()}if(S.view==="controls")renderControls();if(S.view==="refs")renderRefs();
-  const p=new URLSearchParams();if(S.view!=="map")p.set("view",S.view);if(S.sel)p.set("c",S.sel);if(S.theme)p.set("theme",S.theme);if(S.ref)p.set("ref",S.ref);if(S.lens!=="plane")p.set("lens",S.lens);
+  const p=new URLSearchParams();if(S.view!=="map")p.set("view",S.view);if(S.sel)p.set("c",S.sel);if(S.theme)p.set("theme",S.theme);if(S.ref)p.set("ref",S.ref);if(S.lens!=="plane")p.set("lens",S.lens);if(S.fw!=="s53")p.set("fw",S.fw||"none");
   const h=p.toString()?"#"+p:"";if(location.hash!==h)history.replaceState(null,"",h||location.pathname+location.search)}
 $("q").addEventListener("input",ev=>{S.q=ev.target.value.trim();sync()});
 ["lens","theme","fw","ref"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync()}));
@@ -276,7 +279,7 @@ $("det").addEventListener("click",ev=>{const t=ev.target.closest("[data-th]");if
 document.querySelector(".viewsw").addEventListener("click",ev=>{const b=ev.target.closest("[data-view]");if(b){S.view=b.dataset.view;sync()}});
 document.addEventListener("click",ev=>{const g=ev.target.closest("[data-go]");if(g){S.view="map";S.sel=g.dataset.go;sync();$("det").scrollIntoView({block:"nearest"})}});
 $("unref").addEventListener("change",ev=>{S.unref=ev.target.checked;renderRefs()});
-function fromHash(){const p=new URLSearchParams(location.hash.slice(1));S.view=["controls","refs"].includes(p.get("view"))?p.get("view"):"map";S.sel=BY[p.get("c")]?p.get("c"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.ref=RB[p.get("ref")]?p.get("ref"):"";S.lens=["layer","r207","ztmm"].includes(p.get("lens"))?p.get("lens"):"plane";sync()}
+function fromHash(){const p=new URLSearchParams(location.hash.slice(1));S.view=["controls","refs"].includes(p.get("view"))?p.get("view"):"map";S.sel=BY[p.get("c")]?p.get("c"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.ref=RB[p.get("ref")]?p.get("ref"):"";S.lens=["layer","r207","ztmm"].includes(p.get("lens"))?p.get("lens"):"plane";const f=p.get("fw");S.fw=f==="none"?"":[...$("fw").options].some(o=>o.value===f)?f:"s53";sync()}
 fromHash();addEventListener("hashchange",fromHash);
 window.__arch={C,S,sync};
 if(!ON_SITE){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
