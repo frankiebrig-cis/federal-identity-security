@@ -198,6 +198,12 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
 .map.sel .card.ghost.lin{opacity:.62}
 .c3{grid-column:1/-1;list-style:none;margin:2px 0 4px;padding:6px 0 6px 12px;border-left:2px solid var(--acc);display:grid;gap:3px;font-size:13px}
 .c3 li{display:block!important}
+.arc{display:block;font-size:12.5px;line-height:1.4;color:var(--mute);margin:1px 0 5px}
+.arc a,.asum a{color:var(--acc);font-weight:600}
+.arc b{font-weight:600;color:var(--ink)}
+.arc em{font-style:normal}
+.arc.gap{color:var(--acc)}
+.asum{font-size:14px;margin:6px 0 2px}
 .c3 code{font:600 13px/1.4 Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-right:6px}
 .empty{color:var(--mute);font-size:14px;padding:6px 0}
 @media(max-width:1100px){.main{grid-template-columns:1fr}}
@@ -270,6 +276,7 @@ h2.sec{font-size:24px;letter-spacing:-.01em;margin:0 0 6px;font-weight:600}
 const DATA=/*@DATA@*/null;
 {
 const TIERS=DATA.TIERS;
+const AMAP=DATA.AMAP,COMPN=DATA.COMPN,ACITE=DATA.ACITE;
 const TOP=DATA.TOP;
 // s: binding | strategy | std | guidance | draft | super ; k: identity-critical ; v: 1 = rechecked against an official source Dec 9, 2026
 const D=DATA.D;
@@ -335,12 +342,19 @@ function draw(lin){
   else{const y1=a.b,y2=b.t,m=(y1+y2)/2;d=`M${a.x},${y1} C${a.x},${m} ${b.x},${m} ${b.x},${y2}`}
   const hot=p===sel||id===sel,lt=(LT[id+"|"+p]||["build"])[0],da=LDASH[lt];out+=`<path d="${d}" fill="none" stroke="${hot?"#ff4f00":"currentColor"}" stroke-width="${hot?(lt==="impl"||lt==="auth"?2.4:2):(lt==="impl"?1.6:1.25)}" opacity="${hot?1:.5}"${da?` stroke-dasharray="${da}"`:""} stroke-linecap="round"><title>${esc(LTN[lt])}: ${esc((LT[id+"|"+p]||["",""])[1])}</title></path>`})});
  wires.setAttribute("viewBox",`0 0 ${mr.width} ${mr.height}`);wires.style.color="var(--mute)";wires.innerHTML=out;}
+const ON_SITE=location.pathname.includes("/reference");
+const AFW={sp80053:"s53",csf:"csf",ztmm:"ztmm",r3:"r3",r2:"r2",sp80063:"sp80063"};
+function compA(id,how){const n=esc(COMPN[id])+(how==="b"?" (base control only)":"");return ON_SITE?`<a href="../architecture/#c=${encodeURIComponent(id)}">${n}</a>`:`<b>${n}</b>`}
+function archLine(c,k){const m=(AMAP[k]||{})[k==="ztmm"?c[0]+"|"+c[1]:c[0]];if(!m)return"";if(!m.c.length)return `<span class="arc gap">No architecture component carries this yet</span>`;return `<span class="arc">Architecture: ${m.c.map(([id,h])=>compA(id,h)).join(", ")}${m.via.length&&k!=="sp80053"?` <em>· via SP 800-53 ${esc(m.via.join(", "))}</em>`:""}</span>`}
+function archSum(f){const k=f[0],m=AMAP[k];if(!m){const cs=ACITE[f[3]]||[];return `<p class="asum">${cs.length?`No requirement list to map. Cited in the architecture by ${cs.map(id=>compA(id)).join(", ")}.`:"Not cited by any architecture component."}${ON_SITE&&cs.length?` <a href="../architecture/#ref=${encodeURIComponent(f[3])}">Open in the Architecture Explorer →</a>`:""}</p>`}
+ const ids=new Set();Object.values(m).forEach(v=>v.c.forEach(([id])=>ids.add(id)));const gaps=Object.values(m).filter(v=>!v.c.length).length;
+ return `<p class="asum">Carried by <b>${ids.size}</b> of ${Object.keys(COMPN).length} architecture components${gaps?`; <b>${gaps}</b> requirement${gaps>1?"s have":" has"} no component yet`:""}.${ON_SITE?` <a href="../architecture/#fw=${AFW[k]}">Open in the Architecture Explorer →</a>`:""}</p>`}
 function fwPanel(el){const f=FWS.find(x=>x[0]===fw);const C=CTRL[f[3]]||{};el.hidden=false;
  const tiles=THEMES.map(t=>{const c=(C[t[0]]||[]).length;return `<button class="tile${c?"":" gap"}" data-tile="${t[0]}" aria-pressed="${t[0]===theme}"><b>${esc(t[1])}</b><span>${c?c+" "+(({airmf:"outcome",csf:"outcome",cyberai:"outcome",ztmm:"function",sp80063:"level",r3:"requirement",r2:"requirement"})[fw]||"control")+(c>1?"s":""):"No direct requirement"}</span></button>`}).join("");
- const list=(theme?[THEMES.find(t=>t[0]===theme)]:THEMES.filter(t=>C[t[0]])).map(t=>{const v=C[t[0]]||[];return `<div class="fwsec"><h3>${esc(t[1])}</h3>${v.length?`<ol class="c3">${v.map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}</ol>`:`<p style="color:var(--acc);margin:4px 0">${esc(f[1])} has no direct requirement for this theme. ${esc(f[5][t[0]]||"")}</p>`}<button class="lnk" data-alldocs="${t[0]}">All documents on this theme →</button></div>`}).join("");
- el.innerHTML=`<h2>${esc(f[1])}</h2><p>${esc(f[4])} Carried on the map by ${f[2].map(i=>`<button class="lnk" data-go="${i}">${esc(by[i].n)}</button>`).join(" and ")}. Pick a theme to see its controls; dashed tiles are gaps.</p><div class="tiles">${tiles}</div>${list}<div class="dfoot"><button data-clearfw>Clear framework</button>${theme?"<button data-clear>Clear theme</button>":""}</div>`}
+ const list=(theme?[THEMES.find(t=>t[0]===theme)]:THEMES.filter(t=>C[t[0]])).map(t=>{const v=C[t[0]]||[];return `<div class="fwsec"><h3>${esc(t[1])}</h3>${v.length?`<ol class="c3">${v.map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}${archLine(c,f[0])}</li>`).join("")}</ol>`:`<p style="color:var(--acc);margin:4px 0">${esc(f[1])} has no direct requirement for this theme. ${esc(f[5][t[0]]||"")}</p>`}<button class="lnk" data-alldocs="${t[0]}">All documents on this theme →</button></div>`}).join("");
+ el.innerHTML=`<h2>${esc(f[1])}</h2><p>${esc(f[4])} Carried on the map by ${f[2].map(i=>`<button class="lnk" data-go="${i}">${esc(by[i].n)}</button>`).join(" and ")}. Pick a theme to see its controls; dashed tiles are gaps.</p>${archSum(f)}<div class="tiles">${tiles}</div>${list}<div class="dfoot"><button data-clearfw>Clear framework</button>${theme?"<button data-clear>Clear theme</button>":""}</div>`}
 function drill(){const el=$("drill");if(fw){fwPanel(el);return}if(!theme){el.hidden=true;return}el.hidden=false;const t=THEMES.find(x=>x[0]===theme);let n=0;
- const rows=TIERS.map(([k,l])=>{const v=D.filter(o=>o.t===k&&vis(o));n+=v.length;if(!v.length)return"";return `<div class="dt"><b>${l}</b><ul>${v.map(o=>`<li><button data-go="${o.id}">${esc(o.n)}</button><span>${esc(TH[o.id][theme])}</span><em class="${o.s}">${SL[o.s]}${o.v?" ✓":""}</em>${CTRL[o.id]&&CTRL[o.id][theme]?`<ol class="c3" aria-label="${esc(FW[o.id])}s">${CTRL[o.id][theme].map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}${FWKEY[o.id]?`<li><button class="lnk" data-fwopen="${FWKEY[o.id]}">Open the full ${esc(FWS.find(f=>f[0]===FWKEY[o.id])[1])} view →</button></li>`:""}</ol>`:""}</li>`).join("")}</ul></div>`}).join("");
+ const rows=TIERS.map(([k,l])=>{const v=D.filter(o=>o.t===k&&vis(o));n+=v.length;if(!v.length)return"";return `<div class="dt"><b>${l}</b><ul>${v.map(o=>`<li><button data-go="${o.id}">${esc(o.n)}</button><span>${esc(TH[o.id][theme])}</span><em class="${o.s}">${SL[o.s]}${o.v?" ✓":""}</em>${CTRL[o.id]&&CTRL[o.id][theme]?`<ol class="c3" aria-label="${esc(FW[o.id])}s">${CTRL[o.id][theme].map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}${archLine(c,FWKEY[o.id])}</li>`).join("")}${FWKEY[o.id]?`<li><button class="lnk" data-fwopen="${FWKEY[o.id]}">Open the full ${esc(FWS.find(f=>f[0]===FWKEY[o.id])[1])} view →</button></li>`:""}</ol>`:""}</li>`).join("")}</ul></div>`}).join("");
  el.innerHTML=`<h2>${esc(t[1])}</h2><p>${esc(t[2])} ${n} documents on the map set requirements or guidance for it, read top to bottom from law to oversight. Control frameworks list the specific controls for this theme.</p>${rows||'<p>No documents match the current search or topic.</p>'}<div class="dfoot"><button data-clear>Clear theme</button></div>`}
 function go(id){sel=id;if(!vis(by[sel])){topic="All";q="";theme="";$("q").value="";chips()}render();det.classList.add("open");map.querySelector(`.card[data-id="${sel}"]`)?.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function setTheme(t){theme=t;pickSel();chips();render()}

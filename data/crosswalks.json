@@ -1,0 +1,143 @@
+{
+ "$about": "Official crosswalks used to place framework requirements on architecture components. sp171r3: SP 800-53 source controls for each SP 800-171 Rev 3 requirement, from NIST's OSCAL catalog. r2toR3: the Rev 3 requirement(s) that carry each Rev 2 requirement (used for DFARS 7012 and CMMC Level 2). sp80063: which component each SP 800-63-4 assurance level governs, from the volume that defines it. build/build.py computes the component mapping from these and data/architecture.json.",
+ "sources": {
+  "sp171r3": [
+   "NIST SP 800-171 Rev 3, OSCAL catalog v1.1.0 (Oct 22, 2026): source controls per requirement",
+   "https://github.com/usnistgov/oscal-content/tree/main/nist.gov/SP800-171/rev3"
+  ],
+  "r2toR3": [
+   "NIST SP 800-171 Rev 3, analysis of changes from Rev 2 (requirement correspondence)",
+   "https://csrc.nist.gov/pubs/sp/800/171/r3/final"
+  ],
+  "sp80063": [
+   "NIST SP 800-63-4: IAL in 63A-4, AAL in 63B-4, FAL in 63C-4",
+   "https://pages.nist.gov/800-63-4/"
+  ]
+ },
+ "sp171r3": {
+  "03.01.01": [
+   "AC-2",
+   "AC-2(3)",
+   "AC-2(5)",
+   "AC-2(13)"
+  ],
+  "03.01.05": [
+   "AC-6",
+   "AC-6(1)",
+   "AC-6(7)",
+   "AU-9(4)"
+  ],
+  "03.01.06": [
+   "AC-6(2)",
+   "AC-6(5)"
+  ],
+  "03.01.07": [
+   "AC-6(9)",
+   "AC-6(10)"
+  ],
+  "03.03.01": [
+   "AU-2"
+  ],
+  "03.03.05": [
+   "AU-6",
+   "AU-6(3)"
+  ],
+  "03.04.01": [
+   "CM-2"
+  ],
+  "03.04.10": [
+   "CM-8",
+   "CM-8(1)"
+  ],
+  "03.05.01": [
+   "IA-2",
+   "IA-11"
+  ],
+  "03.05.02": [
+   "IA-3"
+  ],
+  "03.05.03": [
+   "IA-2(1)",
+   "IA-2(2)"
+  ],
+  "03.05.04": [
+   "IA-2(8)"
+  ],
+  "03.05.05": [
+   "IA-4",
+   "IA-4(4)"
+  ],
+  "03.09.02": [
+   "PS-4",
+   "PS-5"
+  ],
+  "03.13.11": [
+   "SC-13"
+  ]
+ },
+ "r2toR3": {
+  "3.1.1": [
+   "03.01.01"
+  ],
+  "3.1.5": [
+   "03.01.05",
+   "03.01.06"
+  ],
+  "3.1.6": [
+   "03.01.06"
+  ],
+  "3.1.7": [
+   "03.01.07"
+  ],
+  "3.3.1": [
+   "03.03.01"
+  ],
+  "3.3.5": [
+   "03.03.05"
+  ],
+  "3.4.1": [
+   "03.04.01",
+   "03.04.10"
+  ],
+  "3.5.1": [
+   "03.05.01",
+   "03.05.02"
+  ],
+  "3.5.2": [
+   "03.05.01",
+   "03.05.02"
+  ],
+  "3.5.3": [
+   "03.05.03"
+  ],
+  "3.5.4": [
+   "03.05.04"
+  ],
+  "3.5.5": [
+   "03.05.05"
+  ],
+  "3.9.2": [
+   "03.09.02"
+  ],
+  "3.13.11": [
+   "03.13.11"
+  ]
+ },
+ "sp80063": {
+  "IAL1–IAL3": [
+   "proof"
+  ],
+  "AAL2": [
+   "idp",
+   "cred"
+  ],
+  "AAL3": [
+   "idp",
+   "cred"
+  ],
+  "FAL1–FAL3": [
+   "fed",
+   "sts"
+  ]
+ }
+}

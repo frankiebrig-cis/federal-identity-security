@@ -25,6 +25,71 @@ def year_span(s):
     return (min(ys), max(ys)) if ys else None
 
 
+# ---------------------------------------------------------------- frameworks -> architecture
+def base53(c):
+    return c.split("(")[0]
+
+
+def fw_arch(ref, arch, xw):
+    """For each framework in the Reference Explorer's dropdown: requirement -> architecture components.
+
+    SP 800-53, CSF 2.0 and ZTMM match the components' own mappings. SP 800-171 Rev 3 goes through
+    NIST's source controls, Rev 2 / CMMC through the matching Rev 3 requirements, SP 800-63-4 through
+    the component each assurance level governs. A component that carries only the base control of a
+    requested enhancement counts as a base match ("b")."""
+    C = arch["components"]
+    pk = {v: k for k, v in arch["ztmmPillars"].items()}
+    fc = ref["frameworkControls"]
+
+    def via53(ctrls):
+        out = {}
+        for x in ctrls:
+            for c in C:
+                if x in c["s53"]:
+                    out[c["id"]] = "d"
+                elif base53(x) != x and base53(x) in c["s53"] and out.get(c["id"]) != "d":
+                    out[c["id"]] = "b"
+        return out
+
+    def reqs(key):
+        seen = {}
+        for v in fc.get(key, {}).values():
+            for r in v:
+                seen.setdefault(r[0] if key != "ztmm" else f"{r[0]}|{r[1]}", r)
+        return seen
+
+    def pack(m, via=None):
+        order = [c["id"] for c in C]
+        return {"via": via or [], "c": sorted(([k, v] for k, v in m.items()), key=lambda kv: (kv[1] != "d", order.index(kv[0])))}
+
+    A = {}
+    A["sp80053"] = {k: pack(via53([k]), [k]) for k in reqs("sp80053")}
+    A["csf"] = {k: pack({c["id"]: "d" for c in C if k in c["csf"]}) for k in reqs("csf")}
+    A["ztmm"] = {}
+    for k, r in reqs("ztmm").items():
+        key = (pk.get(r[0], r[0]), r[1])
+        A["ztmm"][k] = pack({c["id"]: "d" for c in C if [*key] in [list(z) for z in c["ztmm"]]})
+    A["r3"] = {k: pack(via53(xw["sp171r3"][k]), xw["sp171r3"][k]) for k in reqs("sp171")}
+    A["r2"] = {}
+    for k in reqs("dfars"):
+        ctr = [x for r3 in xw["r2toR3"][k] for x in xw["sp171r3"][r3]]
+        A["r2"][k] = pack(via53(ctr), ctr) | {"r3": xw["r2toR3"][k]}
+    A["sp80063"] = {k: pack({c: "d" for c in xw["sp80063"][k]}) for k in reqs("sp80063")}
+    return A
+
+
+def fw_arch_by_comp(A):
+    """Reverse map for the Architecture page: framework -> component -> requirement ids."""
+    out = {}
+    for f in ("r3", "r2", "sp80063"):
+        m = {}
+        for req, v in A[f].items():
+            for cid, how in v["c"]:
+                m.setdefault(cid, []).append(req + ("*" if how == "b" else ""))
+        out[f] = m
+    return out
+
+
 # ---------------------------------------------------------------- checks
 def check(ref, arch, ctl, uc):
     errs, warns = [], []
@@ -288,8 +353,17 @@ def render(template, data, mobile=False):
 
 def main():
     ref, arch, ctl, uc = load("reference"), load("architecture"), load("controls"), load("use-cases")
-    changelog = load("changelog")
+    changelog, xw = load("changelog"), load("crosswalks")
     errs, warns = check(ref, arch, ctl, uc)
+    try:
+        A = fw_arch(ref, arch, xw)
+    except KeyError as k:
+        errs.append(f"crosswalks: no mapping for requirement {k}")
+        A = {}
+    for f, reqs in A.items():
+        gaps = [k for k, v in reqs.items() if not v["c"]]
+        if gaps:
+            print(f"info: {f}: no architecture component carries {', '.join(gaps)}")
     errs += check_home(ref, arch, uc)
     for w in warns: print("warning:", w)
     if errs:
@@ -300,8 +374,8 @@ def main():
     if "--check" in sys.argv:
         return
     pages = {
-        "reference/index.html": render("reference.html", reference_data(ref), mobile=True),
-        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl), mobile=True),
+        "reference/index.html": render("reference.html", reference_data(ref) | {"AMAP": A, "COMPN": {c["id"]: c["n"] for c in arch["components"]}, "ACITE": {d: [c["id"] for c in arch["components"] if any(x[0] == d for x in c["cites"])] for d in ("airmf", "ir8596", "ir8605")}}, mobile=True),
+        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {"FWC": fw_arch_by_comp(A), "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063"))}}, mobile=True),
         "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc), mobile=True),
         "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog)),
     }
