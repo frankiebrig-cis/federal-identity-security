@@ -4,6 +4,11 @@
   [
    "2026-12-14",
    "reference",
+   "Connection lines redraw whenever cards move (late font loads, reflow), and links to a document placed above its parent now run between the cards' facing edges instead of through them."
+  ],
+  [
+   "2026-12-14",
+   "reference",
    "Count tiles moved out of the header into one compact row above the legend; the intro now uses the full width."
   ],
   [

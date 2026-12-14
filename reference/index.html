@@ -382,8 +382,9 @@ function draw(lin){
  map.querySelectorAll(".card:not(.hide)").forEach(c=>{const r=c.getBoundingClientRect();R[c.dataset.id]={x:r.left-mr.left+r.width/2,t:r.top-mr.top,b:r.bottom-mr.top,l:r.left-mr.left,r:r.right-mr.left}});
  let out="";
  lin.forEach(id=>{(by[id].p||[]).forEach(p=>{if(!lin.has(p)||!R[p]||!R[id])return;const a=R[p],b=R[id];let d;
-  if(Math.abs(a.b-b.b)<4){const y=a.t+12;d=a.r<b.l?`M${a.r},${y} L${b.l},${y}`:`M${a.l},${y} L${b.r},${y}`}
-  else{const y1=a.b,y2=b.t,m=(y1+y2)/2;d=`M${a.x},${y1} C${a.x},${m} ${b.x},${m} ${b.x},${y2}`}
+  if(b.t>=a.b-4){const y1=a.b,y2=b.t,m=(y1+y2)/2;d=`M${a.x},${y1} C${a.x},${m} ${b.x},${m} ${b.x},${y2}`}
+  else if(b.b<=a.t+4){const y1=a.t,y2=b.b,m=(y1+y2)/2;d=`M${a.x},${y1} C${a.x},${m} ${b.x},${m} ${b.x},${y2}`}
+  else{const y=Math.max(a.t,b.t)+12;d=a.r<b.l?`M${a.r},${y} L${b.l},${y}`:`M${a.l},${y} L${b.r},${y}`}
   const hot=p===sel||id===sel,lt=(LT[id+"|"+p]||["build"])[0],da=LDASH[lt];out+=`<path d="${d}" fill="none" stroke="${hot?"#ff4f00":"currentColor"}" stroke-width="${hot?(lt==="impl"||lt==="auth"?2.4:2):(lt==="impl"?1.6:1.25)}" opacity="${hot?1:.5}"${da?` stroke-dasharray="${da}"`:""} stroke-linecap="round"><title>${esc(LTN[lt])}: ${esc((LT[id+"|"+p]||["",""])[1])}</title></path>`})});
  wires.setAttribute("viewBox",`0 0 ${mr.width} ${mr.height}`);wires.style.color="var(--mute)";wires.innerHTML=out;}
 const ON_SITE=location.pathname.includes("/reference");
@@ -421,8 +422,11 @@ $("status").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if
 {const fb=$("fbar");const ob=new ResizeObserver(()=>document.documentElement.style.setProperty("--fbh",fb.offsetHeight+"px"));ob.observe(fb)}
 $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();pickSel();chips();render()});
 window.__refmap={D,by,kids,lineage,vis,go,state:()=>({sel,topic,theme,fw})};
-const ro=new ResizeObserver(()=>mark());ro.observe(map);
-chips();render();
+let rq=0;const redraw=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;mark()})};
+const ro=new ResizeObserver(redraw);const watch=()=>{ro.disconnect();ro.observe(map);map.querySelectorAll(".cards,.card:not(.hide)").forEach(el=>ro.observe(el))};
+new MutationObserver(watch).observe($("tiers"),{childList:true});
+if(document.fonts)document.fonts.ready.then(redraw);addEventListener("load",redraw);
+chips();render();watch();
 }
 </script>
 <section class="band dlv" id="dlview">
