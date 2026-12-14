@@ -21,13 +21,18 @@ a{color:inherit}
 .eyebrow{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 .eyebrow a{text-decoration:none}.eyebrow a:hover{text-decoration:underline}
 h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
-.hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.hd{display:block}
 .lede{margin:0;max-width:66ch;color:var(--mute)}
 .lede b{color:var(--ink);font-weight:600}
-.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
-.tally div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.tally b{display:block;font-size:28px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.tally{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 8px}
+.tally div{display:inline-flex;align-items:baseline;gap:6px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.tally b{font-size:15px;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums}
 .tally span{font-size:13px;color:var(--mute)}
+.tband{padding:10px max(4vw,16px) 0}
+.cbar{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:8px}
+@media(max-width:1100px){.cbar{grid-template-columns:1fr 1fr}.cbar .fld:first-child{grid-column:1/-1}}
+@media(max-width:480px){.cbar{grid-template-columns:1fr}}
+.ix .bo{font-size:11px;color:var(--mute);margin-left:4px}
 .tally .k b{color:var(--acc)}
 .viewsw{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
 .viewsw button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);cursor:pointer}
@@ -161,7 +166,6 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 <section class="band" style="padding-bottom:12px">
   <div class="wrap hd">
     <p class="lede">A standards-based zero trust identity architecture. Components come from <b>NIST SP 1800-35</b>'s general reference architecture and the <b>FICAM Architecture</b> services, each placed in its <b>SP 800-207</b> role, with <b>SP 800-207A</b> for workloads and the NIST and Five Eyes agent identity guidance for AI agents. Every component ties back to the reference documents that apply to it and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities.</p>
-    <div class="tally" id="tally"></div>
   </div>
   <div class="wrap viewsw" role="group" aria-label="View"><button type="button" data-view="map" aria-pressed="true">Architecture</button><button type="button" data-view="controls" aria-pressed="false">Control index</button><button type="button" data-view="refs" aria-pressed="false">Reference index</button></div>
 </section>
@@ -177,8 +181,16 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
   <p class="status" id="status" aria-live="polite"></p>
 </div>
 <main>
+<div class="tband"><div class="tally" id="tally" aria-label="Counts for the current filters"></div></div>
 <section class="band" id="v-map"><div class="wrap lay"><div id="map"></div><aside class="det" id="det" aria-live="polite"></aside></div></section>
-<section class="band" id="v-controls" hidden><div class="wrap"><p class="lede" style="margin-bottom:16px">Every control, subcategory, function and capability the architecture carries, with the components that carry it. SP 800-53 and CSF 2.0 entries are alignments by control intent; ZTMM 2.0 functions and DoW capabilities use their published names and numbers.</p><div id="ctlidx"></div></div></section>
+<section class="band" id="v-controls" hidden><div class="wrap"><p class="lede" style="margin-bottom:16px">Every control, subcategory, function and capability the architecture carries, with the components that carry it. SP 800-53 and CSF 2.0 entries are alignments by control intent; ZTMM 2.0 functions and DoW capabilities use their published names and numbers. SP 800-171 Rev 3, Rev 2 / CMMC Level 2 and SP 800-63-4 are derived through SP 800-53. Filter by framework, identity theme or plane, or search for a control or component.</p><div class="cbar" role="search">
+    <div class="fld"><label for="cq">Search the index</label><input id="cq" type="search" placeholder="AC-6, PR.AA-05, 03.05.03, a component…" autocomplete="off"></div>
+    <div class="fld"><label for="cfw">Framework</label><select id="cfw"></select></div>
+    <div class="fld"><label for="cth">Identity theme</label><select id="cth"></select></div>
+    <div class="fld"><label for="cpl">Plane</label><select id="cpl"></select></div>
+    <button type="button" class="btn" id="creset">Reset</button>
+  </div>
+  <p class="status" id="cstatus" aria-live="polite" style="margin:0 0 14px"></p><div id="ctlidx"></div></div></section>
 <section class="band" id="v-refs" hidden><div class="wrap"><p class="lede" style="margin-bottom:12px">Every reference document the architecture cites, grouped by tier, with the components that cite it.</p><label class="chk"><input type="checkbox" id="unref"> Show documents no component cites</label><p class="mute" id="refcount"></p><div id="refidx"></div></div></section>
 </main>
 <footer><div class="wrap">Vendor-neutral. Component definitions from NIST SP 1800-35 (June 2025), the FICAM Architecture, SP 800-207, SP 800-207A and the DoW Zero Trust Capabilities list; reference documents from the Reference Explorer, validated December 9, 2026.</div></footer>
@@ -237,7 +249,7 @@ const ON_SITE=location.pathname.includes("/architecture");
 const refHref=id=>ON_SITE?`../reference/#doc=${encodeURIComponent(id)}`:(RB[id]&&RB[id].u)||"#";
 const TIERN=DATA.TIERN;
 const FWN={s53:"SP 800-53",csf:"CSF 2.0",ztmm:"ZTMM 2.0",dow:"DoW ZT capability"};
-const S={sel:"",q:"",lens:"plane",theme:"",fw:"s53",ref:"",view:"map",unref:false};
+const S={sel:"",q:"",lens:"plane",theme:"",fw:"s53",ref:"",view:"map",unref:false,cq:"",cfw:"",cth:"",cpl:""};
 const roleTag=r=>`<i class="r r-${r}">${R207[r]}</i>`;
 const rolesOf=c=>c.r.map(r=>r==="ds"?(c.ds||[]).map(d=>`<i class="r">Data source · ${DS207[d]}</i>`).join(""):roleTag(r)).join("");
 const ficItems=c=>(FIC_OF[c.id]||[]).map(([k,s])=>s);
@@ -290,11 +302,20 @@ function renderDetail(){
 }
 function blTag(x){if(!(x in B53))return "";if(x.startsWith("PM-"))return ` <span class="bl bl-org" title="Program management controls apply organization-wide and sit outside the system baselines">Org-wide</span>`;const b=B53[x];return b?` <span class="bl" title="In the SP 800-53B ${[...b].map(k=>({L:"low",M:"moderate",H:"high"})[k]).join(", ")} baseline${b.length>1?"s":""}">${[...b].join(" ")}</span>`:` <span class="bl bl-none" title="Not in any SP 800-53B baseline: add it by tailoring">No baseline</span>`}
 /* indexes */
-function renderControls(){
-  const fws=[["s53","SP 800-53 Rev. 5",T53,c=>c.s53,true],["csf","CSF 2.0",TCSF,c=>c.csf,true],["ztmm","ZTMM 2.0",null,c=>c.ztmm.map(z=>PILL[z[0]]+": "+z[1]),false],["dow","DoW ZT capabilities",TDOW,c=>c.dow,false],["ficam",FICAM_VER+": services",null,c=>(FIC_OF[c.id]||[]).map(([k,s])=>FICAM.find(f=>f[0]===k)[1]+": "+s),true]];
-  $("ctlidx").innerHTML=fws.map(([k,n,T,get,mapped])=>{const ids=[...new Set(C.flatMap(get))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
-    return `<section class="ix"><h3>${n} ${mapped?'<span class="pv pv-map">Control alignment</span>':'<span class="pv pv-src">From the published list</span>'} <span class="n">${ids.length}</span></h3><div class="scroll"><table><thead><tr><th>Item</th><th>Components</th></tr></thead><tbody>${ids.map(id=>{const cs=C.filter(c=>get(c).includes(id));return `<tr><th scope="row"><b>${e(id)}</b>${k==="s53"?blTag(id):""}${T&&T[id]?`<span>${e(T[id])}</span>`:""}</th><td>${cs.map(c=>`<button type="button" class="dchip" data-go="${c.id}">${e(c.n)}</button>`).join("")}</td></tr>`}).join("")}</tbody></table></div></section>`}).join("");
-}
+const IXF=[["s53","SP 800-53 Rev. 5",T53,c=>c.s53,"map"],["csf","CSF 2.0",TCSF,c=>c.csf,"map"],["ztmm","ZTMM 2.0",null,c=>c.ztmm.map(z=>PILL[z[0]]+": "+z[1]),"src"],["dow","DoW ZT capabilities",TDOW,c=>c.dow,"src"],["ficam",FICAM_VER+": services",null,c=>(FIC_OF[c.id]||[]).map(([k,s])=>FICAM.find(f=>f[0]===k)[1]+": "+s),"map"],
+ ...Object.keys(FWD).map(f=>[f,FWD[f],TREQ[f],c=>(FWC[f][c.id]||[]).map(x=>x.replace("*","")),"der"])];
+const isBase=(f,c,id)=>FWC[f]&&(FWC[f][c.id]||[]).includes(id+"*");
+const ixPool=()=>C.filter(c=>(!S.cth||c.th.includes(S.cth))&&(!S.cpl||PLANE_OF[c.id]===S.cpl));
+function ixRows(){const pool=ixPool(),q=S.cq.toLowerCase();
+  return IXF.filter(f=>!S.cfw||f[0]===S.cfw).map(([k,n,T,get,pv])=>{const ids=[...new Set(pool.flatMap(get))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
+    const rows=ids.map(id=>({id,t:T&&T[id]||"",cs:pool.filter(c=>get(c).includes(id))})).filter(r=>!q||(r.id+" "+r.t+" "+n).toLowerCase().includes(q)||r.cs.some(c=>c.n.toLowerCase().includes(q)));
+    return {k,n,pv,rows}}).filter(f=>f.rows.length)}
+function renderControls(){const F=ixRows(),n=F.reduce((a,f)=>a+f.rows.length,0),act=S.cq||S.cfw||S.cth||S.cpl;
+  ["cfw","cth","cpl"].forEach(k=>$(k).classList.toggle("on",!!S[k]));
+  $("cstatus").innerHTML=`<b>${n}</b> item${n===1?"":"s"} in ${F.length} framework${F.length===1?"":"s"}${S.cfw?` · ${e(IXF.find(f=>f[0]===S.cfw)[1])}`:""}${S.cth?` · theme: ${e(THN[S.cth])}`:""}${S.cpl?` · plane: ${e(PLANES.find(p=>p[0]===S.cpl)[1])}`:""}${S.cq?` · search: “${e(S.cq)}”`:""}`;
+  const PV={map:'<span class="pv pv-map">Control alignment</span>',src:'<span class="pv pv-src">From the published list</span>',der:'<span class="pv pv-map">Derived via SP 800-53</span>'};
+  $("ctlidx").innerHTML=F.map(({k,n,pv,rows})=>`<section class="ix"><h3>${e(n)} ${PV[pv]} <span class="n">${rows.length}</span></h3><div class="scroll"><table><thead><tr><th>Item</th><th>Components</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row"><b>${e(r.id)}</b>${k==="s53"?blTag(r.id):""}${r.t?`<span>${e(r.t)}</span>`:""}</th><td>${r.cs.map(c=>`<button type="button" class="dchip" data-go="${c.id}">${e(c.n)}${isBase(k,c,r.id)?'<span class="bo">base control only</span>':""}</button>`).join("")}</td></tr>`).join("")}</tbody></table></div></section>`).join("")||`<p class="mute">Nothing in the index matches.${act?" Try clearing a filter.":""}</p>`;
+  tally()}
 function renderRefs(){
   const used=new Set(C.flatMap(c=>c.refs));
   const list=REFS.filter(r=>S.unref?!used.has(r.id):used.has(r.id));
@@ -305,14 +326,21 @@ function renderRefs(){
 /* controls bar */
 $("theme").innerHTML='<option value="">All identity themes</option>'+Object.entries(THN).map(([k,n])=>`<option value="${k}">${e(n)} (${C.filter(c=>c.th.includes(k)).length})</option>`).join("");
 const usedRefs=REFS.filter(r=>C.some(c=>c.refs.includes(r.id)));
+$("cfw").innerHTML='<option value="">All frameworks</option>'+IXF.map(f=>`<option value="${f[0]}">${e(f[1])}</option>`).join("");
+$("cth").innerHTML='<option value="">All identity themes</option>'+Object.entries(THN).map(([k,n])=>`<option value="${k}">${e(n)}</option>`).join("");
+$("cpl").innerHTML='<option value="">All planes</option>'+PLANES.map(p=>`<option value="${p[0]}">${e(p[1])}</option>`).join("");
+function tally(){const pool=S.view==="controls"?ixPool():S.view==="map"?C.filter(match):C;const cs=S.view==="controls"&&(S.cq||S.cfw)?C.filter(c=>ixRows().some(f=>f.rows.some(r=>r.cs.includes(c)))):pool;
+  $("tally").innerHTML=`<div class="k"><b>${cs.length}</b><span>components</span></div><div><b>${new Set(cs.flatMap(c=>c.refs)).size}</b><span>reference documents cited</span></div><div><b>${new Set(cs.flatMap(c=>c.s53)).size}</b><span>SP 800-53 controls</span></div><div><b>${new Set(cs.flatMap(c=>c.csf)).size}</b><span>CSF 2.0 subcategories</span></div><div><b>${new Set(cs.flatMap(c=>c.dow)).size}</b><span>DoW ZT capabilities</span></div>`}
+["cfw","cth","cpl"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;renderControls()}));
+$("cq").addEventListener("input",ev=>{S.cq=ev.target.value.trim();renderControls()});
+$("creset").addEventListener("click",()=>{Object.assign(S,{cq:"",cfw:"",cth:"",cpl:""});$("cq").value="";["cfw","cth","cpl"].forEach(k=>$(k).value="");renderControls()});
 $("ref").innerHTML='<option value="">Any reference document</option>'+Object.entries(TIERN).map(([t,tn])=>{const rs=usedRefs.filter(r=>r.t===t);return rs.length?`<optgroup label="${e(tn)}">${rs.map(r=>`<option value="${r.id}">${e(r.n)} (${C.filter(c=>c.refs.includes(r.id)).length})</option>`).join("")}</optgroup>`:""}).join("");
-$("tally").innerHTML=`<div class="k"><b>${C.length}</b><span>components</span></div><div><b>${usedRefs.length}</b><span>reference documents cited</span></div><div><b>${new Set(C.flatMap(c=>c.s53)).size}</b><span>SP 800-53 controls</span></div><div><b>${new Set(C.flatMap(c=>c.dow)).size}</b><span>DoW ZT capabilities</span></div>`;
 function sync(){$("q").value=S.q;$("lens").value=S.lens;$("theme").value=S.theme;$("fw").value=S.fw;$("ref").value=S.ref;
   ["theme","ref"].forEach(k=>$(k).classList.toggle("on",!!S[k]));
   document.querySelectorAll(".viewsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.view));
   ["map","controls","refs"].forEach(v=>$("v-"+v).hidden=S.view!==v);
   $("fbar").hidden=S.view!=="map";
-  if(S.view==="map"){renderMap();renderDetail()}if(S.view==="controls")renderControls();if(S.view==="refs")renderRefs();
+  if(S.view==="map"){renderMap();renderDetail()}if(S.view==="controls")renderControls();if(S.view==="refs")renderRefs();tally();
   const p=new URLSearchParams();if(S.view!=="map")p.set("view",S.view);if(S.sel)p.set("c",S.sel);if(S.theme)p.set("theme",S.theme);if(S.ref)p.set("ref",S.ref);if(S.lens!=="plane")p.set("lens",S.lens);if(S.fw!=="s53")p.set("fw",S.fw||"none");
   const h=p.toString()?"#"+p:"";if(location.hash!==h)history.replaceState(null,"",h||location.pathname+location.search)}
 $("q").addEventListener("input",ev=>{S.q=ev.target.value.trim();sync()});
