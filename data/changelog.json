@@ -4,6 +4,11 @@
   [
    "2026-12-14",
    "reference",
+   "Count tiles moved out of the header into one compact row above the legend; the intro now uses the full width."
+  ],
+  [
+   "2026-12-14",
+   "reference",
    "Added NSA's Best Practices for Cyber Hygiene CSI (Sept 3, 2026), linked to the Zero Trust Implementation Guidelines it builds toward."
   ],
   [
