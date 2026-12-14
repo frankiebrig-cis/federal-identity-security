@@ -348,14 +348,21 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
 
     chains = []
     for label, did, cid, x in CHAINS:
-        c, u, d = comps[cid], ucs[x], docs[did]
-        cite = next((t, b) for r, t, b in c["cites"] if r == did)
-        chains.append({"label": label,
-            "doc": {"n": d["n"], "h": f"reference/#doc={did}", "tier": tiers[d["t"]], "d": d["d"], "why": first_sentence(d.get("x", ""))},
-            "comp": {"n": c["n"], "h": f"architecture/#c={cid}", "plane": planes[c["plane"]]},
-            "cite": {"type": arch["citationTypes"][cite[0]], "why": cite[1]},
-            "uc": {"ctl": x, "ctlT": t53[x], "bl": bl(x), "t": u["t"], "ev": u["ev"], "h": f"use-cases/#uc={x}"}})
+        chains.append({"label": label, "doc": did, "comp": cid, "ctl": x})
 
+    # graph for the live chain builder: every hop must be a real link (component cites the document,
+    # carries the control, and the control's use case runs through the component)
+    ctn = arch["citationTypes"]
+    used = {r for c in arch["components"] for r, t, b in c["cites"]}
+    G = {"D": {d["id"]: [d["n"], tiers[d["t"]], d["d"], first_sentence(d.get("x", ""))] for d in ref["documents"] if d["id"] in used},
+         "C": {c["id"]: [c["n"], planes[c["plane"]], [[r, t, b] for r, t, b in c["cites"]], c["s53"]] for c in arch["components"]},
+         "U": {u["control"]: [u["t"], t53[u["control"]], bl(u["control"]), u["ev"], list(dict.fromkeys(s for s, a in u["st"])), u["r"]] for u in uc["useCases"]},
+         "CT": ctn, "X": {}}
+    xt = {"r3": "SP 800-171 Rev 3", "r2": "SP 800-171 Rev 2 / CMMC L2", "sp80063": "SP 800-63-4", "csf": "CSF 2.0"}
+    for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063")):
+        tt = {r[0]: r[1] for v in ref["frameworkControls"][sk].values() for r in v}
+        G["X"][f] = {k: [xt[f], tt.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get(f, {}).items() if v}
+    G["X"]["csf"] = {k: [xt["csf"], tcsf.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get("csf", {}).items() if v}
     n_ctl = len({x for c in arch["components"] for x in c["s53"]})
     cards = [
         {"n": "Reference Explorer", "h": "reference/", "asOf": ref.get("asOf", ""),
@@ -372,7 +379,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
     return {"IDX": idx, "CARDS": cards, "CHAINS": chains,
             "ROLES": [{"who": a, "q": b, "go": c, "h": d} for a, b, c, d in ROLES],
             "MILES": [{k: m.get(k) for k in ("d", "t", "doc", "src")} for m in ref["milestones"] if m.get("d")], "SRCS": src,
-            "ASOF": asof}
+            "ASOF": asof, "G": G}
 
 
 def check_home(ref, arch, uc):

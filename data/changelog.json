@@ -4,6 +4,11 @@
   [
    "2026-12-14",
    "site",
+   "Landing page: new How to use section with four steps (find the requirement, see where it lands, see it work, take the evidence). Follow a requirement through is now a live chain builder: start from a document, SP 800-53 control, CSF 2.0 subcategory, SP 800-171 requirement, SP 800-63-4 level or component; pickers switch each hop; the five examples remain as starting points."
+  ],
+  [
+   "2026-12-14",
+   "site",
    "Removed the What changed section from the landing page; Coming up now uses the full width. The change log stays in data/changelog.json."
   ],
   [
