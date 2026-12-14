@@ -970,13 +970,32 @@
    "tp": [
     "AI and agents"
    ],
-   "x": "Voluntary AI risk framework (AI 100-1) organized as Govern, Map, Measure and Manage, with the Generative AI Profile (AI 600-1). Chief AI Officers use it under M-25-21. Identity-relevant outcomes: inventory of AI systems (GOVERN 1.6), safe decommissioning (GOVERN 1.7), human-AI roles (GOVERN 3.2), production monitoring (MEASURE 2.4) and deactivation (MANAGE 2.4).",
+   "x": "Voluntary AI risk framework (AI 100-1) organized as Govern, Map, Measure and Manage, with the Generative AI Profile (AI 600-1). Chief AI Officers use it under M-25-21. Identity-relevant outcomes: inventory of AI systems (GOVERN 1.6), safe decommissioning (GOVERN 1.7), human-AI roles (GOVERN 3.2), production monitoring (MEASURE 2.4) and deactivation (MANAGE 2.4). Its draft successor, SI RMF 2.0 (SP 2400-101), was released Dec 9, 2026.",
    "u": "https://www.nist.gov/itl/ai-risk-management-framework",
    "themeNotes": {
     "lc": "GOVERN 1.6 inventory and GOVERN 1.7 decommissioning of AI systems",
     "npe": "GOVERN 3.2 human-AI roles and MANAGE 2.4 deactivation for AI systems and agents",
     "log": "MEASURE 2.4 and MANAGE 4.1 production monitoring",
     "inv": "GOVERN 1.6 AI system inventory; GOVERN 6.1 third-party AI risk"
+   }
+  },
+  {
+   "id": "sirmf2",
+   "t": "std",
+   "n": "SI RMF 2.0, Super Intelligence Risk Management Framework (SP 2400-101)",
+   "w": "NIST",
+   "d": "Initial public draft Dec 9, 2026 · comments to Feb 8, 2027",
+   "s": "draft",
+   "k": 1,
+   "v": 1,
+   "tp": [
+    "AI and agents"
+   ],
+   "x": "Draft successor to AI RMF 1.0, renamed under EO 14434 and updated in response to the July 2025 AI Action Plan. Backward-compatible: it keeps the four functions (Govern, Map, Measure, Manage) and 72 subcategories, adds a focus on agentic and generative SI architectures, aligns the SI lifecycle with the functions and clarifies organizational roles.",
+   "u": "https://www.nist.gov/itl/si-risk-management-framework/si-ai-rmf-development",
+   "themeNotes": {
+    "npe": "Adds a focus on agentic SI architectures; the announcement sets no agent identity requirement, so pair it with SP 800-53 and the agent identity guidance",
+    "lc": "Backward-compatible with AI RMF 1.0's inventory and decommissioning outcomes (GOVERN 1.6, 1.7); confirm numbering in the draft"
    }
   },
   {
@@ -1070,9 +1089,9 @@
   {
    "id": "ir8605",
    "t": "nistir",
-   "n": "COSIS overlays (planned IR 8605 series)",
+   "n": "IR 8605, Control Overlays for SI Systems: Overview and Methodology",
    "w": "NIST",
-   "d": "Discussion draft Jan 8, 2026",
+   "d": "Initial public draft Dec 11, 2026 · comments to Feb 12, 2027",
    "s": "draft",
    "k": 1,
    "v": 1,
@@ -1080,11 +1099,26 @@
     "AI and agents",
     "Identity"
    ],
-   "x": "SP 800-53 control overlays for SI/AI systems, incl. agent use cases. Only a concept paper and an annotated outline exist; renamed from COSAiS Oct 20, 2026. CSRC does not yet show the IR numbers.",
-   "u": "https://csrc.nist.gov/Projects/cosis",
+   "x": "First volume of the COSIS series (renamed from COSAiS Oct 20, 2026): the methodology for SP 800-53 control overlays for SI systems, from scope and notional risk assessment to risk-to-control mapping, tailoring and maintenance, with an overview of the SI system life cycle and system types. Volumes for generative and agentic SI systems and secure SI software development are planned for 2027.",
+   "u": "https://csrc.nist.gov/pubs/ir/8605/ipd",
    "themeNotes": {
-    "npe": "Planned control overlays for agent use cases; interim AC-2, AC-6, IA-9, IA-13"
+    "npe": "The agentic SI volume is planned for 2027; until then apply SP 800-53 AC-2, AC-6, IA-9 and IA-13 to agents"
    }
+  },
+  {
+   "id": "ir8605a",
+   "t": "nistir",
+   "n": "IR 8605A, Controls for Securing Predictive SI Systems",
+   "w": "NIST",
+   "d": "Initial public draft Dec 11, 2026 · comments to Feb 12, 2027",
+   "s": "draft",
+   "k": 0,
+   "v": 1,
+   "tp": [
+    "AI and agents"
+   ],
+   "x": "Second COSIS volume: applies the IR 8605 methodology to propose a starting set of SP 800-53 controls for the cybersecurity and privacy risks specific to predictive SI systems. Agent and generative SI overlays are later volumes.",
+   "u": "https://csrc.nist.gov/pubs/ir/8605/a/ipd"
   },
   {
    "id": "ir8613",
@@ -2859,6 +2893,36 @@
    "parent": "zig",
    "type": "build",
    "basis": "Its tiers build toward the zero trust practices that the ZIG lays out; the release points readers to the ZIG"
+  },
+  {
+   "child": "sirmf2",
+   "parent": "airmf",
+   "type": "amend",
+   "basis": "Draft successor to AI RMF 1.0 (backward-compatible; same four functions and 72 subcategories)"
+  },
+  {
+   "child": "sirmf2",
+   "parent": "aiap",
+   "type": "impl",
+   "basis": "Updates the framework in response to the July 2025 AI Action Plan"
+  },
+  {
+   "child": "sirmf2",
+   "parent": "eo14434",
+   "type": "impl",
+   "basis": "Uses Super Intelligence terminology under EO 14434"
+  },
+  {
+   "child": "ir8605a",
+   "parent": "ir8605",
+   "type": "build",
+   "basis": "Applies the IR 8605 methodology to predictive SI systems"
+  },
+  {
+   "child": "ir8605a",
+   "parent": "sp80053",
+   "type": "build",
+   "basis": "Proposes a starting set of SP 800-53 controls for predictive SI systems"
   }
  ],
  "frameworkLabels": {
@@ -2872,7 +2936,9 @@
   "dfars": "SP 800-171 Rev 2 requirement",
   "cmmc": "CMMC Level 2 (SP 800-171 Rev 2)",
   "ztmm": "ZTMM v2 function",
-  "sp80063": "SP 800-63-4 assurance level"
+  "sp80063": "SP 800-63-4 assurance level",
+  "sirmf2": "AI RMF subcategory",
+  "ir8605a": "Interim SP 800-53 control"
  },
  "frameworkKeys": {
   "airmf": "airmf",
@@ -2885,7 +2951,9 @@
   "dfars": "r2",
   "cmmc": "r2",
   "ztmm": "ztmm",
-  "sp80063": "sp80063"
+  "sp80063": "sp80063",
+  "sirmf2": "airmf",
+  "ir8605a": "cosis"
  },
  "frameworkSets": [
   [
@@ -2964,12 +3032,13 @@
   ],
   [
    "airmf",
-   "NIST AI RMF 1.0 + GenAI Profile",
+   "NIST AI RMF 1.0 / SI RMF 2.0 (draft)",
    [
-    "airmf"
+    "airmf",
+    "sirmf2"
    ],
    "airmf",
-   "Voluntary AI risk framework (AI 100-1) and its Generative AI Profile (AI 600-1), owned by Chief AI Officers under M-25-21. It governs AI systems through Govern, Map, Measure and Manage outcomes, not access controls.",
+   "Voluntary AI risk framework (AI 100-1) and its Generative AI Profile (AI 600-1), owned by Chief AI Officers under M-25-21; its draft successor SI RMF 2.0 (Dec 9, 2026) is backward-compatible and adds a focus on agentic SI. It governs AI (SI) systems through Govern, Map, Measure and Manage outcomes, not access controls.",
    {
     "mfa": "The AI RMF sets no authentication requirement; use SP 800-63-4 and SP 800-53 IA-2.",
     "pam": "No least-privilege requirement; use SP 800-53 AC-6 and the Five Eyes agentic AI guidance.",
@@ -2989,20 +3058,21 @@
   ],
   [
    "cosis",
-   "COSIS SP 800-53 overlays (planned)",
+   "COSIS SP 800-53 overlays (IR 8605 series, drafts)",
    [
-    "ir8605"
+    "ir8605",
+    "ir8605a"
    ],
    "ir8605",
-   "Planned SP 800-53 control overlays for AI (SI) systems, including agent use cases. No overlay has been published; the controls shown are the interim SP 800-53 baseline to apply to agents now.",
+   "SP 800-53 control overlays for SI systems. IR 8605 (methodology) and IR 8605A (predictive SI systems) are initial public drafts (Dec 11, 2026); the generative and agentic SI volumes are planned for 2027. Until the agentic volume publishes, the controls shown are the interim SP 800-53 baseline to apply to agents.",
    {
-    "lc": "Not yet published; use SP 800-53 AC-2 and IA-4.",
-    "mfa": "Not yet published; use SP 800-53 IA-2.",
-    "pam": "Not yet published; interim AC-6 is listed under Non-person identities.",
-    "fed": "Not yet published; use SP 800-53 IA-13 and IR 8587.",
-    "log": "Not yet published; use SP 800-53 AU-2 and AU-12.",
-    "pqc": "Not yet published; use SP 800-53 SC-12 and SC-13.",
-    "inv": "Not yet published; use SP 800-53 CM-8."
+    "lc": "Agentic SI volume not yet published; use SP 800-53 AC-2 and IA-4.",
+    "mfa": "Agentic SI volume not yet published; use SP 800-53 IA-2.",
+    "pam": "Agentic SI volume not yet published; interim AC-6 is listed under Non-person identities.",
+    "fed": "Agentic SI volume not yet published; use SP 800-53 IA-13 and IR 8587.",
+    "log": "Agentic SI volume not yet published; use SP 800-53 AU-2 and AU-12.",
+    "pqc": "Agentic SI volume not yet published; use SP 800-53 SC-12 and SC-13.",
+    "inv": "Agentic SI volume not yet published; use SP 800-53 CM-8."
    }
   ]
  ],
@@ -3787,6 +3857,26 @@
    "src": "map"
   },
   {
+   "d": "2027-02-08",
+   "t": "SI RMF 2.0 (SP 2400-101) initial public draft: comments due",
+   "doc": "sirmf2",
+   "app": "All federal (voluntary framework)",
+   "th": [
+    "npe"
+   ],
+   "src": "map"
+  },
+  {
+   "d": "2027-02-12",
+   "t": "IR 8605 and IR 8605A (COSIS) initial public drafts: comments due",
+   "doc": "ir8605",
+   "app": "All federal",
+   "th": [
+    "npe"
+   ],
+   "src": "map"
+  },
+  {
    "d": "2027-02-16",
    "t": "M-26-14: Level 2 (Intermediate) logging maturity across all elements",
    "doc": "m2614",
@@ -3977,7 +4067,7 @@
   },
   {
    "d": null,
-   "t": "COSIS SP 800-53 overlays for AI (SI) systems: no public draft",
+   "t": "COSIS volumes for generative and agentic SI systems: planned for 2027",
    "doc": "ir8605",
    "app": "All federal",
    "th": [
