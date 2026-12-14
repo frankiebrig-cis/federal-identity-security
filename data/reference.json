@@ -1294,6 +1294,32 @@
    }
   },
   {
+   "id": "nsahyg",
+   "t": "ops",
+   "n": "Best Practices for Cyber Hygiene (CSI)",
+   "w": "NSA",
+   "d": "Sept 3, 2026",
+   "s": "guidance",
+   "k": 1,
+   "v": 1,
+   "tp": [
+    "Identity",
+    "Zero trust",
+    "AI and agents",
+    "Vulnerabilities"
+   ],
+   "x": "Hygiene mitigations ranked by effectiveness against AI-enabled intrusion, in maturity tiers: Tier 0 quick wins (network inventory, MFA, patching) building through Tiers 1–3 toward zero trust segmentation and continuous monitoring. Mitigations were checked against AI-generated exploitation plans.",
+   "u": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4590054/nsa-highlights-cyber-hygiene-best-practices-effective-against-ai-enhanced-targe/",
+   "themeNotes": {
+    "lc": "Tier 0 (T0.1): identity and access management, audit accounts",
+    "inv": "Tier 0 (T0.1): inventory the network, accounts and data flows before other controls",
+    "mfa": "Tier 0 (T0.3): MFA as an immediate action; weak MFA listed among common misconfigurations (App. B)",
+    "pam": "Restrict privileged use, enforce time-based access, limit identity-management roles",
+    "npe": "App. B misconfigurations include Kerberoasting and poor service-account credential hygiene",
+    "log": "Later tiers: continuous monitoring toward zero trust"
+   }
+  },
+  {
    "id": "zig",
    "t": "ops",
    "n": "Zero Trust Implementation Guidelines",
@@ -2827,6 +2853,12 @@
    "parent": "fedrampact",
    "type": "impl",
    "basis": "Program operated under the FedRAMP Authorization Act"
+  },
+  {
+   "child": "nsahyg",
+   "parent": "zig",
+   "type": "build",
+   "basis": "Its tiers build toward the zero trust practices that the ZIG lays out; the release points readers to the ZIG"
   }
  ],
  "frameworkLabels": {
