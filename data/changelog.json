@@ -3,6 +3,11 @@
  "entries": [
   [
    "2026-12-14",
+   "architecture",
+   "Control index is now filterable (search, framework, identity theme, plane) and includes SP 800-171 Rev 3, Rev 2 / CMMC L2 and SP 800-63-4. Count tiles became one compact row under the filters and follow the current filters."
+  ],
+  [
+   "2026-12-14",
    "reference",
    "Every control framework in the dropdown now maps to the architecture: each requirement lists the components that carry it, with a link into the Architecture Explorer. The AI frameworks, which have no requirement list, show the components that cite them."
   ],
