@@ -57,8 +57,8 @@ ir8547,"IR 8547, Transition to PQC Standards",Builds on,fips204,"FIPS 204, ML-DS
 ir8547,"IR 8547, Transition to PQC Standards",Builds on,fips205,"FIPS 205, SLH-DSA",Transition plan to the FIPS 205 signature standard
 ir8596,"IR 8596, Cyber AI Profile",Builds on,csf,Cybersecurity Framework 2.0,A CSF 2.0 community profile for AI
 ir8596,"IR 8596, Cyber AI Profile",Builds on,airmf,NIST AI RMF 1.0 + Generative AI Profile,Draws on the AI RMF for AI system risks
-ir8605,COSIS overlays (planned IR 8605 series),Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",SP 800-53 control overlays for AI systems
-ir8605,COSIS overlays (planned IR 8605 series),Implements,eo14434,"EO 14434, Era of Super Intelligence",Renamed COSIS under EO 14434's terminology
+ir8605,"IR 8605, Control Overlays for SI Systems: Overview and Methodology",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",SP 800-53 control overlays for AI systems
+ir8605,"IR 8605, Control Overlays for SI Systems: Overview and Methodology",Implements,eo14434,"EO 14434, Era of Super Intelligence",Renamed COSIS under EO 14434's terminology
 ir8480,"IR 8480, Attribute Validation Services",Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Attribute validation services for SP 800-63 proofing and attribute-based access
 bod2501,"BOD 25-01, SCuBA",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
 bod2602,"BOD 26-02, End-of-Support Edge Devices",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
@@ -125,3 +125,8 @@ sp80030,"SP 800-30 Rev. 1, Guide for Conducting Risk Assessments",Builds on,sp80
 fedramp,FedRAMP 20x and the 2026 Consolidated Rules,Implements,m2415,"M-24-15, Modernizing FedRAMP",FedRAMP rules carrying out M-24-15
 fedramp,FedRAMP 20x and the 2026 Consolidated Rules,Implements,fedrampact,FedRAMP Authorization Act (44 U.S.C. 3607–3616),Program operated under the FedRAMP Authorization Act
 nsahyg,Best Practices for Cyber Hygiene (CSI),Builds on,zig,Zero Trust Implementation Guidelines,Its tiers build toward the zero trust practices that the ZIG lays out; the release points readers to the ZIG
+sirmf2,"SI RMF 2.0, Super Intelligence Risk Management Framework (SP 2400-101)",Amends or supersedes,airmf,NIST AI RMF 1.0 + Generative AI Profile,Draft successor to AI RMF 1.0 (backward-compatible; same four functions and 72 subcategories)
+sirmf2,"SI RMF 2.0, Super Intelligence Risk Management Framework (SP 2400-101)",Implements,aiap,America's AI Action Plan,Updates the framework in response to the July 2025 AI Action Plan
+sirmf2,"SI RMF 2.0, Super Intelligence Risk Management Framework (SP 2400-101)",Implements,eo14434,"EO 14434, Era of Super Intelligence",Uses Super Intelligence terminology under EO 14434
+ir8605a,"IR 8605A, Controls for Securing Predictive SI Systems",Builds on,ir8605,"IR 8605, Control Overlays for SI Systems: Overview and Methodology",Applies the IR 8605 methodology to predictive SI systems
+ir8605a,"IR 8605A, Controls for Securing Predictive SI Systems",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Proposes a starting set of SP 800-53 controls for predictive SI systems

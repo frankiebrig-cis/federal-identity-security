@@ -288,8 +288,9 @@ const FW=DATA.FW;
 
 const CTRL=DATA.CTRL;
 CTRL.airmf={lc:[["GOVERN 1.6","Mechanisms are in place to inventory AI systems"],["GOVERN 1.7","Processes are in place to decommission and phase out AI systems safely"]],npe:[["GOVERN 1.6","Mechanisms are in place to inventory AI systems"],["GOVERN 3.2","Roles and responsibilities for human-AI configurations and oversight are defined"],["MANAGE 2.4","Mechanisms exist to supersede, disengage or deactivate AI systems that act outside intended use"]],log:[["MEASURE 2.4","AI system functionality and behavior are monitored in production"],["MANAGE 4.1","Post-deployment monitoring plans are implemented"]],inv:[["GOVERN 1.6","Mechanisms are in place to inventory AI systems"],["GOVERN 6.1","Policies address AI risks from third-party entities"]]};
+
 CTRL.ir8596=Object.fromEntries(Object.entries(CTRL.csf).map(([k,v])=>[k,v.map(c=>[c[0],c[1]+" (applied to AI systems)"])]));
-CTRL.ir8605={npe:[["AC-2","Account Management (interim, until overlays publish)"],["AC-6","Least Privilege (interim)"],["IA-9","Service Identification and Authentication (interim)"],["IA-13","Identity Providers and Authorization Servers (interim)"]]};
+CTRL.ir8605={npe:[["AC-2","Account Management (interim, until the agentic SI volume publishes)"],["AC-6","Least Privilege (interim)"],["IA-9","Service Identification and Authentication (interim)"],["IA-13","Identity Providers and Authorization Servers (interim)"]]};
 const FWS=DATA.FWS;
 const FWKEY=DATA.FWKEY;
 const LT=DATA.LT;

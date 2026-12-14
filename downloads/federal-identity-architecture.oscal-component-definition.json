@@ -3,8 +3,8 @@
   "uuid": "dade8820-8b16-5c42-a0ae-baf422bf3122",
   "metadata": {
    "title": "Federal Identity Security: zero trust identity architecture components",
-   "last-modified": "2026-12-10T19:48:46+00:00",
-   "version": "2026-12-10",
+   "last-modified": "2026-12-14T17:10:22+00:00",
+   "version": "2026-12-14",
    "oscal-version": "1.1.3",
    "remarks": "Vendor-neutral logical components from NIST SP 1800-35 and the FICAM Architecture, placed in their SP 800-207 roles. Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case Explorer, not statements about any product or system. Review before use in an authorization package."
   },
@@ -895,9 +895,14 @@
       "text": "Guides it: NIST AI RMF 1.0 + Generative AI Profile. Govern and Map functions: accountability and inventory for AI systems"
      },
      {
-      "href": "https://csrc.nist.gov/Projects/cosis",
+      "href": "https://www.nist.gov/itl/si-risk-management-framework/si-ai-rmf-development",
       "rel": "reference",
-      "text": "Guides it: COSIS overlays (planned IR 8605 series). Control overlays for single-agent and multi-agent AI systems"
+      "text": "Guides it: SI RMF 2.0, Super Intelligence Risk Management Framework (SP 2400-101). Draft SI RMF 2.0 adds a focus on agentic SI architectures"
+     },
+     {
+      "href": "https://csrc.nist.gov/pubs/ir/8605/ipd",
+      "rel": "reference",
+      "text": "Guides it: IR 8605, Control Overlays for SI Systems: Overview and Methodology. COSIS SP 800-53 overlays for SI systems; the agentic SI volume is planned for 2027"
      },
      {
       "href": "https://csrc.nist.gov/pubs/ir/8596/iprd",

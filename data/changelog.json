@@ -3,6 +3,11 @@
  "entries": [
   [
    "2026-12-14",
+   "reference",
+   "Added NIST SI RMF 2.0 (SP 2400-101 initial public draft, Dec 9, 2026; draft successor to AI RMF 1.0) and the first COSIS drafts: IR 8605 (Overview and Methodology) and IR 8605A (Controls for Securing Predictive SI Systems), Dec 11, 2026. Comment deadlines Feb 8 and Feb 12, 2027 added to milestones; the agentic SI volume (2027) is a watch item."
+  ],
+  [
+   "2026-12-14",
    "site",
    "Follow a requirement through: each chain shows who its use case applies to (people, non-human identities, AI agents), and a Machine and workload identities example joins AI agent tokens (SP 800-207A → workload identity → IA-9)."
   ],

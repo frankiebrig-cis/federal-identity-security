@@ -788,9 +788,14 @@
      "Govern and Map functions: accountability and inventory for AI systems"
     ],
     [
+     "sirmf2",
+     "guide",
+     "Draft SI RMF 2.0 adds a focus on agentic SI architectures"
+    ],
+    [
      "ir8605",
      "guide",
-     "Control overlays for single-agent and multi-agent AI systems"
+     "COSIS SP 800-53 overlays for SI systems; the agentic SI volume is planned for 2027"
     ],
     [
      "ir8596",
