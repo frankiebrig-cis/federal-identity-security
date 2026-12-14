@@ -279,6 +279,9 @@ ROLES = [
     ("Assessor or ISSO", "Which controls apply, in which baseline, and what evidence shows them working?", "Control index", "use-cases/#view=ix&fw=s53"),
     ("Enterprise architect", "Where does each identity function sit in zero trust, and what defines it?", "Architecture planes", "architecture/"),
     ("ICAM program manager", "Which FICAM services and playbooks does each use case rely on?", "Control index: FICAM", "use-cases/#view=ix&fw=ficam"),
+    ("CUI contractor or CMMC lead", "Which SP 800-171 and CMMC Level 2 requirements does the architecture carry, and with which use cases?", "Control index: SP 800-171 Rev 2", "use-cases/#view=ix&fw=r2"),
+    ("Authentication lead", "Which components and use cases deliver each SP 800-63-4 assurance level?", "Control index: SP 800-63-4", "use-cases/#view=ix&fw=sp80063"),
+    ("AI agent program owner", "How does an agent get its own identity, an owner, scoped tokens and a kill switch?", "Use cases for AI agents", "use-cases/#sc=a"),
     ("Planner", "What is due when, and how sure are the dates?", "Dated milestones", "reference/#milestones"),
     ("GRC or tooling engineer", "Can I load this into my own tools?", "Downloads and OSCAL", "#downloads"),
 ]
@@ -291,7 +294,7 @@ def first_sentence(s, n=220):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
-def home_data(ref, arch, ctl, uc, changelog):
+def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
     docs = {d["id"]: d for d in ref["documents"]}
     tiers = {t[0]: t[1] for t in ref["tiers"]}
     themes = {t[0]: t[1] for t in ref["themes"]}
@@ -328,6 +331,17 @@ def home_data(ref, arch, ctl, uc, changelog):
     for x, t in tcsf.items():
         n = sum(1 for u in uc["useCases"] if x in u["csf"])
         idx.append({"k": "f", "key": x, "t": t, "m": f"CSF 2.0 subcategory · {n} use case{'s' if n != 1 else ''}", "x": "CSF 2.0", "b": "", "h": f"use-cases/#q={x}"})
+    fsn = {f[0]: f[1] for f in ref["frameworkSets"]}
+    for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063")):
+        seen = {}
+        for v in ref["frameworkControls"][sk].values():
+            for r in v:
+                seen.setdefault(r[0], r[1])
+        for k, t in seen.items():
+            nc = len((A or {}).get(f, {}).get(k, {}).get("c", []))
+            nu = len((M or {}).get(f, {}).get(k, []))
+            idx.append({"k": "f", "key": k, "t": t, "m": f"{fsn[f]} · {nc} component{'s' if nc != 1 else ''} · {nu} use case{'s' if nu != 1 else ''}",
+                        "x": fsn[f], "b": "", "h": f"use-cases/#view=ix&fw={f}&cq={k}"})
     for area, name, svcs in arch["ficamServices"]:
         for s in svcs:
             idx.append({"k": "f", "key": "", "t": f"{name}: {s}", "m": "FICAM Architecture v3.3 service", "x": "FICAM", "b": "ficam", "h": f"use-cases/#fic={area}"})
@@ -345,14 +359,14 @@ def home_data(ref, arch, ctl, uc, changelog):
     n_ctl = len({x for c in arch["components"] for x in c["s53"]})
     cards = [
         {"n": "Reference Explorer", "h": "reference/", "asOf": ref.get("asOf", ""),
-         "p": "The policy map from statutes to oversight, with typed lineage, identity themes, framework controls and every dated milestone.",
+         "p": "The policy map from statutes to oversight, with typed lineage, identity themes, every dated milestone, and nine control frameworks mapped to the architecture.",
          "nums": [[len(ref["documents"]), "documents"], [len(ref["links"]), "typed links"], [len(ref["milestones"]), "milestones"]]},
         {"n": "Architecture Explorer", "h": "architecture/", "asOf": arch.get("asOf", ""),
-         "p": "A zero trust identity architecture from SP 1800-35 and FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW and FICAM.",
-         "nums": [[len(arch["components"]), "components"], [len(arch["planes"]), "planes"], [n_ctl, "SP 800-53 controls"]]},
+         "p": "A zero trust identity architecture from SP 1800-35 and FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
+         "nums": [[len(arch["components"]), "components"], [n_ctl, "SP 800-53 controls"], [len(M or {}) or 8, "frameworks indexed"]]},
         {"n": "Use Case Explorer", "h": "use-cases/", "asOf": uc.get("asOf", ""),
-         "p": "One use case for every control in the architecture: who acts, how it flows through the components, the outcome and the evidence.",
-         "nums": [[len(uc["useCases"]), "use cases"], [len(tcsf), "CSF subcategories"], [sum(len(f[2]) for f in arch["ficamServices"]), "FICAM services"]]},
+         "p": "One use case for every SP 800-53 control in the architecture, each with four links: its references, its components, its controls in every framework and how each identity resolves.",
+         "nums": [[len(uc["useCases"]), "use cases"], [sum(len(v) for v in (M or {}).values()), "indexed items"], [sum(1 for v in (M or {}).values() for x in v.values() if x), "with a use case"]]},
     ]
     asof = max(x for x in (ref.get("asOf"), arch.get("asOf"), uc.get("asOf"), ctl.get("asOf")) if x)
     return {"IDX": idx, "CARDS": cards, "CHAINS": chains,
@@ -391,6 +405,9 @@ def main():
     ref, arch, ctl, uc = load("reference"), load("architecture"), load("controls"), load("use-cases")
     changelog, xw = load("changelog"), load("crosswalks")
     errs, warns = check(ref, arch, ctl, uc)
+    for f in sorted([*TPL.rglob("*.html"), *TPL.rglob("*.js"), *TPL.rglob("*.css"), *DATA.glob("*.json")]):
+        if re.search(r"^(<{7}|>{7})( |$)|^={7}$", f.read_text(), re.M):
+            errs.append(f"{f.relative_to(ROOT)}: unresolved merge conflict markers")
     try:
         A = fw_arch(ref, arch, xw)
     except KeyError as k:
@@ -418,7 +435,7 @@ def main():
         "reference/index.html": render("reference.html", reference_data(ref) | {"AMAP": A, "COMPN": {c["id"]: c["n"] for c in arch["components"]}, "ACITE": {d: [c["id"] for c in arch["components"] if any(x[0] == d for x in c["cites"])] for d in ("airmf", "ir8596", "ir8605")}}, mobile=True),
         "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {"FWC": fw_arch_by_comp(A), "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063"))}}, mobile=True),
         "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc) | {"UCM": M, "IR": uc["identityResolution"], "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063"))}}, mobile=True),
-        "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog)),
+        "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog, A, M)),
     }
     for path, html in pages.items():
         (ROOT / path).write_text(html)
@@ -428,7 +445,7 @@ def main():
     except ImportError:
         sys.path.insert(0, str(pathlib.Path(__file__).parent))
         import downloads
-    downloads.write_all(ROOT, ref, arch, ctl, uc)
+    downloads.write_all(ROOT, ref, arch, ctl, uc, A, M)
 
 
 if __name__ == "__main__":

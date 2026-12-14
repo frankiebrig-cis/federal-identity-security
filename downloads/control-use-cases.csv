@@ -1,0 +1,916 @@
+Framework,Item,Title,Use case control,Use case,How it maps
+SP 800-53 Rev. 5,AC-12,Session Termination,AC-12,End sessions when conditions are no longer met,Use case for the control
+SP 800-53 Rev. 5,AC-16,Security and Privacy Attributes,AC-16,Attach attributes that access rules can use,Use case for the control
+SP 800-53 Rev. 5,AC-17,Remote Access,AC-17,Control remote access without a VPN-only perimeter,Use case for the control
+SP 800-53 Rev. 5,AC-19,Access Control for Mobile Devices,AC-19,Allow mobile devices only when they meet policy,Use case for the control
+SP 800-53 Rev. 5,AC-2,Account Management,AC-2,Manage every account from request to removal,Use case for the control
+SP 800-53 Rev. 5,AC-2(1),Automated System Account Management,AC-2(1),"Automate joiner, mover and leaver changes",Use case for the control
+SP 800-53 Rev. 5,AC-2(12),Account Monitoring for Atypical Usage,AC-2(12),Monitor accounts for atypical use,Use case for the control
+SP 800-53 Rev. 5,AC-2(13),Disable Accounts for High-risk Individuals,AC-2(13),Disable accounts that pose high risk,Use case for the control
+SP 800-53 Rev. 5,AC-2(3),Disable Accounts,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Use case for the control
+SP 800-53 Rev. 5,AC-2(7),Privileged User Accounts,AC-2(7),Manage privileged accounts by role,Use case for the control
+SP 800-53 Rev. 5,AC-2(9),Restrictions on Use of Shared and Group Accounts,AC-2(9),End shared accounts for services and agents,Use case for the control
+SP 800-53 Rev. 5,AC-24,Access Control Decisions,AC-24,"Decide each agent tool call, not just the session",Use case for the control
+SP 800-53 Rev. 5,AC-3,Access Enforcement,AC-3,Enforce access decisions at every resource,Use case for the control
+SP 800-53 Rev. 5,AC-4,Information Flow Enforcement,AC-4,Control where information can flow,Use case for the control
+SP 800-53 Rev. 5,AC-5,Separation of Duties,AC-5,Separate duties that should not sit with one person,Use case for the control
+SP 800-53 Rev. 5,AC-6,Least Privilege,AC-6,Grant only the access each identity needs,Use case for the control
+SP 800-53 Rev. 5,AC-6(2),Non-privileged Access for Nonsecurity Functions,AC-6(2),Use separate accounts for administration,Use case for the control
+SP 800-53 Rev. 5,AC-6(5),Privileged Accounts,AC-6(5),Limit privileged accounts to defined roles,Use case for the control
+SP 800-53 Rev. 5,AC-6(7),Review of User Privileges,AC-6(7),Review user privileges on a schedule,Use case for the control
+SP 800-53 Rev. 5,AC-6(9),Log Use of Privileged Functions,AC-6(9),Log every use of privileged functions,Use case for the control
+SP 800-53 Rev. 5,AU-11,Audit Record Retention,AU-11,Retain logs as long as policy requires,Use case for the control
+SP 800-53 Rev. 5,AU-12,Audit Record Generation,AU-12,Generate audit records in every component,Use case for the control
+SP 800-53 Rev. 5,AU-2,Event Logging,AU-2,Decide which identity events to log,Use case for the control
+SP 800-53 Rev. 5,AU-3,Content of Audit Records,AU-3,"Make every log record answer who, what, when and where",Use case for the control
+SP 800-53 Rev. 5,AU-6,"Audit Record Review, Analysis, and Reporting",AU-6,Review and analyze identity activity,Use case for the control
+SP 800-53 Rev. 5,AU-6(3),Correlate Audit Record Repositories,AU-6(3),Correlate logs across repositories,Use case for the control
+SP 800-53 Rev. 5,CA-7,Continuous Monitoring,CA-7,Monitor controls continuously,Use case for the control
+SP 800-53 Rev. 5,CM-12,Information Location,CM-12,Know where sensitive information lives,Use case for the control
+SP 800-53 Rev. 5,CM-2,Baseline Configuration,CM-2,Maintain baseline configurations,Use case for the control
+SP 800-53 Rev. 5,CM-6,Configuration Settings,CM-6,"Enforce secure configuration settings, identity systems included",Use case for the control
+SP 800-53 Rev. 5,CM-8,System Component Inventory,CM-8,"Inventory every component, agents included",Use case for the control
+SP 800-53 Rev. 5,IA-11,Re-authentication,IA-11,Re-authenticate when risk or context changes,Use case for the control
+SP 800-53 Rev. 5,IA-12,Identity Proofing,IA-12,Proof a person's identity before issuing credentials,Use case for the control
+SP 800-53 Rev. 5,IA-12(2),Identity Evidence,IA-12(2),Collect identity evidence at the right strength,Use case for the control
+SP 800-53 Rev. 5,IA-12(3),Identity Evidence Validation and Verification,IA-12(3),Validate and verify identity evidence,Use case for the control
+SP 800-53 Rev. 5,IA-13,Identity Providers and Authorization Servers,IA-13,Run identity providers and authorization servers as critical infrastructure,Use case for the control
+SP 800-53 Rev. 5,IA-13(1),Protection of Cryptographic Keys,IA-13(1),Protect token-signing keys,Use case for the control
+SP 800-53 Rev. 5,IA-13(2),Verification of Identity Assertions and Access Tokens,IA-13(2),Verify every assertion and token received,Use case for the control
+SP 800-53 Rev. 5,IA-13(3),Token Management,IA-13(3),"Issue delegated, short-lived tokens to agents",Use case for the control
+SP 800-53 Rev. 5,IA-2,Identification and Authentication (Organizational Users),IA-2,Authenticate every user before access,Use case for the control
+SP 800-53 Rev. 5,IA-2(1),Multi-factor Authentication to Privileged Accounts,IA-2(1),Require MFA for privileged accounts,Use case for the control
+SP 800-53 Rev. 5,IA-2(12),Acceptance of PIV Credentials,IA-2(12),Accept PIV credentials,Use case for the control
+SP 800-53 Rev. 5,IA-2(2),Multi-factor Authentication to Non-privileged Accounts,IA-2(2),Require MFA for every user,Use case for the control
+SP 800-53 Rev. 5,IA-2(8),Access to Accounts — Replay Resistant,IA-2(8),Use replay-resistant authentication,Use case for the control
+SP 800-53 Rev. 5,IA-4,Identifier Management,IA-4,Assign each identity a unique identifier that is never reused,Use case for the control
+SP 800-53 Rev. 5,IA-4(4),Identify User Status,IA-4(4),"Mark each person's status: employee, contractor, partner",Use case for the control
+SP 800-53 Rev. 5,IA-5,Authenticator Management,IA-5,Manage authenticators through their whole life,Use case for the control
+SP 800-53 Rev. 5,IA-5(2),Public Key-based Authentication,IA-5(2),Validate public key authentication,Use case for the control
+SP 800-53 Rev. 5,IA-8,Identification and Authentication (Non-organizational Users),IA-8,Authenticate users from outside the agency,Use case for the control
+SP 800-53 Rev. 5,IA-8(1),Acceptance of PIV Credentials from Other Agencies,IA-8(1),Accept other agencies' PIV credentials,Use case for the control
+SP 800-53 Rev. 5,IA-8(2),Acceptance of External Authenticators,IA-8(2),Accept approved external authenticators,Use case for the control
+SP 800-53 Rev. 5,IA-8(4),Use of Defined Profiles,IA-8(4),Use defined federation profiles,Use case for the control
+SP 800-53 Rev. 5,IA-9,Service Identification and Authentication,IA-9,Authenticate every service before it connects,Use case for the control
+SP 800-53 Rev. 5,IR-4,Incident Handling,IR-4,Handle identity incidents end to end,Use case for the control
+SP 800-53 Rev. 5,MP-3,Media Marking,MP-3,Mark controlled unclassified information,Use case for the control
+SP 800-53 Rev. 5,PM-16,Threat Awareness Program,PM-16,Run a threat awareness program,Use case for the control
+SP 800-53 Rev. 5,PM-5,System Inventory,PM-5,Keep an agency-wide system inventory,Use case for the control
+SP 800-53 Rev. 5,PS-4,Personnel Termination,PS-4,Remove access when a person leaves,Use case for the control
+SP 800-53 Rev. 5,PS-5,Personnel Transfer,PS-5,Adjust access when a person changes roles,Use case for the control
+SP 800-53 Rev. 5,RA-2,Security Categorization,RA-2,Categorize information and systems by impact,Use case for the control
+SP 800-53 Rev. 5,RA-5,Vulnerability Monitoring and Scanning,RA-5,"Scan for vulnerabilities, identity infrastructure included",Use case for the control
+SP 800-53 Rev. 5,SA-15(13),Logging Syntax,SA-15(13),Use a defined logging format,Use case for the control
+SP 800-53 Rev. 5,SC-12,Cryptographic Key Establishment and Management,SC-12,Manage cryptographic keys through their life,Use case for the control
+SP 800-53 Rev. 5,SC-13,Cryptographic Protection,SC-13,"Use approved cryptography, including post-quantum",Use case for the control
+SP 800-53 Rev. 5,SC-17,Public Key Infrastructure Certificates,SC-17,Issue certificates under an approved policy,Use case for the control
+SP 800-53 Rev. 5,SC-23,Session Authenticity,SC-23,Protect session authenticity,Use case for the control
+SP 800-53 Rev. 5,SC-28,Protection of Information at Rest,SC-28,Protect data at rest,Use case for the control
+SP 800-53 Rev. 5,SC-28(1),Cryptographic Protection,SC-28(1),Encrypt stored data that must stay confidential,Use case for the control
+SP 800-53 Rev. 5,SC-7,Boundary Protection,SC-7,Protect boundaries around each resource,Use case for the control
+SP 800-53 Rev. 5,SC-8,Transmission Confidentiality and Integrity,SC-8,Protect data in transit,Use case for the control
+SP 800-53 Rev. 5,SC-8(1),Cryptographic Protection,SC-8(1),Encrypt traffic with approved cryptography,Use case for the control
+SP 800-53 Rev. 5,SI-2,Flaw Remediation,SI-2,Remediate flaws in risk order,Use case for the control
+SP 800-53 Rev. 5,SI-2(7),Root Cause Analysis,SI-2(7),Find the root cause of recurring flaws,Use case for the control
+SP 800-53 Rev. 5,SI-3,Malicious Code Protection,SI-3,Block malicious code on endpoints,Use case for the control
+SP 800-53 Rev. 5,SI-4,System Monitoring,SI-4,Monitor systems for attacks and misuse,Use case for the control
+SP 800-53 Rev. 5,SI-5,"Security Alerts, Advisories, and Directives",SI-5,Act on security alerts and directives,Use case for the control
+CSF 2.0,DE.AE-02,Potentially adverse events are analyzed,AU-6,Review and analyze identity activity,Listed by the use case
+CSF 2.0,DE.AE-03,Information is correlated from multiple sources,AU-6(3),Correlate logs across repositories,Listed by the use case
+CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,AC-2(12),Monitor accounts for atypical use,Listed by the use case
+CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,AC-2(13),Disable accounts that pose high risk,Listed by the use case
+CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,SI-4,Monitor systems for attacks and misuse,Listed by the use case
+CSF 2.0,DE.CM-09,"Hardware, software and runtime environments are monitored",CA-7,Monitor controls continuously,Listed by the use case
+CSF 2.0,DE.CM-09,"Hardware, software and runtime environments are monitored",SI-3,Block malicious code on endpoints,Listed by the use case
+CSF 2.0,DE.CM-09,"Hardware, software and runtime environments are monitored",SI-4,Monitor systems for attacks and misuse,Listed by the use case
+CSF 2.0,ID.AM-01,Hardware inventories are maintained,CM-8,"Inventory every component, agents included",Listed by the use case
+CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",CM-8,"Inventory every component, agents included",Listed by the use case
+CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",PM-5,Keep an agency-wide system inventory,Listed by the use case
+CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,AC-16,Attach attributes that access rules can use,Listed by the use case
+CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,CM-12,Know where sensitive information lives,Listed by the use case
+CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,MP-3,Mark controlled unclassified information,Listed by the use case
+CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,RA-2,Categorize information and systems by impact,Listed by the use case
+CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,RA-5,"Scan for vulnerabilities, identity infrastructure included",Listed by the use case
+CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,SI-2,Remediate flaws in risk order,Listed by the use case
+CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,SI-2(7),Find the root cause of recurring flaws,Listed by the use case
+CSF 2.0,ID.RA-02,Threat intelligence is received,PM-16,Run a threat awareness program,Listed by the use case
+CSF 2.0,ID.RA-02,Threat intelligence is received,SI-5,Act on security alerts and directives,Listed by the use case
+CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",AC-2,Manage every account from request to removal,Listed by the use case
+CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",AC-2(1),"Automate joiner, mover and leaver changes",Listed by the use case
+CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Listed by the use case
+CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",AC-2(9),End shared accounts for services and agents,Listed by the use case
+CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",IA-4,Assign each identity a unique identifier that is never reused,Listed by the use case
+CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",IA-4(4),"Mark each person's status: employee, contractor, partner",Listed by the use case
+CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",IA-5,Manage authenticators through their whole life,Listed by the use case
+CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",PS-4,Remove access when a person leaves,Listed by the use case
+CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,IA-12,Proof a person's identity before issuing credentials,Listed by the use case
+CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,IA-12(2),Collect identity evidence at the right strength,Listed by the use case
+CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,IA-12(3),Validate and verify identity evidence,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-2,Authenticate every user before access,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-2(1),Require MFA for privileged accounts,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-2(2),Require MFA for every user,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-2(8),Use replay-resistant authentication,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-2(12),Accept PIV credentials,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-5(2),Validate public key authentication,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-8,Authenticate users from outside the agency,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-8(1),Accept other agencies' PIV credentials,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-8(2),Accept approved external authenticators,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-9,Authenticate every service before it connects,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",IA-11,Re-authenticate when risk or context changes,Listed by the use case
+CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",SC-17,Issue certificates under an approved policy,Listed by the use case
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",IA-8(4),Use defined federation profiles,Listed by the use case
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",IA-13,Run identity providers and authorization servers as critical infrastructure,Listed by the use case
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",IA-13(2),Verify every assertion and token received,Listed by the use case
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",IA-13(3),"Issue delegated, short-lived tokens to agents",Listed by the use case
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",SC-23,Protect session authenticity,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-2,Manage every account from request to removal,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-2(7),Manage privileged accounts by role,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-3,Enforce access decisions at every resource,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-5,Separate duties that should not sit with one person,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-6,Grant only the access each identity needs,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-6(2),Use separate accounts for administration,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-6(5),Limit privileged accounts to defined roles,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-6(7),Review user privileges on a schedule,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-12,End sessions when conditions are no longer met,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-16,Attach attributes that access rules can use,Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",AC-24,"Decide each agent tool call, not just the session",Listed by the use case
+CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",PS-5,Adjust access when a person changes roles,Listed by the use case
+CSF 2.0,PR.DS-01,Data at rest is protected,IA-13(1),Protect token-signing keys,Listed by the use case
+CSF 2.0,PR.DS-01,Data at rest is protected,SC-12,Manage cryptographic keys through their life,Listed by the use case
+CSF 2.0,PR.DS-01,Data at rest is protected,SC-13,"Use approved cryptography, including post-quantum",Listed by the use case
+CSF 2.0,PR.DS-01,Data at rest is protected,SC-28,Protect data at rest,Listed by the use case
+CSF 2.0,PR.DS-01,Data at rest is protected,SC-28(1),Encrypt stored data that must stay confidential,Listed by the use case
+CSF 2.0,PR.DS-02,Data in transit is protected,AC-4,Control where information can flow,Listed by the use case
+CSF 2.0,PR.DS-02,Data in transit is protected,SC-8,Protect data in transit,Listed by the use case
+CSF 2.0,PR.DS-02,Data in transit is protected,SC-8(1),Encrypt traffic with approved cryptography,Listed by the use case
+CSF 2.0,PR.DS-02,Data in transit is protected,SC-13,"Use approved cryptography, including post-quantum",Listed by the use case
+CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,AC-4,Control where information can flow,Listed by the use case
+CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,AC-17,Control remote access without a VPN-only perimeter,Listed by the use case
+CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,SC-7,Protect boundaries around each resource,Listed by the use case
+CSF 2.0,PR.PS-01,Configuration management practices are applied,AC-19,Allow mobile devices only when they meet policy,Listed by the use case
+CSF 2.0,PR.PS-01,Configuration management practices are applied,CM-2,Maintain baseline configurations,Listed by the use case
+CSF 2.0,PR.PS-01,Configuration management practices are applied,CM-6,"Enforce secure configuration settings, identity systems included",Listed by the use case
+CSF 2.0,PR.PS-02,"Software is maintained, replaced and removed commensurate with risk",SI-2,Remediate flaws in risk order,Listed by the use case
+CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,AC-6(9),Log every use of privileged functions,Listed by the use case
+CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,AU-2,Decide which identity events to log,Listed by the use case
+CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,AU-3,"Make every log record answer who, what, when and where",Listed by the use case
+CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,AU-11,Retain logs as long as policy requires,Listed by the use case
+CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,AU-12,Generate audit records in every component,Listed by the use case
+CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,SA-15(13),Use a defined logging format,Listed by the use case
+CSF 2.0,RS.MI-01,Incidents are contained,AC-2(13),Disable accounts that pose high risk,Listed by the use case
+CSF 2.0,RS.MI-01,Incidents are contained,IR-4,Handle identity incidents end to end,Listed by the use case
+SP 800-171 Rev 3,03.01.01,Account Management,AC-2,Manage every account from request to removal,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.01.01,Account Management,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Via SP 800-53 source controls
+SP 800-171 Rev 3,03.01.01,Account Management,AC-2(13),Disable accounts that pose high risk,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.05.05,Identifier Management,IA-4,Assign each identity a unique identifier that is never reused,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.05.05,Identifier Management,IA-4(4),"Mark each person's status: employee, contractor, partner",Via SP 800-53 source controls
+SP 800-171 Rev 3,03.09.02,Personnel Termination and Transfer,PS-4,Remove access when a person leaves,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.09.02,Personnel Termination and Transfer,PS-5,Adjust access when a person changes roles,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.05.03,Multi-Factor Authentication,IA-2(1),Require MFA for privileged accounts,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.05.03,Multi-Factor Authentication,IA-2(2),Require MFA for every user,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.05.04,Replay-Resistant Authentication,IA-2(8),Use replay-resistant authentication,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.01.05,Least Privilege,AC-6,Grant only the access each identity needs,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.01.05,Least Privilege,AC-6(7),Review user privileges on a schedule,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.01.06,Least Privilege – Privileged Accounts,AC-6(2),Use separate accounts for administration,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.01.06,Least Privilege – Privileged Accounts,AC-6(5),Limit privileged accounts to defined roles,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,AC-6(9),Log every use of privileged functions,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.05.02,Device Identification and Authentication,,No use case yet,
+SP 800-171 Rev 3,03.03.01,Event Logging,AU-2,Decide which identity events to log,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.03.05,"Audit Record Review, Analysis, and Reporting",AU-6,Review and analyze identity activity,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.03.05,"Audit Record Review, Analysis, and Reporting",AU-6(3),Correlate logs across repositories,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.13.11,Cryptographic Protection,SC-13,"Use approved cryptography, including post-quantum",Via SP 800-53 source controls
+SP 800-171 Rev 3,03.04.10,System Component Inventory,CM-8,"Inventory every component, agents included",Via SP 800-53 source controls
+SP 800-171 Rev 2 / CMMC L2,3.1.1,"Limit system access to authorized users, processes and devices",AC-2,Manage every account from request to removal,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.1,"Limit system access to authorized users, processes and devices",AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.1,"Limit system access to authorized users, processes and devices",AC-2(13),Disable accounts that pose high risk,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.5,Prevent reuse of identifiers for a defined period,IA-4,Assign each identity a unique identifier that is never reused,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.5,Prevent reuse of identifiers for a defined period,IA-4(4),"Mark each person's status: employee, contractor, partner",Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.9.2,Protect CUI during and after personnel actions,PS-4,Remove access when a person leaves,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.9.2,Protect CUI during and after personnel actions,PS-5,Adjust access when a person changes roles,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.3,Use MFA for privileged accounts and for network access to non-privileged accounts,IA-2(1),Require MFA for privileged accounts,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.3,Use MFA for privileged accounts and for network access to non-privileged accounts,IA-2(2),Require MFA for every user,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.4,Use replay-resistant authentication,IA-2(8),Use replay-resistant authentication,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.5,"Employ least privilege, including for privileged accounts",AC-6,Grant only the access each identity needs,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.5,"Employ least privilege, including for privileged accounts",AC-6(2),Use separate accounts for administration,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.5,"Employ least privilege, including for privileged accounts",AC-6(5),Limit privileged accounts to defined roles,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.5,"Employ least privilege, including for privileged accounts",AC-6(7),Review user privileges on a schedule,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.6,Use non-privileged accounts for nonsecurity functions,AC-6(2),Use separate accounts for administration,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.6,Use non-privileged accounts for nonsecurity functions,AC-6(5),Limit privileged accounts to defined roles,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.1.7,Prevent non-privileged users from executing privileged functions,AC-6(9),Log every use of privileged functions,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.1,"Identify users, processes and devices",IA-2,Authenticate every user before access,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.1,"Identify users, processes and devices",IA-11,Re-authenticate when risk or context changes,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.2,"Authenticate users, processes and devices",IA-2,Authenticate every user before access,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.5.2,"Authenticate users, processes and devices",IA-11,Re-authenticate when risk or context changes,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.3.1,Create and retain audit logs,AU-2,Decide which identity events to log,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.3.5,"Correlate audit review, analysis and reporting",AU-6,Review and analyze identity activity,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.3.5,"Correlate audit review, analysis and reporting",AU-6(3),Correlate logs across repositories,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.13.11,Use FIPS-validated cryptography for CUI,SC-13,"Use approved cryptography, including post-quantum",Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.4.1,Establish baseline configurations and inventories,CM-2,Maintain baseline configurations,Via matching Rev 3 requirements
+SP 800-171 Rev 2 / CMMC L2,3.4.1,Establish baseline configurations and inventories,CM-8,"Inventory every component, agents included",Via matching Rev 3 requirements
+SP 800-63-4,IAL1–IAL3,Identity assurance levels for proofing (63A-4),IA-12,Proof a person's identity before issuing credentials,Via the controls that apply the level
+SP 800-63-4,IAL1–IAL3,Identity assurance levels for proofing (63A-4),IA-12(2),Collect identity evidence at the right strength,Via the controls that apply the level
+SP 800-63-4,IAL1–IAL3,Identity assurance levels for proofing (63A-4),IA-12(3),Validate and verify identity evidence,Via the controls that apply the level
+SP 800-63-4,AAL2,Must offer a phishing-resistant option; syncable passkeys allowed,IA-2(1),Require MFA for privileged accounts,Via the controls that apply the level
+SP 800-63-4,AAL2,Must offer a phishing-resistant option; syncable passkeys allowed,IA-2(2),Require MFA for every user,Via the controls that apply the level
+SP 800-63-4,AAL2,Must offer a phishing-resistant option; syncable passkeys allowed,IA-2(8),Use replay-resistant authentication,Via the controls that apply the level
+SP 800-63-4,AAL2,Must offer a phishing-resistant option; syncable passkeys allowed,IA-5,Manage authenticators through their whole life,Via the controls that apply the level
+SP 800-63-4,AAL3,"Phishing-resistant, non-exportable keys; syncable passkeys not allowed",IA-2(1),Require MFA for privileged accounts,Via the controls that apply the level
+SP 800-63-4,AAL3,"Phishing-resistant, non-exportable keys; syncable passkeys not allowed",IA-2(2),Require MFA for every user,Via the controls that apply the level
+SP 800-63-4,AAL3,"Phishing-resistant, non-exportable keys; syncable passkeys not allowed",IA-2(8),Use replay-resistant authentication,Via the controls that apply the level
+SP 800-63-4,AAL3,"Phishing-resistant, non-exportable keys; syncable passkeys not allowed",IA-2(12),Accept PIV credentials,Via the controls that apply the level
+SP 800-63-4,AAL3,"Phishing-resistant, non-exportable keys; syncable passkeys not allowed",IA-5,Manage authenticators through their whole life,Via the controls that apply the level
+SP 800-63-4,AAL3,"Phishing-resistant, non-exportable keys; syncable passkeys not allowed",IA-5(2),Validate public key authentication,Via the controls that apply the level
+SP 800-63-4,FAL1–FAL3,Federation assurance levels for assertions (63C-4),IA-8,Authenticate users from outside the agency,Via the controls that apply the level
+SP 800-63-4,FAL1–FAL3,Federation assurance levels for assertions (63C-4),IA-13,Run identity providers and authorization servers as critical infrastructure,Via the controls that apply the level
+SP 800-63-4,FAL1–FAL3,Federation assurance levels for assertions (63C-4),IA-13(1),Protect token-signing keys,Via the controls that apply the level
+SP 800-63-4,FAL1–FAL3,Federation assurance levels for assertions (63C-4),IA-13(2),Verify every assertion and token received,Via the controls that apply the level
+SP 800-63-4,FAL1–FAL3,Federation assurance levels for assertions (63C-4),IA-13(3),"Issue delegated, short-lived tokens to agents",Via the controls that apply the level
+SP 800-63-4,FAL1–FAL3,Federation assurance levels for assertions (63C-4),SC-23,Protect session authenticity,Via the controls that apply the level
+ZTMM 2.0,Applications & Workloads: Application Access,,AC-2,Manage every account from request to removal,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,AC-2(9),End shared accounts for services and agents,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,AC-3,Enforce access decisions at every resource,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,AC-6,Grant only the access each identity needs,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,AU-12,Generate audit records in every component,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,CM-8,"Inventory every component, agents included",Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,IA-5,Manage authenticators through their whole life,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,IA-9,Authenticate every service before it connects,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,IA-13(1),Protect token-signing keys,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,IA-13(2),Verify every assertion and token received,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,IA-13(3),"Issue delegated, short-lived tokens to agents",Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,IR-4,Handle identity incidents end to end,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,SC-8,Protect data in transit,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Access,,SC-23,Protect session authenticity,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Threat Protections,,CA-7,Monitor controls continuously,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Threat Protections,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Threat Protections,,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Threat Protections,,SI-2,Remediate flaws in risk order,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Threat Protections,,SI-2(7),Find the root cause of recurring flaws,Through a component in the flow
+ZTMM 2.0,Data: Data Access,,AC-3,Enforce access decisions at every resource,Through a component in the flow
+ZTMM 2.0,Data: Data Access,,AC-4,Control where information can flow,Through a component in the flow
+ZTMM 2.0,Data: Data Access,,AC-6,Grant only the access each identity needs,Through a component in the flow
+ZTMM 2.0,Data: Data Access,,AC-16,Attach attributes that access rules can use,Through a component in the flow
+ZTMM 2.0,Data: Data Access,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+ZTMM 2.0,Data: Data Access,,MP-3,Mark controlled unclassified information,Through a component in the flow
+ZTMM 2.0,Data: Data Access,,SC-8,Protect data in transit,Through a component in the flow
+ZTMM 2.0,Data: Data Access,,SC-28,Protect data at rest,Through a component in the flow
+ZTMM 2.0,Data: Data Access,,SC-28(1),Encrypt stored data that must stay confidential,Through a component in the flow
+ZTMM 2.0,Data: Data Categorization,,AC-16,Attach attributes that access rules can use,Through a component in the flow
+ZTMM 2.0,Data: Data Categorization,,CM-12,Know where sensitive information lives,Through a component in the flow
+ZTMM 2.0,Data: Data Categorization,,MP-3,Mark controlled unclassified information,Through a component in the flow
+ZTMM 2.0,Data: Data Categorization,,RA-2,Categorize information and systems by impact,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,AC-3,Enforce access decisions at every resource,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,AC-4,Control where information can flow,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,IA-13(1),Protect token-signing keys,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,IR-4,Handle identity incidents end to end,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,MP-3,Mark controlled unclassified information,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,SC-8,Protect data in transit,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,SC-13,"Use approved cryptography, including post-quantum",Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,SC-28,Protect data at rest,Through a component in the flow
+ZTMM 2.0,Data: Data Encryption,,SC-28(1),Encrypt stored data that must stay confidential,Through a component in the flow
+ZTMM 2.0,Data: Data Inventory Management,,AC-16,Attach attributes that access rules can use,Through a component in the flow
+ZTMM 2.0,Data: Data Inventory Management,,CM-12,Know where sensitive information lives,Through a component in the flow
+ZTMM 2.0,Data: Data Inventory Management,,MP-3,Mark controlled unclassified information,Through a component in the flow
+ZTMM 2.0,Data: Data Inventory Management,,RA-2,Categorize information and systems by impact,Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,CA-7,Monitor controls continuously,Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,CM-8,"Inventory every component, agents included",Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,PM-5,Keep an agency-wide system inventory,Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,SI-2,Remediate flaws in risk order,Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,SI-2(7),Find the root cause of recurring flaws,Through a component in the flow
+ZTMM 2.0,Devices: Device Threat Protection,,SI-3,Block malicious code on endpoints,Through a component in the flow
+ZTMM 2.0,Devices: Device Threat Protection,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-2,Maintain baseline configurations,Through a component in the flow
+ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+ZTMM 2.0,Devices: Resource Access,,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+ZTMM 2.0,Devices: Resource Access,,CM-2,Maintain baseline configurations,Through a component in the flow
+ZTMM 2.0,Devices: Resource Access,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-2,Manage every account from request to removal,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-2(7),Manage privileged accounts by role,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-3,Enforce access decisions at every resource,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-6,Grant only the access each identity needs,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-6(2),Use separate accounts for administration,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-6(5),Limit privileged accounts to defined roles,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-6(9),Log every use of privileged functions,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-16,Attach attributes that access rules can use,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,AU-12,Generate audit records in every component,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,IA-2,Authenticate every user before access,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,IA-13(1),Protect token-signing keys,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,IA-13(3),"Issue delegated, short-lived tokens to agents",Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,IR-4,Handle identity incidents end to end,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,PM-16,Run a threat awareness program,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,PS-4,Remove access when a person leaves,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,SC-23,Protect session authenticity,Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,SI-3,Block malicious code on endpoints,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,AU-12,Generate audit records in every component,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-2,Authenticate every user before access,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-2(2),Require MFA for every user,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-2(12),Accept PIV credentials,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-5,Manage authenticators through their whole life,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-5(2),Validate public key authentication,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-8,Authenticate users from outside the agency,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-8(2),Accept approved external authenticators,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-8(4),Use defined federation profiles,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-9,Authenticate every service before it connects,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-11,Re-authenticate when risk or context changes,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,PS-4,Remove access when a person leaves,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,SC-17,Issue certificates under an approved policy,Through a component in the flow
+ZTMM 2.0,Identity: Authentication,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,AC-2,Manage every account from request to removal,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,AC-2(9),End shared accounts for services and agents,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,AC-6,Grant only the access each identity needs,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,CM-8,"Inventory every component, agents included",Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-8,Authenticate users from outside the agency,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-8(2),Accept approved external authenticators,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-8(4),Use defined federation profiles,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-12(2),Collect identity evidence at the right strength,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-12(3),Validate and verify identity evidence,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,IR-4,Handle identity incidents end to end,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,PS-4,Remove access when a person leaves,Through a component in the flow
+ZTMM 2.0,Identity: Identity Stores,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+ZTMM 2.0,Identity: Risk Assessments,,AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+ZTMM 2.0,Identity: Risk Assessments,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+ZTMM 2.0,Identity: Risk Assessments,,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+ZTMM 2.0,Identity: Risk Assessments,,AU-6,Review and analyze identity activity,Through a component in the flow
+ZTMM 2.0,Identity: Risk Assessments,,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+ZTMM 2.0,Identity: Risk Assessments,,IA-11,Re-authenticate when risk or context changes,Through a component in the flow
+ZTMM 2.0,Identity: Risk Assessments,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+ZTMM 2.0,Networks: Network Segmentation,,AC-4,Control where information can flow,Through a component in the flow
+ZTMM 2.0,Networks: Network Segmentation,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+ZTMM 2.0,Networks: Network Segmentation,,SC-7,Protect boundaries around each resource,Through a component in the flow
+ZTMM 2.0,Networks: Network Segmentation,,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
+ZTMM 2.0,Networks: Network Traffic Management,,AC-4,Control where information can flow,Through a component in the flow
+ZTMM 2.0,Networks: Network Traffic Management,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+ZTMM 2.0,Networks: Network Traffic Management,,SC-7,Protect boundaries around each resource,Through a component in the flow
+ZTMM 2.0,Networks: Network Traffic Management,,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,IA-2(12),Accept PIV credentials,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,IA-5(2),Validate public key authentication,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,IA-13(1),Protect token-signing keys,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,IR-4,Handle identity incidents end to end,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,SC-13,"Use approved cryptography, including post-quantum",Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,SC-17,Issue certificates under an approved policy,Through a component in the flow
+ZTMM 2.0,Networks: Traffic Encryption,,SC-28(1),Encrypt stored data that must stay confidential,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,AC-3,Enforce access decisions at every resource,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,AU-6,Review and analyze identity activity,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,AU-6(3),Correlate logs across repositories,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,CA-7,Monitor controls continuously,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,IA-2,Authenticate every user before access,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,IR-4,Handle identity incidents end to end,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,PM-16,Run a threat awareness program,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,SC-23,Protect session authenticity,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,SI-3,Block malicious code on endpoints,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Automation & Orchestration,,SI-5,Act on security alerts and directives,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Governance,,AC-2,Manage every account from request to removal,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Governance,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+ZTMM 2.0,Cross-cutting: Governance,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+ZTMM 2.0,Cross-cutting: Governance,,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Governance,,AC-6,Grant only the access each identity needs,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Governance,,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Governance,,PS-4,Remove access when a person leaves,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Governance,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AC-6(9),Log every use of privileged functions,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AU-2,Decide which identity events to log,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AU-3,"Make every log record answer who, what, when and where",Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AU-6,Review and analyze identity activity,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AU-6(3),Correlate logs across repositories,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AU-11,Retain logs as long as policy requires,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AU-12,Generate audit records in every component,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,CA-7,Monitor controls continuously,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,IR-4,Handle identity incidents end to end,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,PM-16,Run a threat awareness program,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,SA-15(13),Use a defined logging format,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,SI-5,Act on security alerts and directives,Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,AC-2,Manage every account from request to removal,Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,AC-2(9),End shared accounts for services and agents,Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,AC-6,Grant only the access each identity needs,Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,CM-8,"Inventory every component, agents included",Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,PS-4,Remove access when a person leaves,Through a component in the flow
+DoW ZT capabilities,1.1,User Inventory,PS-5,Adjust access when a person changes roles,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-2,Manage every account from request to removal,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-6,Grant only the access each identity needs,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-16,Attach attributes that access rules can use,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,IA-2,Authenticate every user before access,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,PM-16,Run a threat awareness program,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,PS-4,Remove access when a person leaves,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,PS-5,Adjust access when a person changes roles,Through a component in the flow
+DoW ZT capabilities,1.2,Conditional User Access,SI-3,Block malicious code on endpoints,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),AU-12,Generate audit records in every component,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-2,Authenticate every user before access,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-2(1),Require MFA for privileged accounts,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-2(2),Require MFA for every user,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-2(8),Use replay-resistant authentication,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-2(12),Accept PIV credentials,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-5,Manage authenticators through their whole life,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-5(2),Validate public key authentication,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-8,Authenticate users from outside the agency,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-11,Re-authenticate when risk or context changes,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+DoW ZT capabilities,1.3,Multi-Factor Authentication (MFA),PS-4,Remove access when a person leaves,Through a component in the flow
+DoW ZT capabilities,1.4,Privileged Access Management (PAM),AC-2(7),Manage privileged accounts by role,Through a component in the flow
+DoW ZT capabilities,1.4,Privileged Access Management (PAM),AC-6(2),Use separate accounts for administration,Through a component in the flow
+DoW ZT capabilities,1.4,Privileged Access Management (PAM),AC-6(5),Limit privileged accounts to defined roles,Through a component in the flow
+DoW ZT capabilities,1.4,Privileged Access Management (PAM),AC-6(9),Log every use of privileged functions,Through a component in the flow
+DoW ZT capabilities,1.4,Privileged Access Management (PAM),AU-12,Generate audit records in every component,Through a component in the flow
+DoW ZT capabilities,1.4,Privileged Access Management (PAM),IA-2(1),Require MFA for privileged accounts,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,AC-2,Manage every account from request to removal,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-2(12),Accept PIV credentials,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-5,Manage authenticators through their whole life,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-5(2),Validate public key authentication,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-8,Authenticate users from outside the agency,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-8(2),Accept approved external authenticators,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-8(4),Use defined federation profiles,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-12(2),Collect identity evidence at the right strength,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-12(3),Validate and verify identity evidence,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,PS-4,Remove access when a person leaves,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,PS-5,Adjust access when a person changes roles,Through a component in the flow
+DoW ZT capabilities,1.5,Identity Federation & User Credentialing,SC-17,Issue certificates under an approved policy,Through a component in the flow
+DoW ZT capabilities,1.6,"Behavioral, Contextual ID, and Biometrics",AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+DoW ZT capabilities,1.6,"Behavioral, Contextual ID, and Biometrics",AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+DoW ZT capabilities,1.6,"Behavioral, Contextual ID, and Biometrics",AU-6,Review and analyze identity activity,Through a component in the flow
+DoW ZT capabilities,1.6,"Behavioral, Contextual ID, and Biometrics",IA-2(8),Use replay-resistant authentication,Through a component in the flow
+DoW ZT capabilities,1.6,"Behavioral, Contextual ID, and Biometrics",SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-2,Manage every account from request to removal,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-2(7),Manage privileged accounts by role,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-6,Grant only the access each identity needs,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-6(2),Use separate accounts for administration,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-6(5),Limit privileged accounts to defined roles,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-6(9),Log every use of privileged functions,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AC-16,Attach attributes that access rules can use,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,AU-12,Generate audit records in every component,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,PS-4,Remove access when a person leaves,Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,PS-5,Adjust access when a person changes roles,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,AU-12,Generate audit records in every component,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-2,Authenticate every user before access,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-2(2),Require MFA for every user,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-2(12),Accept PIV credentials,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-8,Authenticate users from outside the agency,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-11,Re-authenticate when risk or context changes,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-13(1),Protect token-signing keys,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IA-13(3),"Issue delegated, short-lived tokens to agents",Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,SC-23,Protect session authenticity,Through a component in the flow
+DoW ZT capabilities,1.8,Continuous Authentication,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,AC-2,Manage every account from request to removal,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,AC-2(9),End shared accounts for services and agents,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,AC-6,Grant only the access each identity needs,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,CM-8,"Inventory every component, agents included",Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,IA-2(12),Accept PIV credentials,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,IA-5(2),Validate public key authentication,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,PS-4,Remove access when a person leaves,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,PS-5,Adjust access when a person changes roles,Through a component in the flow
+DoW ZT capabilities,1.9,Integrated ICAM Platform,SC-17,Issue certificates under an approved policy,Through a component in the flow
+DoW ZT capabilities,2.1,Device Inventory,CA-7,Monitor controls continuously,Through a component in the flow
+DoW ZT capabilities,2.1,Device Inventory,CM-8,"Inventory every component, agents included",Through a component in the flow
+DoW ZT capabilities,2.1,Device Inventory,PM-5,Keep an agency-wide system inventory,Through a component in the flow
+DoW ZT capabilities,2.1,Device Inventory,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
+DoW ZT capabilities,2.2,Device Detection and Compliance,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+DoW ZT capabilities,2.2,Device Detection and Compliance,CM-2,Maintain baseline configurations,Through a component in the flow
+DoW ZT capabilities,2.2,Device Detection and Compliance,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-2,Maintain baseline configurations,Through a component in the flow
+DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,2.4,Remote Access,AC-4,Control where information can flow,Through a component in the flow
+DoW ZT capabilities,2.4,Remote Access,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+DoW ZT capabilities,2.4,Remote Access,SC-7,Protect boundaries around each resource,Through a component in the flow
+DoW ZT capabilities,2.4,Remote Access,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
+DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",CA-7,Monitor controls continuously,Through a component in the flow
+DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
+DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",SI-2,Remediate flaws in risk order,Through a component in the flow
+DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",SI-2(7),Find the root cause of recurring flaws,Through a component in the flow
+DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-2,Maintain baseline configurations,Through a component in the flow
+DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SI-3,Block malicious code on endpoints,Through a component in the flow
+DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+DoW ZT capabilities,3.1,Application Inventory,CA-7,Monitor controls continuously,Through a component in the flow
+DoW ZT capabilities,3.1,Application Inventory,CM-8,"Inventory every component, agents included",Through a component in the flow
+DoW ZT capabilities,3.1,Application Inventory,PM-5,Keep an agency-wide system inventory,Through a component in the flow
+DoW ZT capabilities,3.1,Application Inventory,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
+DoW ZT capabilities,3.3,Software Risk Management,CA-7,Monitor controls continuously,Through a component in the flow
+DoW ZT capabilities,3.3,Software Risk Management,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,3.3,Software Risk Management,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
+DoW ZT capabilities,3.3,Software Risk Management,SI-2,Remediate flaws in risk order,Through a component in the flow
+DoW ZT capabilities,3.3,Software Risk Management,SI-2(7),Find the root cause of recurring flaws,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,AU-12,Generate audit records in every component,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,IA-5,Manage authenticators through their whole life,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,IA-9,Authenticate every service before it connects,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,IA-13(1),Protect token-signing keys,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,IA-13(2),Verify every assertion and token received,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,IA-13(3),"Issue delegated, short-lived tokens to agents",Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,SC-8,Protect data in transit,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+DoW ZT capabilities,3.4,Resource Authorization & Integration,SC-23,Protect session authenticity,Through a component in the flow
+DoW ZT capabilities,4.1,Data Catalog Risk Alignment,AC-16,Attach attributes that access rules can use,Through a component in the flow
+DoW ZT capabilities,4.1,Data Catalog Risk Alignment,CM-12,Know where sensitive information lives,Through a component in the flow
+DoW ZT capabilities,4.1,Data Catalog Risk Alignment,MP-3,Mark controlled unclassified information,Through a component in the flow
+DoW ZT capabilities,4.1,Data Catalog Risk Alignment,RA-2,Categorize information and systems by impact,Through a component in the flow
+DoW ZT capabilities,4.3,Data Labeling and Tagging,AC-16,Attach attributes that access rules can use,Through a component in the flow
+DoW ZT capabilities,4.3,Data Labeling and Tagging,CM-12,Know where sensitive information lives,Through a component in the flow
+DoW ZT capabilities,4.3,Data Labeling and Tagging,MP-3,Mark controlled unclassified information,Through a component in the flow
+DoW ZT capabilities,4.3,Data Labeling and Tagging,RA-2,Categorize information and systems by impact,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,AC-4,Control where information can flow,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,IA-13(1),Protect token-signing keys,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,MP-3,Mark controlled unclassified information,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,SC-8,Protect data in transit,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,SC-13,"Use approved cryptography, including post-quantum",Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,SC-28,Protect data at rest,Through a component in the flow
+DoW ZT capabilities,4.5,Data Encryption & Rights Management,SC-28(1),Encrypt stored data that must stay confidential,Through a component in the flow
+DoW ZT capabilities,4.6,Data Loss Prevention (DLP),AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,4.6,Data Loss Prevention (DLP),AC-4,Control where information can flow,Through a component in the flow
+DoW ZT capabilities,4.6,Data Loss Prevention (DLP),MP-3,Mark controlled unclassified information,Through a component in the flow
+DoW ZT capabilities,4.6,Data Loss Prevention (DLP),SC-8,Protect data in transit,Through a component in the flow
+DoW ZT capabilities,4.6,Data Loss Prevention (DLP),SC-28,Protect data at rest,Through a component in the flow
+DoW ZT capabilities,4.6,Data Loss Prevention (DLP),SC-28(1),Encrypt stored data that must stay confidential,Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,AC-4,Control where information can flow,Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,AC-6,Grant only the access each identity needs,Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,AC-16,Attach attributes that access rules can use,Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,MP-3,Mark controlled unclassified information,Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,SC-8,Protect data in transit,Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,SC-28,Protect data at rest,Through a component in the flow
+DoW ZT capabilities,4.7,Data Access Control,SC-28(1),Encrypt stored data that must stay confidential,Through a component in the flow
+DoW ZT capabilities,5.3,Macro Segmentation,AC-4,Control where information can flow,Through a component in the flow
+DoW ZT capabilities,5.3,Macro Segmentation,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+DoW ZT capabilities,5.3,Macro Segmentation,SC-7,Protect boundaries around each resource,Through a component in the flow
+DoW ZT capabilities,5.3,Macro Segmentation,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,AC-4,Control where information can flow,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,IA-9,Authenticate every service before it connects,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,IA-13(2),Verify every assertion and token received,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,IA-13(3),"Issue delegated, short-lived tokens to agents",Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,SC-7,Protect boundaries around each resource,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,SC-8,Protect data in transit,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,SC-23,Protect session authenticity,Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,IA-2,Authenticate every user before access,Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,PM-16,Run a threat awareness program,Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,SC-23,Protect session authenticity,Through a component in the flow
+DoW ZT capabilities,6.1,Policy Decision Point (PDP) & Policy Orchestration,SI-3,Block malicious code on endpoints,Through a component in the flow
+DoW ZT capabilities,6.5,"Security Orchestration, Automation & Response (SOAR)",AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+DoW ZT capabilities,6.5,"Security Orchestration, Automation & Response (SOAR)",AU-6,Review and analyze identity activity,Through a component in the flow
+DoW ZT capabilities,6.5,"Security Orchestration, Automation & Response (SOAR)",AU-6(3),Correlate logs across repositories,Through a component in the flow
+DoW ZT capabilities,6.5,"Security Orchestration, Automation & Response (SOAR)",CA-7,Monitor controls continuously,Through a component in the flow
+DoW ZT capabilities,6.5,"Security Orchestration, Automation & Response (SOAR)",IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,6.5,"Security Orchestration, Automation & Response (SOAR)",SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+DoW ZT capabilities,6.5,"Security Orchestration, Automation & Response (SOAR)",SI-5,Act on security alerts and directives,Through a component in the flow
+DoW ZT capabilities,6.7,Security Operations Center (SOC) & Incident Response (IR),AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+DoW ZT capabilities,6.7,Security Operations Center (SOC) & Incident Response (IR),AU-6,Review and analyze identity activity,Through a component in the flow
+DoW ZT capabilities,6.7,Security Operations Center (SOC) & Incident Response (IR),AU-6(3),Correlate logs across repositories,Through a component in the flow
+DoW ZT capabilities,6.7,Security Operations Center (SOC) & Incident Response (IR),CA-7,Monitor controls continuously,Through a component in the flow
+DoW ZT capabilities,6.7,Security Operations Center (SOC) & Incident Response (IR),IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,6.7,Security Operations Center (SOC) & Incident Response (IR),SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+DoW ZT capabilities,6.7,Security Operations Center (SOC) & Incident Response (IR),SI-5,Act on security alerts and directives,Through a component in the flow
+DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AC-6(9),Log every use of privileged functions,Through a component in the flow
+DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-2,Decide which identity events to log,Through a component in the flow
+DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-3,"Make every log record answer who, what, when and where",Through a component in the flow
+DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-11,Retain logs as long as policy requires,Through a component in the flow
+DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-12,Generate audit records in every component,Through a component in the flow
+DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",SA-15(13),Use a defined logging format,Through a component in the flow
+DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),AU-6,Review and analyze identity activity,Through a component in the flow
+DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),AU-6(3),Correlate logs across repositories,Through a component in the flow
+DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),CA-7,Monitor controls continuously,Through a component in the flow
+DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),IR-4,Handle identity incidents end to end,Through a component in the flow
+DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),SI-5,Act on security alerts and directives,Through a component in the flow
+DoW ZT capabilities,7.3,Common Security and Risk Analytics,AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+DoW ZT capabilities,7.3,Common Security and Risk Analytics,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+DoW ZT capabilities,7.3,Common Security and Risk Analytics,AU-6,Review and analyze identity activity,Through a component in the flow
+DoW ZT capabilities,7.3,Common Security and Risk Analytics,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+DoW ZT capabilities,7.3,Common Security and Risk Analytics,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+DoW ZT capabilities,7.4,User and Entity Behavior Analytics,AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+DoW ZT capabilities,7.4,User and Entity Behavior Analytics,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+DoW ZT capabilities,7.4,User and Entity Behavior Analytics,AU-6,Review and analyze identity activity,Through a component in the flow
+DoW ZT capabilities,7.4,User and Entity Behavior Analytics,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+DoW ZT capabilities,7.4,User and Entity Behavior Analytics,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+DoW ZT capabilities,7.5,Threat Intelligence Integration,PM-16,Run a threat awareness program,Through a component in the flow
+DoW ZT capabilities,7.5,Threat Intelligence Integration,SI-5,Act on security alerts and directives,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-3,Enforce access decisions at every resource,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,IA-2,Authenticate every user before access,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,IA-11,Re-authenticate when risk or context changes,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,PM-16,Run a threat awareness program,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,SI-3,Block malicious code on endpoints,Through a component in the flow
+DoW ZT capabilities,7.6,Automated Dynamic Policies,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,AU-12,Generate audit records in every component,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,IA-2,Authenticate every user before access,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,IA-2(2),Require MFA for every user,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,IA-2(12),Accept PIV credentials,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,IA-8,Authenticate users from outside the agency,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,IA-11,Re-authenticate when risk or context changes,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+FICAM v3.3 services,Access Management: Authentication,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AC-3,Enforce access decisions at every resource,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AC-16,Attach attributes that access rules can use,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,AU-12,Generate audit records in every component,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IA-2,Authenticate every user before access,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IA-9,Authenticate every service before it connects,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IA-11,Re-authenticate when risk or context changes,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IA-13(1),Protect token-signing keys,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IA-13(2),Verify every assertion and token received,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IA-13(3),"Issue delegated, short-lived tokens to agents",Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,IR-4,Handle identity incidents end to end,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,PM-16,Run a threat awareness program,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,SC-8,Protect data in transit,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,SC-23,Protect session authenticity,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,SI-3,Block malicious code on endpoints,Through a component in the flow
+FICAM v3.3 services,Access Management: Authorization,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+FICAM v3.3 services,Access Management: Digital Policy Administration,,AC-3,Enforce access decisions at every resource,Through a component in the flow
+FICAM v3.3 services,Access Management: Digital Policy Administration,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Access Management: Digital Policy Administration,,AC-16,Attach attributes that access rules can use,Through a component in the flow
+FICAM v3.3 services,Access Management: Digital Policy Administration,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+FICAM v3.3 services,Access Management: Privileged Access Management,,AC-2(7),Manage privileged accounts by role,Through a component in the flow
+FICAM v3.3 services,Access Management: Privileged Access Management,,AC-6(2),Use separate accounts for administration,Through a component in the flow
+FICAM v3.3 services,Access Management: Privileged Access Management,,AC-6(5),Limit privileged accounts to defined roles,Through a component in the flow
+FICAM v3.3 services,Access Management: Privileged Access Management,,AC-6(9),Log every use of privileged functions,Through a component in the flow
+FICAM v3.3 services,Access Management: Privileged Access Management,,AU-12,Generate audit records in every component,Through a component in the flow
+FICAM v3.3 services,Access Management: Privileged Access Management,,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,IA-2(12),Accept PIV credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,IA-5,Manage authenticators through their whole life,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,IA-5(2),Validate public key authentication,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,IA-9,Authenticate every service before it connects,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+FICAM v3.3 services,Credential Management: Generation & Issuance,,SC-17,Issue certificates under an approved policy,Through a component in the flow
+FICAM v3.3 services,Credential Management: Maintenance,,IA-2(12),Accept PIV credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Maintenance,,IA-5,Manage authenticators through their whole life,Through a component in the flow
+FICAM v3.3 services,Credential Management: Maintenance,,IA-5(2),Validate public key authentication,Through a component in the flow
+FICAM v3.3 services,Credential Management: Maintenance,,IA-9,Authenticate every service before it connects,Through a component in the flow
+FICAM v3.3 services,Credential Management: Maintenance,,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Maintenance,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Credential Management: Maintenance,,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+FICAM v3.3 services,Credential Management: Registration,,IA-2(12),Accept PIV credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Registration,,IA-5,Manage authenticators through their whole life,Through a component in the flow
+FICAM v3.3 services,Credential Management: Registration,,IA-5(2),Validate public key authentication,Through a component in the flow
+FICAM v3.3 services,Credential Management: Registration,,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Registration,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,IA-2(12),Accept PIV credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,IA-5,Manage authenticators through their whole life,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,IA-5(2),Validate public key authentication,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,IA-9,Authenticate every service before it connects,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,SC-12,Manage cryptographic keys through their life,Through a component in the flow
+FICAM v3.3 services,Credential Management: Revocation,,SC-17,Issue certificates under an approved policy,Through a component in the flow
+FICAM v3.3 services,Credential Management: Sponsorship,,IA-2(12),Accept PIV credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Sponsorship,,IA-5,Manage authenticators through their whole life,Through a component in the flow
+FICAM v3.3 services,Credential Management: Sponsorship,,IA-5(2),Validate public key authentication,Through a component in the flow
+FICAM v3.3 services,Credential Management: Sponsorship,,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+FICAM v3.3 services,Credential Management: Sponsorship,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Federation: Attribute Exchange,,IA-8,Authenticate users from outside the agency,Through a component in the flow
+FICAM v3.3 services,Federation: Attribute Exchange,,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+FICAM v3.3 services,Federation: Attribute Exchange,,IA-8(2),Accept approved external authenticators,Through a component in the flow
+FICAM v3.3 services,Federation: Attribute Exchange,,IA-8(4),Use defined federation profiles,Through a component in the flow
+FICAM v3.3 services,Federation: Attribute Exchange,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,AC-12,End sessions when conditions are no longer met,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,AU-12,Generate audit records in every component,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,IA-8,Authenticate users from outside the agency,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,IA-8(2),Accept approved external authenticators,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,IA-8(4),Use defined federation profiles,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,IA-13(1),Protect token-signing keys,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,IA-13(3),"Issue delegated, short-lived tokens to agents",Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,IR-4,Handle identity incidents end to end,Through a component in the flow
+FICAM v3.3 services,Federation: Authentication Broker,,SC-23,Protect session authenticity,Through a component in the flow
+FICAM v3.3 services,Federation: Policy Alignment,,IA-8,Authenticate users from outside the agency,Through a component in the flow
+FICAM v3.3 services,Federation: Policy Alignment,,IA-8(1),Accept other agencies' PIV credentials,Through a component in the flow
+FICAM v3.3 services,Federation: Policy Alignment,,IA-8(2),Accept approved external authenticators,Through a component in the flow
+FICAM v3.3 services,Federation: Policy Alignment,,IA-8(4),Use defined federation profiles,Through a component in the flow
+FICAM v3.3 services,Federation: Policy Alignment,,IA-13,Run identity providers and authorization servers as critical infrastructure,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AC-2,Manage every account from request to removal,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,AU-6,Review and analyze identity activity,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+FICAM v3.3 services,Governance: Analytics,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,AC-2,Manage every account from request to removal,Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,AC-2(9),End shared accounts for services and agents,Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,CM-8,"Inventory every component, agents included",Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Governance: Identity Governance,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AC-2,Manage every account from request to removal,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AC-2(12),Monitor accounts for atypical use,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,AU-6,Review and analyze identity activity,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,IA-2(8),Use replay-resistant authentication,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+FICAM v3.3 services,Governance: Mitigation,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,AC-2,Manage every account from request to removal,Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,AC-2(9),End shared accounts for services and agents,Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,CM-8,"Inventory every component, agents included",Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,IR-4,Handle identity incidents end to end,Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Identity Management: Creation,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,AC-2,Manage every account from request to removal,Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,AC-2(9),End shared accounts for services and agents,Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,CM-8,"Inventory every component, agents included",Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,IR-4,Handle identity incidents end to end,Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Identity Management: Deactivation,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,AC-2,Manage every account from request to removal,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,IR-4,Handle identity incidents end to end,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Aggregation,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Proofing,,IA-12,Proof a person's identity before issuing credentials,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Proofing,,IA-12(2),Collect identity evidence at the right strength,Through a component in the flow
+FICAM v3.3 services,Identity Management: Identity Proofing,,IA-12(3),Validate and verify identity evidence,Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,AC-2,Manage every account from request to removal,Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,AC-2(9),End shared accounts for services and agents,Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,CM-8,"Inventory every component, agents included",Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,IR-4,Handle identity incidents end to end,Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Identity Management: Maintenance,,PS-5,Adjust access when a person changes roles,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,AC-2,Manage every account from request to removal,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,AC-5,Separate duties that should not sit with one person,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,AC-6,Grant only the access each identity needs,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,AC-6(7),Review user privileges on a schedule,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,IA-4,Assign each identity a unique identifier that is never reused,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,IR-4,Handle identity incidents end to end,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,PS-4,Remove access when a person leaves,Through a component in the flow
+FICAM v3.3 services,Identity Management: Provisioning,,PS-5,Adjust access when a person changes roles,Through a component in the flow
