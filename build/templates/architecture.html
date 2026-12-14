@@ -118,7 +118,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
-<header class="apphd"><div class="wrap"><p class="eyebrow"><a href="../">Federal Identity Security</a></p><h1>Architecture Explorer</h1></div></header>
+<header class="apphd"><div class="wrap"><nav class="xnav" aria-label="Federal Identity Security explorers"><a class="home" href="../" data-nav="">Federal Identity Security</a><a href="../reference/" data-nav="reference/">Reference</a><a href="../architecture/" data-nav="architecture/" aria-current="page">Architecture</a><a href="../use-cases/" data-nav="use-cases/">Use cases</a></nav><h1>Architecture Explorer</h1></div></header>
 <section class="band" style="padding-bottom:12px">
   <div class="wrap hd">
     <p class="lede">A standards-based zero trust identity architecture. Components come from <b>NIST SP 1800-35</b>'s general reference architecture and the <b>FICAM Architecture</b> services, each placed in its <b>SP 800-207</b> role, with <b>SP 800-207A</b> for workloads and the NIST and Five Eyes agent identity guidance for AI agents. Every component ties back to the reference documents that apply to it and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities.</p>
@@ -310,7 +310,6 @@ $("unref").addEventListener("change",ev=>{S.unref=ev.target.checked;renderRefs()
 function fromHash(){const p=new URLSearchParams(location.hash.slice(1));S.view=["controls","refs"].includes(p.get("view"))?p.get("view"):"map";S.sel=BY[p.get("c")]?p.get("c"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.ref=RB[p.get("ref")]?p.get("ref"):"";S.lens=["layer","r207","ztmm"].includes(p.get("lens"))?p.get("lens"):"plane";const f=p.get("fw");S.fw=f==="none"?"":[...$("fw").options].some(o=>o.value===f)?f:"s53";sync()}
 fromHash();addEventListener("hashchange",fromHash);
 window.__arch={C,S,sync};
-if(!ON_SITE){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
 }
 </script>
 </body>

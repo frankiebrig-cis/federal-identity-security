@@ -1,0 +1,9 @@
+/* shared header navigation for the three explorers */
+.xnav{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px;font-size:13px;font-weight:600}
+.xnav a{text-decoration:none;color:var(--mute);border-bottom:2px solid transparent;padding:2px 0}
+.xnav a:hover{color:var(--ink);border-bottom-color:var(--line)}
+.xnav a.home{letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-right:6px}
+.xnav a.home:hover{border-bottom-color:var(--acc)}
+.xnav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+.xnav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:520px){.xnav a.home{flex-basis:100%;margin-right:0}}
