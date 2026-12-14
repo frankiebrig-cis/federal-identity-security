@@ -28,13 +28,13 @@ a{color:inherit}
 </head>
 <body>
 <style>
-.hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.hd{display:block}
 h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:600;text-wrap:balance}
 .lede{margin:0;max-width:64ch;color:var(--mute)}
 .lede b{color:var(--ink);font-weight:600}
-.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
-.tally div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.tally b{display:block;font-size:28px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.tally{max-width:1320px;margin:6px auto 0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.tally div{display:inline-flex;align-items:baseline;gap:6px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.tally b{font-size:15px;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums}
 .tally span{font-size:13px;color:var(--mute)}
 .tally .k b{color:var(--acc)}
 @media(max-width:760px){.hd{grid-template-columns:1fr}}
@@ -99,7 +99,6 @@ h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margi
     <div>
       <p class="lede">Read it top to bottom: the <b>March 2026 Cyber Strategy for America</b> sits under law, and executive orders, OMB memos, NIST standards and CISA/NSA/GSA guidance carry it down to agency controls. Click any document to light up what it implements and what implements it; pick an identity theme to drill from law down to oversight, or a control framework to go from its identity themes down to controls. Validated against sources December 9, 2026; ✓ marks entries rechecked against an official source in that pass.</p>
     </div>
-    <div class="tally" id="tally"></div>
   </div>
   <div class="wrap viewsw" role="group" aria-label="Reference view"><button type="button" data-view="map" aria-pressed="true">Policy map</button><button type="button" data-view="milestones" aria-pressed="false">Dated milestones</button></div>
 </section>
@@ -158,6 +157,7 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
   <div class="status" id="status" aria-live="polite"></div>
 </div>
 <section class="band" style="padding-block:4px 10px">
+  <div class="tally" id="tally" aria-label="Counts for the current filter"></div>
   <details class="lg" open><summary>Legend</summary>
     <div class="legend">
       <span><i style="background:var(--acc)"></i>Binding (law, order, memo, directive)</span>

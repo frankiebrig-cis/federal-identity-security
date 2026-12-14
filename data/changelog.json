@@ -4,17 +4,22 @@
   [
    "2026-12-14",
    "reference",
+   "Count tiles moved out of the header into one compact row above the legend; the intro now uses the full width."
+  ],
+  [
+   "2026-12-14",
+   "reference",
+   "Added NSA's Best Practices for Cyber Hygiene CSI (Sept 3, 2026), linked to the Zero Trust Implementation Guidelines it builds toward."
+  ],
+  [
+   "2026-12-14",
+   "reference",
    "Every control framework in the dropdown now maps to the architecture: each requirement lists the components that carry it, with a link into the Architecture Explorer. The AI frameworks, which have no requirement list, show the components that cite them."
   ],
   [
    "2026-12-14",
    "architecture",
    "New “Show on cards” options for SP 800-171 Rev 3, SP 800-171 Rev 2 / CMMC Level 2 and SP 800-63-4, derived from NIST's official SP 800-53 source controls (OSCAL), with a row for each in the component detail. Links accept #fw=."
-  ],
-  [
-   "2026-12-14",
-   "reference",
-   "Added NSA's Best Practices for Cyber Hygiene CSI (Sept 3, 2026), linked to the Zero Trust Implementation Guidelines it builds toward."
   ],
   [
    "2026-12-10",
