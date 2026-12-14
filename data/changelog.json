@@ -4,6 +4,11 @@
   [
    "2026-12-14",
    "use-cases",
+   "The SP 800-53B baseline filter now opens on “No baseline”: the controls an agency must tailor in. Reset returns to it; links to a specific use case or filter open with any baseline."
+  ],
+  [
+   "2026-12-14",
+   "use-cases",
    "Each use case now follows four numbered links: Reference, Architecture, Controls (SP 800-53, CSF 2.0, SP 800-171 Rev 3, Rev 2 / CMMC L2, SP 800-63-4) and Identity resolution. One Control index replaces the SP 800-53, CSF and FICAM tabs and maps every item the Architecture Explorer indexes to its use cases, flagging any with none. Counts moved to a compact row that follows the filters."
   ],
   [

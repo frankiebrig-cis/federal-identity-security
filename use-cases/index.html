@@ -304,7 +304,7 @@ const ficOf=u=>{const m=new Map();comps(u).forEach(c=>(FIC_OF[c]||[]).forEach(([
 const pbOf=u=>[...new Set(comps(u).flatMap(c=>FPB_OF[c]||[]))];
 const blOf=x=>x.startsWith("PM-")?"org":(B53[x]||"none");
 function blTag(x){const b=blOf(x);if(b==="org")return `<span class="bl" title="Program management: applies organization-wide, outside system baselines">Org-wide</span>`;if(b==="none")return `<span class="bl bl-none" title="Not in any SP 800-53B baseline: add by tailoring">No baseline</span>`;return `<span class="bl" title="SP 800-53B baselines">${[...b].join(" ")}</span>`}
-const S={sel:"",q:"",theme:"",plane:"",bl:"",sc:"",fic:"",view:"uc",cq:"",cfw:"",cth:"",cgap:false};
+const S={sel:"",q:"",theme:"",plane:"",bl:"none",sc:"",fic:"",view:"uc",cq:"",cfw:"",cth:"",cgap:false};
 const reqsOf=(f,id)=>Object.keys(UCM[f]).filter(k=>UCM[f][k].some(x=>x[0]===id));
 const dowOf=u=>[...new Set(comps(u).flatMap(c=>BY[c].dow))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
 const IXF=[["s53","SP 800-53 Rev. 5",k=>[k,T53[k]],"src","the use case for that control"],["csf","CSF 2.0",k=>[k,TCSF[k]],"map","use cases that list the subcategory"],["r3","SP 800-171 Rev 3",k=>[k,TREQ.r3[k]],"der","use cases for its SP 800-53 source controls"],["r2","SP 800-171 Rev 2 / CMMC L2",k=>[k,TREQ.r2[k]],"der","through the matching Rev 3 requirements"],["sp80063","SP 800-63-4",k=>[k,TREQ.sp80063[k]],"map","use cases for the controls that apply each level"],["ztmm","ZTMM 2.0",k=>{const [p,f]=k.split("|");return [f,PILL[p]]},"cmp","through the components in each flow"],["dow","DoW ZT capabilities",k=>[k,TDOW[k]],"cmp","through the components in each flow"],["ficam",FICAM_VER+" services",k=>{const [a,f]=k.split("|");return [f,FAN[a]]},"cmp","through the components in each flow"]];
@@ -379,7 +379,7 @@ function sync(){["q","theme","plane","bl","sc","fic"].forEach(k=>{$(k).value=S[k
   $("v-uc").hidden=S.view!=="uc";$("v-ix").hidden=S.view!=="ix";$("fbar").hidden=S.view!=="uc";
   ["cq","cfw","cth"].forEach(k=>$(k).value=S[k]);$("cgap").checked=S.cgap;
   if(S.view==="uc"){renderMap();renderDetail();tally()}else renderIx();
-  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.view==="ix"&&S.cfw)p.set("fw",S.cfw);if(S.sel)p.set("uc",S.sel);["theme","plane","bl","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.q)p.set("q",S.q);
+  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.view==="ix"&&S.cfw)p.set("fw",S.cfw);if(S.sel)p.set("uc",S.sel);["theme","plane","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.bl!=="none")p.set("bl",S.bl||"any");if(S.q)p.set("q",S.q);
   const h=p.toString();if(location.hash.slice(1)!==h)history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}
 $("theme").innerHTML='<option value="">All themes</option>'+THORD.map(t=>`<option value="${t}">${e(THN[t])} (${ids.filter(id=>UC[id].th===t).length})</option>`).join("");
 $("plane").innerHTML='<option value="">All planes</option>'+PLANES.map(([k,n])=>`<option value="${k}">${e(n)} (${ids.filter(id=>planesOf(UC[id]).includes(k)).length})</option>`).join("");
@@ -395,12 +395,12 @@ $("creset").addEventListener("click",()=>{Object.assign(S,{cq:"",cfw:"",cth:"",c
 $("fic").innerHTML='<option value="">Any FICAM area</option>'+FICAM.map(([k,n])=>`<option value="${k}">${e(n)} (${ids.filter(id=>ficOf(UC[id]).some(x=>x[0]===k)).length})</option>`).join("")+`<option value="out">Outside ICAM scope (${ids.filter(id=>!ficOf(UC[id]).length).length})</option>`;
 $("q").addEventListener("input",ev=>{S.q=ev.target.value;sync()});
 ["theme","plane","bl","sc","fic"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync()}));
-$("reset").addEventListener("click",()=>{Object.assign(S,{sel:"",q:"",theme:"",plane:"",bl:"",sc:"",fic:""});sync()});
+$("reset").addEventListener("click",()=>{Object.assign(S,{sel:"",q:"",theme:"",plane:"",bl:"none",sc:"",fic:""});sync()});
 document.addEventListener("click",ev=>{const r=ev.target.closest("[data-reset]");if(r){$("reset").click();return}
   const b=ev.target.closest("[data-uc]");if(b){S.sel=b.dataset.uc;S.view="uc";if(!match(S.sel))Object.assign(S,{q:"",theme:"",plane:"",bl:"",sc:"",fic:""});sync();if(matchMedia("(max-width:1100px)").matches)$("det").scrollIntoView({behavior:"smooth",block:"start"});return}
   const j=ev.target.closest("[data-jump]");if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"});return}
   const v=ev.target.closest(".viewsw [data-view]");if(v){S.view=v.dataset.view;sync()}});
-function fromHash(){const p=new URLSearchParams(location.hash.slice(1));const vw=p.get("view"),old={s53:"s53",csf:"csf",fic:"ficam"};S.view=vw==="ix"||old[vw]?"ix":"uc";S.cfw=old[vw]||(IXF.some(f=>f[0]===p.get("fw"))?p.get("fw"):(vw==="ix"?S.cfw:""));S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";S.bl=["L","M","H","none","org"].includes(p.get("bl"))?p.get("bl"):"";S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
+function fromHash(){const p=new URLSearchParams(location.hash.slice(1));const vw=p.get("view"),old={s53:"s53",csf:"csf",fic:"ficam"};S.view=vw==="ix"||old[vw]?"ix":"uc";S.cfw=old[vw]||(IXF.some(f=>f[0]===p.get("fw"))?p.get("fw"):(vw==="ix"?S.cfw:""));S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";{const b=p.get("bl"),bare=![...p.keys()].some(k=>k!=="view");S.bl=["L","M","H","none","org"].includes(b)?b:b==="any"?"":(bare?"none":"")}S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
 fromHash();addEventListener("hashchange",fromHash);
 if(!ON_SITE){const a=document.querySelector(".eyebrow a");if(a)a.replaceWith(document.createTextNode(a.textContent))}
 window.__uc={UC,S,sync};
