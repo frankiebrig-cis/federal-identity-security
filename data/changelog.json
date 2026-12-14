@@ -2,6 +2,11 @@
  "$about": "Change log shown on the landing page, newest first. area: reference, architecture, use-cases, data or site.",
  "entries": [
   [
+   "2026-12-14",
+   "reference",
+   "Added NSA's Best Practices for Cyber Hygiene CSI (Sept 3, 2026), linked to the Zero Trust Implementation Guidelines it builds toward."
+  ],
+  [
    "2026-12-10",
    "site",
    "Phone navigation: tapping an item opens it full screen with a Back button (the phone's back button works too); filters fold behind one Filters button; view tabs and search stay pinned at the top; shorter intros."
