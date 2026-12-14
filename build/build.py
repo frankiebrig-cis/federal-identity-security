@@ -372,7 +372,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
     return {"IDX": idx, "CARDS": cards, "CHAINS": chains,
             "ROLES": [{"who": a, "q": b, "go": c, "h": d} for a, b, c, d in ROLES],
             "MILES": [{k: m.get(k) for k in ("d", "t", "doc", "src")} for m in ref["milestones"] if m.get("d")], "SRCS": src,
-            "CHANGES": changelog["entries"], "ASOF": asof}
+            "ASOF": asof}
 
 
 def check_home(ref, arch, uc):

@@ -80,7 +80,7 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;p
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .pane h2{font-size:19px;margin:0 0 2px;font-weight:600}
 .pane>p{margin:0 0 10px;font-size:13.5px;color:var(--mute)}
-.ml{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ml{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .ml li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 12px;font-size:14.5px;line-height:1.4}
 .ml .dt{font-weight:600;font-variant-numeric:tabular-nums}
 .ml .in{font-size:12.5px;color:var(--mute);grid-column:1}
@@ -88,9 +88,6 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;p
 .ml .src.sec{border-style:dashed;color:var(--acc);border-color:var(--acc)}
 .ml a{text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
 .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--acc);text-decoration:none}
-.cl{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px;line-height:1.45}
-.cl .a{display:inline-block;font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--mute)}
-.cl time{font-size:12.5px;color:var(--mute);display:block}
 /* downloads */
 .dl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .dlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px}
@@ -101,7 +98,7 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;p
 .notes h3{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--ink)}
 .notes p{margin:0}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-@media(max-width:900px){.flow,.roles,.two,.dlg,.notes{grid-template-columns:1fr}.chain{grid-template-columns:1fr 1fr}.chain li{border-radius:0!important;border-left:1px solid var(--line)!important}.chain li:not(:last-child)::after{display:none}}
+@media(max-width:900px){.ml,.flow,.roles,.two,.dlg,.notes{grid-template-columns:1fr}.chain{grid-template-columns:1fr 1fr}.chain li{border-radius:0!important;border-left:1px solid var(--line)!important}.chain li:not(:last-child)::after{display:none}}
 @media(max-width:560px){.chain{grid-template-columns:1fr}.res li a{grid-template-columns:1fr}.res .k{grid-row:auto;grid-column:1}.ml li{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -139,9 +136,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <div class="roles" id="roles"></div>
   </section>
 
-  <section class="blk two">
+  <section class="blk">
     <div class="pane" aria-labelledby="mlh"><h2 id="mlh">Coming up</h2><p id="mlsub"></p><ol class="ml" id="ml"></ol><a class="more" href="reference/#milestones">All dated milestones →</a></div>
-    <div class="pane" aria-labelledby="clh"><h2 id="clh">What changed</h2><p id="clsub"></p><ol class="cl" id="cl"></ol></div>
   </section>
 
   <section class="blk dl" id="downloads" aria-labelledby="dlh">
@@ -180,7 +176,7 @@ const DATA=/*@DATA@*/null;
 {
 const $=id=>document.getElementById(id);
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const {IDX,CARDS,CHAINS,ROLES,MILES,SRCS,CHANGES,ASOF}=DATA;
+const {IDX,CARDS,CHAINS,ROLES,MILES,SRCS,ASOF}=DATA;
 const fmtD=s=>{const d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
 /* ---------- search ---------- */
 const KIND={u:["Use cases","use-cases/"],c:["Architecture components","architecture/"],d:["Reference documents","reference/"],m:["Milestones","reference/#milestones"],f:["Frameworks","use-cases/#view=csf"]};
@@ -233,9 +229,6 @@ const up=MILES.filter(m=>new Date(m.d+"T00:00:00")>=today).sort((a,b)=>a.d.local
 $("mlsub").textContent=up.length?`Next ${up.length} dated milestones from ${fmtD(today.toISOString().slice(0,10))}.`:"No upcoming milestones on the map.";
 $("ml").innerHTML=up.map(m=>{const days=Math.round((new Date(m.d+"T00:00:00")-today)/864e5);return `<li><span class="dt">${e(fmtD(m.d).replace(/, \d{4}$/,""))}</span><span>${m.doc?`<a href="reference/#doc=${encodeURIComponent(m.doc)}">${e(m.t)}</a>`:e(m.t)}<span class="src${m.src==="sec"?" sec":""}" title="${e((SRCS[m.src]||["",""])[1])}">${e((SRCS[m.src]||[m.src])[0])}</span></span><span class="in">${days===0?"today":days===1?"tomorrow":`in ${days} days`}</span></li>`}).join("");
 /* ---------- changes ---------- */
-const AREA={reference:"Reference",architecture:"Architecture","use-cases":"Use cases",data:"Data",site:"Site"};
-$("clsub").textContent=`Latest updates; source data as of ${fmtD(ASOF)}.`;
-$("cl").innerHTML=CHANGES.slice(0,7).map(([d,a,t])=>`<li><time datetime="${d}">${e(fmtD(d))}</time><span class="a">${e(AREA[a]||a)}</span>${e(t)}</li>`).join("");
 $("foot").textContent=`Vendor-neutral reference. Source data as of ${fmtD(ASOF)}. Built from the shared data in /data.`;
 window.__home={search,IX};
 }

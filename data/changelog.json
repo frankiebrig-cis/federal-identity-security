@@ -1,6 +1,11 @@
 {
- "$about": "Change log shown on the landing page, newest first. area: reference, architecture, use-cases, data or site.",
+ "$about": "Change log kept in the repository, newest first (not shown on the site). area: reference, architecture, use-cases, data or site.",
  "entries": [
+  [
+   "2026-12-14",
+   "site",
+   "Removed the What changed section from the landing page; Coming up now uses the full width. The change log stays in data/changelog.json."
+  ],
   [
    "2026-12-14",
    "site",
