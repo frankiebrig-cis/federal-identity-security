@@ -66,6 +66,9 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;p
 .steps u{text-decoration:none;margin-top:auto;padding-top:6px;font-size:13px;font-weight:600;color:var(--acc)}
 .sec2{font-size:20px;margin:0 0 4px;font-weight:600}
 .exl{font-size:13px;font-weight:600;color:var(--mute);margin:4px 0 6px}
+.chain .who{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--mute)}
+.chain .who em{font-style:normal;font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--ink)}
+.chain .who em.sc-a{border-color:var(--acc);color:var(--acc)}
 .exs .tabs{margin-bottom:0}
 .cb{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
 .cbq{position:relative;display:grid;gap:4px;max-width:640px}
@@ -151,7 +154,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 
   <section class="blk" aria-labelledby="huh">
     <h2 class="sec" id="huh">How to use</h2>
-    <p class="sub">Four steps take any requirement from the policy that sets it to the evidence that shows it working. Try them on your own requirement below.</p>
+    <p class="sub">Four steps take any requirement from the policy that sets it to the evidence that shows it working, for people, machines and AI agents alike. Try them on your own requirement below.</p>
     <ol class="steps">
       <li><a href="reference/"><i>1</i><b>Find the requirement</b><span>In the <em>Reference Explorer</em>, search or click a document to see what it implements and what implements it. Pick a control framework to see its requirements and the components that carry them.</span><u>Reference Explorer →</u></a></li>
       <li><a href="architecture/"><i>2</i><b>See where it lands</b><span>In the <em>Architecture Explorer</em>, open a component to see its plane, every document that defines, requires or guides it, and its controls. Use <em>Show on cards</em> for your framework.</span><u>Architecture Explorer →</u></a></li>
@@ -162,7 +165,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <p class="sub">Start from a document, an SP 800-53 control, a CSF 2.0 subcategory, an SP 800-171 requirement, an SP 800-63-4 level or a component. Every hop is a real link in the data: the component cites the document, carries the control, and the control’s use case runs through it. Use the pickers to try the other links.</p>
     <div class="cb">
       <div class="cbq"><label for="cbq">Start from</label><input id="cbq" type="search" placeholder="M-22-09, AC-2, PR.AA-05, 03.05.03, AAL3, PKI…" autocomplete="off" aria-controls="cbres"><ul class="cbres" id="cbres" role="listbox" hidden></ul></div>
-      <div class="exs"><p class="exl" id="exl">Or start from an example, one for each identity theme:</p>
+      <div class="exs"><p class="exl" id="exl">Or start from an example. Together they cover every identity theme, for people, machines and AI agents:</p>
       <div class="tabs" role="group" id="ctabs" aria-labelledby="exl"></div></div>
     </div>
     <p class="via" id="cbvia" hidden></p>
@@ -249,6 +252,7 @@ const q0=new URLSearchParams(location.search).get("q");if(q0){q.value=q0;search(
 $("cards").innerHTML=CARDS.map(c=>`<li><a class="card" href="${c.h}"><h2>${e(c.n)}</h2><p>${e(c.p)}</p><span class="nums">${c.nums.map(([v,l])=>`<span><b>${v}</b>${e(l)}</span>`).join("")}</span><span class="st">Open the explorer →<span>Data as of ${e(fmtD(c.asOf))}</span></span></a></li>`).join("");
 /* ---------- how to use: live chain builder ---------- */
 const CTO=["req","def","auth","guide","meas"];
+const SCN={p:"People",n:"Non-human identities",a:"AI agents"};
 const T=[];Object.entries(G.C).forEach(([cid,[n,pl,cites,s53]])=>cites.forEach(([d,t])=>{if(!G.D[d])return;s53.forEach(x=>{const u=G.U[x];if(u&&u[4].includes(cid))T.push({d,c:cid,x,t,r:u[5].includes(d)})})}));
 const rank=t=>(t.r?0:10)+CTO.indexOf(t.t);
 const best=f=>T.filter(f).sort((a,b)=>rank(a)-rank(b))[0];
@@ -268,9 +272,9 @@ function drawChain(){const {d,c,x}=CS,D=G.D[d],Cc=G.C[c],U=G.U[x],cite=Cc[2].fin
   $("chain").innerHTML=[
    ["Policy",`reference/#doc=${encodeURIComponent(d)}`,D[0],`${D[1]} · ${D[2]}`,D[3],sel("d",docs,d,"documents this component cites")],
    ["Architecture",`architecture/#c=${encodeURIComponent(c)}`,Cc[0],`${Cc[1]} plane · cites it: ${(G.CT[cite[1]]||cite[1]).toLowerCase()}`,cite[2],sel("c",comps,c,"components cite this document")],
-   ["Control and use case",`use-cases/#uc=${encodeURIComponent(x)}`,`${x} ${U[1]}`,U[2],U[0],sel("x",ctls,x,"controls this component carries")],
+   ["Control and use case",`use-cases/#uc=${encodeURIComponent(x)}`,`${x} ${U[1]}`,U[2],U[0],sel("x",ctls,x,"controls this component carries"),U[6]],
    ["Evidence",`use-cases/#uc=${encodeURIComponent(x)}`,"What an assessor examines","Illustration",U[3],""]
-  ].map(([l,h,n,tag,why,s])=>`<li><span class="lbl">${e(l)}</span><a class="nm" href="${e(h)}">${e(n)}</a><span class="tag">${e(tag)}</span><span class="why">${e(why)}</span>${s}</li>`).join("");
+  ].map(([l,h,n,tag,why,s,sc])=>`<li><span class="lbl">${e(l)}</span><a class="nm" href="${e(h)}">${e(n)}</a><span class="tag">${e(tag)}</span><span class="why">${e(why)}</span>${sc?`<span class="who">Applies to: ${[...sc].map(k=>`<em class="sc-${k}">${e(SCN[k])}</em>`).join("")}</span>`:""}${s}</li>`).join("");
   document.querySelectorAll("#ctabs button").forEach(b=>{const k=CHAINS[+b.dataset.i];b.setAttribute("aria-pressed",String(!VIA&&k.doc===d&&k.comp===c&&k.ctl===x))})}
 $("chain").addEventListener("change",ev=>{const s=ev.target.closest("select[data-col]");if(s)pick(s.dataset.col,s.value)});
 $("ctabs").innerHTML=CHAINS.map((c,i)=>`<button type="button" data-i="${i}">${e(c.label)}</button>`).join("");
