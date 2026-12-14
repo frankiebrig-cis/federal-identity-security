@@ -3,6 +3,11 @@
  "entries": [
   [
    "2026-12-14",
+   "use-cases",
+   "Each use case now follows four numbered links: Reference, Architecture, Controls (SP 800-53, CSF 2.0, SP 800-171 Rev 3, Rev 2 / CMMC L2, SP 800-63-4) and Identity resolution. One Control index replaces the SP 800-53, CSF and FICAM tabs and maps every item the Architecture Explorer indexes to its use cases, flagging any with none. Counts moved to a compact row that follows the filters."
+  ],
+  [
+   "2026-12-14",
    "reference",
    "Every control framework in the dropdown now maps to the architecture: each requirement lists the components that carry it, with a link into the Architecture Explorer. The AI frameworks, which have no requirement list, show the components that cite them."
   ],
