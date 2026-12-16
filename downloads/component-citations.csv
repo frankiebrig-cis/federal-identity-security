@@ -199,3 +199,15 @@ cwp,Cloud workload protection,Defines it,sp1835,"SP 1800-35, Implementing a Zero
 cwp,Cloud workload protection,Measures it,ztmm,Zero Trust Maturity Model v2.0,ZTMM 2.0 function(s) this component would carry
 cspm,Cloud security posture management,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped
 cspm,Cloud security posture management,Measures it,ztmm,Zero Trust Maturity Model v2.0,ZTMM 2.0 function(s) this component would carry
+epcomp,Endpoint compliance,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped
+epcomp,Endpoint compliance,Measures it,ztmm,Zero Trust Maturity Model v2.0,ZTMM 2.0 function(s) this component would carry
+paas,PaaS and Kubernetes security,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped
+paas,PaaS and Kubernetes security,Measures it,ztmm,Zero Trust Maturity Model v2.0,ZTMM 2.0 function(s) this component would carry
+remcon,Remote connectivity,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped
+remcon,Remote connectivity,Measures it,ztmm,Zero Trust Maturity Model v2.0,ZTMM 2.0 function(s) this component would carry
+cfgmgmt,Configuration management,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped
+cfgmgmt,Configuration management,Measures it,ztmm,Zero Trust Maturity Model v2.0,ZTMM 2.0 function(s) this component would carry
+saw,Secure admin workstation,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped
+saw,Secure admin workstation,Measures it,ztmm,Zero Trust Maturity Model v2.0,ZTMM 2.0 function(s) this component would carry
+vdi,Virtual desktop,Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped
+vdi,Virtual desktop,Measures it,ztmm,Zero Trust Maturity Model v2.0,ZTMM 2.0 function(s) this component would carry

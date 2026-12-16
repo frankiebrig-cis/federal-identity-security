@@ -4018,6 +4018,54 @@
      "citation": "Defines it",
      "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cspm"
+    },
+    {
+     "id": "epcomp",
+     "name": "Endpoint compliance",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epcomp"
+    },
+    {
+     "id": "paas",
+     "name": "PaaS and Kubernetes security",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=paas"
+    },
+    {
+     "id": "remcon",
+     "name": "Remote connectivity",
+     "plane": "Data and protection",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=remcon"
+    },
+    {
+     "id": "cfgmgmt",
+     "name": "Configuration management",
+     "plane": "Governance",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cfgmgmt"
+    },
+    {
+     "id": "saw",
+     "name": "Secure admin workstation",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=saw"
+    },
+    {
+     "id": "vdi",
+     "name": "Virtual desktop",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=vdi"
     }
    ],
    "useCases": [
@@ -6245,6 +6293,54 @@
      "citation": "Measures it",
      "reason": "ZTMM 2.0 function(s) this component would carry",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cspm"
+    },
+    {
+     "id": "epcomp",
+     "name": "Endpoint compliance",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epcomp"
+    },
+    {
+     "id": "paas",
+     "name": "PaaS and Kubernetes security",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=paas"
+    },
+    {
+     "id": "remcon",
+     "name": "Remote connectivity",
+     "plane": "Data and protection",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=remcon"
+    },
+    {
+     "id": "cfgmgmt",
+     "name": "Configuration management",
+     "plane": "Governance",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cfgmgmt"
+    },
+    {
+     "id": "saw",
+     "name": "Secure admin workstation",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=saw"
+    },
+    {
+     "id": "vdi",
+     "name": "Virtual desktop",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=vdi"
     }
    ],
    "useCases": [],
