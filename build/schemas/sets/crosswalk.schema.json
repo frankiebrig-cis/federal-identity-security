@@ -1,0 +1,16 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Crosswalk between two frameworks' controls (data/crosswalks/<from>--<to>.json)",
+ "type": "object",
+ "required": ["from", "to", "official", "source", "pairs"],
+ "additionalProperties": false,
+ "properties": {
+  "from": {"type": "string", "description": "Catalog (framework) the pairs map from"},
+  "to": {"type": "string", "description": "Catalog the pairs map to"},
+  "official": {"type": "boolean", "description": "true: published by the framework owner (NIST, CISA, DoD). false: site-authored, reviewable"},
+  "source": {"type": "object", "required": ["name"], "additionalProperties": false,
+   "properties": {"name": {"type": "string"}, "url": {"type": "string", "pattern": "^https://"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+  "pairs": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["from", "to", "relationship"], "additionalProperties": false,
+   "properties": {"from": {"type": "string"}, "to": {"type": "string"}, "relationship": {"type": "string"}, "explanation": {"type": "string"}}}}
+ }
+}

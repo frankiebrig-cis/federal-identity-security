@@ -20,6 +20,10 @@ SRC = {
     "sp80053-P": OSCAL + "SP800-53/rev5/json/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.json",
     "csf": OSCAL + "CSF/v2.0/json/NIST_CSF_v2.0_catalog.json",
     "r3": OSCAL + "SP800-171/rev3/json/NIST_SP800-171_rev3_catalog.json",
+    "sp80063": "https://pages.nist.gov/800-63-4/sp800-63.html",
+    "sp80063a": "https://pages.nist.gov/800-63-4/sp800-63a.html",
+    "sp80063b": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+    "sp80063c": "https://pages.nist.gov/800-63-4/sp800-63c.html",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
@@ -79,7 +83,7 @@ def sp80053(identity_extra):
                 if not withdrawn(y) and (cid[:2] in ("IA", "AC") or cid in identity_extra or cid.split("(")[0] in identity_extra):
                     it["identity"] = True
                 items.append(it)
-    return {"framework": "sp80053", "document": "sp80053", "release": c["metadata"]["version"],
+    return {"framework": "sp80053", "document": "sp80053", "release": c["metadata"]["version"], "edition": "Release " + c["metadata"]["version"],
             "released": "2025-08-27", "source": src | {"name": "NIST SP 800-53 Rev 5 OSCAL catalog and SP 800-53B baseline profiles"},
             "identityRule": "AC and IA families, plus controls the architecture components or use cases carry",
             "items": items}
@@ -100,7 +104,7 @@ def csf(identity_extra):
                 if withdrawn(s): it["withdrawn"] = True
                 elif cat["id"] == "PR.AA" or s["id"] in identity_extra: it["identity"] = True
                 items.append(it)
-    return {"framework": "csf", "document": "csf", "release": "2.0", "released": "2024-02-26",
+    return {"framework": "csf", "document": "csf", "release": "2.0", "edition": "2.0", "released": "2024-02-26",
             "source": src | {"name": f"NIST CSF 2.0 OSCAL catalog (file version {c['metadata']['version']})"},
             "identityRule": "PR.AA (Identity Management, Authentication, and Access Control), plus subcategories the architecture or use cases use",
             "items": items}
@@ -125,7 +129,7 @@ def r3(identity_extra):
                 t = bm.get(l["href"].lstrip("#"), "")
                 n = norm53(t) if re.match(r"^[A-Z]{2}-\d", t) else None
                 if n and not withdrawn(x): pairs.append({"from": rid, "to": n, "relationship": "source control"})
-    cat = {"framework": "r3", "document": "sp171", "release": "Rev 3", "released": "2024-05-14",
+    cat = {"framework": "r3", "document": "sp171", "release": "Rev 3", "edition": "Rev 3", "released": "2024-05-14",
            "source": src | {"name": f"NIST SP 800-171 Rev 3 OSCAL catalog (file version {c['metadata']['version']})"},
            "identityRule": "Families 03.01 Access Control and 03.05 Identification and Authentication, plus requirements the site maps",
            "items": items}
@@ -135,7 +139,7 @@ def r3(identity_extra):
 
 
 # ---------- SP 1800-35 general reference architecture (+ official crosswalks to SP 800-53 and CSF 2.0) ----------
-REL = re.compile(r"^(Supports|Is supported by|Supported by|Equivalent)\s*(?:\((example of|integral to|precedes)\))?\s*(.+)$", re.I)
+REL = re.compile(r"^(Supports|Is supported by|Supported by|Equivalent)\s*(?:\((example of|integral to|precedes)\))?:?\s*(.+)$", re.I)
 
 
 def sp1835_sheet(key, target):
@@ -154,7 +158,7 @@ def sp1835_sheet(key, target):
         m = REL.match(rel)
         if not m: continue
         tid = m[3].split(":")[0].strip()
-        tid = norm53(tid) if target == "sp80053" else tid
+        tid = norm53(tid) if target == "sp80053" else re.sub(r"^([A-Z]{2})-([A-Z]{2})-", r"\1.\2-", tid)  # source typo PR-DS-02
         rows.append({"component": comp, "function": func, "to": tid,
                      "relationship": m[1].lower().replace("supported by", "is supported by").replace("is is", "is") + (f" ({m[2].lower()})" if m[2] else ""),
                      "explanation": why})
@@ -179,7 +183,7 @@ def sp1835():
     grp = lambda n: "Core" if ids[n].startswith("core") else n.split(" - ")[0]
     items = [{"id": ids[n], "title": n, "group": grp(n), "function": next(r["function"] for r in r53 + rcsf if r["component"] == n)}
              | ({"identity": True} if ids[n].startswith(("core", "icam")) or ids[n] == "sa-identity-monitoring" else {}) for n in names]
-    cat = {"framework": "sp1835", "document": "sp1835", "release": "Final", "released": "2025-06",
+    cat = {"framework": "sp1835", "document": "sp1835", "release": "Final", "edition": "June 2025", "released": "2025-06",
            "source": s53 | {"name": "NIST SP 1800-35 Volume E mappings: general ZTA reference architecture logical components"},
            "identityRule": "Core PDP and PEP components and ICAM components",
            "items": items}
@@ -187,6 +191,36 @@ def sp1835():
                                     "pairs": [{"from": ids[r["component"]], "to": r["to"], "relationship": r["relationship"], "explanation": r["explanation"]} for r in rows]}
     return cat, mk(r53, "sp80053", s53, "NIST SP 1800-35 Volume E: SP 800-53 control mappings, general reference architecture"), \
         mk(rcsf, "csf", scsf, "NIST SP 1800-35 Volume E: CSF 2.0 subcategory mappings, general reference architecture")
+
+
+# ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
+SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
+LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
+
+
+def sp80063(vol):
+    import html as H
+    b, src = fetch(vol)
+    s = b.decode("utf-8")
+    num, items = [0, 0, 0], []
+    for lvl, hid, txt in re.findall(r'<h([1-3])[^>]*id="([^"]+)"[^>]*>(.*?)</h\1>', s, re.S):
+        lvl = int(lvl); t = re.sub(r"<[^>]+>", "", H.unescape(txt)).strip()
+        if lvl == 1 and hid in SKIP63: num = [num[0], 0, 0]; skip = True; continue
+        if lvl == 1: skip = False; num = [num[0] + 1, 0, 0]
+        elif skip: continue
+        else:
+            num[lvl - 1] += 1
+            for i in range(lvl, 3): num[i] = 0
+        sec = ".".join(str(n) for n in num[:lvl])
+        items.append({"id": sec, "title": t, "level": ("chapter", "section", "subsection")[lvl - 1],
+                      "anchor": SRC[vol] + "#" + hid, "identity": True} | ({"parent": sec.rsplit(".", 1)[0]} if lvl > 1 else {}))
+    if vol in LEVELS:
+        p, name = LEVELS[vol]
+        items = [{"id": f"{p}{n}", "title": f"{name} {n}", "level": "assurance level", "identity": True} for n in (1, 2, 3)] + items
+    vers = {"sp80063": "SP 800-63-4", "sp80063a": "SP 800-63A-4", "sp80063b": "SP 800-63B-4", "sp80063c": "SP 800-63C-4"}[vol]
+    return {"framework": vol, "document": "sp80063", "release": "Rev 4 (final)", "edition": "800-63-4", "released": "2025-08-01",
+            "source": src | {"name": f"NIST {vers} official HTML edition, numbered sections"},
+            "identityRule": "All sections (digital identity guidelines)", "items": items}
 
 
 def main():
@@ -201,6 +235,8 @@ def main():
     save(CAT / "r3.json", c); save(XW / "r3--sp80053.json", x)
     c, x53, xcsf = sp1835()
     save(CAT / "sp1835.json", c); save(XW / "sp1835--sp80053.json", x53); save(XW / "sp1835--csf.json", xcsf)
+    for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
+        save(CAT / f"{v}.json", sp80063(v))
 
 
 if __name__ == "__main__":

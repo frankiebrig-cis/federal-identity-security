@@ -706,7 +706,7 @@
   },
   {
    "from": "ep-endpoint-compliance",
-   "to": null,
+   "to": "RA-5",
    "relationship": "supports (integral to)",
    "explanation": "A key function of the Vulnerability Scanning and Assessment component is to perform vulnerability scans."
   },
@@ -904,7 +904,7 @@
   },
   {
    "from": "sa-vulnerability-scanning-and-assessment",
-   "to": null,
+   "to": "RA-5",
    "relationship": "supports (integral to)",
    "explanation": "A key function of the Vulnerability Scanning and Assessment component is to perform vulnerability scans."
   },

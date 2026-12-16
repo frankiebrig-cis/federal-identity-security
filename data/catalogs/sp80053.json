@@ -2,6 +2,7 @@
  "framework": "sp80053",
  "document": "sp80053",
  "release": "5.2.0",
+ "edition": "Release 5.2.0",
  "released": "2025-08-27",
  "source": {
   "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",

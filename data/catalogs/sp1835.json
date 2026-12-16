@@ -2,6 +2,7 @@
  "framework": "sp1835",
  "document": "sp1835",
  "release": "Final",
+ "edition": "June 2025",
  "released": "2025-06",
  "source": {
   "url": "https://pages.nist.gov/zero-trust-architecture/_downloads/eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",

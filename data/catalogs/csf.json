@@ -2,6 +2,7 @@
  "framework": "csf",
  "document": "csf",
  "release": "2.0",
+ "edition": "2.0",
  "released": "2024-02-26",
  "source": {
   "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json",

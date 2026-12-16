@@ -1,0 +1,1087 @@
+{
+ "framework": "sp80063c",
+ "document": "sp80063",
+ "release": "Rev 4 (final)",
+ "edition": "800-63-4",
+ "released": "2025-08-01",
+ "source": {
+  "url": "https://pages.nist.gov/800-63-4/sp800-63c.html",
+  "sha256": "964cf218ba3027dea88f0ac7e9a183cb1374a96c6b2acc612d209d0b6631bf89",
+  "name": "NIST SP 800-63C-4 official HTML edition, numbered sections"
+ },
+ "identityRule": "All sections (digital identity guidelines)",
+ "items": [
+  {
+   "id": "FAL1",
+   "title": "Federation Assurance Level 1",
+   "level": "assurance level",
+   "identity": true
+  },
+  {
+   "id": "FAL2",
+   "title": "Federation Assurance Level 2",
+   "level": "assurance level",
+   "identity": true
+  },
+  {
+   "id": "FAL3",
+   "title": "Federation Assurance Level 3",
+   "level": "assurance level",
+   "identity": true
+  },
+  {
+   "id": "1",
+   "title": "Introduction",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#introduction",
+   "identity": true
+  },
+  {
+   "id": "1.1",
+   "title": "Notations",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#notations",
+   "identity": true,
+   "parent": "1"
+  },
+  {
+   "id": "1.1.1",
+   "title": "Cryptographic Terminology",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#cryptographic-terminology",
+   "identity": true,
+   "parent": "1.1"
+  },
+  {
+   "id": "1.2",
+   "title": "Document Structure",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#document-structure",
+   "identity": true,
+   "parent": "1"
+  },
+  {
+   "id": "2",
+   "title": "Federation Assurance Level (FAL)",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#fal",
+   "identity": true
+  },
+  {
+   "id": "2.1",
+   "title": "Common FAL Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#falcommon",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.2",
+   "title": "Federation Assurance Level 1 (FAL1)",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#fal1",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.3",
+   "title": "Federation Assurance Level 2 (FAL2)",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#fal2",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.4",
+   "title": "Federation Assurance Level 3 (FAL3)",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#fal3",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.5",
+   "title": "Requesting and Processing xALs",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#request-xals",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "3",
+   "title": "Common Federation Requirements",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#common",
+   "identity": true
+  },
+  {
+   "id": "3.1",
+   "title": "Federation Models",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#federation-models",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.2",
+   "title": "Roles",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#roles",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.2.1",
+   "title": "Credential Service Provider (CSP)",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#credential-service-provider-csp",
+   "identity": true,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.2",
+   "title": "Identity Provider (IdP)",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#identity-provider-idp",
+   "identity": true,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.3",
+   "title": "Relying Party (RP)",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#relying-party-rp",
+   "identity": true,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.3",
+   "title": "Functions",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#functions",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.3.1",
+   "title": "Trust Agreement Management",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#trust-agreement-management",
+   "identity": true,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.3.2",
+   "title": "Authorized Party",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#authorized-party",
+   "identity": true,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.3.3",
+   "title": "Proxied Federation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#proxied",
+   "identity": true,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.3.4",
+   "title": "Fulfilling Roles and Functions of a Federation Model",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#fulfilling-roles-and-functions-of-a-federation-model",
+   "identity": true,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.4",
+   "title": "Federated Identifiers",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#federated-identifier",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.4.1",
+   "title": "Pairwise Pseudonymous Identifiers (PPI)",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#ppi",
+   "identity": true,
+   "parent": "3.4"
+  },
+  {
+   "id": "3.5",
+   "title": "Trust Agreements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#trust-agreement",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.5.1",
+   "title": "Bilateral Trust Agreements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#bilateral",
+   "identity": true,
+   "parent": "3.5"
+  },
+  {
+   "id": "3.5.2",
+   "title": "Multilateral Trust Agreements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#authorities",
+   "identity": true,
+   "parent": "3.5"
+  },
+  {
+   "id": "3.5.3",
+   "title": "Redress Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#redress",
+   "identity": true,
+   "parent": "3.5"
+  },
+  {
+   "id": "3.6",
+   "title": "Identifiers and Cryptographic Key Management for CSPs, IdPs, and RPs",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#identifiers-keys",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.6.1",
+   "title": "Cryptographic Key Rotation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#cryptographic-key-rotation",
+   "identity": true,
+   "parent": "3.6"
+  },
+  {
+   "id": "3.6.2",
+   "title": "Cryptographic Key Storage",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#key-storage",
+   "identity": true,
+   "parent": "3.6"
+  },
+  {
+   "id": "3.6.3",
+   "title": "Software Attestations",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#attestations",
+   "identity": true,
+   "parent": "3.6"
+  },
+  {
+   "id": "3.7",
+   "title": "Authentication and Attribute Disclosure",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#authentication-and-attribute-disclosure",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.8",
+   "title": "RP Subscriber Accounts",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-account",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.8.1",
+   "title": "Account Linking",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#account-linking",
+   "identity": true,
+   "parent": "3.8"
+  },
+  {
+   "id": "3.8.2",
+   "title": "Account Resolution",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#account-resolution",
+   "identity": true,
+   "parent": "3.8"
+  },
+  {
+   "id": "3.8.3",
+   "title": "Alternative Authentication Processes",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#local-authentication",
+   "identity": true,
+   "parent": "3.8"
+  },
+  {
+   "id": "3.9",
+   "title": "Authenticated Sessions at the RP",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-session",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.10",
+   "title": "Privacy Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#privacy-reqs",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.10.1",
+   "title": "Transmitting Subscriber Information",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#transmit-subscriber-info",
+   "identity": true,
+   "parent": "3.10"
+  },
+  {
+   "id": "3.10.2",
+   "title": "Sharing Information Between CSPs",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#sharing-information-between-csps",
+   "identity": true,
+   "parent": "3.10"
+  },
+  {
+   "id": "3.11",
+   "title": "Security Controls",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#security-controls",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.11.1",
+   "title": "Protection From Assertion Injection Attacks",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#injection-protection",
+   "identity": true,
+   "parent": "3.11"
+  },
+  {
+   "id": "3.11.2",
+   "title": "Protecting Subscriber Information",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#protecting-information",
+   "identity": true,
+   "parent": "3.11"
+  },
+  {
+   "id": "3.11.3",
+   "title": "Storing Subscriber Information",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#store-subscriber-info",
+   "identity": true,
+   "parent": "3.11"
+  },
+  {
+   "id": "3.12",
+   "title": "Identity Attributes",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#identity-attributes",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.12.1",
+   "title": "Attribute Bundles",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#attribute-bundles",
+   "identity": true,
+   "parent": "3.12"
+  },
+  {
+   "id": "3.12.2",
+   "title": "Derived Attribute Values",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#derived-attribute-values",
+   "identity": true,
+   "parent": "3.12"
+  },
+  {
+   "id": "3.12.3",
+   "title": "Identity APIs",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#s-identity-api",
+   "identity": true,
+   "parent": "3.12"
+  },
+  {
+   "id": "3.13",
+   "title": "Assertion Protection",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#assertion-protection",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.13.1",
+   "title": "Assertion Identifier",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#assertion-id",
+   "identity": true,
+   "parent": "3.13"
+  },
+  {
+   "id": "3.13.2",
+   "title": "Signed Assertion",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#signed-assertion",
+   "identity": true,
+   "parent": "3.13"
+  },
+  {
+   "id": "3.13.3",
+   "title": "Encrypted Assertion",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#encrypted-assertion",
+   "identity": true,
+   "parent": "3.13"
+  },
+  {
+   "id": "3.13.4",
+   "title": "Audience Restriction",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#audience-restriction",
+   "identity": true,
+   "parent": "3.13"
+  },
+  {
+   "id": "3.14",
+   "title": "Bearer Assertions",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#bearer",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.15",
+   "title": "Holder-of-Key Assertions",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#idp-managed-bound-authn",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.16",
+   "title": "Bound Authenticators",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#bound-authn",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.16.1",
+   "title": "RP-Provided Bound Authenticator Issuance",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-managed-rp-provided-bound-authn",
+   "identity": true,
+   "parent": "3.16"
+  },
+  {
+   "id": "3.16.2",
+   "title": "Subscriber-Provided Bound Authenticator Binding Ceremony",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-managed-subscriber-provided-bound-authn",
+   "identity": true,
+   "parent": "3.16"
+  },
+  {
+   "id": "3.17",
+   "title": "RP Processing of Holder-of-Key Assertions and Bound Authenticators",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-processing-of-holder-of-key-assertions-and-bound-authenticators",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "4",
+   "title": "General-Purpose IdPs",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#GenIdP",
+   "identity": true
+  },
+  {
+   "id": "4.1",
+   "title": "IdP Account Provisioning",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#idp-account-provisioning",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.2",
+   "title": "Federation Transaction",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#federation-transaction",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.3",
+   "title": "Trust Agreements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#trust-agreements",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.3.1",
+   "title": "Pre-Established Trust Agreements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#pre-established-trust-agreements",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.2",
+   "title": "Subscriber-Driven Trust Agreement Establishment",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#subscriber-driven-trust-agreements",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.4",
+   "title": "Discovery and Registration",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#discovery-registration",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.4.1",
+   "title": "Manual Registration",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#manual-registration",
+   "identity": true,
+   "parent": "4.4"
+  },
+  {
+   "id": "4.4.2",
+   "title": "Dynamic Registration",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#dynamic-registration",
+   "identity": true,
+   "parent": "4.4"
+  },
+  {
+   "id": "4.5",
+   "title": "Subscriber Authentication at the IdP",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#subscriber-idp-authn",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.6",
+   "title": "Authentication and Attribute Disclosure",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#authentication-and-attribute-disclosure",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.6.1",
+   "title": "IdP-Controlled Decisions",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#idp-controlled-decisions",
+   "identity": true,
+   "parent": "4.6"
+  },
+  {
+   "id": "4.6.2",
+   "title": "RP-Controlled Decisions",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-controlled-decisions",
+   "identity": true,
+   "parent": "4.6"
+  },
+  {
+   "id": "4.6.3",
+   "title": "Provisioning Models for RP Subscriber Accounts",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#provisioning",
+   "identity": true,
+   "parent": "4.6"
+  },
+  {
+   "id": "4.6.4",
+   "title": "Attribute Synchronization",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#attribute-sync",
+   "identity": true,
+   "parent": "4.6"
+  },
+  {
+   "id": "4.6.5",
+   "title": "Provisioning APIs",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#provisioning-api",
+   "identity": true,
+   "parent": "4.6"
+  },
+  {
+   "id": "4.6.6",
+   "title": "Collection of Additional Attributes by the RP",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-attribute-collection",
+   "identity": true,
+   "parent": "4.6"
+  },
+  {
+   "id": "4.6.7",
+   "title": "Time-Based Removal of RP Subscriber Accounts",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#stale-account",
+   "identity": true,
+   "parent": "4.6"
+  },
+  {
+   "id": "4.7",
+   "title": "Reauthentication and Session Requirements in Federated Environments",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#federation-session",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.8",
+   "title": "Shared Signaling",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#shared-signals",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.9",
+   "title": "Assertion Contents",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#assertions",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.10",
+   "title": "Assertion Requests",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#assertion-requests",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.11",
+   "title": "Assertion Presentation",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#presentation",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.11.1",
+   "title": "Back-Channel Presentation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#back-channel",
+   "identity": true,
+   "parent": "4.11"
+  },
+  {
+   "id": "4.11.2",
+   "title": "Front-Channel Presentation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#front-channel",
+   "identity": true,
+   "parent": "4.11"
+  },
+  {
+   "id": "5",
+   "title": "Subscriber-Controlled Wallets",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#wallet",
+   "identity": true
+  },
+  {
+   "id": "5.1",
+   "title": "Issuing Attribute Bundles to the Subscriber-Controlled Wallet",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#scidp-provisioning",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.1.1",
+   "title": "Invalidating Attribute Bundles for the Subscriber-Controlled Wallet",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#invalidate-attribute-bundle",
+   "identity": true,
+   "parent": "5.1"
+  },
+  {
+   "id": "5.2",
+   "title": "Federation Transaction",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#federation-transaction",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.3",
+   "title": "Trust Agreements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#wallet-trust-agreements",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.3.1",
+   "title": "CSPs and RPs",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#csps-and-rps",
+   "identity": true,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.3.2",
+   "title": "CSPs and Subscriber-Controlled Wallets",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#csps-and-subscriber-controlled-wallets",
+   "identity": true,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.3.3",
+   "title": "RPs and Subscriber-Controlled Wallets",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rps-and-subscriber-controlled-wallets",
+   "identity": true,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.3.4",
+   "title": "FAL3 for Subscriber-Controlled Wallets",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#fal3-for-subscriber-controlled-wallets",
+   "identity": true,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.4",
+   "title": "Wallet Activation",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#wallet-activation",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.4.1",
+   "title": "Key Storage",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#wallet-key-storage",
+   "identity": true,
+   "parent": "5.4"
+  },
+  {
+   "id": "5.5",
+   "title": "Discovery and Registration",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#discovery-and-registration",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.6",
+   "title": "Authentication and Attribute Disclosure",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#authentication-and-attribute-disclosure",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.7",
+   "title": "Assertion Requests",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#assertion-requests",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.8",
+   "title": "Assertion Contents",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#assertion-contents",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.9",
+   "title": "Assertion Presentation",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#assertion-presentation",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.10",
+   "title": "Assertion Validation",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#assertion-validation",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.11",
+   "title": "RP Subscriber Accounts",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-subscriber-accounts",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "6",
+   "title": "Threats and Security Considerations",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#security",
+   "identity": true
+  },
+  {
+   "id": "6.1",
+   "title": "Federation Threats",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#federation-threats",
+   "identity": true,
+   "parent": "6"
+  },
+  {
+   "id": "6.2",
+   "title": "Federation Threat Mitigation Strategies",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#federation-threat-mitigation-strategies",
+   "identity": true,
+   "parent": "6"
+  },
+  {
+   "id": "7",
+   "title": "Privacy Considerations",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#privacy",
+   "identity": true
+  },
+  {
+   "id": "7.1",
+   "title": "Minimizing Tracking and Profiling",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#minimizing-tracking-and-profiling",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.2",
+   "title": "Notice and Consent",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#notice",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.3",
+   "title": "Data Minimization",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#minimization",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.4",
+   "title": "Agency-Specific Privacy Compliance",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#agency-privacy",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.5",
+   "title": "Blinding in Proxied Federation",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#blinding",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "8",
+   "title": "Customer Experience Considerations",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#usability",
+   "identity": true
+  },
+  {
+   "id": "8.1",
+   "title": "Usability",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#usability-intro",
+   "identity": true,
+   "parent": "8"
+  },
+  {
+   "id": "8.1.1",
+   "title": "General Usability Considerations",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#general-usability-considerations",
+   "identity": true,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.1.2",
+   "title": "Specific Usability Considerations",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#specific-usability-considerations",
+   "identity": true,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.2",
+   "title": "Customer Success Considerations",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#customer-success",
+   "identity": true,
+   "parent": "8"
+  },
+  {
+   "id": "8.2.1",
+   "title": "Provide a Clear Means for Selecting and Remembering IdPs",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#provide-a-clear-means-for-selecting-and-remembering-idps",
+   "identity": true,
+   "parent": "8.2"
+  },
+  {
+   "id": "8.2.2",
+   "title": "Provide Clear Paths to Support and Assistance",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#provide-clear-paths-to-support-and-assistance",
+   "identity": true,
+   "parent": "8.2"
+  },
+  {
+   "id": "9",
+   "title": "Examples",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#examples",
+   "identity": true
+  },
+  {
+   "id": "9.1",
+   "title": "Mapping FALs to Common Federation Protocols",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#mapping-fals-to-common-federation-protocols",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.2",
+   "title": "Direct Connection to an Agency’s IdP",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#direct-connection-to-an-agencys-idp",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.3",
+   "title": "Multilateral Federation Network",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#multilateral-federation-network",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.4",
+   "title": "Issuance of a Credential to a Digital Wallet",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#issuance-of-a-credential-to-a-digital-wallet",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.5",
+   "title": "Enterprise Application Single-Sign-On",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#enterprise-sso",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.6",
+   "title": "Holder-of-Key FAL3 With a Smart Card",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#fal3-smart-card",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.7",
+   "title": "FAL3 With a Non-PKI Bound Authenticator",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#fal3-nonpki",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.8",
+   "title": "Holder-of-Key FAL3 With Referred Token Binding",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#holder-of-key-fal3-with-referred-token-binding",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.9",
+   "title": "Ephemeral Federated Attribute Exchange",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#ephemeral-federated-attribute-exchange",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.10",
+   "title": "Multiple Different Authorized Parties and Trust Agreements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#authorized-party-example",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.11",
+   "title": "Shared Pairwise Pseudonymous Identifiers for Multiple RPs",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#shared-ppi",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.12",
+   "title": "RP Authentication to an IdP",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#rp-auth",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.13",
+   "title": "Cloud Wallet",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#cloud-wallet",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "10",
+   "title": "Glossary",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63c.html#def-and-acr",
+   "identity": true
+  }
+ ]
+}

@@ -214,13 +214,13 @@
   },
   {
    "from": "ep-unified-endpoint-management-mobile-device-management",
-   "to": "PR-DS-02",
+   "to": "PR.DS-02",
    "relationship": "supports (example of)",
    "explanation": "The UEM/MDM may encrypt data sent from the device, but this data could also be encrypted via a different mechanism."
   },
   {
    "from": "ep-unified-endpoint-management-mobile-device-management",
-   "to": "PR-DS-10",
+   "to": "PR.DS-10",
    "relationship": "supports (example of)",
    "explanation": "The UEM/MDM may track user activity on the device and monitor for unauthorized traffic to help prevent, detect, and mitigate data leaks."
   },
@@ -328,7 +328,7 @@
   },
   {
    "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
-   "to": "PR-DS-02",
+   "to": "PR.DS-02",
    "relationship": "supports (example of)",
    "explanation": "The EDR/EPP may encrypt data sent from the device, but this data could also be encrypted via a different mechanism."
   },
@@ -628,7 +628,7 @@
   },
   {
    "from": "ds-data-encryption",
-   "to": "PR-DS-02",
+   "to": "PR.DS-02",
    "relationship": "supports (integral to)",
    "explanation": "Encryption and key management are essential for protecting the confidentiality of data, whether the data is at rest or in transit."
   },
@@ -640,13 +640,13 @@
   },
   {
    "from": "ds-data-access-protection",
-   "to": "PR-DS-02",
+   "to": "PR.DS-02",
    "relationship": "supports (example of)",
    "explanation": "Providing policy-based restrictions on access to data-in-transit according to attributes of the entity accessing the data is one way to help protect the confidentiality and integrity of data transmitted on enterprise and cloud networks."
   },
   {
    "from": "ds-data-access-protection",
-   "to": "PR-DS-10",
+   "to": "PR.DS-10",
    "relationship": "supports (example of)",
    "explanation": "Providing policy-based restrictions on actions on data-in-use according to attributes of the entity accessing the data is one way to help protect the confidentiality and integrity of data used in the enterprise and cloud networks."
   },
@@ -658,7 +658,7 @@
   },
   {
    "from": "gen-remote-connectivity",
-   "to": "PR-DS-02",
+   "to": "PR.DS-02",
    "relationship": "supports (example of)",
    "explanation": "The remote connectivity component encrypts data in transit, thereby protecting its confidentiality and integrity. The remote connectivity component makes enterprise data available to authorized remote users."
   },
@@ -688,7 +688,7 @@
   },
   {
    "from": "gen-certificate-management",
-   "to": "PR-DS-02",
+   "to": "PR.DS-02",
    "relationship": "supports (integral to)",
    "explanation": "The setup of encrypted TLS transport connections depends on TLS certificates. These connections provide confidentiality and integrity for their traffic."
   },
@@ -712,7 +712,7 @@
   },
   {
    "from": "gen-virtual-desktop",
-   "to": "PR-DS-02",
+   "to": "PR.DS-02",
    "relationship": "supports (example of)",
    "explanation": "Encryption of the streamed desktop content protects the confidentiality and integrity of data while in transit."
   },

@@ -1,0 +1,966 @@
+{
+ "framework": "sp80063a",
+ "document": "sp80063",
+ "release": "Rev 4 (final)",
+ "edition": "800-63-4",
+ "released": "2025-08-01",
+ "source": {
+  "url": "https://pages.nist.gov/800-63-4/sp800-63a.html",
+  "sha256": "fc2f7e970fccdab170f451282668bbcc020a4019d1547c3f53e46d40b407e9bb",
+  "name": "NIST SP 800-63A-4 official HTML edition, numbered sections"
+ },
+ "identityRule": "All sections (digital identity guidelines)",
+ "items": [
+  {
+   "id": "IAL1",
+   "title": "Identity Assurance Level 1",
+   "level": "assurance level",
+   "identity": true
+  },
+  {
+   "id": "IAL2",
+   "title": "Identity Assurance Level 2",
+   "level": "assurance level",
+   "identity": true
+  },
+  {
+   "id": "IAL3",
+   "title": "Identity Assurance Level 3",
+   "level": "assurance level",
+   "identity": true
+  },
+  {
+   "id": "1",
+   "title": "Introduction",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#introduction",
+   "identity": true
+  },
+  {
+   "id": "1.1",
+   "title": "Expected Outcomes of Identity Proofing",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#expected-outcomes-of-identity-proofing",
+   "identity": true,
+   "parent": "1"
+  },
+  {
+   "id": "1.2",
+   "title": "Identity Assurance Levels",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#identity-assurance-levels",
+   "identity": true,
+   "parent": "1"
+  },
+  {
+   "id": "1.3",
+   "title": "Notations",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#notations",
+   "identity": true,
+   "parent": "1"
+  },
+  {
+   "id": "1.4",
+   "title": "Document Structure",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#document-structure",
+   "identity": true,
+   "parent": "1"
+  },
+  {
+   "id": "2",
+   "title": "Identity Proofing Overview",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ipv-section",
+   "identity": true
+  },
+  {
+   "id": "2.1",
+   "title": "Identity Proofing and Enrollment",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#identity-proofing-and-enrollment",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.1.1",
+   "title": "Process Flow",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#process-flow",
+   "identity": true,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.1.2",
+   "title": "Identity Proofing Roles",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ProofingRoles",
+   "identity": true,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.1.3",
+   "title": "Identity Proofing Types",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ProofingTypes",
+   "identity": true,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.2",
+   "title": "Core Attributes",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#CoreAttributes",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.3",
+   "title": "Identity Resolution",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#resolve",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.4",
+   "title": "Identity Evidence and Attributes",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#evidence-collection",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.4.1",
+   "title": "Evidence Strength Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#evidence-strength",
+   "identity": true,
+   "parent": "2.4"
+  },
+  {
+   "id": "2.4.2",
+   "title": "Identity Evidence and Attribute Validation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#identity-evidence-and-attribute-validation",
+   "identity": true,
+   "parent": "2.4"
+  },
+  {
+   "id": "2.5",
+   "title": "Identity Verification",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#identity-verification",
+   "identity": true,
+   "parent": "2"
+  },
+  {
+   "id": "2.5.1",
+   "title": "Identity Verification Methods",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#verification",
+   "identity": true,
+   "parent": "2.5"
+  },
+  {
+   "id": "3",
+   "title": "Identity Proofing Requirements",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial-general",
+   "identity": true
+  },
+  {
+   "id": "3.1",
+   "title": "Identity Service Documentation and Records",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#DocRecReqs",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.2",
+   "title": "Fraud Management",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#FraudMgmt",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.2.1",
+   "title": "CSP Fraud Management",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#CSPFraudMgmt",
+   "identity": true,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.2",
+   "title": "RP Fraud Management",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#rp-fraud-management",
+   "identity": true,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.3",
+   "title": "Treatment of Fraud Check Failures",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#treatment-of-fraud-check-failures",
+   "identity": true,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.3",
+   "title": "General Privacy Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#PrivacyReqs",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.3.1",
+   "title": "Privacy Risk Assessment",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#PrivRiskAssess",
+   "identity": true,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.3.2",
+   "title": "Additional Privacy Protective Measures",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#AddlPrivacy",
+   "identity": true,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.4",
+   "title": "General Customer Experience Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#EquityReqs",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.5",
+   "title": "General Security Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#SecurityReqs",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.6",
+   "title": "Redress Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#redress",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.7",
+   "title": "Additional Requirements for Federal Agencies",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#Feds",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.8",
+   "title": "Requirements for Confirmation Codes",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ConfirmCodes",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.9",
+   "title": "Requirements for Continuation Codes",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ContinueCodes",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.10",
+   "title": "Requirements for Notifications of Identity Proofing",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ProofingNotifs",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.11",
+   "title": "Requirements for the Use of Biometrics",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ProofBios",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.12",
+   "title": "Requirements for Visual Facial Image Comparison",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#facial-image-comparison",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.13",
+   "title": "Requirements for the Validation of Physical Evidence",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#authenticity-checks",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.14",
+   "title": "Digital Injection Prevention and Forged Media Detection",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#DigInject",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.15",
+   "title": "Exception and Error Handling",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#TRs-ARs",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "3.15.1",
+   "title": "Requirements for Trusted Referees",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#TRs",
+   "identity": true,
+   "parent": "3.15"
+  },
+  {
+   "id": "3.15.2",
+   "title": "Uses of Trusted Referees",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#uses-of-trusted-referees",
+   "identity": true,
+   "parent": "3.15"
+  },
+  {
+   "id": "3.15.3",
+   "title": "Requirements for Applicant References",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ARs",
+   "identity": true,
+   "parent": "3.15"
+  },
+  {
+   "id": "3.15.4",
+   "title": "Uses of Applicant References",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#uses-of-applicant-references",
+   "identity": true,
+   "parent": "3.15"
+  },
+  {
+   "id": "3.15.5",
+   "title": "Establishing Applicant Reference Relationships",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#establishing-applicant-reference-relationships",
+   "identity": true,
+   "parent": "3.15"
+  },
+  {
+   "id": "3.15.6",
+   "title": "Requirements for Interacting With Minors",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#Minors",
+   "identity": true,
+   "parent": "3.15"
+  },
+  {
+   "id": "3.16",
+   "title": "Elevating Subscriber IALs",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#upgradeIAL",
+   "identity": true,
+   "parent": "3"
+  },
+  {
+   "id": "4",
+   "title": "Identity Assurance Level Requirements",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial-section",
+   "identity": true
+  },
+  {
+   "id": "4.1",
+   "title": "Identity Assurance Level 1 Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#IAL1",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.1.1",
+   "title": "Proofing Types",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#proofing-types",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.2",
+   "title": "Evidence Collection",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial1-evidence-collection",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.3",
+   "title": "Attribute Collection",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial1-attribute-collection",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.4",
+   "title": "Evidence Validation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial1-evidence-validation",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.5",
+   "title": "Attribute Validation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial1-attribute-validation",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.6",
+   "title": "Verification Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial1-verification",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.7",
+   "title": "Remote Unattended Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#remote-unattended-requirements",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.8",
+   "title": "Remote Attended Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#IAL1RemoteAttended",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.9",
+   "title": "On-Site Attended Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#IAL1OnsiteAttended",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.10",
+   "title": "On-Site Unattended Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#on-site-unattended-requirements",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.11",
+   "title": "Notification of Proofing",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#notification-of-proofing",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.12",
+   "title": "Initial Authenticator Binding",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#initial-authenticator-binding",
+   "identity": true,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.2",
+   "title": "Identity Assurance Level 2 Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#IAL2",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.2.1",
+   "title": "Proofing Types",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#proofing-types-1",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.2",
+   "title": "Evidence Collection",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial2-evidence-collection",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.3",
+   "title": "Attribute Collection",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial2-attribute-collection",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.4",
+   "title": "Evidence Validation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial2-evidence-validation",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.5",
+   "title": "Attribute Validation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial2-attribute-validation",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.6",
+   "title": "Verification Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial2-verification",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.7",
+   "title": "Remote Unattended Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#remote-unattended-requirements-1",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.8",
+   "title": "Remote Attended Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#remote-attended-requirements",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.9",
+   "title": "On-Site Attended Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#IAL2OnsiteAttended",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.10",
+   "title": "On-Site Unattended Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#on-site-unattended-requirements-1",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.11",
+   "title": "Notification of Proofing",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#notification-of-proofing-1",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.12",
+   "title": "Initial Authenticator Binding",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#initial-authenticator-binding-1",
+   "identity": true,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.3",
+   "title": "Identity Assurance Level 3",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#IAL3",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "4.3.1",
+   "title": "Proofing Types",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#proofing-types-2",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.2",
+   "title": "Evidence Collection",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial3-evidence-collection",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.3",
+   "title": "Attribute Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial3-attribute-collection",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.4",
+   "title": "Evidence Validation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial3-evidence-validation",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.5",
+   "title": "Attribute Validation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial3-attribute-validation",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.6",
+   "title": "Verification Requirements",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#ial3-verification",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.7",
+   "title": "On-Site Attended Requirements — Colocated Agent",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#LocallyAttended",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.8",
+   "title": "On-Site Attended Requirements — Kiosk-Based",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#on-site-attended-requirements--kiosk-based",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.9",
+   "title": "Notification of Proofing",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#notification-of-proofing-2",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.10",
+   "title": "Initial Authenticator Binding",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#initial-authenticator-binding-2",
+   "identity": true,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.4",
+   "title": "Summary of Requirements",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#summary",
+   "identity": true,
+   "parent": "4"
+  },
+  {
+   "id": "5",
+   "title": "Subscriber Accounts",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#accounts",
+   "identity": true
+  },
+  {
+   "id": "5.1",
+   "title": "Subscriber Accounts",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#subscriber-accounts",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.2",
+   "title": "Subscriber Account Access",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#subscriber-account-access",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.3",
+   "title": "Subscriber Account Maintenance and Updates",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#subscriber-account-updates",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.4",
+   "title": "Subscriber Account Suspension or Termination",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#account-suspension",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.5",
+   "title": "Data Breach Notification",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#data-breach-notification",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "5.6",
+   "title": "Multiple Subscriber Account Scenarios",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#multiple-subscriber-account-scenarios",
+   "identity": true,
+   "parent": "5"
+  },
+  {
+   "id": "6",
+   "title": "Threats and Security Considerations",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#security",
+   "identity": true
+  },
+  {
+   "id": "6.1",
+   "title": "Threat Mitigation Strategies",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#threat-mitigation-strategies",
+   "identity": true,
+   "parent": "6"
+  },
+  {
+   "id": "6.2",
+   "title": "Collaboration With Adjacent Programs",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#collaboration-with-adjacent-programs",
+   "identity": true,
+   "parent": "6"
+  },
+  {
+   "id": "7",
+   "title": "Privacy Considerations",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#privacy-section-header",
+   "identity": true
+  },
+  {
+   "id": "7.1",
+   "title": "Collection and Data Minimization",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#collection-and-data-minimization",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.1.1",
+   "title": "Social Security Numbers",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#social-security-numbers",
+   "identity": true,
+   "parent": "7.1"
+  },
+  {
+   "id": "7.2",
+   "title": "Notice and Consent",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#consent",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.3",
+   "title": "Use Limitation",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#use-limitation",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.4",
+   "title": "Redress",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#privacy-redress",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.5",
+   "title": "Privacy Risk Assessment",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#privacy-risk-assessment",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "7.6",
+   "title": "Agency-Specific Privacy Compliance",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#agency-specific-privacy-compliance",
+   "identity": true,
+   "parent": "7"
+  },
+  {
+   "id": "8",
+   "title": "Customer Experience Considerations",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#usability",
+   "identity": true
+  },
+  {
+   "id": "8.1",
+   "title": "Usability",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#usability-details",
+   "identity": true,
+   "parent": "8"
+  },
+  {
+   "id": "8.1.1",
+   "title": "General User Considerations During Identity Proofing and Enrollment",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#general-user-considerations-during-identity-proofing-and-enrollment",
+   "identity": true,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.1.2",
+   "title": "Preparation",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#usability-pre",
+   "identity": true,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.1.3",
+   "title": "Identity Proofing and Enrollment",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#usability-proofing",
+   "identity": true,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.1.4",
+   "title": "Post-Enrollment",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#usability-post",
+   "identity": true,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.2",
+   "title": "Customer Success Considerations",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#customer-success",
+   "identity": true,
+   "parent": "8"
+  },
+  {
+   "id": "8.2.1",
+   "title": "Support Multiple Types of Identity Proofing",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#support-multiple-types-of-identity-proofing",
+   "identity": true,
+   "parent": "8.2"
+  },
+  {
+   "id": "8.2.2",
+   "title": "Partner With Multiple Credible and Authoritative Sources",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#partner-with-multiple-credible-and-authoritative-sources",
+   "identity": true,
+   "parent": "8.2"
+  },
+  {
+   "id": "8.2.3",
+   "title": "Offer Robust and Responsive Exception Handling Processes.",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#offer-robust-and-responsive-exception-handling-processes",
+   "identity": true,
+   "parent": "8.2"
+  },
+  {
+   "id": "9",
+   "title": "Identity Evidence Examples by Strength",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#EvidenceExamples",
+   "identity": true
+  },
+  {
+   "id": "9.1",
+   "title": "Fair Evidence Examples",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#fair-evidence-examples",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.2",
+   "title": "Strong Evidence Examples",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#strong-evidence-examples",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "9.3",
+   "title": "Superior Evidence Examples",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#superior-evidence-examples",
+   "identity": true,
+   "parent": "9"
+  },
+  {
+   "id": "10",
+   "title": "Training Requirements",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#TrainingReqs",
+   "identity": true
+  },
+  {
+   "id": "11",
+   "title": "Glossary",
+   "level": "chapter",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63a.html#def-and-acr",
+   "identity": true
+  }
+ ]
+}
