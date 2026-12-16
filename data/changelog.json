@@ -205,6 +205,11 @@
    "date": "2026-12-09",
    "area": "reference",
    "change": "Reference Explorer isolated as its own explorer; 90 documents rechecked against official sources."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "reference",
+   "change": "Rechecked the NIST, NIST AI, White House, OMB, CISA, NSA, DoD and GAO references against official sources. Added NSPM-19 (Dec 11, 2026), Strengthening American Cybersecurity in the Era of Super Intelligence. IR 8480 now carries its initial public draft date (Oct 7, 2024), and the M-25-21 entry notes M-26-04's two-year sunset. No other reference was superseded, withdrawn or finalized."
   }
  ]
 }
