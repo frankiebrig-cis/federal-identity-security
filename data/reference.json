@@ -3886,14 +3886,15 @@
    "dateSource": "map"
   },
   {
-   "date": "2026-04-15",
-   "text": "M-25-21: minimum practices for high-impact AI in place",
+   "date": "2026-04-03",
+   "dateLabel": "Apr 3, 2026 (365 days)",
+   "text": "M-25-21: agencies document the minimum risk management practices for each high-impact AI use, or stop using it",
    "document": "m2521",
    "appliesTo": "FCEB",
    "themes": [
     "npe"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2026-07-22",
@@ -3907,8 +3908,19 @@
    "dateSource": "calc"
   },
   {
+   "date": "2026-08-11",
+   "dateLabel": "Aug 11, 2026 (60 days)",
+   "text": "NSPM-12: National Manager recommends new NSS incident reporting standards; CNSS forms a working group to reconcile NSS and non-NSS inventory",
+   "document": "nspm12",
+   "appliesTo": "NSS",
+   "themes": [
+    "inv"
+   ],
+   "dateSource": "calc"
+  },
+  {
    "date": "2026-08-12",
-   "text": "FICAM Architecture Modernization Working Group first meets (M-26-15 required it within 60 days)",
+   "text": "GSA's interagency FICAM modernization working group first meets (M-26-15 required GSA to form it within 60 days)",
    "document": "ficam",
    "appliesTo": "All federal",
    "themes": [
@@ -3919,8 +3931,20 @@
    "dateSource": "map"
   },
   {
-   "date": "2026-08-27",
-   "text": "Federal Bridge CA G5 migration Phase 1: relying parties update trust stores",
+   "date": "2026-09-03",
+   "dateLabel": "Sept 3, 2026 (90 days)",
+   "text": "NSPM-11: CNSS and OMB issue an AI governance policy for national security systems",
+   "document": "nspm11",
+   "appliesTo": "NSS",
+   "themes": [
+    "npe"
+   ],
+   "dateSource": "calc"
+  },
+  {
+   "date": "2026-09-04",
+   "dateLabel": "Aug 27 – Sept 4, 2026",
+   "text": "Federal Bridge CA G5 published and cross-certified by FCPCA G2 (Phase 1), then 11 affiliate cross-certificates reissued; relying parties update trust stores (Phase 2)",
    "document": "fpki",
    "appliesTo": "Relying parties",
    "themes": [
@@ -3930,20 +3954,9 @@
    "dateSource": "map"
   },
   {
-   "date": "2026-09-03",
-   "dateLabel": "Sept 3, 2026 (90 days)",
-   "text": "NSPM-11: CNSS and OMB implementing guidance due",
-   "document": "nspm11",
-   "appliesTo": "NSS",
-   "themes": [
-    "npe"
-   ],
-   "dateSource": "calc"
-  },
-  {
    "date": "2026-10-10",
    "dateLabel": "Oct 10, 2026 (120 days)",
-   "text": "NSPM-12: incident reporting, cloud, policy harmonization and NSS inventory actions",
+   "text": "NSPM-12: CNSS requests secure configuration baselines from cloud providers that host NSS",
    "document": "nspm12",
    "appliesTo": "NSS",
    "themes": [
@@ -3975,7 +3988,8 @@
   },
   {
    "date": "2026-11-18",
-   "text": "M-26-14: Agency Logging Plan submitted through CyberScope",
+   "dateLabel": "Nov 18, 2026 (90 days after the LRA)",
+   "text": "M-26-14: first Agency Logging Plan due to OMB and CISA",
    "document": "lra",
    "appliesTo": "FCEB",
    "themes": [
@@ -3985,23 +3999,25 @@
   },
   {
    "date": "2026-12-07",
+   "dateLabel": "Dec 7, 2026 (180 days)",
    "text": "BOD 26-04: risk-tiered patch timelines take effect (top tier 3 days)",
    "document": "bod2604",
    "appliesTo": "FCEB",
    "themes": [
     "inv"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2026-12-18",
+   "dateLabel": "Dec 18, 2026 (120 days after the LRA)",
    "text": "M-26-14: Level 1 (Basic) logging maturity across all elements",
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
     "log"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2026-12-19",
@@ -4093,13 +4109,14 @@
   },
   {
    "date": "2027-02-16",
+   "dateLabel": "Feb 16, 2027 (180 days after the LRA)",
    "text": "M-26-14: Level 2 (Intermediate) logging maturity across all elements",
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
     "log"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2027-02-22",
@@ -4145,7 +4162,7 @@
   {
    "date": "2027-03-31",
    "dateLabel": "Q2 FY2027",
-   "text": "Example agency commitment: HHS department-wide zero trust strategy (GAO-27-108661)",
+   "text": "Example agency commitment: HHS enterprise-wide zero trust plan, with an inventory of actors and assets (GAO-27-108661)",
    "document": "gaozt",
    "appliesTo": "HHS",
    "themes": [
@@ -4167,13 +4184,14 @@
   },
   {
    "date": "2027-07-06",
+   "dateLabel": "July 6, 2027 (320 days after the LRA)",
    "text": "M-26-14: Level 3 (Advanced) logging maturity across all elements",
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
     "log"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2027-08-31",
