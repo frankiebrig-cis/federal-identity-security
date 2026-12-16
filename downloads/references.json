@@ -2,7 +2,7 @@
  "$about": "Every reference document in the Federal Identity Security explorers, one joined record each: metadata, typed lineage (parents and children, each with its basis), identity themes, the control framework it sets, the architecture components that cite it, the use cases that rely on it and its dated milestones. Built from /data by build/build.py; do not edit by hand.",
  "site": "https://frankiebrig-cis.github.io/federal-identity-security/",
  "asOf": "2026-12-16",
- "count": 116,
+ "count": 117,
  "otherSources": [
   {
    "id": "sp171r3",
@@ -3576,6 +3576,12 @@
      "name": "Careful Adoption of Agentic AI Services",
      "link": "Builds on",
      "basis": "Folds agents into zero trust and least privilege"
+    },
+    {
+     "id": "dodztra",
+     "name": "DoD Zero Trust Reference Architecture v2.0",
+     "link": "Builds on",
+     "basis": "Section 5.3.3 aligns the reference architecture with NIST SP 800-207; its policy engine and policy administrator capabilities use the SP 800-207 definitions"
     }
    ],
    "framework": {
@@ -7434,6 +7440,12 @@
      "name": "DoW Zero Trust Strategy",
      "link": "Builds on",
      "basis": "The user pillar's capability 1.9, Integrated ICAM Platform, builds on the DoD ICAM Reference Design."
+    },
+    {
+     "id": "dodztra",
+     "name": "DoD Zero Trust Reference Architecture v2.0",
+     "link": "Builds on",
+     "basis": "Section 5.3.2 links the reference architecture to the DoD ICAM Reference Design for identity, credential and access management"
     }
    ],
    "framework": {
@@ -7819,6 +7831,53 @@
      "dateSource": "Verified"
     }
    ]
+  },
+  {
+   "id": "dodztra",
+   "name": "DoD Zero Trust Reference Architecture v2.0",
+   "tier": "Directives and guidance",
+   "issuer": "DoD CIO and DISA (Dept. of War)",
+   "date": "July 2022 · v2.0",
+   "issued": "2022-07",
+   "status": "Guidance",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Zero trust",
+    "Identity"
+   ],
+   "summary": "DoD's zero trust reference architecture: seven pillars, a capability taxonomy (CV-2) defined in its Appendix 9.6, use cases such as dynamic continuous authentication and conditional authorization, and linkages to the DoD ICAM Reference Design and NIST SP 800-207.",
+   "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
+   "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=dodztra",
+   "identityThemes": [
+    {
+     "theme": "Phishing-resistant MFA",
+     "note": "Capability 1 Continuous Authentication; 1.1 Continuous Multifactor Authentication"
+    },
+    {
+     "theme": "Least privilege and privileged access",
+     "note": "Capability 2 Conditional Authorization; 2.3 Just in Time Authorization; 2.4 Privileged Access Management"
+    }
+   ],
+   "parents": [
+    {
+     "id": "sp800207",
+     "name": "SP 800-207, Zero Trust Architecture",
+     "link": "Builds on",
+     "basis": "Section 5.3.3 aligns the reference architecture with NIST SP 800-207; its policy engine and policy administrator capabilities use the SP 800-207 definitions"
+    },
+    {
+     "id": "dodicamrd",
+     "name": "DoD ICAM Reference Design",
+     "link": "Builds on",
+     "basis": "Section 5.3.2 links the reference architecture to the DoD ICAM Reference Design for identity, credential and access management"
+    }
+   ],
+   "children": [],
+   "framework": null,
+   "citedBy": [],
+   "useCases": [],
+   "milestones": []
   },
   {
    "id": "ficam",

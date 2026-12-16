@@ -1670,6 +1670,27 @@
    }
   },
   {
+   "id": "dodztra",
+   "name": "DoD Zero Trust Reference Architecture v2.0",
+   "tier": "ops",
+   "issuer": "DoD CIO and DISA (Dept. of War)",
+   "date": "July 2022 · v2.0",
+   "issued": "2022-07",
+   "status": "guidance",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Zero trust",
+    "Identity"
+   ],
+   "summary": "DoD's zero trust reference architecture: seven pillars, a capability taxonomy (CV-2) defined in its Appendix 9.6, use cases such as dynamic continuous authentication and conditional authorization, and linkages to the DoD ICAM Reference Design and NIST SP 800-207.",
+   "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
+   "themeNotes": {
+    "mfa": "Capability 1 Continuous Authentication; 1.1 Continuous Multifactor Authentication",
+    "pam": "Capability 2 Conditional Authorization; 2.3 Just in Time Authorization; 2.4 Privileged Access Management"
+   }
+  },
+  {
    "id": "ficam",
    "name": "FICAM Architecture Modernization + playbooks",
    "tier": "ops",
@@ -3270,6 +3291,18 @@
    "parent": "sp80063",
    "type": "build",
    "basis": "Volume of the SP 800-63-4 suite; the base volume's risk process selects the FAL."
+  },
+  {
+   "child": "dodztra",
+   "parent": "sp800207",
+   "type": "build",
+   "basis": "Section 5.3.3 aligns the reference architecture with NIST SP 800-207; its policy engine and policy administrator capabilities use the SP 800-207 definitions"
+  },
+  {
+   "child": "dodztra",
+   "parent": "dodicamrd",
+   "type": "build",
+   "basis": "Section 5.3.2 links the reference architecture to the DoD ICAM Reference Design for identity, credential and access management"
   }
  ],
  "frameworks": [

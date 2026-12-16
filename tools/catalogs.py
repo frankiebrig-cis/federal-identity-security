@@ -37,13 +37,15 @@ SRC = {
     "dowzt": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
     "dodfed": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
     "cmmcag": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
+    "dodztra": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
 OFFLINE = "--offline" in sys.argv
 # Hosts that refuse automated downloads: save the official file to .cache/<key><suffix> by hand.
 MANUAL = {"ztmm": "cisa.gov refuses automated downloads", "dowzt": "dodcio.defense.gov refuses automated downloads",
-          "dodfed": "dodcio.defense.gov refuses automated downloads", "cmmcag": "dodcio.defense.gov refuses automated downloads"}
+          "dodfed": "dodcio.defense.gov refuses automated downloads", "cmmcag": "dodcio.defense.gov refuses automated downloads",
+          "dodztra": "dodcio.defense.gov refuses automated downloads"}
 
 
 def fetch(key):
@@ -607,6 +609,44 @@ def dodfed():
             "identityRule": "All items (the framework is wholly about identity federation)", "items": items}
 
 
+# ---------- DoD Zero Trust Reference Architecture v2.0: capability taxonomy (CV-2), Appendix 9.6 Capability Table ----------
+def dodztra():
+    import subprocess, tempfile
+    b, src = fetch("dodztra")
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        L = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, text=True, check=True).stdout.split("\n")
+    s = next(i for i, l in enumerate(L) if l.startswith("9.6 Capability Table"))
+    e = next(i for i, l in enumerate(L) if i > s and l.strip().startswith("10 REFERENCES"))
+    rows, cur = [], None
+    for l in L[s + 1:e]:
+        if not l.strip() or re.match(r"\s*\d+\s*$", l) or l.strip() == "July 2022" or "Operational Definition" in l or l.strip() == "Name": continue
+        m = re.match(r"^\s{1,4}(\d+(?:\.\d+)*)\s{2,}(\S.*?)\s{2,}(\S+(?: \S+)?)\s{2,}(\S.*)$", l) or \
+            re.match(r"^\s{1,4}(\d+(?:\.\d+)*)\s{2,}(\S.*?)\s{2,}()(\S.*)$", l)
+        if m:
+            cur = {"id": m[1], "name": m[2].strip(), "short": m[3].strip(), "def": m[4].strip(), "dcol": l.rindex(m[4])}
+            rows.append(cur); continue
+        if cur:
+            lead = len(l) - len(l.lstrip())
+            parts = re.split(r"\s{2,}", l.strip())
+            if lead >= cur["dcol"] - 3: cur["def"] += " " + l.strip()
+            else:
+                cur["name"] += " " + parts[0]
+                if len(parts) >= 2: cur["def"] += " " + parts[-1]
+    if len(rows) < 50: sys.exit(f"DoD ZT RA: only {len(rows)} capabilities")
+    items = []
+    for r in rows:
+        d = re.sub(r"(\w)- (\w)", r"\1-\2", re.sub(r"\s+", " ", r["def"])).replace("just -in", "just-in")
+        it = {"id": r["id"], "title": re.sub(r"\s+", " ", r["name"]), "statement": d, "level": "aggregate capability" if "." not in r["id"] else "capability"}
+        if "." in r["id"]: it["parent"] = r["id"].rsplit(".", 1)[0]
+        if r["short"] not in ("", "N/A"): it["note"] = "Short name: " + r["short"]
+        if r["id"].split(".")[0] in ("1", "2"): it["identity"] = True
+        items.append(it)
+    return {"framework": "dodztra", "document": "dodztra", "release": "Version 2.0 (July 2022; published Sept 2022)", "edition": "v2.0", "released": "2022-07",
+            "source": src | {"name": "DoD Zero Trust Reference Architecture v2.0, Appendix 9.6 Capability Table (capability taxonomy CV-2). The table has no 8.4.4."},
+            "identityRule": "Aggregate capabilities 1 Continuous Authentication and 2 Conditional Authorization and their sub-capabilities", "items": items}
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -656,7 +696,7 @@ def main():
     c, x = cyberai(json.loads((CAT / "csf.json").read_text())); save(CAT / "cyberai.json", c); save(XW / "cyberai--csf.json", x)
     c, x = cosis(); save(CAT / "cosis.json", c); save(XW / "cosis--sp80053.json", x)
     save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
-    save(CAT / "ztmm.json", ztmm()); save(CAT / "dowzt.json", dowzt()); save(CAT / "dodfed.json", dodfed())
+    save(CAT / "ztmm.json", ztmm()); save(CAT / "dowzt.json", dowzt()); save(CAT / "dodfed.json", dodfed()); save(CAT / "dodztra.json", dodztra())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
 

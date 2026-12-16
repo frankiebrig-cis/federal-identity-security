@@ -3,6 +3,11 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "area": "reference",
+   "change": "Added the DoD Zero Trust Reference Architecture v2.0 (July 2022) as a reference, linked to SP 800-207 and the DoD ICAM Reference Design, with its capability taxonomy (58 capabilities, ids, names and definitions from Appendix 9.6) as a catalog. CMMC Level 2 practices now carry their official short names and statements from the CMMC Assessment Guide Level 2, Version 2.13."
+  },
+  {
+   "date": "2026-12-16",
    "area": "use-cases",
    "change": "Use cases now lead with the official SP 800-53 Rev. 5 control number, title and statement; the earlier titles become plain-language summaries. 36 new use cases cover the controls that joined from the official SP 1800-35 base, so every control the architecture carries has one (112 in all)."
   },
