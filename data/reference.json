@@ -1,6 +1,6 @@
 {
  "$about": "Reference Explorer data. documents: the policy map (fields: id, t tier, n name, w issuer, d date, s status, k identity-critical, v date rechecked against an official source (YYYY-MM-DD, or 0 if not rechecked), tp topics, x description, u source URL, themeNotes). links: typed lineage, child to parent. milestones: dated milestones. Edit here; run build/build.py.",
- "asOf": "2026-12-14",
+ "asOf": "2026-12-16",
  "tiers": [
   [
    "law",
@@ -175,25 +175,25 @@
    "w": "Congress / CISA rule",
    "d": "2022 · final rule at OIRA since Oct 1, 2026",
    "s": "draft",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Critical infrastructure"
    ],
-   "x": "Incident reporting for critical infrastructure. CISA sent the final rule to OIRA on Oct 1, 2026 (RIN 1670-AA04); it has not been published, and reporting stays voluntary until it takes effect.",
-   "u": "https://www.insideprivacy.com/critical-infrastructure/cisa-submits-final-circia-rule-for-omb-review/"
+   "x": "Incident reporting for critical infrastructure. CISA sent the final rule to OIRA on Oct 1, 2026 (RIN 1670-AA04); still under review and unpublished as of Dec 16, 2026, and reporting stays voluntary until it takes effect.",
+   "u": "https://www.cisa.gov/circia"
   },
   {
    "id": "cisa15",
    "t": "law",
    "n": "Cybersecurity Information Sharing Act of 2015",
    "w": "Congress",
-   "d": "Expires Dec 11, 2026",
+   "d": "Extended through Mar 19, 2027",
    "s": "draft",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Critical infrastructure"
    ],
-   "x": "Liability protection for sharing threat indicators. The Sept 2, 2026 continuing resolution extended it to Dec 11, 2026. A House stopgap introduced Dec 8, 2026 would extend it again; recheck after Dec 11.",
+   "x": "Liability protection for sharing threat indicators. Continuing resolutions extended it to Dec 11, 2026 (signed Sept 2026) and then to Mar 19, 2027 (signed Dec 12, 2026). The FY27 NDAA proposes a 10-year reauthorization; recheck before Mar 19, 2027.",
    "u": "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/automated-indicator-sharing-ais"
   },
   {
@@ -363,7 +363,7 @@
    "d": "Aug 21, 2025",
    "s": "binding",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Identity"
    ],
@@ -415,7 +415,7 @@
    "d": "June 22, 2026",
    "s": "binding",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Post-quantum",
     "Identity"
@@ -479,12 +479,12 @@
    "w": "White House",
    "d": "Apr 30, 2024",
    "s": "binding",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Critical infrastructure"
    ],
    "x": "Replaced PPD-21 and makes CISA national coordinator. Still cited as current by GAO (May 2026) and CISA (Aug 2026); EO 14239 ordered a review, and no successor has been published.",
-   "u": "https://www.presidency.ucsb.edu/documents/national-security-memorandum-critical-infrastructure-security-and-resilience"
+   "u": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/04/30/national-security-memorandum-on-critical-infrastructure-security-and-resilience"
   },
   {
    "id": "m1917",
@@ -572,7 +572,7 @@
    "d": "May 22, 2026",
    "s": "binding",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Logging",
     "Identity"
@@ -591,7 +591,7 @@
    "d": "June 24, 2026",
    "s": "binding",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Post-quantum",
     "Identity"
@@ -611,7 +611,7 @@
    "d": "Aug 31, 2026",
    "s": "binding",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Identity"
    ],
@@ -673,13 +673,13 @@
    "d": "June 12, 2026",
    "s": "draft",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Identity",
     "Post-quantum"
    ],
    "x": "Initial working drafts adding ML-DSA and ML-KEM to the PIV card data model, command interface and algorithm tables; open-ended comment period on GitHub.",
-   "u": "https://csrc.nist.gov/Projects/piv/publications",
+   "u": "https://csrc.nist.gov/news/2026/pqc-updates-to-piv-standards-working-drafts",
    "themeNotes": {
     "pqc": "Adds ML-DSA and ML-KEM to the PIV card data model and algorithm tables",
     "mfa": "Future PIV authentication keys"
@@ -693,7 +693,7 @@
    "d": "Final public draft Nov 14, 2024",
    "s": "draft",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Identity",
     "Zero trust"
@@ -863,16 +863,16 @@
   {
    "id": "sp2400",
    "t": "std",
-   "n": "SP 2400-801 (draft), Evaluating SI-Driven Uplift",
+   "n": "SP 2400-801 (draft), Practices for Evaluating SI-Driven Uplift",
    "w": "NIST CAISSI",
-   "d": "Draft Nov 24, 2026",
+   "d": "Initial public draft Nov 24, 2026 · comments to Feb 22, 2027",
    "s": "draft",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "AI and agents"
    ],
    "x": "Draft practices for measuring how much frontier models raise attacker capability; comments due Feb 22, 2027. Model-risk evidence rather than an identity control.",
-   "u": "https://www.nist.gov/caissi"
+   "u": "https://www.nist.gov/news-events/news/2026/11/toward-best-practices-evaluating-si-driven-uplift"
   },
   {
    "id": "fips203",
@@ -936,11 +936,11 @@
    "w": "NIST",
    "d": "Pending",
    "s": "draft",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Post-quantum"
    ],
-   "x": "Falcon-based signature standard with the smallest PQC signatures, useful for certificates. Submitted for approval Aug 28, 2025; no final standard found as of Dec 2026 (CAs will not ship it until final).",
+   "x": "Falcon-based signature standard with the smallest PQC signatures, useful for certificates. Submitted for approval Aug 28, 2025; no draft or final published as of Dec 16, 2026, and NIST proposed fixed-point arithmetic changes on Sept 28, 2026 (CAs will not ship it until final).",
    "u": "https://csrc.nist.gov/Presentations/2025/fips-206-fn-dsa-(falcon)",
    "themeNotes": {
     "pqc": "FN-DSA, smaller signatures for certificates (draft)"
@@ -1071,7 +1071,7 @@
    "d": "Preliminary draft Dec 16, 2025",
    "s": "draft",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "AI and agents"
    ],
@@ -1147,13 +1147,13 @@
    "w": "NIST",
    "d": "Initial public draft May 29, 2026",
    "s": "draft",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Zero trust",
     "Identity"
    ],
    "x": "Hardware-enabled security series; NIST files it under identity and access management. Useful for workload identity and attestation in a zero trust design.",
-   "u": "https://csrc.nist.gov/Topics/Security-and-Privacy/identity-and-access-management",
+   "u": "https://csrc.nist.gov/pubs/ir/8320/e/ipd",
    "themeNotes": {
     "npe": "Workload attestation through confidential computing"
    }
@@ -1166,7 +1166,7 @@
    "d": "Initial public draft",
    "s": "draft",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Identity"
    ],
@@ -1467,10 +1467,10 @@
    "t": "ops",
    "n": "Federal PKI trust infrastructure (FBCA G5)",
    "w": "GSA FPKI",
-   "d": "G5 Phase 1 Aug 27, 2026 · G4 retiring from Dec 1, 2026",
+   "d": "G5 Phase 1 Aug 27, 2026 · G4 cross-certificates revoked Oct 5, 2026–Jan 11, 2027 · G4 final revocation tentatively Feb 24, 2027",
    "s": "guidance",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Identity"
    ],
@@ -1636,14 +1636,14 @@
    "d": "Proposed June 23, 2026",
    "s": "draft",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "CUI",
     "Identity",
     "Supply chain"
    ],
    "x": "Would require all federal contractors handling CUI to meet SP 800-171 Rev 3, with an SF XXX form naming the CUI per contract and CUI incident reporting. Comments closed July 23, 2026; supersedes the Jan 2025 proposal. Not final.",
-   "u": "https://www.hunton.com/government-contracts-intelligence-briefing/far-council-releases-updated-cui-proposed-rule-as-part-of-the-revolutionary-far-overhaul",
+   "u": "https://www.federalregister.gov/documents/2026/06/23/2026-12559/federal-acquisition-regulation-revolutionary-federal-acquisition-regulation-overhaul-parts-1-2-4-33",
    "themeNotes": {
     "lc": "Would apply Rev 3 03.01.01 and 03.05.05 to all CUI contractors",
     "mfa": "Would apply Rev 3 03.05.03 and 03.05.04 government-wide",
@@ -1816,7 +1816,7 @@
    "w": "CISA + IT/Comms SCCs",
    "d": "Renewed through Jan 2026",
    "s": "draft",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Supply chain",
     "Critical infrastructure"
@@ -3695,7 +3695,7 @@
    "th": [
     "pqc"
    ],
-   "src": "sec"
+   "src": "calc"
   },
   {
    "d": "2026-08-12",
@@ -3751,7 +3751,7 @@
     "pqc",
     "inv"
    ],
-   "src": "sec"
+   "src": "calc"
   },
   {
    "d": "2026-10-30",
@@ -3775,17 +3775,6 @@
    "src": "map"
   },
   {
-   "d": "2026-12-01",
-   "t": "Federal Bridge CA G4 decommissioning begins",
-   "doc": "fpki",
-   "app": "Relying parties",
-   "th": [
-    "fed",
-    "pqc"
-   ],
-   "src": "sec"
-  },
-  {
    "d": "2026-12-07",
    "t": "BOD 26-04: risk-tiered patch timelines take effect (top tier 3 days)",
    "doc": "bod2604",
@@ -3794,17 +3783,6 @@
     "inv"
    ],
    "src": "map"
-  },
-  {
-   "d": "2026-12-11",
-   "t": "Cybersecurity Information Sharing Act of 2015 expires unless extended",
-   "doc": "cisa15",
-   "app": "Information sharing",
-   "th": [
-    "log"
-   ],
-   "src": "map",
-   "watch": 1
   },
   {
    "d": "2026-12-18",
@@ -3818,13 +3796,25 @@
   },
   {
    "d": "2026-12-19",
-   "t": "EO 14412: first FAR rule due (covered contractors to use NIST PQC algorithms by Dec 31, 2030)",
+   "t": "EO 14412: FAR Council proposed rule due (covered contractors to comply with FIPS, incl. PQC, by Dec 31, 2030)",
    "doc": "eo14412",
    "app": "Contractors",
    "th": [
     "pqc"
    ],
-   "src": "sec"
+   "src": "calc"
+  },
+  {
+   "d": "2026-12-29",
+   "dl": "Dec 29, 2026 (120 days)",
+   "t": "M-26-18: NIST publishes a Digital Identity Risk Management resource for SP 800-63-4",
+   "doc": "m2618",
+   "app": "NIST",
+   "th": [
+    "lc",
+    "fed"
+   ],
+   "src": "calc"
   },
   {
    "d": "2026-12-31",
@@ -3847,6 +3837,18 @@
     "pqc"
    ],
    "src": "map"
+  },
+  {
+   "d": "2027-01-11",
+   "t": "Federal Bridge CA G4: affiliate cross-certificates revoked (G5 Phase 3)",
+   "doc": "fpki",
+   "app": "Relying parties",
+   "th": [
+    "fed",
+    "pqc"
+   ],
+   "src": "map",
+   "dl": "Oct 5, 2026 – Jan 11, 2027"
   },
   {
    "d": "2027-01-29",
@@ -3891,14 +3893,45 @@
    "src": "map"
   },
   {
+   "d": "2027-02-22",
+   "t": "SP 2400-801 (Practices for Evaluating SI-Driven Uplift) initial public draft: comments due",
+   "doc": "sp2400",
+   "app": "All federal (voluntary)",
+   "th": [],
+   "src": "map"
+  },
+  {
+   "d": "2027-02-24",
+   "dl": "Feb 24, 2027 (tentative)",
+   "t": "Federal Bridge CA G4 certificate revoked by FCPCA G2 (G5 Phase 4, tentative)",
+   "doc": "fpki",
+   "app": "Relying parties",
+   "th": [
+    "fed",
+    "pqc"
+   ],
+   "src": "map"
+  },
+  {
    "d": "2027-03-19",
-   "t": "EO 14412: second FAR rule due (contractor disclosure of cryptographic vulnerabilities)",
+   "t": "Cybersecurity Information Sharing Act of 2015 expires unless extended again (CR signed Dec 12, 2026)",
+   "doc": "cisa15",
+   "app": "Information sharing",
+   "th": [
+    "log"
+   ],
+   "src": "sec",
+   "watch": 1
+  },
+  {
+   "d": "2027-03-19",
+   "t": "EO 14412: FAR Council proposed rule due (contractor vulnerability disclosure programs covering cryptographic vulnerabilities)",
    "doc": "eo14412",
    "app": "Contractors",
    "th": [
     "pqc"
    ],
-   "src": "sec"
+   "src": "calc"
   },
   {
    "d": "2027-03-31",
@@ -3910,6 +3943,18 @@
     "lc"
    ],
    "src": "map"
+  },
+  {
+   "d": "2027-04-28",
+   "dl": "Apr 28, 2027 (240 days)",
+   "t": "M-26-18: agencies complete Digital Identity Risk Management for in-scope public services",
+   "doc": "m2618",
+   "app": "FCEB",
+   "th": [
+    "lc",
+    "fed"
+   ],
+   "src": "calc"
   },
   {
    "d": "2027-07-06",
@@ -3950,14 +3995,14 @@
   },
   {
    "d": "2027-12-31",
-   "t": "M-26-15 Phase 1 ends: strategy, planning and discovery, incl. crypto inventory with PIV, Federal PKI and identity signing keys",
+   "t": "M-26-15 Phase 1 ends: strategy, planning and discovery, incl. a cryptographic inventory covering HVAs and high-impact systems (PKI among the systems in scope)",
    "doc": "m2615",
    "app": "FCEB",
    "th": [
     "pqc",
     "inv"
    ],
-   "src": "sec"
+   "src": "map"
   },
   {
    "d": "2028-08-31",
@@ -3979,7 +4024,7 @@
    "th": [
     "pqc"
    ],
-   "src": "sec"
+   "src": "map"
   },
   {
    "d": "2030-01-02",

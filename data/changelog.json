@@ -4,6 +4,11 @@
   [
    "2026-12-16",
    "reference",
+   "Data rechecked against sources. CISA 2015 extended to Mar 19, 2027 (CR signed Dec 12); FBCA G4 retirement dates corrected to the GSA schedule (cross-certificates revoked Oct 5, 2026–Jan 11, 2027, final revocation tentatively Feb 24, 2027); EO 14412 FAR milestones are proposed rules and their dates are computed from the order; M-26-15 Phase 1 wording matches the memo. New milestones: M-26-18 NIST DIRM resource (Dec 29, 2026) and agency DIRM (Apr 28, 2027), SP 2400-801 comments (Feb 22, 2027). Official links replace secondary ones for CIRCIA, NSM-22 and the FAR CUI proposed rule; exact links for SP 2400-801, IR 8320E and the PIV PQC drafts. CIRCIA (still at OIRA) and FIPS 206 (no draft yet) confirmed unchanged."
+  ],
+  [
+   "2026-12-16",
+   "reference",
    "Recheck dates are now per document (field v holds the date) instead of a fixed Dec 9, 2026 label, so entries added or updated later show their own date. Source links added for EO 14239, EO 14338 (now named: Improving Our Nation Through Better Design), EO 14275 and ANCHOR-CI. Every page gains a meta description, share preview tags, an icon and a skip-to-content link."
   ],
   [
