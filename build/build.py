@@ -439,6 +439,9 @@ def explore_data(ref, arch, ctl, uc, CATS, M):
     d |= {"UCM": M, "IR": uc["identityResolution"], "CATS": [[k, n] for k, n, _ in CATS],
           "ITM": {k: {i: [items[i].get("title", "") if i in items else "", items[i].get("statement", "") if i in items else ""] for i in M[k]} for k, _, items in CATS},
           "DOC2CAT": doc2cat, "CAT2DOC": cat2doc}
+    pd = profile_data(ref, arch, uc, CATS, M)
+    d["PROFILES"] = PROFILES
+    d["PLV"] = {k: {i: v[1] for i, v in items.items()} for k, _, items in pd["FW"] if k in ("sp80053", "sp80063a", "sp80063b", "sp80063c")}
     return d
 
 
@@ -566,16 +569,13 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
         G["X"][f] = {k: [xt[f], tt.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get(f, {}).items() if v}
     G["X"]["csf"] = {k: [xt["csf"], tcsf.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get("csf", {}).items() if v}
     n_ctl = len({x for c in arch["components"] for x in c["s53"]})
+    n_items = sum(len(v) for v in (M or {}).values())
     cards = [
-        {"n": "Documents", "h": "explore/#v=docs", "asOf": ref.get("asOf", ""),
-         "p": f"The policy map from statutes to oversight, with typed lineage, identity themes, every dated milestone, and {len(ref['frameworkSets'])} control frameworks mapped to the architecture.",
-         "nums": [[len(ref["documents"]), "documents"], [len(ref["links"]), "typed links"], [len(ref["milestones"]), "milestones"]]},
-        {"n": "Architecture components", "h": "explore/", "asOf": arch.get("asOf", ""),
-         "p": "A zero trust identity architecture on the SP 800-207 logical components, refined by FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
-         "nums": [[len(arch["components"]), "components"], [len(arch["groups"]), "layers"], [len(M or {}) or 8, "frameworks indexed"]]},
-        {"n": "Use cases and framework items", "h": "explore/#v=uc", "asOf": uc.get("asOf", ""),
-         "p": "How the architecture implements each framework's identity controls and requirements, mapped item by item with no crosswalk in between. Each use case links its references, its components, the framework items it implements and how each identity resolves.",
-         "nums": [[len(uc["useCases"]), "use cases"], [sum(len(v) for v in (M or {}).values()), "indexed items"], [sum(1 for v in (M or {}).values() for x in v.values() if x), "with a use case"]]},
+        {"n": "Documents", "h": "explore/#v=docs", "p": "Laws, orders, OMB memos, NIST standards and guidance, with their lineage", "nums": [[len(ref["documents"]), "documents"]]},
+        {"n": "Components", "h": "explore/", "p": "The SP 800-207 architecture, refined by FICAM", "nums": [[len(arch["components"]), "components"]]},
+        {"n": "Use cases", "h": "explore/#v=uc", "p": "How the architecture meets each requirement, with evidence", "nums": [[len(uc["useCases"]), "use cases"]]},
+        {"n": "Framework items", "h": "explore/#v=items", "p": "Every framework's identity requirements and their use cases", "nums": [[n_items, "items"], [len(M or {}), "frameworks"]]},
+        {"n": "Milestones", "h": "explore/#v=ms", "p": "Every dated action, past and upcoming", "nums": [[len(ref["milestones"]), "milestones"]]},
     ]
     asof = max(x for x in (ref.get("asOf"), arch.get("asOf"), uc.get("asOf"), ctl.get("asOf")) if x)
     return {"IDX": idx, "CARDS": cards, "CHAINS": chains,

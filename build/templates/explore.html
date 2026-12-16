@@ -247,6 +247,7 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
 .pill{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);margin:4px 6px 0 0}
 .pill.binding{background:var(--acc);border-color:var(--acc);color:#fff}
 .det .src{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--acc)}
+.pbar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;width:100%;margin:0 0 6px;padding:6px 12px;border:1px solid var(--acc);border-radius:8px;background:var(--accs);font-size:14px}.pbar a{color:var(--acc);font-weight:600}.pbar .olink{color:var(--acc);font-size:14px}
 .det ul.ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
 @media(max-width:760px){.xbtn{display:none!important}.xf{display:flex!important}}
 </style>
@@ -289,7 +290,7 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
 <script>
 const DATA=/*@DATA@*/null;
 {
-const {TIERS,TOP,D,THEMES,TH,LT,LTN,LDASH,SL,DL,SRC,GROUPS,R207,DS207,PILL,TIERN,C,T53,B53,TCSF,TDOW,CT,CIT,PLANES,PLANE_OF,FICAM,FIC_OF,FIC_OUT,FPB,FPB_OF,UC,THD,FWN,FWC,TREQ,OWNN,UCM,IR,CATS,ITM,DOC2CAT,CAT2DOC}=DATA;
+const {TIERS,TOP,D,THEMES,TH,LT,LTN,LDASH,SL,DL,SRC,GROUPS,R207,DS207,PILL,TIERN,C,T53,B53,TCSF,TDOW,CT,CIT,PLANES,PLANE_OF,FICAM,FIC_OF,FIC_OUT,FPB,FPB_OF,UC,THD,FWN,FWC,TREQ,OWNN,UCM,IR,CATS,ITM,DOC2CAT,CAT2DOC,PROFILES,PLV}=DATA;
 const S53=DATA.S53||{};
 const $=id=>document.getElementById(id);
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -331,24 +332,36 @@ const VIEWS={
  uc:{n:"Use cases",sorts:[["","Theme (grouped)"],["ctl","Control number"],["fw","Most framework items"],["bl","Baseline (Low first)"]],x:["plane","bl","sc","fic"]},
  items:{n:"Framework items",sorts:[["","Framework order"],["n","Most use cases"]],x:["gap"]},
  ms:{n:"Milestones",sorts:[["","By date"],["up","Upcoming first"]],x:[]}};
-const DEF={v:"comp",sel:"",q:"",th:"",sort:"",topic:"",lens:"plane",fw:"",cfw:"",ref:"",plane:"",bl:"",sc:"",fic:"",gap:""};
+const DEF={v:"comp",sel:"",q:"",th:"",sort:"",topic:"",lens:"plane",fw:"",cfw:"",ref:"",plane:"",bl:"",sc:"",fic:"",gap:"",p:"",lvl:"M",ial:"2",aal:"2",fal:"2",pfw:""};
+/* your profile (from the Build your profile page): only what applies to it */
+const PRO=Object.fromEntries(PROFILES.map(p=>[p.id,p])),XN={sp80063a:"ial",sp80063b:"aal",sp80063c:"fal"};
+let PFk="",PFc=null;
+function PF(){if(!PRO[S.p])return null;const key=[S.p,S.lvl,S.ial,S.aal,S.fal,S.pfw].join("/");if(key===PFk)return PFc;
+ const pr=PRO[S.p],fws=(S.pfw?S.pfw.split(","):pr.defaults).filter(k=>UCM[k]);
+ const ok=(k,id)=>{const v=PLV[k]&&PLV[k][id];if(k==="sp80053")return String(v||"").includes(S.lvl);if(XN[k]&&v)return String(v)===String(S[XN[k]]);return true};
+ const items=new Set(),ucs=new Set();fws.forEach(k=>Object.keys(UCM[k]).forEach(id=>{if(!ok(k,id))return;items.add(k+"|"+id);UCM[k][id].forEach(x=>ucs.add(x[0]))}));
+ const comp=new Set([...ucs].flatMap(u=>comps(UC[u]))),docs=new Set([...ucs].flatMap(u=>UC[u].r));fws.forEach(k=>CAT2DOC[k]&&docs.add(CAT2DOC[k]));
+ PFk=key;PFc={pr,fws:new Set(fws),items,ucs,comp,docs,ms:new Set(pr.milestones)};return PFc}
+function profLine(){const f=PF();if(!f)return "";const lv=S.p==="civ"?`${({L:"Low",M:"Moderate",H:"High"})[S.lvl]||S.lvl} · IAL${S.ial} AAL${S.aal} FAL${S.fal}`:`CMMC Level 2${f.fws.has("sp80063b")?" · AAL"+S.aal:""}`;
+ const ph=new URLSearchParams({p:S.p,...(S.p==="civ"?{lvl:S.lvl,ial:S.ial,fal:S.fal}:{}),aal:S.aal,fw:[...f.fws].join(",")});
+ return `<div class="pbar"><b>Your profile:</b> ${e(f.pr.name)} · ${e(lv)} · ${f.fws.size} framework${f.fws.size===1?"":"s"}, ${f.items.size} requirements <a href="../profile/#${ph}">Edit</a><button type="button" class="olink" data-noprof>Show everything</button></div>`}
 const S={...DEF};
 const FILT=["q","th","topic","lens","fw","cfw","ref","plane","bl","sc","fic","gap"];
 
 /* ---------- matching ---------- */
 const ql=()=>S.q.trim().toLowerCase();
-function mDoc(o){if(S.th&&!(TH[o.id]&&TH[o.id][S.th]))return false;if(S.topic==="Identity-critical"&&!o.k)return false;if(S.topic&&S.topic!=="Identity-critical"&&!o.tp.includes(S.topic))return false;const q=ql();if(q&&!(o.n+" "+o.w+" "+(o.x||"")+" "+o.d+" "+o.id).toLowerCase().includes(q))return false;return true}
-function mComp(c){if(S.th&&!c.th.includes(S.th))return false;if(S.ref&&!c.refs.includes(S.ref))return false;const q=ql();if(q){const h=[c.n,c.x,...c.def,...c.s53,...c.s53.map(x=>T53[x]),...c.csf,...c.dow.map(d=>"dow "+d+" "+TDOW[d]),...c.ztmm.map(z=>z[1]),...c.refs.map(r=>by[r]?by[r].n:r),...(FIC_OF[c.id]||[]).map(([k,s])=>"ficam "+s)].join(" ").toLowerCase();if(!h.includes(q))return false}return true}
-function mUC(id){const u=UC[id];if(S.th&&u.th!==S.th)return false;if(S.plane&&!planesOf(u).includes(S.plane))return false;
+function mDoc(o){const pf=PF();if(pf&&!pf.docs.has(o.id))return false;if(S.th&&!(TH[o.id]&&TH[o.id][S.th]))return false;if(S.topic==="Identity-critical"&&!o.k)return false;if(S.topic&&S.topic!=="Identity-critical"&&!o.tp.includes(S.topic))return false;const q=ql();if(q&&!(o.n+" "+o.w+" "+(o.x||"")+" "+o.d+" "+o.id).toLowerCase().includes(q))return false;return true}
+function mComp(c){const pf=PF();if(pf&&!pf.comp.has(c.id))return false;if(S.th&&!c.th.includes(S.th))return false;if(S.ref&&!c.refs.includes(S.ref))return false;const q=ql();if(q){const h=[c.n,c.x,...c.def,...c.s53,...c.s53.map(x=>T53[x]),...c.csf,...c.dow.map(d=>"dow "+d+" "+TDOW[d]),...c.ztmm.map(z=>z[1]),...c.refs.map(r=>by[r]?by[r].n:r),...(FIC_OF[c.id]||[]).map(([k,s])=>"ficam "+s)].join(" ").toLowerCase();if(!h.includes(q))return false}return true}
+function mUC(id){const u=UC[id];const pf=PF();if(pf&&!pf.ucs.has(id))return false;if(S.th&&u.th!==S.th)return false;if(S.plane&&!planesOf(u).includes(S.plane))return false;
  if(S.bl){const b=blOf(id);if(S.bl==="none"?b!=="none":S.bl==="org"?b!=="org":!(b!=="none"&&b!=="org"&&b.includes(S.bl)))return false}
  if(S.sc&&!u.sc.includes(S.sc))return false;if(S.fic){const f=ficOf(u);if(S.fic==="out"?f.length:!f.some(x=>x[0]===S.fic))return false}
  const q=ql();if(q){const h=[id,T53[id],u.t,u.ac,u.tr,u.out,u.ev,...Object.values(u.fw).flat(),...u.st.flatMap(s=>[BY[s[0]].n,s[1]]),...u.r.map(r=>by[r]?by[r].n:r)].join(" ").toLowerCase();if(!h.includes(q))return false}return true}
-function itemRows(){const q=ql();const out=[];CATS.forEach(([k,n])=>{if(S.fw&&k!==S.fw)return;const rows=Object.keys(UCM[k]).map(id=>{const all=UCM[k][id].map(x=>x[0]);const us=all.filter(u=>!S.th||UC[u].th===S.th);return {k,id,t:itemTitle(k,id),all,us}})
+function itemRows(){const q=ql();const out=[];const pf=PF();CATS.forEach(([k,n])=>{if(S.fw&&k!==S.fw)return;if(pf&&!pf.fws.has(k))return;const rows=Object.keys(UCM[k]).filter(id=>!pf||pf.items.has(k+"|"+id)).map(id=>{const all=UCM[k][id].map(x=>x[0]);const us=all.filter(u=>!S.th||UC[u].th===S.th);return {k,id,t:itemTitle(k,id),all,us}})
   .filter(r=>S.gap?!r.all.length:(!S.th||r.us.length))
   .filter(r=>!q||(r.id+" "+r.t+" "+n).toLowerCase().includes(q)||r.us.some(u=>(u+" "+UC[u].t).toLowerCase().includes(q)));
  if(S.sort==="n")rows.sort((a,b)=>b.us.length-a.us.length||nat(a.id,b.id));if(rows.length)out.push({k,n,rows})});return out}
 const TODAY=new Date();TODAY.setHours(0,0,0,0);const todayISO=TODAY.toISOString().slice(0,10);
-function mMS(r){if(S.th&&!r.th.includes(S.th))return false;const q=ql();if(q&&!(r.t+" "+r.app+" "+(by[r.doc]?by[r.doc].n:"")+" "+(r.dl||r.d||"")).toLowerCase().includes(q))return false;return true}
+function mMS(r){const pf=PF();if(pf&&!pf.ms.has(r.app))return false;if(S.th&&!r.th.includes(S.th))return false;const q=ql();if(q&&!(r.t+" "+r.app+" "+(by[r.doc]?by[r.doc].n:"")+" "+(r.dl||r.d||"")).toLowerCase().includes(q))return false;return true}
 const counts=()=>({docs:D.filter(mDoc).length,comp:C.filter(mComp).length,uc:UIDS.filter(mUC).length,items:itemRows().reduce((a,f)=>a+f.rows.length,0),ms:DL.filter(mMS).length});
 
 /* ---------- views ---------- */
@@ -420,7 +433,7 @@ const oUC=id=>`<button type="button" class="dchip" data-open="u:${e(id)}"><b>${e
 const ci=(k,t,extra)=>`<span class="ci"><b>${e(k)}</b> ${e(t||"")}${extra||""}</span>`;
 const row=(h,pv,items)=>items.length?`<tr><th scope="row">${h}${pv?` ${pv}`:""}</th><td>${items.join("")}</td></tr>`:"";
 const thChips=ths=>`<div class="chips">${ths.map(t=>`<button type="button" class="tchip${S.th===t?" on":""}" data-th="${t}">${e(THN[t])}</button>`).join("")}</div>`;
-function detIntro(){return `<p class="k">How to read it</p><h3>Pick anything</h3><p>Click a document, component, use case, framework item or milestone. Its details open here, with links to everything it touches: a document lists the components that cite it and the use cases it drives, a component lists its use cases, a use case lists the framework items it implements, and an item lists its use cases.</p><h5>The chain</h5><p><b>Documents</b> (the policy) → <b>components</b> (the NIST SP 800-207 architecture) → <b>use cases</b> (how) → <b>framework items</b> (what each framework requires) → <b>milestones</b> (when).</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">From source</span> official names, numbers and statements; component definitions; SP 800-53B baselines</dd><dd><span class="pv pv-map">Illustration</span> use case scenarios, flows and evidence are vendor-neutral illustrations; review before reuse</dd></dl><p class="anote">Want only what applies to you? <a href="../profile/">Build your profile</a>.</p>`}
+function detIntro(){return `<p class="k">How to read it</p><h3>Pick anything</h3><p>Click a document, component, use case, framework item or milestone. Its details open here, with links to everything it touches: a document lists the components that cite it and the use cases it drives, a component lists its use cases, a use case lists the framework items it implements, and an item lists its use cases.</p><h5>The chain</h5><p><b>Documents</b> (the policy) → <b>components</b> (the NIST SP 800-207 architecture) → <b>use cases</b> (how) → <b>framework items</b> (what each framework requires) → <b>milestones</b> (when).</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">From source</span> official names, numbers and statements; component definitions; SP 800-53B baselines</dd><dd><span class="pv pv-map">Illustration</span> use case scenarios, flows and evidence are vendor-neutral illustrations; review before reuse</dd></dl>${PF()?"":`<p class="anote">Want only what applies to you? <a href="../profile/">Build your profile</a>, then open it in the Explorer.</p>`}`}
 const LTUP={auth:"Authority for",impl:"Implemented by",req:"Requires",build:"Built on by",amend:"Amended or replaced by",over:"Overseen by"};
 function lk(id,dir){const Lk=(dir==="up"?(by[id].p||[]).map(p=>[p,LT[id+"|"+p]||["build",""]]):(kids[id]||[]).map(c=>[c,LT[c+"|"+id]||["build",""]]));if(!Lk.length)return `<p class="mute">${dir==="up"?"No parent here: a root document.":"Nothing here builds on it yet."}</p>`;const ord=["auth","impl","req","amend","build","over"];Lk.sort((a,b)=>ord.indexOf(a[1][0])-ord.indexOf(b[1][0]));return `<ul class="lks">${Lk.map(([o,[t,b]])=>`<li><span class="lt lt-${t}">${e(dir==="up"?LTN[t]:LTUP[t])}</span>${oDoc(o)}<span class="lb">${e(b)}</span></li>`).join("")}</ul>`}
 function detDoc(id){const o=by[id];const cs=C_OF_D[id]||[],us=UC_OF_D[id]||[],ms=DL.filter(r=>r.doc===id),cat=DOC2CAT[id];
@@ -498,14 +511,14 @@ function sync(push){
  const nx=V.x.filter(k=>S[k]).length;$("xbtn").hidden=!V.x.length;$("xbtn").textContent=nx?`More filters (${nx})`:"More filters";$("xbtn").classList.toggle("on",!!nx);if(nx)xOpen(true);if(!V.x.length)xOpen(false);
  const n=counts();
  $("vtabs").innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button type="button" data-view="${k}" aria-pressed="${S.v===k}">${e(v.n)}<span>${n[k]}</span></button>`).join("");
- const tot={docs:D.length,comp:C.length,uc:UIDS.length,items:CATS.reduce((a,[k])=>a+Object.keys(UCM[k]).length,0),ms:DL.length}[S.v];
+ const tot={docs:D.length,comp:C.length,uc:UIDS.length,items:CATS.reduce((a,[k])=>a+Object.keys(UCM[k]).length,0),ms:DL.length}[S.v];const pl=profLine();
  const act=[S.q&&`search “${S.q}”`,S.th&&"theme: "+THN[S.th],...FILT.filter(k=>!["q","th"].includes(k)&&S[k]&&S[k]!==DEF[k]&&document.querySelector(`[for=${k}]`)&&!$(k).closest("[data-v]")?.hidden).map(k=>$(k).closest(".fld").querySelector("label").textContent+": "+$(k).selectedOptions[0].textContent.replace(/\s*\(\d+\)$/,""))].filter(Boolean);
- $("status").innerHTML=`<b>${n[S.v]}</b> of ${tot} ${e(V.n.toLowerCase())}${act.length?" · "+act.map(e).join(" · "):""}`;
+ $("status").innerHTML=pl+`<b>${n[S.v]}</b> of ${tot} ${e(V.n.toLowerCase())}${act.length?" · "+act.map(e).join(" · "):""}`;
  ({docs:renderDocs,comp:renderComp,uc:renderUC,items:renderItems,ms:renderMS})[S.v]();renderDet();
  const h=toHash();if(location.hash.slice(1)!==h){const url=h?"#"+h:location.pathname+location.search;if(push)history.pushState(null,"",url);else history.replaceState(null,"",url)}}
 function fromHash(){const p=new URLSearchParams(location.hash.slice(1));Object.assign(S,DEF);
  Object.keys(DEF).forEach(k=>{const v=p.get(k);if(v!==null)S[k]=v});if(!VIEWS[S.v])S.v=DEF.v;
- if(S.th&&!THN[S.th])S.th="";if(S.fw&&!CATN[S.fw])S.fw="";if(!["plane","layer","r207","ztmm"].includes(S.lens))S.lens="plane";
+ if(S.th&&!THN[S.th])S.th="";if(S.p&&!PRO[S.p])S.p="";if(S.fw&&!CATN[S.fw])S.fw="";if(!["plane","layer","r207","ztmm"].includes(S.lens))S.lens="plane";
  const q=$("q");if(q.value!==S.q)q.value=S.q;sync(false)}
 const VIEW_OF={d:"docs",c:"comp",u:"uc",i:"items"};
 function visible(key){const t=key[0],id=key.slice(2);return t==="d"?mDoc(by[id]):t==="c"?mComp(BY[id]):t==="u"?mUC(id):true}
@@ -522,11 +535,12 @@ document.addEventListener("click",ev=>{
  const t=ev.target.closest("[data-th]");if(t){S.th=S.th===t.dataset.th?"":t.dataset.th;sync(false);return}
  const f=ev.target.closest("[data-fw]");if(f){S.v="items";S.fw=f.dataset.fw;S.sel="";S.sort="";S.q="";sync(true);return}
  const m=ev.target.closest("[data-more]");if(m){const k=m.dataset.more;openT.has(k)?openT.delete(k):openT.add(k);sync(false);return}
- if(ev.target.closest("[data-reset]")){$("reset").click();return}});
+ if(ev.target.closest("[data-reset]")){$("reset").click();return}
+ if(ev.target.closest("[data-noprof]")){Object.assign(S,{p:"",lvl:"M",ial:"2",aal:"2",fal:"2",pfw:""});sync(true);return}});
 $("q").addEventListener("input",ev=>{S.q=ev.target.value;sync(false)});
 ["th","topic","lens","fw","sort","cfw","ref","plane","bl","sc","fic","gap"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync(false)}));
 $("xbtn").addEventListener("click",()=>xOpen($("xf").hidden));
-$("reset").addEventListener("click",()=>{const v=S.v;Object.assign(S,DEF,{v});$("q").value="";xOpen(false);sync(false)});
+$("reset").addEventListener("click",()=>{const v=S.v,keep={p:S.p,lvl:S.lvl,ial:S.ial,aal:S.aal,fal:S.fal,pfw:S.pfw};Object.assign(S,DEF,{v},keep);$("q").value="";xOpen(false);sync(false)});
 addEventListener("hashchange",fromHash);addEventListener("popstate",fromHash);
 if(document.fonts)document.fonts.ready.then(()=>{if(S.v==="docs"&&!S.sort){const sd=selDoc();draw(lineage(sd),sd)}});
 fromHash();

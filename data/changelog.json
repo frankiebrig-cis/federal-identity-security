@@ -4,6 +4,11 @@
   {
    "date": "2026-12-16",
    "area": "site",
+   "change": "Your profile now carries into the Explorer: the profile page has Open in the Explorer, and every Explorer view then shows only what applies (the profile's frameworks and levels, the use cases and components that meet them, the documents that drive them and the milestones for that scope), with a profile bar to edit it or show everything. The home page leads with one action, Build your profile (Federal civilian agency or DoD contractor), then search, then the Explorer's five views; the four-step guide is folded into the Explorer, and the chain builder is collapsed under Follow a requirement through."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "site",
    "change": "The three explorers are now one Explorer (/explore/) with five views: Documents, Components, Use cases, Framework items and Milestones. One search and one identity theme filter apply to every view, each view adds its own filters and sort options, and every item opens in the same detail panel with links to what it touches (a document lists the components that cite it and the use cases it drives; a component lists its use cases; a framework item shows its official text and its use cases). The two control indexes are now the Framework items view; the Architecture reference index is folded into each document's details. The old /reference/, /architecture/ and /use-cases/ addresses redirect, including their deep links."
   },
   {
