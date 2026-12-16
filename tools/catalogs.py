@@ -30,6 +30,7 @@ SRC = {
     "sp800207": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
     "sp800207a": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf",
     "airmf": "https://airc.nist.gov/docs/playbook.json",
+    "ficam": "https://raw.githubusercontent.com/GSA/idmanagement.gov/master/_data/ficam-services.yml",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
@@ -330,6 +331,23 @@ def airmf():
             "items": items}
 
 
+# ---------- FICAM Architecture services (GSA idmanagement.gov data file) ----------
+def ficam():
+    import yaml
+    b, src = fetch("ficam")
+    items = []
+    for x in yaml.safe_load(b):
+        name = x["shortName"].strip()
+        area, _, svc = name.partition(" - ")
+        aid = re.sub(r"[^A-Za-z]", "", "".join(w[0] for w in area.split()))  # Identity Management -> IM
+        it = {"id": name, "title": re.sub(r"\s+", " ", x["description"]).strip(), "level": "service" if svc else "service area", "identity": True}
+        if svc: it["parent"] = area
+        items.append(it)
+    return {"framework": "ficam", "document": "ficam", "release": "FICAM Architecture (idmanagement.gov, current)", "edition": "FICAM Architecture",
+            "released": "2026-08", "source": src | {"name": "GSA idmanagement.gov FICAM Architecture services data (ficam-services.yml)"},
+            "identityRule": "All services (ICAM)", "items": items}
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -375,7 +393,7 @@ def main():
     r2, cm, xcm, xr = r2_and_cmmc(set(xw171["r2toR3"]))
     save(CAT / "r2.json", r2); save(CAT / "cmmc.json", cm); save(XW / "cmmc--r2.json", xcm); save(XW / "r2--r3.json", xr)
     save(XW / "csf--sp80053.json", csf_to_53())
-    save(CAT / "airmf.json", airmf())
+    save(CAT / "airmf.json", airmf()); save(CAT / "ficam.json", ficam())
     save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))

@@ -1,0 +1,192 @@
+{
+ "framework": "ficam",
+ "document": "ficam",
+ "release": "FICAM Architecture (idmanagement.gov, current)",
+ "edition": "FICAM Architecture",
+ "released": "2026-08",
+ "source": {
+  "url": "https://raw.githubusercontent.com/GSA/idmanagement.gov/master/_data/ficam-services.yml",
+  "sha256": "e40aa15213e0c79c4ac2ad997eb8b82d2e5f1354c60ae9399dcea02400761dc9",
+  "name": "GSA idmanagement.gov FICAM Architecture services data (ficam-services.yml)"
+ },
+ "identityRule": "All services (ICAM)",
+ "items": [
+  {
+   "id": "Identity Management",
+   "title": "Identity Management is how an agency collects, verifies, and manages attributes and entitlements to establish and maintain enterprise identities for federal government employees, contractors, and authorized mission partners.",
+   "level": "service area",
+   "identity": true
+  },
+  {
+   "id": "Identity Management - Creation",
+   "title": "Establish an identity made of attributes that define a person or entity.",
+   "level": "service",
+   "identity": true,
+   "parent": "Identity Management"
+  },
+  {
+   "id": "Identity Management - Identity Proofing",
+   "title": "Use identity attributes to connect a digital identity to a real-world entity.",
+   "level": "service",
+   "identity": true,
+   "parent": "Identity Management"
+  },
+  {
+   "id": "Identity Management - Provisioning",
+   "title": "Create, manage, and delete accounts and entitlements.",
+   "level": "service",
+   "identity": true,
+   "parent": "Identity Management"
+  },
+  {
+   "id": "Identity Management - Maintenance",
+   "title": "Maintain accurate and current attributes in an identity record over its lifecycle.",
+   "level": "service",
+   "identity": true,
+   "parent": "Identity Management"
+  },
+  {
+   "id": "Identity Management - Identity Aggregation",
+   "title": "Find and connect disparate identity records for the same person or entity.",
+   "level": "service",
+   "identity": true,
+   "parent": "Identity Management"
+  },
+  {
+   "id": "Identity Management - Deactivation",
+   "title": "Deactivate or remove enterprise identity records.",
+   "level": "service",
+   "identity": true,
+   "parent": "Identity Management"
+  },
+  {
+   "id": "Credential Management",
+   "title": "Credential Management is how an agency issues, manages, and revokes credentials bound to enterprise identities.",
+   "level": "service area",
+   "identity": true
+  },
+  {
+   "id": "Credential Management - Sponsorship",
+   "title": "Formally establish that a person or entity requires a credential.",
+   "level": "service",
+   "identity": true,
+   "parent": "Credential Management"
+  },
+  {
+   "id": "Credential Management - Registration",
+   "title": "Collect the information needed from a person or entity to issue them a credential.",
+   "level": "service",
+   "identity": true,
+   "parent": "Credential Management"
+  },
+  {
+   "id": "Credential Management - Generation & Issuance",
+   "title": "Assign a credential to a person or entity.",
+   "level": "service",
+   "identity": true,
+   "parent": "Credential Management"
+  },
+  {
+   "id": "Credential Management - Maintenance",
+   "title": "Maintain a credential throughout its lifecycle.",
+   "level": "service",
+   "identity": true,
+   "parent": "Credential Management"
+  },
+  {
+   "id": "Credential Management - Revocation",
+   "title": "Revoke a credential from a person or entity, or deactivate an authenticator.",
+   "level": "service",
+   "identity": true,
+   "parent": "Credential Management"
+  },
+  {
+   "id": "Access Management",
+   "title": "Access Management is how an agency authenticates enterprise identities and authorizes appropriate access to protected services.",
+   "level": "service area",
+   "identity": true
+  },
+  {
+   "id": "Access Management - Digital Policy Administration",
+   "title": "Create and maintain the technical access requirements that govern access to protected agency services.",
+   "level": "service",
+   "identity": true,
+   "parent": "Access Management"
+  },
+  {
+   "id": "Access Management - Authentication",
+   "title": "Verify that a claimed identity is genuine based on valid credentials.",
+   "level": "service",
+   "identity": true,
+   "parent": "Access Management"
+  },
+  {
+   "id": "Access Management - Authorization",
+   "title": "Grant or deny access requests to protected agency services based on access requirements, identity attributes, and entitlements.",
+   "level": "service",
+   "identity": true,
+   "parent": "Access Management"
+  },
+  {
+   "id": "Access Management - Privileged Access Management",
+   "title": "Protect access to accounts that have access permissions that can affect IT system configurations and data security (e.g., superusers, domain administrators, or global administrators).",
+   "level": "service",
+   "identity": true,
+   "parent": "Access Management"
+  },
+  {
+   "id": "Federation",
+   "title": "Federation is the technology, policies, standards, and processes that allow an agency to accept digital identities, attributes, and credentials managed by other agencies.",
+   "level": "service area",
+   "identity": true
+  },
+  {
+   "id": "Federation - Policy Alignment",
+   "title": "Develop relationships and a common understanding between parties by establishing authorities, policies, standards, and principles.",
+   "level": "service",
+   "identity": true,
+   "parent": "Federation"
+  },
+  {
+   "id": "Federation - Authentication Broker",
+   "title": "Transform an authentication event into an alternative format, such as an assertion, containing claims about the entity and the authentication transaction, to grant access to a resource.",
+   "level": "service",
+   "identity": true,
+   "parent": "Federation"
+  },
+  {
+   "id": "Federation - Attribute Exchange",
+   "title": "Discover and acquire identity or other attributes between different systems to promote access decisions and interoperability.",
+   "level": "service",
+   "identity": true,
+   "parent": "Federation"
+  },
+  {
+   "id": "Governance",
+   "title": "Governance is the set of practices and systems that guides ICAM functions, activities, and outcomes.",
+   "level": "service area",
+   "identity": true
+  },
+  {
+   "id": "Governance - Identity Governance",
+   "title": "The systems, solutions, and rules that link enterprise personnel, applications, and data to help agencies manage access and risk.",
+   "level": "service",
+   "identity": true,
+   "parent": "Governance"
+  },
+  {
+   "id": "Governance - Analytics",
+   "title": "Leverage continuous analytics data to identify if someone has entitlements that conflict with access requirements.",
+   "level": "service",
+   "identity": true,
+   "parent": "Governance"
+  },
+  {
+   "id": "Governance - Mitigation",
+   "title": "Correct the problems and address risks, discovered by analysis, that may occur during standard operations.",
+   "level": "service",
+   "identity": true,
+   "parent": "Governance"
+  }
+ ]
+}
