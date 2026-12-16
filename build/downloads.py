@@ -73,7 +73,7 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
         return T
     # framework requirement -> architecture component (what the Reference Explorer's framework panel shows)
     fs = {f[0]: f for f in ref["frameworkSets"]}
-    src_key = {"sp80053": "sp80053", "csf": "csf", "ztmm": "ztmm", "r3": "sp171", "r2": "dfars", "sp80063": "sp80063levels", "ficam": "ficam", "dowzt": "dodzt", "sp800207": "sp800207"}
+    src_key = {"sp80053": "sp80053", "csf": "csf", "ztmm": "ztmm", "r3": "sp171", "r2": "dfars", "sp80063": "sp80063levels", "ficam": "ficam", "dowzt": "dodzt", "sp800207": "sp800207", "sp1835": "sp1835"}
     title = {}
     for k, sk in src_key.items():
         for v in ref["frameworkControls"][sk].values():
