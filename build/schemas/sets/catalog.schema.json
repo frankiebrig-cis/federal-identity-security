@@ -18,7 +18,10 @@
     "id": {"type": "string", "minLength": 1}, "title": {"type": "string", "minLength": 1},
     "parent": {"type": "string"}, "level": {"type": "string"}, "group": {"type": "string"}, "function": {"type": "string"},
     "anchor": {"type": "string"}, "identity": {"const": true}, "withdrawn": {"const": true},
-    "baselines": {"type": "array", "items": {"enum": ["L", "M", "H", "P"]}}
+    "baselines": {"type": "array", "items": {"enum": ["L", "M", "H", "P"]}},
+    "note": {"type": "string", "description": "What the source says about the item, e.g. New Function or Formerly X"},
+    "stages": {"type": "object", "description": "Maturity stage text (CISA ZTMM)", "required": ["traditional", "initial", "advanced", "optimal"], "additionalProperties": false,
+     "properties": {"traditional": {"type": "string"}, "initial": {"type": "string"}, "advanced": {"type": "string"}, "optimal": {"type": "string"}}}
    }, "additionalProperties": false}}
  },
  "$defs": {"source": {"type": "object", "required": ["name", "url", "sha256"], "additionalProperties": false,

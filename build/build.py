@@ -272,6 +272,9 @@ def check_sets(ref):
     for c in arch["components"]:
         for x in c["sp1835"]:
             if x not in ids35: errs.append(f"architecture: {c['id']}: unknown SP 1800-35 component {x}")
+        zt = {i["id"] for i in cats.get("ztmm", {"items": []})["items"]}
+        for z in c["ztmm"]:
+            if zt and f"{z['pillar']}|{z['function']}" not in zt: errs.append(f"architecture: {c['id']}: unknown ZTMM function {z['pillar']}|{z['function']}")
     for f in sorted((DATA / "crosswalks").glob("*.json")):
         x = json.loads(f.read_text())
         if f.stem != f"{x['from']}--{x['to']}": errs.append(f"crosswalks/{f.name}: name does not match from/to")

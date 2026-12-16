@@ -1,0 +1,588 @@
+{
+ "framework": "ztmm",
+ "document": "ztmm",
+ "release": "Version 2.0 (April 2023)",
+ "edition": "v2.0",
+ "released": "2023-04",
+ "source": {
+  "url": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf",
+  "sha256": "4a95fdff55a64e2468b69af075b7f208176b88c751af92aefc3b7dacad26fdb4",
+  "name": "CISA Zero Trust Maturity Model v2.0, Tables 2-7 (functions by pillar, Traditional to Optimal)"
+ },
+ "identityRule": "Identity pillar functions and capabilities",
+ "items": [
+  {
+   "id": "id",
+   "title": "Identity",
+   "level": "pillar",
+   "identity": true
+  },
+  {
+   "id": "dev",
+   "title": "Devices",
+   "level": "pillar"
+  },
+  {
+   "id": "net",
+   "title": "Networks",
+   "level": "pillar"
+  },
+  {
+   "id": "app",
+   "title": "Applications and Workloads",
+   "level": "pillar"
+  },
+  {
+   "id": "data",
+   "title": "Data",
+   "level": "pillar"
+  },
+  {
+   "id": "xc",
+   "title": "Cross-Cutting Capabilities",
+   "level": "pillar"
+  },
+  {
+   "id": "id|Authentication",
+   "title": "Authentication",
+   "parent": "id",
+   "level": "function",
+   "group": "Identity",
+   "stages": {
+    "traditional": "Agency authenticates identity using either passwords or multi-factor authentication (MFA) with static access for entity identity.",
+    "initial": "Agency authenticates identity using MFA, which may include passwords as one factor and requires validation of multiple entity attributes (e.g., locale or activity).",
+    "advanced": "Agency begins to authenticate all identity using phishing-resistant MFA and attributes, including initial implementation of password-less MFA via FIDO2 or PIV.",
+    "optimal": "Agency continuously validates identity with phishing-resistant MFA, not just when access is initially granted."
+   },
+   "identity": true
+  },
+  {
+   "id": "id|Identity Stores",
+   "title": "Identity Stores",
+   "parent": "id",
+   "level": "function",
+   "group": "Identity",
+   "stages": {
+    "traditional": "Agency only uses self-managed, on-premises (i.e., planned, deployed, and maintained by agency) identity stores.",
+    "initial": "Agency has a combination of self-managed identity stores and hosted identity store(s) (e.g., cloud or other agency) with minimal integration between the store(s) (e.g., Single Sign-on.).",
+    "advanced": "Agency begins to securely consolidate and integrate some self-managed and hosted identity stores.",
+    "optimal": "Agency securely integrates their identity stores across all partners and environments as appropriate."
+   },
+   "identity": true
+  },
+  {
+   "id": "id|Risk Assessments",
+   "title": "Risk Assessments",
+   "parent": "id",
+   "level": "function",
+   "group": "Identity",
+   "stages": {
+    "traditional": "Agency makes limited determinations for identity risk (i.e., likelihood that an identity is compromised).",
+    "initial": "Agency determines identity risk using manual methods and static rules to support visibility.",
+    "advanced": "Agency determines identity risk with some automated analysis and dynamic rules to inform access decisions and response activities.",
+    "optimal": "Agency determines identity risk in real time based on continuous analysis and dynamic rules to deliver ongoing protection."
+   },
+   "identity": true
+  },
+  {
+   "id": "id|Access Management",
+   "title": "Access Management",
+   "parent": "id",
+   "level": "function",
+   "group": "Identity",
+   "stages": {
+    "traditional": "Agency authorizes permanent access with periodic review for both privileged and unprivileged accounts.",
+    "initial": "Agency authorizes access, including for privileged access requests, that expires with automated review.",
+    "advanced": "Agency authorizes need-based and session-based access, including for privileged access request, that is tailored to actions and resources.",
+    "optimal": "Agency uses automation to authorize just-in-time and just-enough access tailored to individual actions and individual resource needs."
+   },
+   "note": "New Function",
+   "identity": true
+  },
+  {
+   "id": "id|Visibility & Analytics",
+   "title": "Visibility and Analytics Capability",
+   "parent": "id",
+   "level": "cross-cutting capability",
+   "group": "Identity",
+   "stages": {
+    "traditional": "Agency collects user and entity activity logs, especially for privileged credentials, and performs some routine manual analysis.",
+    "initial": "Agency collects user and entity activity logs and performs routine manual analysis and some automated analysis, with limited correlation between log types.",
+    "advanced": "Agency performs automated analysis across some user and entity activity log types and augments collection to address gaps in visibility.",
+    "optimal": "Agency maintains comprehensive visibility and situational awareness across enterprise by performing automated analysis over user activity log types, including behavior-based analytics."
+   },
+   "identity": true
+  },
+  {
+   "id": "id|Automation & Orchestration",
+   "title": "Automation and Orchestration Capability",
+   "parent": "id",
+   "level": "cross-cutting capability",
+   "group": "Identity",
+   "stages": {
+    "traditional": "Agency manually orchestrates (onboards, offboards, and disables) self-managed identities (users and entities), with little integration, and performs regular review.",
+    "initial": "Agency manually orchestrates privileged and external identities and automates orchestration of non-privileged users and of self-managed entities.",
+    "advanced": "Agency manually orchestrates privileged user identities and automates orchestration of all identities with integration across all environments.",
+    "optimal": "Agency automates orchestration of all identities with full integration across all environments based on behaviors, enrollments, and deployment needs."
+   },
+   "identity": true
+  },
+  {
+   "id": "id|Governance",
+   "title": "Governance Capability",
+   "parent": "id",
+   "level": "cross-cutting capability",
+   "group": "Identity",
+   "stages": {
+    "traditional": "Agency implements identity policies (authentication, credentials, access, lifecycle, etc.) with enforcement via static technical mechanisms and manual review.",
+    "initial": "Agency defines and begins implementing identity policies for enterprise-wide enforcement with minimal automation and manual updates.",
+    "advanced": "Agency implements identity policies for enterprise-wide enforcement with automation and updates policies periodically.",
+    "optimal": "Agency implements and fully automates enterprise-wide identity policies for all users and entities across all systems with continuous enforcement and dynamic updates."
+   },
+   "identity": true
+  },
+  {
+   "id": "dev|Policy Enforcement & Compliance Monitoring",
+   "title": "Policy Enforcement & Compliance Monitoring",
+   "parent": "dev",
+   "level": "function",
+   "group": "Devices",
+   "stages": {
+    "traditional": "Agency has limited, if any, visibility (i.e., ability to inspect device behavior) into device compliance with few methods of enforcing policies or managing software, configurations, or vulnerabilities.",
+    "initial": "Agency receives self-reported device characteristics (e.g., keys, tokens, users, etc., on the device) but has limited enforcement mechanisms. Agency has a preliminary, basic process in place to approve software use and push updates and configuration changes to devices.",
+    "advanced": "Agency has verified insights (i.e., an administrator can inspect and verify the data on device) on initial access to device and enforces compliance for most devices and virtual assets. Agency uses automated methods to manage devices and virtual assets, approve software, and identify vulnerabilities and install patches.",
+    "optimal": "Agency continuously verifies insights and enforces compliance throughout the lifetime of devices and virtual assets. Agency integrates device, software, configuration, and vulnerability management across all agency environments, including for virtual assets."
+   },
+   "note": "New Function"
+  },
+  {
+   "id": "dev|Asset & Supply Chain Risk Management",
+   "title": "Asset & Supply Chain Risk Management",
+   "parent": "dev",
+   "level": "function",
+   "group": "Devices",
+   "stages": {
+    "traditional": "Agency does not track physical or virtual assets in an enterprise-wide or cross-vendor manner and manages its own supply chain acquisition of devices and services in ad hoc fashion with a limited view of enterprise risks.",
+    "initial": "Agency tracks all physical and some virtual assets and manages supply chain risks by establishing policies and control baselines according to federal recommendations using a robust framework, (e.g., NIST SCRM.)",
+    "advanced": "Agency begins to develop a comprehensive enterprise view of physical and virtual assets via automated processes that can function across multiple vendors to verify acquisitions, track development cycles, and provide third-party assessments.",
+    "optimal": "Agency has a comprehensive, at-or near-real-time view of all assets across vendors and service providers, automates its supply chain risk management as applicable, builds operations that tolerate supply chain failures, and incorporates best practices."
+   },
+   "note": "New Function"
+  },
+  {
+   "id": "dev|Resource Access",
+   "title": "Resource Access",
+   "parent": "dev",
+   "level": "function",
+   "group": "Devices",
+   "stages": {
+    "traditional": "Agency does not require visibility into devices or virtual assets used to access resources.",
+    "initial": "Agency requires some devices or virtual assets to report characteristics then use this information to approve resource access.",
+    "advanced": "Agency’s initial resource access considers verified device or virtual asset insights.",
+    "optimal": "Agency’s resource access considers real-time risk analytics within devices and virtual assets."
+   },
+   "note": "Formerly Data Access"
+  },
+  {
+   "id": "dev|Device Threat Protection",
+   "title": "Device Threat Protection",
+   "parent": "dev",
+   "level": "function",
+   "group": "Devices",
+   "stages": {
+    "traditional": "Agency manually deploys threat protection capabilities to some devices.",
+    "initial": "Agency has some automated processes for deploying and updating threat protection capabilities to devices and to virtual assets with limited policy enforcement and compliance monitoring integration.",
+    "advanced": "Agency begins to consolidate threat protection capabilities to centralized solutions for devices and virtual assets and integrates most of these capabilities with policy enforcement and compliance monitoring.",
+    "optimal": "Agency has a centralized threat protection security solution(s) deployed with advanced capabilities for all devices and virtual assets and a unified approach for device threat protection, policy enforcement, and compliance monitoring."
+   },
+   "note": "New Function"
+  },
+  {
+   "id": "dev|Visibility & Analytics",
+   "title": "Visibility and Analytics Capability",
+   "parent": "dev",
+   "level": "cross-cutting capability",
+   "group": "Devices",
+   "stages": {
+    "traditional": "Agency uses a physically labeled inventory and limited software monitoring to review devices on a regular basis with some manual analysis.",
+    "initial": "Agency uses digital identifiers (e.g., interface addresses, digital tags) alongside a manual inventory and endpoint monitoring of devices when available. Some agency devices and virtual assets are under automated analysis (e.g., software-based scanning) for anomaly detection based on risk.",
+    "advanced": "Agency automates both inventory collection (including endpoint monitoring on all standard user devices, e.g., desktops and laptops, mobile phones, tablets, and their virtual assets) and anomaly detection to detect unauthorized devices.",
+    "optimal": "Agency automates status collection of all network-connected devices and virtual assets while correlating with identities, conducting endpoint monitoring, and performing anomaly detection to inform resource access. Agency tracks patterns of provisioning and/or de-provisioning of virtual assets for anomalies."
+   }
+  },
+  {
+   "id": "dev|Automation & Orchestration",
+   "title": "Automation and Orchestration Capability",
+   "parent": "dev",
+   "level": "cross-cutting capability",
+   "group": "Devices",
+   "stages": {
+    "traditional": "Agency manually provisions, configures, and/or registers devices within the enterprise.",
+    "initial": "Agency begins to use tools and scripts to automate the process of provisioning, configuration, registration, and/or deprovisioning for devices and virtual assets.",
+    "advanced": "Agency has implemented monitoring and enforcement mechanisms to identify and manually disconnect or isolate non-compliant (vulnerable, unverified certificate; unregistered mac address) devices and virtual assets.",
+    "optimal": "Agency has fully automated processes for provisioning, registering, monitoring, isolating, remediating, and deprovisioning devices and virtual assets."
+   }
+  },
+  {
+   "id": "dev|Governance",
+   "title": "Governance Capability",
+   "parent": "dev",
+   "level": "cross-cutting capability",
+   "group": "Devices",
+   "stages": {
+    "traditional": "Agency sets some policies for the lifecycle of their traditional and peripheral computing devices and relies on manual processes to maintain (e.g., update, patch, sanitize) these devices.",
+    "initial": "Agency sets and enforces policies for the procurement of new devices, the lifecycle of non-traditional computing devices and virtual assets, and for regularly conducting monitoring and scanning of devices.",
+    "advanced": "Agency sets enterprise-wide policies for the lifecycle of devices and virtual assets, including their enumeration and accountability, with some automated enforcement mechanisms.",
+    "optimal": "Agency automates policies for the lifecycle of all network-connected devices and virtual assets across the enterprise."
+   }
+  },
+  {
+   "id": "net|Network Segmentation",
+   "title": "Network Segmentation",
+   "parent": "net",
+   "level": "function",
+   "group": "Networks",
+   "stages": {
+    "traditional": "Agency defines their network architecture using large perimeter/macro-segmentation with minimal restrictions on reachability within network segments. Agency may also rely on multi-service interconnections (e.g., bulk traffic VPN tunnels).",
+    "initial": "Agency begins to deploy network architecture with the isolation of critical workloads, constraining connectivity to least function principles, and a transition toward service-specific interconnections.",
+    "advanced": "Agency expands deployment of endpoint and application profile isolation mechanisms to more of their network architecture with ingress/egress micro-perimeters and service-specific interconnections.",
+    "optimal": "Agency network architecture consists of fully distributed ingress/egress micro-perimeters and extensive micro-segmentation based around application profiles with dynamic just-in-time and just-enough connectivity for service-specific interconnections."
+   }
+  },
+  {
+   "id": "net|Network Traffic Management",
+   "title": "Network Traffic Management",
+   "parent": "net",
+   "level": "function",
+   "group": "Networks",
+   "stages": {
+    "traditional": "Agency manually implements static network rules and configurations to manage traffic at service provisioning, with limited monitoring capabilities (e.g., application performance monitoring or anomaly detection) and manual audits and reviews of profile changes for mission critical applications.",
+    "initial": "Agency establishes application profiles with distinct traffic management features and begins to map all applications to these profiles. Agency expands application of static rules to all applications and performs periodic manual audits of application profile assessments.",
+    "advanced": "Agency implements dynamic network rules and configurations for resource optimization that are periodically adapted based upon automated risk-aware and risk-responsive application profile assessments and monitoring.",
+    "optimal": "Agency implements dynamic network rules and configurations that continuously evolve to meet application profile needs and reprioritize applications based on mission criticality, risk, etc."
+   },
+   "note": "New Function"
+  },
+  {
+   "id": "net|Traffic Encryption",
+   "title": "Traffic Encryption",
+   "parent": "net",
+   "level": "function",
+   "group": "Networks",
+   "stages": {
+    "traditional": "Agency encrypts minimal traffic and relies on manual or ad hoc processes to manage and secure encryption keys.",
+    "initial": "Agency begins to encrypt all traffic to internal applications, to prefer encryption for traffic to external applications, to formalize key management policies, and to secure server/service encryption keys.",
+    "advanced": "Agency ensures encryption for all applicable internal and external traffic protocols, manages issuance and rotation of keys and certificates, and begins to incorporate best practices for cryptographic agility.",
+    "optimal": "Agency continues to encrypt traffic as appropriate, enforces least privilege principles for secure key management enterprise-wide, and incorporates best practices for cryptographic agility as widely as possible."
+   },
+   "note": "Formerly Encryption"
+  },
+  {
+   "id": "net|Network Resilience",
+   "title": "Network Resilience",
+   "parent": "net",
+   "level": "function",
+   "group": "Networks",
+   "stages": {
+    "traditional": "Agency configures network capabilities on a case-by-case basis to only match individual application availability demands with limited resilience mechanisms for workloads not deemed mission critical.",
+    "initial": "Agency begins to configure network capabilities to manage availability demands for additional applications and expand resilience mechanisms for workloads not deemed mission critical.",
+    "advanced": "Agency has configured network capabilities to dynamically manage the availability demands and resilience mechanisms for the majority of their applications.",
+    "optimal": "Agency integrates holistic delivery and awareness in adapting to changes in availability demands for all workloads and provides proportionate resilience."
+   },
+   "note": "New Function"
+  },
+  {
+   "id": "net|Visibility & Analytics",
+   "title": "Visibility and Analytics Capability",
+   "parent": "net",
+   "level": "cross-cutting capability",
+   "group": "Networks",
+   "stages": {
+    "traditional": "Agency incorporates limited boundary-focused network monitoring capabilities with minimal analysis to start developing centralized situational awareness.",
+    "initial": "Agency employs network monitoring capabilities based on known indicators of compromise (including network enumeration) to develop situational awareness in each environment and begins to correlate telemetry across traffic types and environments for analysis and threat hunting activities.",
+    "advanced": "Agency deploys anomaly-based network detection capabilities to develop situational awareness across all environments, begins to correlate telemetry from multiple sources for analysis, and incorporates automated processes for robust threat hunting activities.",
+    "optimal": "Agency maintains visibility into communication across all agency networks and environments while enabling enterprise-wide situational awareness and advanced monitoring capabilities that automate telemetry correlation across all detection sources."
+   }
+  },
+  {
+   "id": "net|Automation & Orchestration",
+   "title": "Automation and Orchestration Capability",
+   "parent": "net",
+   "level": "cross-cutting capability",
+   "group": "Networks",
+   "stages": {
+    "traditional": "Agency uses manual processes to manage the configuration and resource lifecycle for agency networks and environments with periodic integration of policy requirements and situational awareness.",
+    "initial": "Agency begins using automated methods to manage the configuration and resource lifecycle for some agency networks or environments and ensures that all resources have a defined lifetime based on policies and telemetry.",
+    "advanced": "Agency uses automated change management methods (e.g., CI/CD) to manage the configuration and resource lifecycle for all agency networks and environments, responding to and enforcing policies and protections against perceived risks.",
+    "optimal": "Agency networks and environments are defined using infrastructure-as-code managed by automated change management methods, including automated initiation and expiration to align with changing needs."
+   }
+  },
+  {
+   "id": "net|Governance",
+   "title": "Governance Capability",
+   "parent": "net",
+   "level": "cross-cutting capability",
+   "group": "Networks",
+   "stages": {
+    "traditional": "Agency implements static network policies (access, protocols, segmentation, alerts, and remediation) with an approach focused on perimeter protections.",
+    "initial": "Agency defines and begins to implement policies tailored to individual network segments and resources while also inheriting corporate-wide rules as appropriate.",
+    "advanced": "Agency incorporates automation in implementing tailored policies and facilitates the transition from perimeter-focused protections.",
+    "optimal": "Agency implements enterprise-wide network policies that enable tailored, local controls; dynamic updates; and secure external connections based on application and user workflows."
+   }
+  },
+  {
+   "id": "app|Application Access",
+   "title": "Application Access",
+   "parent": "app",
+   "level": "function",
+   "group": "Applications and Workloads",
+   "stages": {
+    "traditional": "Agency authorizes access to applications primarily based on local authorization and static attributes.",
+    "initial": "Agency begins to implement authorizing access capabilities to applications that incorporate contextual information (e.g., identity, device compliance, and/or other attributes) per request with expiration.",
+    "advanced": "Agency automates application access decisions with expanded contextual information and enforced expiration conditions that adhere to least privilege principles.",
+    "optimal": "Agency continuously authorizes application access, incorporating real-time risk analytics and factors such as behavior or usage patterns."
+   },
+   "note": "Formerly Access Authorization"
+  },
+  {
+   "id": "app|Application Threat Protections",
+   "title": "Application Threat Protections",
+   "parent": "app",
+   "level": "function",
+   "group": "Applications and Workloads",
+   "stages": {
+    "traditional": "Agency threat protections have minimal integration with application workflows, applying general purpose protections for known threats.",
+    "initial": "Agency integrates threat protections into mission critical application workflows, applying protections against known threats and some application-specific threats.",
+    "advanced": "Agency integrates threat protections into all application workflows, protecting against some application-specific and targeted threats.",
+    "optimal": "Agency integrates advanced threat protections into all application workflows, offering real-time visibility and content-aware protections against sophisticated attacks tailored to applications."
+   },
+   "note": "Formerly Threat Protections"
+  },
+  {
+   "id": "app|Accessible Applications",
+   "title": "Accessible Applications",
+   "parent": "app",
+   "level": "function",
+   "group": "Applications and Workloads",
+   "stages": {
+    "traditional": "Agency makes some mission critical applications available only over private networks and protected public network connections (e.g., VPN) with monitoring.",
+    "initial": "Agency makes some of their applicable mission critical applications available over open public networks to authorized users with need via brokered connections.",
+    "advanced": "Agency makes most of their applicable mission critical applications available over open public network connections to authorized users as needed.",
+    "optimal": "Agency makes all applicable applications available over open public networks to authorized users and devices, where appropriate, as needed."
+   },
+   "note": "Formerly Accessibility"
+  },
+  {
+   "id": "app|Secure Application Development and Deployment Workflow",
+   "title": "Secure Application Development and Deployment Workflow",
+   "parent": "app",
+   "level": "function",
+   "group": "Applications and Workloads",
+   "stages": {
+    "traditional": "Agency has ad hoc development, testing, and production environments with non-robust code deployment mechanisms.",
+    "initial": "Agency provides infrastructure for development, testing, and production environments (including automation) with formal code deployment mechanisms through CI/CD pipelines and requisite access controls in support of least privilege principles.",
+    "advanced": "Agency uses distinct and coordinated teams for development, security, and operations while removing developer access to production environment for code deployment.",
+    "optimal": "Agency leverages immutable workloads where feasible, only allowing changes to take effect through redeployment, and removes administrator access to deployment environments in favor of automated processes for code deployment."
+   },
+   "note": "New Function"
+  },
+  {
+   "id": "app|Application Security Testing",
+   "title": "Application Security Testing",
+   "parent": "app",
+   "level": "function",
+   "group": "Applications and Workloads",
+   "stages": {
+    "traditional": "Agency performs application security testing prior to deployment, primarily via manual testing methods.",
+    "initial": "Agency begins to use static and dynamic (i.e., application is executing) testing methods to perform security testing, including manual expert analysis, prior to application deployment.",
+    "advanced": "Agency integrates application security testing into the application development and deployment process, including the use of periodic dynamic testing methods.",
+    "optimal": "Agency integrates application security testing throughout the software development lifecycle across the enterprise with routine automated testing of deployed applications."
+   },
+   "note": "Formerly Application Security"
+  },
+  {
+   "id": "app|Visibility & Analytics",
+   "title": "Visibility and Analytics Capability",
+   "parent": "app",
+   "level": "cross-cutting capability",
+   "group": "Applications and Workloads",
+   "stages": {
+    "traditional": "Agency performs some performance and security monitoring of mission critical applications with limited aggregation and analytics.",
+    "initial": "Agency begins to automate application profile (e.g., state, health, and performance) and security monitoring for improved log collection, aggregation, and analytics.",
+    "advanced": "Agency automates profile and security monitoring for most applications with heuristics to identify application-specific and enterprise-wide trends and refines processes over time to address gaps in visibility.",
+    "optimal": "Agency performs continuous and dynamic monitoring across all applications to maintain enterprise-wide comprehensive visibility."
+   }
+  },
+  {
+   "id": "app|Automation & Orchestration",
+   "title": "Automation and Orchestration Capability",
+   "parent": "app",
+   "level": "cross-cutting capability",
+   "group": "Applications and Workloads",
+   "stages": {
+    "traditional": "Agency manually establishes static application hosting location and access at provisioning with limited maintenance and review.",
+    "initial": "Agency periodically modifies application configurations (including location and access) to meet relevant security and performance goals.",
+    "advanced": "Agency automates application configurations to respond to operational and environmental changes.",
+    "optimal": "Agency automates application configurations to continuously optimize for security and performance."
+   }
+  },
+  {
+   "id": "app|Governance",
+   "title": "Governance Capability",
+   "parent": "app",
+   "level": "cross-cutting capability",
+   "group": "Applications and Workloads",
+   "stages": {
+    "traditional": "Agency relies primarily on manual enforcement policies for application access, development, deployment, software asset management, security testing and evaluation (ST&E) at technology insertion, patching, and tracking software dependencies.",
+    "initial": "Agency begins to automate policy enforcement for application development (including access to development infrastructure), deployment, software asset management, ST&E at technology insertion, patching, and tracking software dependencies based upon mission needs (for example, with Software Bill of Materials).",
+    "advanced": "Agency implements tiered, tailored policies enterprise-wide for applications and all aspects of the application development and deployment lifecycles and leverages automation, where possible, to support enforcement.",
+    "optimal": "Agency fully automates policies governing applications development and deployment, including incorporating dynamic updates for applications through the CI/CD pipeline."
+   }
+  },
+  {
+   "id": "data|Data Inventory Management",
+   "title": "Data Inventory Management",
+   "parent": "data",
+   "level": "function",
+   "group": "Data",
+   "stages": {
+    "traditional": "Agency manually identifies and inventories some agency data (e.g., mission critical data).",
+    "initial": "Agency begins to automate data inventory processes for both on-premises and in cloud environments, covering most agency data, and begins to incorporate protections against data loss.",
+    "advanced": "Agency automates data inventory and tracking enterprise-wide, covering all applicable agency data, with data loss prevention strategies based upon static attributes and/or labels.",
+    "optimal": "Agency continuously inventories all applicable agency data and employs robust data loss prevention strategies that dynamically block suspected data exfiltration."
+   }
+  },
+  {
+   "id": "data|Data Categorization",
+   "title": "Data Categorization",
+   "parent": "data",
+   "level": "function",
+   "group": "Data",
+   "stages": {
+    "traditional": "Agency employs limited and ad hoc data categorization capabilities.",
+    "initial": "Agency begins to implement a data categorization strategy with defined labels and manual enforcement mechanisms.",
+    "advanced": "Agency automates some data categorization and labeling processes in a consistent, tiered, targeted manner with simple, structured formats and regular review.",
+    "optimal": "Agency automates data categorization and labeling enterprise-wide with robust techniques; granular, structured formats; and mechanisms to address all data types."
+   },
+   "note": "New Function"
+  },
+  {
+   "id": "data|Data Availability",
+   "title": "Data Availability",
+   "parent": "data",
+   "level": "function",
+   "group": "Data",
+   "stages": {
+    "traditional": "Agency primarily makes data available from on-premises data stores with some off-site backups.",
+    "initial": "Agency makes some data available from redundant, highly available data stores (e.g., cloud) and maintains off-site backups for on-premises data.",
+    "advanced": "Agency primarily makes data available from redundant, highly available data stores and ensures access to historical data.",
+    "optimal": "Agency uses dynamic methods to optimize data availability, including historical data, according to user and entity need."
+   },
+   "note": "New Function"
+  },
+  {
+   "id": "data|Data Access",
+   "title": "Data Access",
+   "parent": "data",
+   "level": "function",
+   "group": "Data",
+   "stages": {
+    "traditional": "Agency governs user and entity access (e.g., permissions to read, write, copy, grant others access, etc.) to data through static access controls.",
+    "initial": "Agency begins to deploy automated data access controls that incorporate elements of least privilege across the enterprise.",
+    "advanced": "Agency automates data access controls that consider various attributes such as identity, device risk, application, data category, etc., and are time limited where applicable.",
+    "optimal": "Agency automates dynamic just-in-time and just-enough data access controls enterprise-wide with continuous review of permissions."
+   }
+  },
+  {
+   "id": "data|Data Encryption",
+   "title": "Data Encryption",
+   "parent": "data",
+   "level": "function",
+   "group": "Data",
+   "stages": {
+    "traditional": "Agency encrypts minimal agency data at rest and in transit and relies on manual or ad hoc processes to manage and secure encryption keys.",
+    "initial": "Agency encrypts all data in transit and, where feasible, data at rest (e.g., mission critical data and data stored in external environments) and begins to formalize key management policies and secure encryption keys.",
+    "advanced": "Agency encrypts all data at rest and in transit across the enterprise to the maximum extent possible, begins to incorporate cryptographic agility, and protects encryption keys (i.e., secrets are not hard coded and are rotated on a regular basis).",
+    "optimal": "Agency encrypts data in use where appropriate, enforces least privilege principles for secure key management enterprise-wide, and applies encryption using up-to-date standards and cryptographic agility to the extent possible."
+   }
+  },
+  {
+   "id": "data|Visibility & Analytics",
+   "title": "Visibility and Analytics Capability",
+   "parent": "data",
+   "level": "cross-cutting capability",
+   "group": "Data",
+   "stages": {
+    "traditional": "Agency has limited visibility into data including location, access, and usage, with analysis consisting primarily of manual processes.",
+    "initial": "Agency obtains visibility based on data inventory management, categorization, encryption, and access attempts, with some automated analysis and correlation.",
+    "advanced": "Agency maintains data visibility in a more comprehensive, enterprise-wide manner with automated analysis and correlation and begins to employ predictive analytics.",
+    "optimal": "Agency has visibility across the full data lifecycle with robust analytics, including predictive analytics, that support comprehensive views of agency data and continuous security posture assessment."
+   }
+  },
+  {
+   "id": "data|Automation & Orchestration",
+   "title": "Automation and Orchestration Capability",
+   "parent": "data",
+   "level": "cross-cutting capability",
+   "group": "Data",
+   "stages": {
+    "traditional": "Agency implements data lifecycle and security policies (e.g., access, usage, storage, encryption, configurations, protections, backups, categorization, sanitization) through manual, and potentially ad hoc, processes.",
+    "initial": "Agency uses some automated processes to implement data lifecycle and security policies.",
+    "advanced": "Agency implements data lifecycle and security policies primarily through automated methods for most agency data in a consistent, tiered, targeted manner across the enterprise.",
+    "optimal": "Agency automates, to the maximum extent possible, data lifecycles and security policies for all agency data across the enterprise."
+   }
+  },
+  {
+   "id": "data|Governance",
+   "title": "Governance Capability",
+   "parent": "data",
+   "level": "cross-cutting capability",
+   "group": "Data",
+   "stages": {
+    "traditional": "Agency relies on ad hoc data governance policies (e.g., for protection, categorization, access, inventorying, storage, recovery, removal, etc.) with manual implementation.",
+    "initial": "Agency defines high-level data governance policies and relies primarily on manual, segmented implementation.",
+    "advanced": "Agency begins integration of data lifecycle policy enforcement across the enterprise, enabling more unified definitions for data governance policies.",
+    "optimal": "Agency data lifecycle policies are unified to the maximum extent possible and dynamically enforced across the enterprise."
+   }
+  },
+  {
+   "id": "xc|Visibility & Analytics",
+   "title": "Visibility and Analytics",
+   "parent": "xc",
+   "level": "cross-cutting capability",
+   "group": "Cross-Cutting Capabilities",
+   "stages": {
+    "traditional": "Agency manually collects limited logs across their enterprise with low fidelity and minimal analysis.",
+    "initial": "Agency begins to automate the collection and analysis of logs and events for mission critical functions and regularly assesses processes for gaps in visibility.",
+    "advanced": "Agency expands the automated collection of logs and events enterprise-wide (including virtual environments) for centralized analysis that correlates across multiple sources.",
+    "optimal": "Agency maintains comprehensive visibility enterprise-wide via centralized dynamic monitoring and advanced analysis of logs and events."
+   }
+  },
+  {
+   "id": "xc|Automation & Orchestration",
+   "title": "Automation and Orchestration",
+   "parent": "xc",
+   "level": "cross-cutting capability",
+   "group": "Cross-Cutting Capabilities",
+   "stages": {
+    "traditional": "Agency relies on static and manual processes to orchestrate operations and response activities with limited automation.",
+    "initial": "Agency begins automating orchestration and response activities in support of critical mission functions.",
+    "advanced": "Agency automates orchestration and response activities enterprise-wide, leveraging contextual information from multiple sources to inform decisions.",
+    "optimal": "Agency orchestration and response activities dynamically respond to enterprise-wide changing requirements and environmental changes."
+   }
+  },
+  {
+   "id": "xc|Governance",
+   "title": "Governance",
+   "parent": "xc",
+   "level": "cross-cutting capability",
+   "group": "Cross-Cutting Capabilities",
+   "stages": {
+    "traditional": "Agency implements policies in an ad hoc manner across the enterprise, with policies enforced via manual processes or static technical mechanisms.",
+    "initial": "Agency defines and begins implementing policies for enterprise-wide enforcement with minimal automation and manual updates.",
+    "advanced": "Agency implements tiered, tailored policies enterprise-wide and leverages automation where possible to support enforcement. Access policy decisions incorporate contextual information from multiple sources.",
+    "optimal": "Agency implements and fully automates enterprise-wide policies that enable tailored local controls with continuous enforcement and dynamic updates."
+   }
+  }
+ ]
+}

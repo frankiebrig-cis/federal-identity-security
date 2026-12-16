@@ -33,16 +33,20 @@ SRC = {
     "ficam": "https://raw.githubusercontent.com/GSA/idmanagement.gov/master/_data/ficam-services.yml",
     "ir8596": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8596.iprd.pdf",
     "ir8605a": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8605a.ipd.pdf",
+    "ztmm": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf",
+    "dowzt": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
 OFFLINE = "--offline" in sys.argv
+# Hosts that refuse automated downloads: save the official file to .cache/<key><suffix> by hand.
+MANUAL = {"ztmm": "cisa.gov refuses automated downloads", "dowzt": "dodcio.defense.gov refuses automated downloads"}
 
 
 def fetch(key):
     p = CACHE / (key + (Path(SRC[key].split("?")[0]).suffix or ".xlsx"))
     if not p.exists():
-        if OFFLINE: sys.exit(f"missing cached {p}")
+        if OFFLINE or key in MANUAL: sys.exit(f"missing cached {p}" + (f" ({MANUAL[key]}; download {SRC[key]} there)" if key in MANUAL else ""))
         CACHE.mkdir(exist_ok=True)
         req = urllib.request.Request(SRC[key], headers={"User-Agent": "Mozilla/5.0 (catalog builder)"})
         p.write_bytes(urllib.request.urlopen(req, timeout=120).read())
@@ -379,6 +383,108 @@ def cosis():
     return cat, xw
 
 
+# ---------- CISA Zero Trust Maturity Model v2.0: every pillar function with its four stages ----------
+ZTMM_PILLARS = {"Table 2": ("id", ["Authentication", "Identity Stores", "Risk Assessments", "Access Management"]),
+    "Table 3": ("dev", ["Policy Enforcement & Compliance Monitoring", "Asset & Supply Chain Risk Management", "Resource Access", "Device Threat Protection"]),
+    "Table 4": ("net", ["Network Segmentation", "Network Traffic Management", "Traffic Encryption", "Network Resilience"]),
+    "Table 5": ("app", ["Application Access", "Application Threat Protections", "Accessible Applications",
+                        "Secure Application Development and Deployment Workflow", "Application Security Testing"]),
+    "Table 6": ("data", ["Data Inventory Management", "Data Categorization", "Data Availability", "Data Access", "Data Encryption"]),
+    "Table 7": ("xc", [])}
+ZTMM_CAP = ["Visibility and Analytics", "Automation and Orchestration", "Governance"]
+STAGES = ("traditional", "initial", "advanced", "optimal")
+
+
+def ztmm():
+    """Tables 2-7 of the PDF, read column by column from pdftotext -layout. Footnotes and page furniture are dropped."""
+    import subprocess, tempfile
+    b, src = fetch("ztmm")
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        L = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, text=True, check=True).stdout.split("\n")
+    heads = [(i, re.search(r"Table [2-7]", l).group()) for i, l in enumerate(L) if re.match(r"\s+Table [2-7]:", l)]
+    ends = [h[0] for h in heads[1:]] + [next(i for i, l in enumerate(L) if l.startswith("6. References"))]
+    rows = []
+    for (s, tbl), e in zip(heads, ends):
+        pil, names = ZTMM_PILLARS[tbl]
+        allnames, cols, cur, blank = names + ZTMM_CAP, None, None, 0
+        for l in L[s + 1:e]:
+            if re.match(r"\s*Function\s+Traditional", l):
+                cols, blank = [l.index(w) for w in ("Traditional", "Initial", "Advanced", "Optimal")], 0
+                continue
+            if cols is None: continue
+            if not l.strip():
+                blank += 1
+                if blank >= 3: cols = None
+                continue
+            blank = 0
+            if re.match(r"\s*\d+\s*$", l) or "TLP:CLEAR" in l or "Zero Trust Maturity Model" in l: cols = None; continue
+            if re.match(r"\S", l): continue
+            fn = l[:min(cols) - 3].strip()
+            cells = [l[max(c - 3, 0):(cols[i + 1] - 3 if i < 3 else None)].strip() for i, c in enumerate(cols)]
+            f0 = fn.lower().split(" (")[0].strip()
+            hit = next((n for n in allnames if len(f0) > 3 and (n.lower().startswith(f0) or f0.startswith(n.lower()))), None)
+            if hit and (cur is None or hit != cur["name"]):
+                cur = {"pillar": pil, "name": hit, "label": "", "stages": ["", "", "", ""]}; rows.append(cur)
+            if cur and fn: cur["label"] = (cur["label"] + " " + fn).strip()
+            if cur:
+                for i, c in enumerate(cells):
+                    if c: cur["stages"][i] = (cur["stages"][i] + " " + c).strip()
+    want = sum(len(v[1]) + 3 for v in ZTMM_PILLARS.values())
+    if len(rows) != want: sys.exit(f"ZTMM: {len(rows)} functions found, expected {want}")
+    words = set(re.findall(r"[A-Za-z]+", "\n".join(L)))
+    pname = {"id": "Identity", "dev": "Devices", "net": "Networks", "app": "Applications and Workloads", "data": "Data", "xc": "Cross-Cutting Capabilities"}
+    items = [{"id": k, "title": v, "level": "pillar"} | ({"identity": True} if k == "id" else {}) for k, v in pname.items()]
+    for r in rows:
+        st = [re.sub(r" (\d{2})\b(?= |\.|,|$)", "", re.sub(r"\s+", " ", re.sub(r"(\w)- (\w)", r"\1-\2", x))) for x in r["stages"]]
+        bad = {w for x in st for w in re.findall(r"[A-Za-z]+", x)} - words
+        if bad or not all(st): sys.exit(f"ZTMM {r['pillar']}|{r['name']}: bad stage text {bad}")
+        site = r["name"].replace(" and ", " & ") if r["name"] in ZTMM_CAP else r["name"]
+        note = re.search(r"\((New Function|Formerly [^)]+)\)", r["label"])
+        items.append({"id": f"{r['pillar']}|{site}", "title": r["name"] + (" Capability" if r["name"] in ZTMM_CAP and r["pillar"] != "xc" else ""),
+                      "parent": r["pillar"], "level": "cross-cutting capability" if r["name"] in ZTMM_CAP else "function", "group": pname[r["pillar"]],
+                      "stages": dict(zip(STAGES, st))} | ({"note": note[1]} if note else {}) | ({"identity": True} if r["pillar"] == "id" else {}))
+    return {"framework": "ztmm", "document": "ztmm", "release": "Version 2.0 (April 2023)", "edition": "v2.0", "released": "2023-04",
+            "source": src | {"name": "CISA Zero Trust Maturity Model v2.0, Tables 2-7 (functions by pillar, Traditional to Optimal)"},
+            "identityRule": "Identity pillar functions and capabilities", "items": items}
+
+
+# ---------- DoD Zero Trust Strategy (Oct 21, 2022): the 45 capabilities of Figure 5 ----------
+# Figure 5 is an image in the PDF, so the capability names are transcribed here and checked against the PDF's sha256.
+DOWZT_SHA = "cba8e6093fbf"
+DOWZT = {"1": ("User", ["User Inventory", "Conditional User Access", "Multi-Factor Authentication", "Privileged Access Management",
+                        "Identity Federation & User Credentialing", "Behavioral, Contextual ID, and Biometrics", "Least Privileged Access",
+                        "Continuous Authentication", "Integrated ICAM Platform"]),
+         "2": ("Device", ["Device Inventory", "Device Detection and Compliance", "Device Authorization with Real Time Inspection", "Remote Access",
+                          "Partially & Fully Automated Asset, Vulnerability and Patch Management", "Unified Endpoint Management (UEM) & Mobile Device Management (MDM)",
+                          "Endpoint & Extended Detection & Response (EDR & XDR)"]),
+         "3": ("Application & Workload", ["Application Inventory", "Secure Software Development & Integration", "Software Risk Management",
+                                          "Resource Authorization & Integration", "Continuous Monitoring and Ongoing Authorizations"]),
+         "4": ("Data", ["Data Catalog Risk Assessment", "DoD Enterprise Data Governance", "Data Labeling and Tagging", "Data Monitoring and Sensing",
+                        "Data Encryption & Rights Management", "Data Loss Prevention (DLP)", "Data Access Control"]),
+         "5": ("Network & Environment", ["Data Flow Mapping", "Software Defined Networking (SDN)", "Macro Segmentation", "Micro Segmentation"]),
+         "6": ("Automation & Orchestration", ["Policy Decision Point (PDP) & Policy Orchestration", "Critical Process Automation", "Machine Learning",
+                                              "Artificial Intelligence", "Security Orchestration, Automation & Response (SOAR)", "API Standardization",
+                                              "Security Operations Center (SOC) & Incident Response (IR)"]),
+         "7": ("Visibility & Analytics", ["Log All Traffic (Network, Data, Apps, Users)", "Security Information and Event Management (SIEM)",
+                                          "Common Security and Risk Analytics", "User and Entity Behavior Analytics", "Threat Intelligence Integration",
+                                          "Automated Dynamic Policies"])}
+
+
+def dowzt():
+    b, src = fetch("dowzt")
+    if not src["sha256"].startswith(DOWZT_SHA): sys.exit("DoD ZT Strategy PDF changed: re-check the Figure 5 transcription")
+    items = []
+    for n, (pillar, caps) in DOWZT.items():
+        items.append({"id": f"P{n}", "title": pillar, "level": "pillar"} | ({"identity": True} if n == "1" else {}))
+        items += [{"id": f"{n}.{i}", "title": t, "parent": f"P{n}", "level": "capability", "group": pillar} | ({"identity": True} if n == "1" else {})
+                  for i, t in enumerate(caps, 1)]
+    return {"framework": "dowzt", "document": "dodzt", "release": "Version 1.0 (Oct 21, 2022)", "edition": "Nov 2022", "released": "2022-10-21",
+            "source": src | {"name": "DoD Zero Trust Strategy, Figure 5 DoD Zero Trust Capabilities (transcribed; the figure is an image). "
+                                    "Activities (Appendix B) are not itemized: that figure is an image too."},
+            "identityRule": "User pillar capabilities", "items": items}
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -428,6 +534,7 @@ def main():
     c, x = cyberai(json.loads((CAT / "csf.json").read_text())); save(CAT / "cyberai.json", c); save(XW / "cyberai--csf.json", x)
     c, x = cosis(); save(CAT / "cosis.json", c); save(XW / "cosis--sp80053.json", x)
     save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
+    save(CAT / "ztmm.json", ztmm()); save(CAT / "dowzt.json", dowzt())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
 
