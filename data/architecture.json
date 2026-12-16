@@ -4,7 +4,7 @@
  "layers": [
   {
    "id": "pdp",
-   "name": "Policy decision point: policy engine and administrator",
+   "name": "Policy decision point",
    "description": "SP 800-207 §3.1: the policy engine (PE) decides each access request with its trust algorithm; the policy administrator (PA) carries out the decision by establishing or shutting down the session. Together they form the PDP."
   },
   {
@@ -14,48 +14,48 @@
   },
   {
    "id": "idn",
-   "name": "Data source: ID management — Identity",
-   "description": "SP 800-207 §3.1 ID management system, split by this site along the FICAM Identity Management and Identity Governance services: the authoritative records of who each person, service and agent is, how that identity was proven, and governance of its accounts and entitlements from creation to removal."
+   "name": "Identity",
+   "description": "SP 800-207 §3.1 data source (ID management system), split by this site along the FICAM Identity Management and Identity Governance services: the authoritative records of who each person, service and agent is, how that identity was proven, and governance of its accounts and entitlements from creation to removal."
   },
   {
    "id": "icam",
-   "name": "Data source: ID management — ICAM",
-   "description": "SP 800-207 §3.1 ID management system, split by this site along the FICAM Credential Management, Access Management (authentication) and Federation services: the credentials and authenticators bound to proven identities, the identity provider that authenticates them, and federation that carries that trust across domains."
+   "name": "ICAM",
+   "description": "SP 800-207 §3.1 data source (ID management system), split by this site along the FICAM Credential Management, Access Management (authentication) and Federation services: the credentials and authenticators bound to proven identities, the identity provider that authenticates them, and federation that carries that trust across domains."
   },
   {
    "id": "pki",
-   "name": "Data source: enterprise PKI",
-   "description": "SP 800-207 §3.1: generates and logs certificates issued to resources, subjects, services and applications, with the keys behind them."
+   "name": "Enterprise PKI",
+   "description": "SP 800-207 §3.1 data source: generates and logs certificates issued to resources, subjects, services and applications, with the keys behind them."
   },
   {
    "id": "dap",
-   "name": "Data source: data access policies",
-   "description": "SP 800-207 §3.1: the attributes, rules and policies about access to enterprise resources, including privileged access and data classification."
+   "name": "Data access policies",
+   "description": "SP 800-207 §3.1 data source: the attributes, rules and policies about access to enterprise resources, including privileged access and data classification."
   },
   {
    "id": "cdm",
-   "name": "Data source: CDM system",
-   "description": "SP 800-207 §3.1: gathers the current state of enterprise assets, applies configuration and software updates, and reports vulnerabilities."
+   "name": "CDM system",
+   "description": "SP 800-207 §3.1 data source: gathers the current state of enterprise assets, applies configuration and software updates, and reports vulnerabilities."
   },
   {
    "id": "logs",
-   "name": "Data source: network and system activity logs",
-   "description": "SP 800-207 §3.1: aggregates asset logs, network traffic, resource access actions and other events for real-time or near-real-time feedback."
+   "name": "Activity logs",
+   "description": "SP 800-207 §3.1 data source: aggregates asset logs, network traffic, resource access actions and other events for real-time or near-real-time feedback."
   },
   {
    "id": "siem",
-   "name": "Data source: SIEM system",
-   "description": "SP 800-207 §3.1: collects security-centric information for later analysis, used to refine policy and warn of attacks."
+   "name": "SIEM",
+   "description": "SP 800-207 §3.1 data source: collects security-centric information for later analysis, used to refine policy and warn of attacks."
   },
   {
    "id": "ti",
-   "name": "Data source: threat intelligence feeds",
-   "description": "SP 800-207 §3.1: internal or external information about newly discovered attacks or vulnerabilities, used in access decisions."
+   "name": "Threat intelligence",
+   "description": "SP 800-207 §3.1 data source: internal or external information about newly discovered attacks or vulnerabilities, used in access decisions."
   },
   {
    "id": "comp",
-   "name": "Data source: industry compliance system",
-   "description": "SP 800-207 §3.1: ensures the enterprise remains compliant with any regulatory regime it falls under, such as FISMA. No component in this architecture plays only this role; compliance evidence comes from identity governance and vulnerability assessment."
+   "name": "Industry compliance",
+   "description": "SP 800-207 §3.1 data source: ensures the enterprise remains compliant with any regulatory regime it falls under, such as FISMA. No component in this architecture plays only this role; compliance evidence comes from identity governance and vulnerability assessment."
   }
  ],
  "planes": [

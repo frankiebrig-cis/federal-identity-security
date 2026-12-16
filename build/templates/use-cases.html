@@ -168,11 +168,11 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 <div class="fbar" id="fbar">
   <div class="fgrid">
     <div class="fld"><label for="q">Search</label><input id="q" type="search" placeholder="AC-2, PR.AA-05, token, PIV…" autocomplete="off"></div>
-    <div class="fld"><label for="theme">Identity theme</label><select id="theme"></select></div>
-    <div class="fld"><label for="plane">Plane</label><select id="plane"></select></div>
-    <div class="fld"><label for="bl">SP 800-53B baseline</label><select id="bl"></select></div>
-    <div class="fld"><label for="sc">Applies to</label><select id="sc"></select></div>
-    <div class="fld"><label for="fic">FICAM area</label><select id="fic"></select></div>
+    <div class="fld"><label for="theme" title="The outcome a use case serves; 14 themes bundle the use cases">Identity theme</label><select id="theme"></select></div>
+    <div class="fld"><label for="plane" title="Where it acts in SP 800-207: governance, access runtime, execution, data and protection, or observability">Zero trust plane</label><select id="plane"></select></div>
+    <div class="fld"><label for="bl" title="The Low, Moderate or High control baseline that includes the use case's SP 800-53 control">Baseline (SP 800-53B)</label><select id="bl"></select></div>
+    <div class="fld"><label for="sc" title="Who the use case covers: people, non-human identities such as services and devices, or AI agents">Identity type</label><select id="sc"></select></div>
+    <div class="fld"><label for="fic" title="The FICAM Architecture service the use case relies on">FICAM service area</label><select id="fic"></select></div>
     <button type="button" class="btn" id="reset">Reset</button>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
@@ -183,8 +183,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
   <section id="v-ix" hidden><p class="ixh">Every control, requirement, function and service the Architecture Explorer indexes, with the use cases that exercise it. SP 800-53 and CSF 2.0 come from the use cases themselves; SP 800-171 and SP 800-63-4 go through their SP 800-53 controls; ZTMM, DoW capabilities and FICAM services go through the components each use case flows through.</p>
   <div class="cbar" role="search">
     <div class="fld"><label for="cq">Search the index</label><input id="cq" type="search" placeholder="AC-6, PR.AA-05, 03.05.03, AAL3…" autocomplete="off"></div>
-    <div class="fld"><label for="cfw">Framework</label><select id="cfw"></select></div>
-    <div class="fld"><label for="cth">Identity theme</label><select id="cth"></select></div>
+    <div class="fld"><label for="cfw" title="Show the items of one framework">Framework</label><select id="cfw"></select></div>
+    <div class="fld"><label for="cth" title="The outcome a use case serves">Identity theme</label><select id="cth"></select></div>
     <div class="fld"><label class="chk" for="cgap" style="margin-top:20px"><input type="checkbox" id="cgap"> Only items with no use case</label></div>
     <button type="button" class="btn" id="creset">Reset</button>
   </div>
@@ -268,7 +268,7 @@ const ficOf=u=>{const m=new Map();comps(u).forEach(c=>(FIC_OF[c]||[]).forEach(([
 const pbOf=u=>[...new Set(comps(u).flatMap(c=>FPB_OF[c]||[]))];
 const blOf=x=>x.startsWith("PM-")?"org":(B53[x]||"none");
 function blTag(x){const b=blOf(x);if(b==="org")return `<span class="bl" title="Program management: applies organization-wide, outside system baselines">Org-wide</span>`;if(b==="none")return `<span class="bl bl-none" title="Not in any SP 800-53B baseline: add by tailoring">No baseline</span>`;return `<span class="bl" title="SP 800-53B baselines">${[...b].join(" ")}</span>`}
-const S={sel:"",q:"",theme:"",plane:"",bl:"none",sc:"",fic:"",view:"uc",cq:"",cfw:"",cth:"",cgap:false};
+const S={sel:"",q:"",theme:"",plane:"",bl:"",sc:"",fic:"",view:"uc",cq:"",cfw:"",cth:"",cgap:false};
 const dowOf=u=>[...new Set(comps(u).flatMap(c=>BY[c].dow))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
 const IXF=CATS.map(([k,n])=>[k,n,key=>[key,k==="sp80053"?T53[key]:k==="csf"?TCSF[key]:CTI[k][key]],"dir","use cases that list it"]);
 const PVX={dir:'<span class="pv pv-map">Mapped directly</span>',src:'<span class="pv pv-src">From the use cases</span>',map:'<span class="pv pv-map">Alignment</span>',der:'<span class="pv pv-map">Derived via SP 800-53</span>',cmp:'<span class="pv pv-map">Through components</span>'};
@@ -280,21 +280,22 @@ function match(id){const u=UC[id];
   if(S.fic){const f=ficOf(u);if(S.fic==="out"?f.length:!f.some(x=>x[0]===S.fic))return false}
   if(S.q){const q=S.q.toLowerCase();const hay=[id,T53[id],u.t,u.ac,u.tr,u.out,u.ev,...Object.values(u.fw).flat(),...u.csf.map(x=>TCSF[x]),...u.st.flatMap(s=>[BY[s[0]].n,s[1]]),...u.r.map(r=>RB[r].n),...ficOf(u).map(x=>"ficam "+x[1]),...pbOf(u).map(p=>FPB[p][0])].join(" ").toLowerCase();if(!hay.includes(q))return false}
   return true}
-function card(id){const u=UC[id];return `<button type="button" class="cc${S.sel===id?" sel":""}" data-uc="${e(id)}"><span class="cid"><b class="ctl">${e(id)}</b>${blTag(id)}</span><b>${e(T53[id])}</b><span class="sum">${e(u.t)}</span><span class="rs">${[...u.sc].map(k=>`<em class="r sc-${k}">${e(SCN[k])}</em>`).join("")}</span><span class="pl">${planesOf(u).map(p=>e(PLN[p])).join(" · ")}</span></button>`}
+function fwCount(u){const f=Object.keys(u.fw).length,n=Object.values(u.fw).reduce((a,v)=>a+v.length,0);return `Implements ${n} item${n===1?"":"s"} in ${f} framework${f===1?"":"s"}`}
+function card(id){const u=UC[id];return `<button type="button" class="cc${S.sel===id?" sel":""}" data-uc="${e(id)}"><span class="cid"><b class="ctl">${e(id)}</b>${blTag(id)}</span><b>${e(u.t)}</b><span class="sum">${fwCount(u)}</span><span class="pl">${planesOf(u).map(p=>e(PLN[p])).join(" · ")}</span></button>`}
 function renderMap(){const list=ids.filter(match);
   $("status").innerHTML=`<b>${list.length}</b> of ${ids.length} use cases${S.theme?` · theme: ${e(THN[S.theme])}`:""}${S.plane?` · plane: ${e(PLN[S.plane])}`:""}${S.bl?` · baseline: ${e({L:"Low",M:"Moderate",H:"High",none:"No baseline",org:"Org-wide"}[S.bl])}`:""}${S.sc?` · applies to: ${e(SCN[S.sc])}`:""}${S.fic?` · FICAM: ${e(S.fic==="out"?"outside ICAM scope":FAN[S.fic])}`:""}${S.q?` · search: “${e(S.q)}”`:""}`;
   $("map").innerHTML=THORD.map(t=>{const its=list.filter(id=>UC[id].th===t);return its.length?`<section class="grp"><div class="gh"><h3>${e(THN[t])}</h3><p>${e(THD[t])}</p><p class="n">${its.length} use case${its.length>1?"s":""}</p></div><div class="gc">${its.map(card).join("")}</div></section>`:""}).join("")||`<p class="mute">No use case matches. <button type="button" class="btn" data-reset>Reset filters</button></p>`}
-function renderDetail(){const d=$("det");if(!S.sel){d.innerHTML=`<p class="k">How to read it</p><h3>Pick a use case</h3><p>Each use case shows one SP 800-53 control at work in the architecture: who acts, what starts it, how it flows through the architecture components, what it achieves and the evidence an assessor would look for.</p><h5>Derived, not restated</h5><p>Planes, ZTMM 2.0 functions and baselines come from the Architecture Explorer's components and NIST's SP 800-53B baselines. Driving references show why each component cites them.</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">From source</span> control titles and baselines (SP 800-53 Release 5.2.0), component definitions and citations</dd><dd><span class="pv pv-map">Illustration</span> scenario, steps and evidence are vendor-neutral illustrations of the control; review before reuse</dd></dl>`;return}
+function renderDetail(){const d=$("det");if(!S.sel){d.innerHTML=`<p class="k">How to read it</p><h3>Pick a use case</h3><p>Each framework item says <i>what</i> is required. A use case says <i>how</i> the architecture does it: who acts, what starts it, how it flows through the components, what it achieves and the evidence an assessor would look for. Every use case lists the items it implements in each framework.</p><h5>Derived, not restated</h5><p>Planes, ZTMM 2.0 functions and baselines come from the Architecture Explorer's components and NIST's SP 800-53B baselines. Driving references show why each component cites them.</p><h5>Provenance</h5><dl><dd><span class="pv pv-src">From source</span> control titles and baselines (SP 800-53 Release 5.2.0), component definitions and citations</dd><dd><span class="pv pv-map">Illustration</span> scenario, steps and evidence are vendor-neutral illustrations of the control; review before reuse</dd></dl>`;return}
   const u=UC[S.sel],cs=comps(u),id=S.sel;
   const refs=u.r.map(r=>{const who=cs.filter(c=>CIT[c]&&CIT[c][r]);return {r,who}});
   const dow=dowOf(u),fic=ficOf(u),zt=ztmmOf(u);
   const ctlN=Object.values(u.fw).reduce((a,v)=>a+v.length,0);
   const row=(h,pv,items)=>items.length?`<tr><th scope="row">${h}${pv?` ${pv}`:""}</th><td>${items.join("")}</td></tr>`:"";
   const ci=(k,t,extra)=>`<span class="ci"><b>${e(k)}</b> ${e(t||"")}${extra||""}</span>`;
-  d.innerHTML=`<p class="k">${e(THN[u.th])}</p><h3><span class="ctlno">${e(id)}</span> ${e(T53[id])}</h3>
-  <p class="ctlline">${blTag(id)} <span class="pv pv-src">SP 800-53 Rev. 5 control statement</span></p>
+  d.innerHTML=`<p class="k">${e(THN[u.th])}</p><h3>${e(u.t)}</h3>
+  <p class="sumline">${e(fwCount(u))}, including <b>${e(id)}</b> ${e(T53[id])}</p>
+  <p class="ctlline"><span class="ctlno">${e(id)}</span> ${blTag(id)} <span class="pv pv-src">SP 800-53 Rev. 5 control statement</span></p>
   ${S53[id]?`<p class="stmt">${e(S53[id])}</p>`:""}
-  <p class="sumline"><b>In this architecture:</b> ${e(u.t)}</p>
   <dl class="meta"><dt>Applies to</dt><dd>${[...u.sc].map(k=>e(SCN[k])).join(", ")}</dd><dt>Actors</dt><dd>${e(u.ac)}</dd><dt>Trigger</dt><dd>${e(u.tr)}</dd></dl>
   <nav aria-label="Links for this use case"><ul class="trail">
    <li><a href="#lk-ref" data-jump="lk-ref"><i>1</i>Reference <span>${refs.length}</span></a></li>
@@ -339,7 +340,7 @@ function sync(){["q","theme","plane","bl","sc","fic"].forEach(k=>{$(k).value=S[k
   $("v-uc").hidden=S.view!=="uc";$("v-ix").hidden=S.view!=="ix";$("fbar").hidden=S.view!=="uc";
   ["cq","cfw","cth"].forEach(k=>$(k).value=S[k]);$("cgap").checked=S.cgap;
   if(S.view==="uc"){renderMap();renderDetail();tally()}else renderIx();
-  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.view==="ix"&&S.cfw)p.set("fw",S.cfw);if(S.view==="ix"&&S.cq)p.set("cq",S.cq);if(S.sel)p.set("uc",S.sel);["theme","plane","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.bl!=="none")p.set("bl",S.bl||"any");if(S.q)p.set("q",S.q);
+  const p=new URLSearchParams();if(S.view!=="uc")p.set("view",S.view);if(S.view==="ix"&&S.cfw)p.set("fw",S.cfw);if(S.view==="ix"&&S.cq)p.set("cq",S.cq);if(S.sel)p.set("uc",S.sel);["theme","plane","sc","fic"].forEach(k=>S[k]&&p.set(k,S[k]));if(S.bl)p.set("bl",S.bl);if(S.q)p.set("q",S.q);
   const h=p.toString();if(location.hash.slice(1)!==h)history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}
 $("theme").innerHTML='<option value="">All themes</option>'+THORD.map(t=>`<option value="${t}">${e(THN[t])} (${ids.filter(id=>UC[id].th===t).length})</option>`).join("");
 $("plane").innerHTML='<option value="">All planes</option>'+PLANES.map(([k,n])=>`<option value="${k}">${e(n)} (${ids.filter(id=>planesOf(UC[id]).includes(k)).length})</option>`).join("");
@@ -360,7 +361,7 @@ document.addEventListener("click",ev=>{const r=ev.target.closest("[data-reset]")
   const b=ev.target.closest("[data-uc]");if(b){S.sel=b.dataset.uc;S.view="uc";if(!match(S.sel))Object.assign(S,{q:"",theme:"",plane:"",bl:"",sc:"",fic:""});sync();if(matchMedia("(max-width:1100px)").matches)$("det").scrollIntoView({behavior:"smooth",block:"start"});return}
   const j=ev.target.closest("[data-jump]");if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"});return}
   const v=ev.target.closest(".viewsw [data-view]");if(v){S.view=v.dataset.view;sync()}});
-function fromHash(){const p=new URLSearchParams(location.hash.slice(1));const vw=p.get("view"),old={s53:"sp80053",csf:"csf",fic:"ficam"};S.view=vw==="ix"||old[vw]?"ix":"uc";S.cfw=old[vw]||(IXF.some(f=>f[0]===({s53:"sp80053",dow:"dowzt",sp80063:"sp80063b"}[p.get("fw")]||p.get("fw")))?({s53:"sp80053",dow:"dowzt",sp80063:"sp80063b"}[p.get("fw")]||p.get("fw")):(vw==="ix"?S.cfw:""));S.cq=S.view==="ix"?(p.get("cq")||""):S.cq;S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";{const b=p.get("bl"),bare=![...p.keys()].some(k=>k!=="view");S.bl=["L","M","H","none","org"].includes(b)?b:b==="any"?"":(bare?"none":"")}S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
+function fromHash(){const p=new URLSearchParams(location.hash.slice(1));const vw=p.get("view"),old={s53:"sp80053",csf:"csf",fic:"ficam"};S.view=vw==="ix"||old[vw]?"ix":"uc";S.cfw=old[vw]||(IXF.some(f=>f[0]===({s53:"sp80053",dow:"dowzt",sp80063:"sp80063b"}[p.get("fw")]||p.get("fw")))?({s53:"sp80053",dow:"dowzt",sp80063:"sp80063b"}[p.get("fw")]||p.get("fw")):(vw==="ix"?S.cfw:""));S.cq=S.view==="ix"?(p.get("cq")||""):S.cq;S.sel=UC[p.get("uc")]?p.get("uc"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.plane=PLN[p.get("plane")]?p.get("plane"):"";{const b=p.get("bl"),bare=![...p.keys()].some(k=>k!=="view");S.bl=["L","M","H","none","org"].includes(b)?b:""}S.sc=SCN[p.get("sc")]?p.get("sc"):"";S.fic=FAN[p.get("fic")]||p.get("fic")==="out"?p.get("fic"):"";S.q=p.get("q")||"";sync()}
 fromHash();addEventListener("hashchange",fromHash);
 window.__uc={UC,S,sync};
 

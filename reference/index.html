@@ -361,7 +361,7 @@ const SL=DATA.SL;
 const by=Object.fromEntries(D.map(o=>[o.id,o]));
 const kids={};D.forEach(o=>o.p.forEach(p=>(kids[p]=kids[p]||[]).push(o.id)));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let sel="ncs26",topic="All",q="",theme="",fw="";
+let sel=null,topic="All",q="",theme="",fw="";
 const $=id=>document.getElementById(id);
 const map=$("map"),wires=$("wires"),det=$("det");
 function vis(o){if(theme&&!(TH[o.id]&&TH[o.id][theme]))return false;if(topic==="Identity-critical"&&!o.k)return false;if(topic!=="All"&&topic!=="Identity-critical"&&!o.tp.includes(topic))return false;if(q){const h=(o.n+" "+o.w+" "+o.x+" "+o.d).toLowerCase();if(!h.includes(q))return false}return true}
@@ -426,7 +426,7 @@ function lk(id,dir){const L=(dir==="up"?(by[id].p||[]).map(p=>[p,LT[id+"|"+p]]):
 const LTUP={auth:"Authority for",impl:"Implemented by",req:"Requires",build:"Built on by",amend:"Amended or replaced by",over:"Overseen by"};
 function li(ids){return ids.length?`<ul>${ids.map(i=>`<li><button data-go="${i}">${esc(by[i].n)}</button></li>`).join("")}</ul>`:`<p style="color:var(--mute);font-size:14px">None on this map.</p>`}
 function detail(){
- const o=by[sel];if(!o){det.innerHTML='<p style="color:var(--mute)">Select a document on the map.</p>';return}
+ const o=by[sel];if(!o){det.innerHTML='<div class="who">How to read it</div><h2>Pick a document</h2><p>Click any card to see what the document requires, what it builds on and what implements it. Its lineage lights up on the map.</p>';return}
  det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="who">${esc(TIERS.find(t=>t[0]===o.t)[1])} · ${esc(o.w)}</div><h2>${esc(o.n)}</h2><div class="who">${esc(o.d)}</div><span class="pill ${o.s}">${SL[o.s]}</span>${o.k?'<span class="pill">★ Identity-critical</span>':""}${o.tp.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}<h3>What it does</h3><p>${esc(o.x)}</p>${TH[o.id]?`<h3>Identity themes</h3><ul>${Object.entries(TH[o.id]).map(([k,v])=>`<li style="font-size:14px;margin:6px 0"><b>${esc(THN[k])}:</b> ${esc(v)}</li>`).join("")}</ul>`:""}${FWKEY[o.id]?`<p><button class="lnk" data-fwopen="${FWKEY[o.id]}">Open framework view: themes to controls →</button></p>`:""}${CTRL[o.id]?`<h3>${esc(FW[o.id])}s${theme?" for "+esc(THN[theme]):" by theme"}</h3>${Object.entries(CTRL[o.id]).filter(([k])=>!theme||k===theme).map(([k,v])=>`${theme?"":`<p style="font-size:13px;color:var(--mute);margin:8px 0 2px">${esc(THN[k])}</p>`}<ul class="c3">${v.map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}</ul>`).join("")}`:""}<h3>Links up: where it comes from</h3>${lk(o.id,"up")}<h3>Links down: what comes from it</h3>${lk(o.id,"down")}<h3>Source check</h3><p style="font-size:14px">${o.v?"✓ Rechecked against an official or primary source on "+VD(o.v)+".":"Carried from the project baseline; not rechecked in this pass."}</p>${o.u?`<a class="src" href="${esc(o.u)}">Open source document ↗</a>`:""}`;}
 map.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id===sel&&window.innerWidth>1100?null:c.dataset.id;render();det.classList.add("open")});
 det.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}const fo=e.target.closest("[data-fwopen]");if(fo){setFw(fo.dataset.fwopen);return}if(e.target.closest(".x"))det.classList.remove("open")});
@@ -435,7 +435,7 @@ $("fws").addEventListener("change",e=>setFw(e.target.value));
 $("themes").addEventListener("change",e=>setTheme(e.target.value));
 
 $("topics").addEventListener("change",e=>{topic=e.target.value;fw="";pickSel();chips();render()});
-$("reset").addEventListener("click",()=>{topic="All";fw="";theme="";q="";$("q").value="";sel="ncs26";chips();render()});
+$("reset").addEventListener("click",()=>{topic="All";fw="";theme="";q="";$("q").value="";sel=null;chips();render()});
 $("status").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;const k=b.dataset.x;if(k==="q"){q="";$("q").value=""}if(k==="topic")topic="All";if(k==="fw")fw="";if(k==="theme")theme="";pickSel();chips();render()});
 {const fb=$("fbar");const ob=new ResizeObserver(()=>document.documentElement.style.setProperty("--fbh",fb.offsetHeight+"px"));ob.observe(fb)}
 $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();pickSel();chips();render()});

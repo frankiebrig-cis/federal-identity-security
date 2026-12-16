@@ -3,6 +3,11 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "area": "site",
+   "change": "UI quick fixes from the UX review: the use cases page shows all 126 use cases on arrival (no baseline filter preset); the reference map loads with nothing selected or dimmed; use case cards and details lead with what the use case does and how many framework items it implements, with the SP 800-53 control statement kept below; the Architecture page lists every framework by its official name (the five that components map directly, and every other framework through the use cases that implement its items, replacing the SP 800-53-derived SP 800-171 and SP 800-63 rows); short layer names; plainer filter labels with hover hints; the home page's architecture card counts layers instead of SP 800-53 controls."
+  },
+  {
+   "date": "2026-12-16",
    "area": "architecture",
    "change": "Split the SP 800-207 ID management data source into two layers along the FICAM services: Identity (authoritative identity store, identity proofing, non-human identity and agent registry, identity governance) and ICAM (credential and authenticator management, identity provider, federation). The split is this site's refinement; SP 800-207 names one ID management system."
   },
