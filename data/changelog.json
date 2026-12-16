@@ -2,6 +2,11 @@
  "$about": "Change log kept in the repository, newest first (not shown on the site). area: reference, architecture, use-cases, data or site.",
  "entries": [
   [
+   "2026-12-16",
+   "reference",
+   "Recheck dates are now per document (field v holds the date) instead of a fixed Dec 9, 2026 label, so entries added or updated later show their own date. Source links added for EO 14239, EO 14338 (now named: Improving Our Nation Through Better Design), EO 14275 and ANCHOR-CI. Every page gains a meta description, share preview tags, an icon and a skip-to-content link."
+  ],
+  [
    "2026-12-14",
    "reference",
    "Added NIST SI RMF 2.0 (SP 2400-101 initial public draft, Dec 9, 2026; draft successor to AI RMF 1.0) and the first COSIS drafts: IR 8605 (Overview and Methodology) and IR 8605A (Controls for Securing Predictive SI Systems), Dec 11, 2026. Comment deadlines Feb 8 and Feb 12, 2027 added to milestones; the agentic SI volume (2027) is a watch item."

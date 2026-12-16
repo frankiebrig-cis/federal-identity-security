@@ -32,7 +32,7 @@ Then run `python3 build/build.py`. It checks the data (unknown ids, links with n
 
 ## Content rules
 
-- Every reference entry traces to an official source and shows when it was last rechecked.
+- Every reference entry traces to an official source and shows when it was last rechecked. In `data/reference.json`, `v` holds that recheck date (`YYYY-MM-DD`) or `0`; the build rejects a recheck date later than `asOf` and a rechecked document with no source URL (`u`).
 - Dated milestones are labeled **Verified** (rechecked against an official source), **Secondary source** (to be confirmed on the primary document) or **Computed** (worked out from a signing or publication date).
 - The explorers stay vendor-neutral.
 - Example designs, such as a single reference architecture for one use case, belong in the Use Case Explorer as examples. They are not the basis of the architecture or the controls.

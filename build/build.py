@@ -136,6 +136,11 @@ def check(ref, arch, ctl, uc):
     for d in ref["documents"]:
         if d["t"] not in tiers:
             errs.append(f"{d['id']}: unknown tier {d['t']}")
+        v = d.get("v")
+        if v and not (isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", v) and v <= ref.get("asOf", v)):
+            errs.append(f"{d['id']}: v must be 0 or a recheck date (YYYY-MM-DD) no later than asOf")
+        if v and not d.get("u"):
+            errs.append(f"{d['id']}: rechecked but has no source URL (u)")
     seen = set()
     for l in ref["links"]:
         c, p, t = l["child"], l["parent"], l["type"]

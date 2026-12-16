@@ -19,7 +19,7 @@ m2605,"M-26-05, Risk-based Software and Hardware Security",Implements,eo14306,"E
 m2614,"M-26-14, Logging and Network Visibility",Implements,eo14028,"EO 14028, Improving the Nation's Cybersecurity","Successor to M-21-31, the EO 14028 §8 logging memo it rescinds"
 m2615,"M-26-15, Execution of the Migration to PQC",Implements,eo14412,"EO 14412, Advanced Cryptographic Attacks",States that it implements EO 14412
 m2615,"M-26-15, Execution of the Migration to PQC",Implements,qccpa,Quantum Computing Cybersecurity Preparedness Act,Carries out the migration guidance QCCPA requires of OMB (successor to M-23-02)
-m2618,"M-26-18, Login.gov Universal Sign-on",Implements,eo14338,EO 14338,Cites EO 14338 as the basis for Login.gov as universal sign-on
+m2618,"M-26-18, Login.gov Universal Sign-on",Implements,eo14338,"EO 14338, Improving Our Nation Through Better Design",Cites EO 14338 as the basis for Login.gov as universal sign-on
 fismam,FY 2026–2027 CIO FISMA Metrics,Implements,fisma,FISMA 2014,Annual CIO metrics OMB and CISA issue for FISMA reporting
 fips201,"FIPS 201-3, PIV",Implements,hspd12,HSPD-12,FIPS 201 is the common identification standard HSPD-12 ordered
 pivpqc,"SP 800-73-6 / SP 800-78-6, PIV PQC working drafts",Builds on,fips201,"FIPS 201-3, PIV",Revisions of the PIV card specifications FIPS 201 depends on
