@@ -100,6 +100,7 @@ fed,Federation and authentication broker,Guides it,sp157,"SP 800-157r1 / SP 800-
 fed,Federation and authentication broker,Guides it,ir8480,"IR 8480, Attribute Validation Services",Attribute validation services for exchanging trusted attributes
 fed,Federation and authentication broker,Guides it,ir8613,"IR 8613, Multi-Cloud Architecture Challenges",Federation across multiple clouds
 fed,Federation and authentication broker,Guides it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Federated Identity
+fed,Federation and authentication broker,Guides it,dodicamff,DoD ICAM Federation Framework,"How DoD ICAM service providers federate: trust agreements, minimum identity attributes, assertion content, reauthentication and federation monitoring"
 sts,Token and authorization service,Defines it,ir8587,"IR 8587, Protecting Tokens and Assertions","Requirements for issuing, scoping and verifying tokens and assertions"
 sts,Token and authorization service,Guides it,sp80063,"SP 800-63-4, Digital Identity Guidelines",SP 800-63C-4 assertion protection and audience restriction
 sts,Token and authorization service,Guides it,sp800207a,"SP 800-207A, ZTA Access Control for Cloud-Native Apps",Service-to-service tokens in cloud-native applications

@@ -2871,6 +2871,31 @@
      "control": "IA-1",
      "useCase": "Set the identification and authentication policy",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1"
+    },
+    {
+     "control": "CA-3",
+     "useCase": "Approve and record every federation trust agreement",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-3"
+    },
+    {
+     "control": "IA-12(4)",
+     "useCase": "Validate and verify identity in person, or at a supervised kiosk",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-12(4)"
+    },
+    {
+     "control": "IA-12(5)",
+     "useCase": "Confirm the address of record and notify the person of every proofing",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-12(5)"
+    },
+    {
+     "control": "PM-26",
+     "useCase": "Give people a way to dispute identity decisions and get them fixed",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PM-26"
+    },
+    {
+     "control": "PT-3",
+     "useCase": "Collect and share only the identity data each purpose needs",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PT-3"
     }
    ],
    "milestones": []
@@ -7345,8 +7370,23 @@
      ]
     }
    },
-   "citedBy": [],
-   "useCases": [],
+   "citedBy": [
+    {
+     "id": "fed",
+     "name": "Federation and authentication broker",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "How DoD ICAM service providers federate: trust agreements, minimum identity attributes, assertion content, reauthentication and federation monitoring",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=fed"
+    }
+   ],
+   "useCases": [
+    {
+     "control": "CA-3",
+     "useCase": "Approve and record every federation trust agreement",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-3"
+    }
+   ],
    "milestones": []
   },
   {

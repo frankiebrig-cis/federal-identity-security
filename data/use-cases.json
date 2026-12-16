@@ -65,6 +65,12 @@
     ],
     "dodfed": [
      "6.2.a"
+    ],
+    "sp80063a": [
+     "5.1"
+    ],
+    "sp80063c": [
+     "5.11"
     ]
    },
    "actors": "Account manager, supervisor, identity governance team",
@@ -125,6 +131,12 @@
     ],
     "cyberai": [
      "PR.AA-01"
+    ],
+    "sp80063c": [
+     "4.1",
+     "4.6.3",
+     "4.6.4",
+     "4.6.5"
     ]
    },
    "actors": "HR system, identity store, application owners",
@@ -181,6 +193,12 @@
     ],
     "cyberai": [
      "PR.AA-01"
+    ],
+    "sp80063a": [
+     "5.2"
+    ],
+    "sp80063c": [
+     "4.6.7"
     ]
    },
    "actors": "Identity store, identity governance",
@@ -259,6 +277,14 @@
     ],
     "dodfed": [
      "5.4"
+    ],
+    "sp80063a": [
+     "5.4"
+    ],
+    "sp80063c": [
+     "3.4.1",
+     "3.8.1",
+     "3.8.2"
     ]
    },
    "actors": "Identity store, agent registry",
@@ -355,6 +381,9 @@
     ],
     "cyberai": [
      "PR.AA-01"
+    ],
+    "sp80063b": [
+     "4.3"
     ]
    },
    "actors": "HR, supervisor, identity store",
@@ -451,6 +480,34 @@
     ],
     "cyberai": [
      "PR.AA-02"
+    ],
+    "sp80063": [
+     "3.3.1",
+     "3.3.2"
+    ],
+    "sp80063a": [
+     "IAL1",
+     "IAL2",
+     "2.1.1",
+     "2.1.2",
+     "2.1.3",
+     "2.2",
+     "3.1",
+     "3.4",
+     "3.5",
+     "3.7",
+     "3.15.1",
+     "3.15.2",
+     "3.15.3",
+     "3.15.4",
+     "3.15.5",
+     "3.15.6",
+     "3.16",
+     "4.0.1",
+     "4.1.1",
+     "4.2.1",
+     "4.2.2",
+     "4.3"
     ]
    },
    "actors": "Applicant, registrar or proofing service",
@@ -492,6 +549,14 @@
     ],
     "cyberai": [
      "PR.AA-02"
+    ],
+    "sp80063a": [
+     "IAL2",
+     "IAL3",
+     "2.3.1",
+     "4.0.2",
+     "4.1.2",
+     "4.2.2"
     ]
    },
    "actors": "Applicant, proofing service",
@@ -532,6 +597,29 @@
     ],
     "cyberai": [
      "PR.AA-02"
+    ],
+    "sp80063a": [
+     "IAL2",
+     "IAL3",
+     "2.3.2",
+     "2.4",
+     "3.2.1",
+     "3.2.3",
+     "3.11",
+     "3.12",
+     "3.13",
+     "3.14",
+     "4.0.3",
+     "4.0.4",
+     "4.0.5",
+     "4.0.6",
+     "4.1.3",
+     "4.1.4",
+     "4.1.5",
+     "4.1.6",
+     "4.2.3",
+     "4.2.4",
+     "4.2.5"
     ]
    },
    "actors": "Proofing service, issuing sources",
@@ -598,6 +686,21 @@
     ],
     "dodfed": [
      "5.1.a"
+    ],
+    "sp80063": [
+     "3.3.1",
+     "3.3.2"
+    ],
+    "sp80063b": [
+     "AAL1",
+     "2.1.1",
+     "2.1.2",
+     "2.5",
+     "3.2.6",
+     "3.2.9"
+    ],
+    "sp80063c": [
+     "4.5"
     ]
    },
    "actors": "Employee or contractor, identity provider",
@@ -724,6 +827,13 @@
     ],
     "cyberai": [
      "PR.AA-03"
+    ],
+    "sp80063b": [
+     "AAL2",
+     "2.2.1",
+     "3.1.2",
+     "3.1.3",
+     "3.1.4"
     ]
    },
    "actors": "All users, identity provider",
@@ -777,6 +887,12 @@
     ],
     "cyberai": [
      "PR.AA-03"
+    ],
+    "sp80063b": [
+     "AAL2",
+     "AAL3",
+     "2.2.1",
+     "3.2.4"
     ]
    },
    "actors": "User, identity provider",
@@ -824,6 +940,13 @@
     ],
     "cyberai": [
      "PR.AA-03"
+    ],
+    "sp80063b": [
+     "AAL3",
+     "2.3.1",
+     "2.3.2",
+     "3.1.6",
+     "3.2.4"
     ]
    },
    "actors": "Federal employee or contractor, relying application",
@@ -885,6 +1008,29 @@
     ],
     "cyberai": [
      "PR.AA-01"
+    ],
+    "sp80063a": [
+     "5.1"
+    ],
+    "sp80063b": [
+     "3.1.1",
+     "3.2.2",
+     "3.2.3",
+     "3.2.7",
+     "3.2.11",
+     "4.0.1",
+     "4.0.2",
+     "4.0.3",
+     "4.1.1",
+     "4.1.2",
+     "4.1.3",
+     "4.2",
+     "4.3",
+     "4.4"
+    ],
+    "sp80063c": [
+     "3.16.1",
+     "3.16.2"
     ]
    },
    "actors": "Credential service, user, workload identity service",
@@ -941,6 +1087,16 @@
     ],
     "dodfed": [
      "5.3"
+    ],
+    "sp80063b": [
+     "2.1.3",
+     "2.2.2",
+     "2.3.3",
+     "5.2"
+    ],
+    "sp80063c": [
+     "4.7",
+     "4.8"
     ]
    },
    "actors": "User, identity provider, continuous access evaluation",
@@ -1596,6 +1752,9 @@
      "4.4.g-2",
      "4.6.e",
      "6.2.c"
+    ],
+    "sp80063c": [
+     "3.12.2"
     ]
    },
    "actors": "Authorization policy, data classification",
@@ -1850,6 +2009,14 @@
     "dodfed": [
      "4.2.a",
      "5.1.a"
+    ],
+    "sp80063c": [
+     "FAL1",
+     "3.2.2",
+     "3.8.1",
+     "3.8.3",
+     "4.2",
+     "5.2"
     ]
    },
    "actors": "Public user or partner, federation broker",
@@ -1984,6 +2151,21 @@
     ],
     "dodfed": [
      "5.1.f"
+    ],
+    "sp80063": [
+     "3.3.1",
+     "3.3.2"
+    ],
+    "sp80063c": [
+     "FAL2",
+     "2.1",
+     "2.5",
+     "3.1",
+     "3.3.1",
+     "3.3.2",
+     "3.3.3",
+     "4.10",
+     "5.7"
     ]
    },
    "actors": "Federation broker, relying parties",
@@ -2033,6 +2215,10 @@
      "4.6.b",
      "4.6.i",
      "5.1.d"
+    ],
+    "sp80063c": [
+     "3.2.1",
+     "3.6.3"
     ]
    },
    "actors": "Identity provider, token service, their operators",
@@ -2073,6 +2259,11 @@
     ],
     "csf": [
      "PR.DS-01"
+    ],
+    "sp80063c": [
+     "3.6.1",
+     "3.6.2",
+     "5.4.1"
     ]
    },
    "actors": "Key management, token service",
@@ -2119,6 +2310,27 @@
     ],
     "dodfed": [
      "4.4.i"
+    ],
+    "sp80063c": [
+     "FAL1",
+     "FAL2",
+     "FAL3",
+     "2.2",
+     "2.3",
+     "2.4",
+     "3.11.1",
+     "3.13.1",
+     "3.13.3",
+     "3.14",
+     "3.15",
+     "3.17",
+     "4.9",
+     "4.11.1",
+     "4.11.2",
+     "5.1.1",
+     "5.3.4",
+     "5.9",
+     "5.10"
     ]
    },
    "actors": "Identity-tier enforcement point, relying application",
@@ -2165,6 +2377,17 @@
     ],
     "cyberai": [
      "PR.AA-04"
+    ],
+    "sp80063b": [
+     "5.1.1",
+     "5.1.2"
+    ],
+    "sp80063c": [
+     "FAL3",
+     "2.4",
+     "3.9",
+     "3.15",
+     "5.3.4"
     ]
    },
    "actors": "Policy administrator, token service, enforcement points",
@@ -2230,6 +2453,14 @@
     ],
     "dodfed": [
      "5.3"
+    ],
+    "sp80063b": [
+     "5.3"
+    ],
+    "sp80063c": [
+     "3.9",
+     "4.7",
+     "4.8"
     ]
    },
    "actors": "Policy administrator, continuous access evaluation",
@@ -2408,6 +2639,12 @@
     ],
     "csf": [
      "PR.PS-04"
+    ],
+    "sp80063a": [
+     "3.1"
+    ],
+    "sp80063b": [
+     "2.4.1"
     ]
    },
    "actors": "Logging pipeline",
@@ -2583,6 +2820,9 @@
     ],
     "dodfed": [
      "5.5.2"
+    ],
+    "sp80063b": [
+     "5.3"
     ]
    },
    "actors": "Identity threat detection",
@@ -2677,6 +2917,13 @@
     "airmf": [
      "MANAGE 4.1",
      "MEASURE 2.4"
+    ],
+    "sp80063": [
+     "3.7"
+    ],
+    "sp80063a": [
+     "3.2.1",
+     "3.2.2"
     ]
    },
    "actors": "Security operations",
@@ -2728,6 +2975,12 @@
     ],
     "airmf": [
      "MANAGE 4.3"
+    ],
+    "sp80063": [
+     "3.7"
+    ],
+    "sp80063a": [
+     "5.3"
     ]
    },
    "actors": "Incident responders",
@@ -2879,6 +3132,9 @@
     ],
     "csf": [
      "PR.DS-01"
+    ],
+    "sp80063c": [
+     "3.6.1"
     ]
    },
    "actors": "Key management, workload identity service",
@@ -2930,6 +3186,9 @@
     "csf": [
      "PR.DS-01",
      "PR.DS-02"
+    ],
+    "sp80063b": [
+     "3.2.10"
     ]
    },
    "actors": "Key management, system owners",
@@ -3009,6 +3268,12 @@
     ],
     "csf": [
      "PR.AA-03"
+    ],
+    "sp80063b": [
+     "AAL3",
+     "2.3.2",
+     "3.1.5",
+     "3.1.6"
     ]
    },
    "actors": "Relying application, PKI",
@@ -3048,6 +3313,17 @@
     ],
     "sp800207": [
      "Tenet 2"
+    ],
+    "sp80063a": [
+     "3.5"
+    ],
+    "sp80063b": [
+     "3.2.5"
+    ],
+    "sp80063c": [
+     "3.13.2",
+     "4.11.1",
+     "4.11.2"
     ]
    },
    "actors": "Enforcement points, data protection",
@@ -3137,6 +3413,9 @@
     ],
     "csf": [
      "PR.DS-01"
+    ],
+    "sp80063c": [
+     "3.11.3"
     ]
    },
    "actors": "Data protection",
@@ -3315,6 +3594,11 @@
      "GOVERN 1.5",
      "MANAGE 3.1",
      "MANAGE 4.1"
+    ],
+    "sp80063": [
+     "3.5.1",
+     "3.5.2",
+     "3.5.3"
     ]
    },
    "actors": "CDM, system owners, authorizing official",
@@ -3559,6 +3843,12 @@
     ],
     "csf": [
      "ID.AM-07"
+    ],
+    "sp80063": [
+     "3.1",
+     "3.2.1",
+     "3.2.2",
+     "3.2.4"
     ]
    },
    "actors": "System owner, authorizing official",
@@ -4262,6 +4552,13 @@
     "csf": [
      "GV.PO",
      "PR.AA-01"
+    ],
+    "sp80063": [
+     "3.3.3",
+     "3.3.4",
+     "3.4.2",
+     "3.4.3",
+     "3.4.4"
     ]
    },
    "actors": "CISO, ICAM program office",
@@ -4571,6 +4868,14 @@
      "MAP 4.1",
      "MAP 5.1",
      "MEASURE 2.10"
+    ],
+    "sp80063": [
+     "3.2.1",
+     "3.2.3",
+     "3.3.3",
+     "3.4.1",
+     "3.4.2",
+     "3.8"
     ]
    },
    "actors": "Risk officer, ISSO, SOC",
@@ -4726,6 +5031,16 @@
      "5.1.e",
      "5.2",
      "6.2.b"
+    ],
+    "sp80063c": [
+     "3.10.1",
+     "3.10.2",
+     "3.12.1",
+     "3.12.2",
+     "3.12.3",
+     "3.13.1",
+     "4.9",
+     "5.8"
     ]
    },
    "actors": "Federation and PKI teams",
@@ -5102,6 +5417,10 @@
     ],
     "cyberai": [
      "PR.AA-03"
+    ],
+    "sp80063b": [
+     "3.2.1",
+     "3.2.8"
     ]
    },
    "actors": "Identity provider, security operations",
@@ -5287,6 +5606,9 @@
     ],
     "cyberai": [
      "PR.AA-01"
+    ],
+    "sp80063b": [
+     "3.2.8"
     ]
    },
    "actors": "User, identity provider",
@@ -5403,6 +5725,19 @@
      "6.1",
      "6.2.e",
      "6.2.f"
+    ],
+    "sp80063c": [
+     "2.3",
+     "3.5.1",
+     "3.5.2",
+     "4.3.1",
+     "4.3.2",
+     "4.4.1",
+     "4.4.2",
+     "5.3.1",
+     "5.3.2",
+     "5.3.3",
+     "5.5"
     ]
    },
    "actors": "Federation authority, identity provider and relying party owners, partner organizations",
@@ -5425,6 +5760,186 @@
    "evidence": "Approved agreements and practice statements; review and audit records; metadata registry matched to agreements",
    "references": [
     "dodicamff",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-12(4)",
+   "summary": "Validate and verify identity in person, or at a supervised kiosk",
+   "theme": "lc",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-12(4)"
+    ],
+    "sp80063a": [
+     "IAL3",
+     "2.1.3",
+     "4.0.7",
+     "4.0.8",
+     "4.1.7",
+     "4.1.8",
+     "4.2.6",
+     "4.2.7"
+    ]
+   },
+   "actors": "Applicant, proofing agent or supervised kiosk",
+   "trigger": "An applicant proofs on site, or the assurance level requires a physical or supervised session",
+   "steps": [
+    {
+     "component": "proof",
+     "action": "Inspects physical evidence and compares the applicant to it in person, or through a supervised remote station or kiosk"
+    },
+    {
+     "component": "proof",
+     "action": "Records the agent, location and evidence checked for the proofing record"
+    }
+   ],
+   "outcome": "High-assurance identities rest on evidence that a trained person or controlled station examined",
+   "evidence": "Proofing records with agent, location and evidence; kiosk and station controls",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-12(5)",
+   "summary": "Confirm the address of record and notify the person of every proofing",
+   "theme": "lc",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-12(5)"
+    ],
+    "sp80063a": [
+     "3.8",
+     "3.9",
+     "3.10",
+     "4.0.9",
+     "4.1.9",
+     "4.2.8"
+    ]
+   },
+   "actors": "Applicant, proofing service",
+   "trigger": "Identity proofing completes, or a proofing session is paused and resumed",
+   "steps": [
+    {
+     "component": "proof",
+     "action": "Sends a confirmation code to a validated address of record and accepts enrollment only when it comes back in time"
+    },
+    {
+     "component": "proof",
+     "action": "Notifies the person at the address of record that proofing took place, so an impostor's enrollment is caught"
+    }
+   ],
+   "outcome": "Enrollment proves control of a validated address, and the real person learns of any proofing in their name",
+   "evidence": "Confirmation code settings and lifetimes; notification records",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "PM-26",
+   "summary": "Give people a way to dispute identity decisions and get them fixed",
+   "theme": "lc",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "PM-26"
+    ],
+    "sp80063": [
+     "3.6"
+    ],
+    "sp80063a": [
+     "3.2.3",
+     "3.6",
+     "3.15.2"
+    ],
+    "sp80063b": [
+     "2.4.3"
+    ],
+    "sp80063c": [
+     "3.5.3"
+    ]
+   },
+   "actors": "Applicant or subscriber, proofing service, identity provider, federation operator",
+   "trigger": "A person is refused proofing, locked out, or affected by a wrong attribute or decision",
+   "steps": [
+    {
+     "component": "proof",
+     "action": "Publishes how to seek redress and offers alternatives such as a trusted referee or in-person proofing"
+    },
+    {
+     "component": "idp",
+     "action": "Takes reports of authentication and recovery problems and resolves them within set times"
+    },
+    {
+     "component": "fed",
+     "action": "Routes disputes about shared attributes to the party that holds them and records the outcome"
+    }
+   ],
+   "outcome": "No one is shut out of a service by an identity error they cannot correct",
+   "evidence": "Published redress process; case records with resolution times",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "PT-3",
+   "summary": "Collect and share only the identity data each purpose needs",
+   "theme": "fed",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "PT-3"
+    ],
+    "sp80063": [
+     "3.4.1"
+    ],
+    "sp80063a": [
+     "3.3.1"
+    ],
+    "sp80063b": [
+     "2.4.2"
+    ],
+    "sp80063c": [
+     "3.4.1",
+     "3.7",
+     "3.10.2",
+     "3.11.2",
+     "3.11.3",
+     "4.6.1",
+     "4.6.2",
+     "4.6.6",
+     "5.6"
+    ]
+   },
+   "actors": "Proofing service, identity provider, federation operator, relying parties",
+   "trigger": "Identity attributes are collected, stored or released to a relying party",
+   "steps": [
+    {
+     "component": "proof",
+     "action": "Collects only the attributes and evidence the assurance level requires, and keeps them only as long as the stated purpose needs"
+    },
+    {
+     "component": "idp",
+     "action": "Keeps authentication data out of uses other than authentication, fraud prevention and security"
+    },
+    {
+     "component": "fed",
+     "action": "Releases only the attributes each relying party's trust agreement allows, with pairwise identifiers where linking isn't needed and subscriber consent where required"
+    }
+   ],
+   "outcome": "Identity data is used only for the purposes the person was told about",
+   "evidence": "Attribute minimization rules; trust agreement attribute lists; retention schedules; consent records",
+   "references": [
     "sp80063"
    ]
   }

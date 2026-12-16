@@ -9,21 +9,21 @@
   "sha256": "d34f7e10bf2680e30453ddac1807033dc122efbadd7a2111e6807fce974ceca6",
   "name": "NIST SP 800-63-4 official HTML edition, numbered sections"
  },
- "identityRule": "All sections (digital identity guidelines)",
+ "identityRule": "The assurance levels and every section the volume marks normative; informative sections are listed but not flagged",
  "items": [
   {
    "id": "1",
    "title": "Introduction",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#introduction",
-   "identity": true
+   "normative": false
   },
   {
    "id": "1.1",
    "title": "Scope and Applicability",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#scope-and-applicability",
-   "identity": true,
+   "normative": false,
    "parent": "1"
   },
   {
@@ -31,7 +31,7 @@
    "title": "How to Use This Suite of SPs",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#how-to-use-this-suite-of-sps",
-   "identity": true,
+   "normative": false,
    "parent": "1"
   },
   {
@@ -39,7 +39,7 @@
    "title": "Enterprise Risk Management Requirements and Considerations",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#ERMreqs",
-   "identity": true,
+   "normative": false,
    "parent": "1"
   },
   {
@@ -47,7 +47,7 @@
    "title": "Security, Fraud, and Threat Prevention",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#security-fraud-and-threat-prevention",
-   "identity": true,
+   "normative": false,
    "parent": "1.3"
   },
   {
@@ -55,7 +55,7 @@
    "title": "Privacy",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#privacy",
-   "identity": true,
+   "normative": false,
    "parent": "1.3"
   },
   {
@@ -63,7 +63,7 @@
    "title": "Customer Experience",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#customer-experience",
-   "identity": true,
+   "normative": false,
    "parent": "1.3"
   },
   {
@@ -71,7 +71,7 @@
    "title": "Notations",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#notations",
-   "identity": true,
+   "normative": false,
    "parent": "1"
   },
   {
@@ -79,7 +79,7 @@
    "title": "Document Structure",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#document-structure",
-   "identity": true,
+   "normative": false,
    "parent": "1"
   },
   {
@@ -87,101 +87,86 @@
    "title": "Digital Identity Model",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#sec4",
-   "identity": true
+   "normative": false
   },
   {
    "id": "2.1",
-   "title": "Overview",
-   "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#s-4-1",
-   "identity": true,
-   "parent": "2"
-  },
-  {
-   "id": "2.2",
    "title": "Identity Proofing and Enrollment",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#identity-proofing-and-enrollment",
-   "identity": true,
+   "normative": false,
+   "parent": "2"
+  },
+  {
+   "id": "2.1.1",
+   "title": "Subscriber Accounts",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#subscriber-accounts",
+   "normative": false,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.2",
+   "title": "Authentication and Authenticator Management",
+   "level": "section",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#authentication-and-authenticator-management",
+   "normative": false,
    "parent": "2"
   },
   {
    "id": "2.2.1",
-   "title": "Subscriber Accounts",
+   "title": "Authentication Process",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#subscriber-accounts",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#authentication-process",
+   "normative": false,
    "parent": "2.2"
   },
   {
    "id": "2.3",
-   "title": "Authentication and Authenticator Management",
-   "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#authentication-and-authenticator-management",
-   "identity": true,
-   "parent": "2"
-  },
-  {
-   "id": "2.3.1",
-   "title": "Authenticators",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#authenticators",
-   "identity": true,
-   "parent": "2.3"
-  },
-  {
-   "id": "2.3.2",
-   "title": "Authentication Process",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#authentication-process",
-   "identity": true,
-   "parent": "2.3"
-  },
-  {
-   "id": "2.4",
    "title": "Federation and Assertions",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#Federation",
-   "identity": true,
+   "normative": false,
    "parent": "2"
   },
   {
-   "id": "2.5",
+   "id": "2.4",
    "title": "Examples of Digital Identity Models",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#DIM",
-   "identity": true,
+   "normative": false,
    "parent": "2"
   },
   {
-   "id": "2.5.1",
+   "id": "2.4.1",
    "title": "Non-Federated Digital Identity Model",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#non-federated-digital-identity-model",
-   "identity": true,
-   "parent": "2.5"
+   "normative": false,
+   "parent": "2.4"
   },
   {
-   "id": "2.5.2",
+   "id": "2.4.2",
    "title": "Federated Digital Identity Model With General-Purpose IdP",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#federated-digital-identity-model-with-general-purpose-idp",
-   "identity": true,
-   "parent": "2.5"
+   "normative": false,
+   "parent": "2.4"
   },
   {
-   "id": "2.5.3",
+   "id": "2.4.3",
    "title": "Federated Digital Identity Model with Subscriber-Controlled Wallet",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#federated-digital-identity-model-with-subscriber-controlled-wallet",
-   "identity": true,
-   "parent": "2.5"
+   "normative": false,
+   "parent": "2.4"
   },
   {
    "id": "3",
    "title": "Digital Identity Risk Management",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#sec5",
+   "normative": true,
    "identity": true
   },
   {
@@ -189,6 +174,7 @@
    "title": "Define the Online Service",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#defServ",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
@@ -197,6 +183,7 @@
    "title": "Conduct Initial Impact Assessment",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#intlAssess",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
@@ -205,6 +192,7 @@
    "title": "Identify Impact Categories and Potential Harms",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#impactCatHarms",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
@@ -213,6 +201,7 @@
    "title": "Identify Potential Impact Levels",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#impLvls",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
@@ -221,6 +210,7 @@
    "title": "Impact Analysis",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#impAnalysis",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
@@ -229,6 +219,7 @@
    "title": "Determine the Combined Impact Level for Each User Group",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#combLevel",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
@@ -237,6 +228,7 @@
    "title": "Select Initial Assurance Levels and Baseline Controls",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#select-initial-assurance-levels-and-baseline-controls",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
@@ -245,6 +237,7 @@
    "title": "Assurance Levels",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#AssurLvl",
+   "normative": true,
    "identity": true,
    "parent": "3.3"
   },
@@ -253,6 +246,7 @@
    "title": "Assurance Level Descriptions",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#assurance-level-descriptions",
+   "normative": true,
    "identity": true,
    "parent": "3.3"
   },
@@ -261,6 +255,7 @@
    "title": "Initial Assurance Level Selection",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#initxAL",
+   "normative": true,
    "identity": true,
    "parent": "3.3"
   },
@@ -269,6 +264,7 @@
    "title": "Identify Baseline Controls",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#baseControls",
+   "normative": true,
    "identity": true,
    "parent": "3.3"
   },
@@ -277,6 +273,7 @@
    "title": "Tailor and Document Assurance Levels",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#tailor",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
@@ -285,6 +282,7 @@
    "title": "Assess Privacy, Customer Experience, and Threat Resistance",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#assess-privacy-customer-experience-and-threat-resistance",
+   "normative": true,
    "identity": true,
    "parent": "3.4"
   },
@@ -293,6 +291,7 @@
    "title": "Identify Compensating Controls",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#IDCompCntls",
+   "normative": true,
    "identity": true,
    "parent": "3.4"
   },
@@ -301,6 +300,7 @@
    "title": "Identify Supplemental Controls",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#IDSupCntrls",
+   "normative": true,
    "identity": true,
    "parent": "3.4"
   },
@@ -309,6 +309,7 @@
    "title": "Digital Identity Acceptance Statement",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#IDacceptStmt",
+   "normative": true,
    "identity": true,
    "parent": "3.4"
   },
@@ -317,6 +318,7 @@
    "title": "Continuously Evaluate and Improve",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#sec5.5",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
@@ -325,6 +327,7 @@
    "title": "Evaluation Inputs",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#evaluation-inputs",
+   "normative": true,
    "identity": true,
    "parent": "3.5"
   },
@@ -333,6 +336,7 @@
    "title": "Performance Metrics",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#performance-metrics",
+   "normative": true,
    "identity": true,
    "parent": "3.5"
   },
@@ -341,6 +345,7 @@
    "title": "Measurement in Support of Customer Experience Outcomes",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#measurement-in-support-of-customer-experience-outcomes",
+   "normative": true,
    "identity": true,
    "parent": "3.5"
   },
@@ -349,6 +354,7 @@
    "title": "Redress",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#redress",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
@@ -357,6 +363,7 @@
    "title": "Cybersecurity, Fraud, and Identity Program Integrity",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#cybersecurity-fraud-and-identity-program-integrity",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
@@ -365,6 +372,7 @@
    "title": "Artificial Intelligence and Machine Learning in Identity Systems",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63.html#AI",
+   "normative": true,
    "identity": true,
    "parent": "3"
   }

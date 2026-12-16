@@ -160,6 +160,9 @@ SP 800-53 Rel. 5.2.0,CA-2,Control Assessments,CA-2,Assess whether zero trust con
 SP 800-53 Rel. 5.2.0,CA-2(1),Independent Assessors,,No use case yet
 SP 800-53 Rel. 5.2.0,CA-2(2),Specialized Assessments,,No use case yet
 SP 800-53 Rel. 5.2.0,CA-2(3),Leveraging Results from External Organizations,,No use case yet
+SP 800-53 Rel. 5.2.0,CA-3,Information Exchange,CA-3,Approve and record every federation trust agreement
+SP 800-53 Rel. 5.2.0,CA-3(6),Transfer Authorizations,,No use case yet
+SP 800-53 Rel. 5.2.0,CA-3(7),Transitive Information Exchanges,,No use case yet
 SP 800-53 Rel. 5.2.0,CA-7,Continuous Monitoring,CA-7,Monitor controls continuously
 SP 800-53 Rel. 5.2.0,CA-7(1),Independent Assessment,,No use case yet
 SP 800-53 Rel. 5.2.0,CA-7(3),Trend Analyses,,No use case yet
@@ -265,8 +268,8 @@ SP 800-53 Rel. 5.2.0,IA-12,Identity Proofing,IA-12,Proof a person's identity bef
 SP 800-53 Rel. 5.2.0,IA-12(1),Supervisor Authorization,,No use case yet
 SP 800-53 Rel. 5.2.0,IA-12(2),Identity Evidence,IA-12(2),Collect identity evidence at the right strength
 SP 800-53 Rel. 5.2.0,IA-12(3),Identity Evidence Validation and Verification,IA-12(3),Validate and verify identity evidence
-SP 800-53 Rel. 5.2.0,IA-12(4),In-person Validation and Verification,,No use case yet
-SP 800-53 Rel. 5.2.0,IA-12(5),Address Confirmation,,No use case yet
+SP 800-53 Rel. 5.2.0,IA-12(4),In-person Validation and Verification,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-53 Rel. 5.2.0,IA-12(5),Address Confirmation,IA-12(5),Confirm the address of record and notify the person of every proofing
 SP 800-53 Rel. 5.2.0,IA-12(6),Accept Externally-proofed Identities,,No use case yet
 SP 800-53 Rel. 5.2.0,IA-13,Identity Providers and Authorization Servers,IA-13,Run identity providers and authorization servers as critical infrastructure
 SP 800-53 Rel. 5.2.0,IA-13(1),Protection of Cryptographic Keys,IA-13(1),Protect token-signing keys
@@ -309,10 +312,12 @@ SP 800-53 Rel. 5.2.0,PM-5,System Inventory,PM-5,Keep an agency-wide system inven
 SP 800-53 Rel. 5.2.0,PM-5(1),Inventory of Personally Identifiable Information,,No use case yet
 SP 800-53 Rel. 5.2.0,PM-16,Threat Awareness Program,PM-16,Run a threat awareness program
 SP 800-53 Rel. 5.2.0,PM-16(1),Automated Means for Sharing Threat Intelligence,,No use case yet
+SP 800-53 Rel. 5.2.0,PM-26,Complaint Management,PM-26,Give people a way to dispute identity decisions and get them fixed
 SP 800-53 Rel. 5.2.0,PS-4,Personnel Termination,PS-4,Remove access when a person leaves
 SP 800-53 Rel. 5.2.0,PS-4(1),Post-employment Requirements,,No use case yet
 SP 800-53 Rel. 5.2.0,PS-4(2),Automated Actions,,No use case yet
 SP 800-53 Rel. 5.2.0,PS-5,Personnel Transfer,PS-5,Adjust access when a person changes roles
+SP 800-53 Rel. 5.2.0,PT-3,Personally Identifiable Information Processing Purposes,PT-3,Collect and share only the identity data each purpose needs
 SP 800-53 Rel. 5.2.0,RA-2,Security Categorization,RA-2,Categorize information and systems by impact
 SP 800-53 Rel. 5.2.0,RA-2(1),Impact-level Prioritization,,No use case yet
 SP 800-53 Rel. 5.2.0,RA-3,Risk Assessment,RA-3,Assess identity and access risk across the enterprise
@@ -472,21 +477,33 @@ SP 800-53 Rel. 5.2.0,SI-10(3),Predictable Behavior,,No use case yet
 SP 800-53 Rel. 5.2.0,SI-10(4),Timing Interactions,,No use case yet
 SP 800-53 Rel. 5.2.0,SI-10(5),Restrict Inputs to Trusted Sources and Approved Formats,,No use case yet
 SP 800-53 Rel. 5.2.0,SI-10(6),Injection Prevention,,No use case yet
+CSF 2.0,GV.OC-03,"Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",AC-1,Set the access control policy the policy engine enforces
+CSF 2.0,GV.PO,Policy,AC-1,Set the access control policy the policy engine enforces
+CSF 2.0,GV.PO,Policy,IA-1,Set the identification and authentication policy
+CSF 2.0,GV.RM-03,Cybersecurity risk management activities and outcomes are included in enterprise risk management processes,RA-3,Assess identity and access risk across the enterprise
+CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",AC-1,Set the access control policy the policy engine enforces
+CSF 2.0,GV.SC-02,"Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",AC-20,Govern access from systems the agency does not own or manage
 CSF 2.0,ID.AM-01,Inventories of hardware managed by the organization are maintained,CM-8,"Inventory every component, agents included"
 CSF 2.0,ID.AM-02,"Inventories of software, services, and systems managed by the organization are maintained",AC-20,Govern access from systems the agency does not own or manage
 CSF 2.0,ID.AM-02,"Inventories of software, services, and systems managed by the organization are maintained",CM-8,"Inventory every component, agents included"
 CSF 2.0,ID.AM-02,"Inventories of software, services, and systems managed by the organization are maintained",PM-5,Keep an agency-wide system inventory
+CSF 2.0,ID.AM-03,Representations of the organization's authorized network communication and internal and external network data flows are maintained,AC-4,Control where information can flow
 CSF 2.0,ID.AM-07,Inventories of data and corresponding metadata for designated data types are maintained,AC-16,Attach attributes that access rules can use
 CSF 2.0,ID.AM-07,Inventories of data and corresponding metadata for designated data types are maintained,CM-12,Know where sensitive information lives
 CSF 2.0,ID.AM-07,Inventories of data and corresponding metadata for designated data types are maintained,MP-3,Mark controlled unclassified information
 CSF 2.0,ID.AM-07,Inventories of data and corresponding metadata for designated data types are maintained,RA-2,Categorize information and systems by impact
+CSF 2.0,ID.AM-08,"Systems, hardware, software, services, and data are managed throughout their life cycles",CM-8,"Inventory every component, agents included"
 CSF 2.0,ID.IM-02,"Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",CA-2,Assess whether zero trust controls work as intended
+CSF 2.0,ID.IM-03,"Improvements are identified from execution of operational processes, procedures, and activities",SI-2(7),Find the root cause of recurring flaws
 CSF 2.0,ID.RA-01,"Vulnerabilities in assets are identified, validated, and recorded",RA-3,Assess identity and access risk across the enterprise
 CSF 2.0,ID.RA-01,"Vulnerabilities in assets are identified, validated, and recorded",RA-5,"Scan for vulnerabilities, identity infrastructure included"
 CSF 2.0,ID.RA-01,"Vulnerabilities in assets are identified, validated, and recorded",SI-2,Remediate flaws in risk order
 CSF 2.0,ID.RA-01,"Vulnerabilities in assets are identified, validated, and recorded",SI-2(7),Find the root cause of recurring flaws
 CSF 2.0,ID.RA-02,Cyber threat intelligence is received from information sharing forums and sources,PM-16,Run a threat awareness program
 CSF 2.0,ID.RA-02,Cyber threat intelligence is received from information sharing forums and sources,SI-5,Act on security alerts and directives
+CSF 2.0,ID.RA-03,Internal and external threats to the organization are identified and recorded,PM-16,Run a threat awareness program
+CSF 2.0,ID.RA-09,The authenticity and integrity of hardware and software are assessed prior to acquisition and use,CM-14,Run only software and firmware with a valid signature
+CSF 2.0,ID.RA-09,The authenticity and integrity of hardware and software are assessed prior to acquisition and use,SI-7,"Detect unauthorized changes to software, firmware and identity data"
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",AC-2,Manage every account from request to removal
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",AC-2(1),"Automate joiner, mover and leaver changes"
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",AC-2(3),"Disable accounts that expire, go unused or are no longer needed"
@@ -495,10 +512,12 @@ CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",IA-4,Assign each identity a unique identifier that is never reused
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",IA-4(4),"Mark each person's status: employee, contractor, partner"
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",IA-5,Manage authenticators through their whole life
+CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",IA-5(1),Make passwords hard to guess and safe to store
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",PS-4,Remove access when a person leaves
 CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,IA-12,Proof a person's identity before issuing credentials
 CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,IA-12(2),Collect identity evidence at the right strength
 CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,IA-12(3),Validate and verify identity evidence
+CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",AC-7,Limit repeated failed sign-in attempts
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-2,Authenticate every user before access
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-2(1),Require MFA for privileged accounts
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-2(2),Require MFA for every user
@@ -506,6 +525,7 @@ CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-2(8),Use r
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-2(12),Accept PIV credentials
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-3,Identify and authenticate devices before they connect
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-5(2),Validate public key authentication
+CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-6,Hide authentication input as it is typed
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-8,Authenticate users from outside the agency
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-8(1),Accept other agencies' PIV credentials
 CSF 2.0,PR.AA-03,"Users, services, and hardware are authenticated",IA-8(2),Accept approved external authenticators
@@ -517,6 +537,7 @@ CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed, and verified",IA-
 CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed, and verified",IA-13,Run identity providers and authorization servers as critical infrastructure
 CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed, and verified",IA-13(2),Verify every assertion and token received
 CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed, and verified",IA-13(3),"Issue delegated, short-lived tokens to agents"
+CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed, and verified",SC-16,Send identity attributes with integrity across systems
 CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed, and verified",SC-23,Protect session authenticity
 CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-1,Set the access control policy the policy engine enforces
 CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-2,Manage every account from request to removal
@@ -530,6 +551,7 @@ CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defin
 CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-12,End sessions when conditions are no longer met
 CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-16,Attach attributes that access rules can use
 CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-18,"Allow wireless connections only for authenticated, authorized devices and users"
+CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-22,"Control who can post to public systems, and check what is posted"
 CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-24,"Decide each agent tool call, not just the session"
 CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",PS-5,Adjust access when a person changes roles
 CSF 2.0,PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",SC-10,End network connections at session end or after inactivity
@@ -551,13 +573,18 @@ CSF 2.0,PR.DS-02,"The confidentiality, integrity, and availability of data-in-tr
 CSF 2.0,PR.DS-02,"The confidentiality, integrity, and availability of data-in-transit are protected",SC-8(1),Encrypt traffic with approved cryptography
 CSF 2.0,PR.DS-02,"The confidentiality, integrity, and availability of data-in-transit are protected",SC-13,"Use approved cryptography, including post-quantum"
 CSF 2.0,PR.DS-02,"The confidentiality, integrity, and availability of data-in-transit are protected",SC-16,Send identity attributes with integrity across systems
+CSF 2.0,PR.DS-10,"The confidentiality, integrity, and availability of data-in-use are protected",SC-4,Prevent leftover data in shared resources
+CSF 2.0,PR.DS-10,"The confidentiality, integrity, and availability of data-in-use are protected",SC-39,Keep each process in its own execution domain
 CSF 2.0,PR.DS-10,"The confidentiality, integrity, and availability of data-in-use are protected",SI-10,Validate inputs to identity and access functions
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access and usage,AC-4,Control where information can flow
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access and usage,AC-17,Control remote access without a VPN-only perimeter
+CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access and usage,AC-18,"Allow wireless connections only for authenticated, authorized devices and users"
+CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access and usage,AC-20,Govern access from systems the agency does not own or manage
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access and usage,SC-3,Isolate security functions from everything else
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access and usage,SC-7,Protect boundaries around each resource
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access and usage,SC-32,Partition systems by the access each part needs
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access and usage,SC-39,Keep each process in its own execution domain
+CSF 2.0,PR.PS-01,Configuration management practices are established and applied,AC-11,Lock an unattended device and require sign-in to unlock
 CSF 2.0,PR.PS-01,Configuration management practices are established and applied,AC-19,Allow mobile devices only when they meet policy
 CSF 2.0,PR.PS-01,Configuration management practices are established and applied,CM-2,Maintain baseline configurations
 CSF 2.0,PR.PS-01,Configuration management practices are established and applied,CM-4,Analyze the security impact of a change before it is made
@@ -568,6 +595,7 @@ CSF 2.0,PR.PS-01,Configuration management practices are established and applied,
 CSF 2.0,PR.PS-01,Configuration management practices are established and applied,PL-9,Manage security settings centrally across clouds
 CSF 2.0,PR.PS-01,Configuration management practices are established and applied,SC-18,Control mobile code
 CSF 2.0,PR.PS-01,Configuration management practices are established and applied,SC-41,Disable unneeded ports and I/O devices
+CSF 2.0,PR.PS-02,"Software is maintained, replaced, and removed commensurate with risk",CM-10,Restrict software to what the agency is licensed and permitted to use
 CSF 2.0,PR.PS-02,"Software is maintained, replaced, and removed commensurate with risk",CM-11,Control what users can install
 CSF 2.0,PR.PS-02,"Software is maintained, replaced, and removed commensurate with risk",CM-14,Run only software and firmware with a valid signature
 CSF 2.0,PR.PS-02,"Software is maintained, replaced, and removed commensurate with risk",SI-2,Remediate flaws in risk order
@@ -578,7 +606,10 @@ CSF 2.0,PR.PS-04,Log records are generated and made available for continuous mon
 CSF 2.0,PR.PS-04,Log records are generated and made available for continuous monitoring,AU-12,Generate audit records in every component
 CSF 2.0,PR.PS-04,Log records are generated and made available for continuous monitoring,SA-15(13),Use a defined logging format
 CSF 2.0,DE.AE-02,Potentially adverse events are analyzed to better understand associated activities,AU-6,Review and analyze identity activity
+CSF 2.0,DE.AE-02,Potentially adverse events are analyzed to better understand associated activities,SI-4,Monitor systems for attacks and misuse
 CSF 2.0,DE.AE-03,Information is correlated from multiple sources,AU-6(3),Correlate logs across repositories
+CSF 2.0,DE.AE-04,The estimated impact and scope of adverse events are understood,IR-4,Handle identity incidents end to end
+CSF 2.0,DE.CM-01,Networks and network services are monitored to find potentially adverse events,SI-4,Monitor systems for attacks and misuse
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored to find potentially adverse events,AC-2(12),Monitor accounts for atypical use
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored to find potentially adverse events,AC-2(13),Disable accounts that pose high risk
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored to find potentially adverse events,AU-13,Watch for agency information disclosed outside the agency
@@ -587,11 +618,16 @@ CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored to find p
 CSF 2.0,DE.CM-09,"Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",CA-7,Monitor controls continuously
 CSF 2.0,DE.CM-09,"Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",SI-3,Block malicious code on endpoints
 CSF 2.0,DE.CM-09,"Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",SI-4,Monitor systems for attacks and misuse
+CSF 2.0,DE.CM-09,"Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",SI-7,"Detect unauthorized changes to software, firmware and identity data"
 CSF 2.0,RS.AN-03,Analysis is performed to establish what has taken place during an incident and the root cause of the incident,AU-7,Reduce audit records into reports investigators can use
+CSF 2.0,RS.AN-03,Analysis is performed to establish what has taken place during an incident and the root cause of the incident,IR-4,Handle identity incidents end to end
 CSF 2.0,RS.MA-01,The incident response plan is executed in coordination with relevant third parties once an incident is declared,CP-10,Restore identity and security services after a disruption
+CSF 2.0,RS.MA-01,The incident response plan is executed in coordination with relevant third parties once an incident is declared,IR-4,Handle identity incidents end to end
 CSF 2.0,RS.MA-01,The incident response plan is executed in coordination with relevant third parties once an incident is declared,IR-5,Track identity incidents from detection to closure
+CSF 2.0,RS.MA-03,Incidents are categorized and prioritized,IR-5,Track identity incidents from detection to closure
 CSF 2.0,RS.MI-01,Incidents are contained,AC-2(13),Disable accounts that pose high risk
 CSF 2.0,RS.MI-01,Incidents are contained,IR-4,Handle identity incidents end to end
+CSF 2.0,RS.MI-02,Incidents are eradicated,IR-4,Handle identity incidents end to end
 SP 800-171 Rev 3,03.01.01,Account Management,AC-2,Manage every account from request to removal
 SP 800-171 Rev 3,03.01.02,Access Enforcement,AC-3,Enforce access decisions at every resource
 SP 800-171 Rev 3,03.01.03,Information Flow Enforcement,AC-4,Control where information can flow
@@ -738,617 +774,586 @@ CMMC Level 2,IA.L2-3.5.11,Obscure Feedback,IA-6,Hide authentication input as it 
 CMMC Level 2,PS.L2-3.9.2,Personnel Actions,PS-4,Remove access when a person leaves
 CMMC Level 2,PS.L2-3.9.2,Personnel Actions,PS-5,Adjust access when a person changes roles
 CMMC Level 2,SC.L2-3.13.11,CUI Encryption,SC-13,"Use approved cryptography, including post-quantum"
-CISA ZTMM v2,id,Identity,,No use case yet
-CISA ZTMM v2,id|Authentication,Authentication,,No use case yet
-CISA ZTMM v2,id|Identity Stores,Identity Stores,,No use case yet
-CISA ZTMM v2,id|Risk Assessments,Risk Assessments,,No use case yet
-CISA ZTMM v2,id|Access Management,Access Management,,No use case yet
-CISA ZTMM v2,id|Visibility & Analytics,Visibility and Analytics Capability,,No use case yet
-CISA ZTMM v2,id|Automation & Orchestration,Automation and Orchestration Capability,,No use case yet
-CISA ZTMM v2,id|Governance,Governance Capability,,No use case yet
-DoW Zero Trust Strategy capabilities,P1,User,,No use case yet
-DoW Zero Trust Strategy capabilities,1.1,User Inventory,,No use case yet
-DoW Zero Trust Strategy capabilities,1.2,Conditional User Access,,No use case yet
-DoW Zero Trust Strategy capabilities,1.3,Multi-Factor Authentication,,No use case yet
-DoW Zero Trust Strategy capabilities,1.4,Privileged Access Management,,No use case yet
-DoW Zero Trust Strategy capabilities,1.5,Identity Federation & User Credentialing,,No use case yet
-DoW Zero Trust Strategy capabilities,1.6,"Behavioral, Contextual ID, and Biometrics",,No use case yet
-DoW Zero Trust Strategy capabilities,1.7,Least Privileged Access,,No use case yet
-DoW Zero Trust Strategy capabilities,1.8,Continuous Authentication,,No use case yet
-DoW Zero Trust Strategy capabilities,1.9,Integrated ICAM Platform,,No use case yet
-SP 800-207 Zero Trust Architecture,Tenet 1,All data sources and computing services are considered resources,,No use case yet
-SP 800-207 Zero Trust Architecture,Tenet 2,All communication is secured regardless of network location,,No use case yet
-SP 800-207 Zero Trust Architecture,Tenet 3,Access to individual enterprise resources is granted on a per-session basis,,No use case yet
-SP 800-207 Zero Trust Architecture,Tenet 4,"Access to resources is determined by dynamic policy—including the observable state of client identity, application/service, and the requesting asset—and may include other behavioral and environmental attributes",,No use case yet
-SP 800-207 Zero Trust Architecture,Tenet 5,The enterprise monitors and measures the integrity and security posture of all owned and associated assets,,No use case yet
-SP 800-207 Zero Trust Architecture,Tenet 6,All resource authentication and authorization are dynamic and strictly enforced before access is allowed,,No use case yet
-SP 800-207 Zero Trust Architecture,Tenet 7,"The enterprise collects as much information as possible about the current state of assets, network infrastructure and communications and uses it to improve its security posture",,No use case yet
-SP 800-207 Zero Trust Architecture,PE,Policy engine,,No use case yet
-SP 800-207 Zero Trust Architecture,PA,Policy administrator,,No use case yet
-SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,,No use case yet
-SP 800-207 Zero Trust Architecture,DS-DAP,Data access policies,,No use case yet
-SP 800-207 Zero Trust Architecture,DS-PKI,Enterprise public key infrastructure (PKI),,No use case yet
-SP 800-207 Zero Trust Architecture,DS-IDM,ID management system,,No use case yet
-SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-1,Encrypted connection between service endpoints,,No use case yet
-SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-2,Service authentication,,No use case yet
-SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-3,Service to service authorization,,No use case yet
-SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-4,End user authentication,,No use case yet
-SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-5,End user to resource authorization,,No use case yet
-SP 1800-35 Implementing a ZTA,core-pdp,"Policy Decision Point (PDP), which consists of the Policy Engine (PE) and the Policy Administrator (PA)",,No use case yet
-SP 1800-35 Implementing a ZTA,core-pep,Policy Enforcement Point (PEP),,No use case yet
-SP 1800-35 Implementing a ZTA,icam-identity-management,ICAM - Identity Management,,No use case yet
-SP 1800-35 Implementing a ZTA,icam-access-credential-management,ICAM - Access & Credential Management,,No use case yet
-SP 1800-35 Implementing a ZTA,icam-federated-identity,ICAM - Federated Identity,,No use case yet
-SP 1800-35 Implementing a ZTA,icam-identity-governance,ICAM - Identity Governance,,No use case yet
-SP 1800-35 Implementing a ZTA,icam-multi-factor-authentication,ICAM - Multi - Factor Authentication (MFA),,No use case yet
-SP 1800-35 Implementing a ZTA,sa-identity-monitoring,Security Analytics - Identity Monitoring,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1,Introduction,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1.1,Scope and Applicability,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1.2,How to Use This Suite of SPs,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1.3,Enterprise Risk Management Requirements and Considerations,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1.3.1,"Security, Fraud, and Threat Prevention",,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1.3.2,Privacy,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1.3.3,Customer Experience,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1.4,Notations,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,1.5,Document Structure,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2,Digital Identity Model,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.1,Overview,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.2,Identity Proofing and Enrollment,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.2.1,Subscriber Accounts,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.3,Authentication and Authenticator Management,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.3.1,Authenticators,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.3.2,Authentication Process,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.4,Federation and Assertions,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.5,Examples of Digital Identity Models,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.5.1,Non-Federated Digital Identity Model,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.5.2,Federated Digital Identity Model With General-Purpose IdP,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,2.5.3,Federated Digital Identity Model with Subscriber-Controlled Wallet,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3,Digital Identity Risk Management,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.1,Define the Online Service,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.2,Conduct Initial Impact Assessment,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.2.1,Identify Impact Categories and Potential Harms,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.2.2,Identify Potential Impact Levels,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.2.3,Impact Analysis,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.2.4,Determine the Combined Impact Level for Each User Group,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.3,Select Initial Assurance Levels and Baseline Controls,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.3.1,Assurance Levels,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.3.2,Assurance Level Descriptions,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.3.3,Initial Assurance Level Selection,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.3.4,Identify Baseline Controls,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.4,Tailor and Document Assurance Levels,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.4.1,"Assess Privacy, Customer Experience, and Threat Resistance",,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.4.2,Identify Compensating Controls,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.4.3,Identify Supplemental Controls,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.4.4,Digital Identity Acceptance Statement,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.5,Continuously Evaluate and Improve,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.5.1,Evaluation Inputs,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.5.2,Performance Metrics,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.5.3,Measurement in Support of Customer Experience Outcomes,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.6,Redress,,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.7,"Cybersecurity, Fraud, and Identity Program Integrity",,No use case yet
-SP 800-63-4 Digital Identity Risk Management,3.8,Artificial Intelligence and Machine Learning in Identity Systems,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),IAL1,Identity Assurance Level 1,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),IAL2,Identity Assurance Level 2,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),IAL3,Identity Assurance Level 3,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),1,Introduction,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),1.1,Expected Outcomes of Identity Proofing,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),1.2,Identity Assurance Levels,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),1.3,Notations,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),1.4,Document Structure,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2,Identity Proofing Overview,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.1,Identity Proofing and Enrollment,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.1.1,Process Flow,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.1.2,Identity Proofing Roles,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.1.3,Identity Proofing Types,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.2,Core Attributes,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.3,Identity Resolution,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.4,Identity Evidence and Attributes,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.4.1,Evidence Strength Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.4.2,Identity Evidence and Attribute Validation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.5,Identity Verification,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),2.5.1,Identity Verification Methods,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3,Identity Proofing Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.1,Identity Service Documentation and Records,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.2,Fraud Management,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.2.1,CSP Fraud Management,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.2.2,RP Fraud Management,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.2.3,Treatment of Fraud Check Failures,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.3,General Privacy Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.3.1,Privacy Risk Assessment,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.3.2,Additional Privacy Protective Measures,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.4,General Customer Experience Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.5,General Security Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.6,Redress Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.7,Additional Requirements for Federal Agencies,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.8,Requirements for Confirmation Codes,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.9,Requirements for Continuation Codes,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.10,Requirements for Notifications of Identity Proofing,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.11,Requirements for the Use of Biometrics,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.12,Requirements for Visual Facial Image Comparison,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.13,Requirements for the Validation of Physical Evidence,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.14,Digital Injection Prevention and Forged Media Detection,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.15,Exception and Error Handling,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.15.1,Requirements for Trusted Referees,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.15.2,Uses of Trusted Referees,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.15.3,Requirements for Applicant References,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.15.4,Uses of Applicant References,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.15.5,Establishing Applicant Reference Relationships,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.15.6,Requirements for Interacting With Minors,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),3.16,Elevating Subscriber IALs,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4,Identity Assurance Level Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1,Identity Assurance Level 1 Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.1,Proofing Types,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.2,Evidence Collection,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.3,Attribute Collection,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.4,Evidence Validation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.5,Attribute Validation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.6,Verification Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.7,Remote Unattended Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.8,Remote Attended Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.9,On-Site Attended Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.10,On-Site Unattended Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.11,Notification of Proofing,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.1.12,Initial Authenticator Binding,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2,Identity Assurance Level 2 Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.1,Proofing Types,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.2,Evidence Collection,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.3,Attribute Collection,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.4,Evidence Validation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.5,Attribute Validation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.6,Verification Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.7,Remote Unattended Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.8,Remote Attended Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.9,On-Site Attended Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.10,On-Site Unattended Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.11,Notification of Proofing,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.2.12,Initial Authenticator Binding,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3,Identity Assurance Level 3,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.1,Proofing Types,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.2,Evidence Collection,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.3,Attribute Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.4,Evidence Validation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.5,Attribute Validation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.6,Verification Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.7,On-Site Attended Requirements — Colocated Agent,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.8,On-Site Attended Requirements — Kiosk-Based,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.9,Notification of Proofing,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.3.10,Initial Authenticator Binding,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),4.4,Summary of Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),5,Subscriber Accounts,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),5.1,Subscriber Accounts,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),5.2,Subscriber Account Access,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),5.3,Subscriber Account Maintenance and Updates,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),5.4,Subscriber Account Suspension or Termination,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),5.5,Data Breach Notification,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),5.6,Multiple Subscriber Account Scenarios,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),6,Threats and Security Considerations,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),6.1,Threat Mitigation Strategies,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),6.2,Collaboration With Adjacent Programs,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),7,Privacy Considerations,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),7.1,Collection and Data Minimization,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),7.1.1,Social Security Numbers,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),7.2,Notice and Consent,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),7.3,Use Limitation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),7.4,Redress,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),7.5,Privacy Risk Assessment,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),7.6,Agency-Specific Privacy Compliance,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8,Customer Experience Considerations,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.1,Usability,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.1.1,General User Considerations During Identity Proofing and Enrollment,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.1.2,Preparation,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.1.3,Identity Proofing and Enrollment,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.1.4,Post-Enrollment,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.2,Customer Success Considerations,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.2.1,Support Multiple Types of Identity Proofing,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.2.2,Partner With Multiple Credible and Authoritative Sources,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),8.2.3,Offer Robust and Responsive Exception Handling Processes.,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),9,Identity Evidence Examples by Strength,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),9.1,Fair Evidence Examples,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),9.2,Strong Evidence Examples,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),9.3,Superior Evidence Examples,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),10,Training Requirements,,No use case yet
-SP 800-63A-4 Identity Proofing (IAL),11,Glossary,,No use case yet
-SP 800-63B-4 Authentication (AAL),AAL1,Authentication Assurance Level 1,,No use case yet
-SP 800-63B-4 Authentication (AAL),AAL2,Authentication Assurance Level 2,,No use case yet
-SP 800-63B-4 Authentication (AAL),AAL3,Authentication Assurance Level 3,,No use case yet
-SP 800-63B-4 Authentication (AAL),1,Introduction,,No use case yet
-SP 800-63B-4 Authentication (AAL),1.1,Notations,,No use case yet
-SP 800-63B-4 Authentication (AAL),1.2,Document Structure,,No use case yet
-SP 800-63B-4 Authentication (AAL),2,Authentication Assurance Levels,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.1,Authentication Assurance Level 1,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.1.1,Permitted Authenticator Types,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.1.2,Authenticator and Verifier Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.1.3,Reauthentication,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.2,Authentication Assurance Level 2,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.2.1,Permitted Authenticator Types,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.2.2,Authenticator and Verifier Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.2.3,Reauthentication,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.3,Authentication Assurance Level 3,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.3.1,Permitted Authenticator Types,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.3.2,Authenticator and Verifier Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.3.3,Reauthentication,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.4,General Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.4.1,Security Controls,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.4.2,Records Retention Policy,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.4.3,Privacy Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.4.4,Redress Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),2.5,Summary of Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),3,Authenticator and Verifier Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.1,Requirements by Authenticator Type,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.1.1,Passwords,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.1.2,Look-Up Secrets,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.1.3,Out-of-Band Devices,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.1.4,Single-Factor OTP,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.1.5,Multi-Factor OTPs,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.1.6,Single-Factor Cryptographic Authentication,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.1.7,Multi-Factor Cryptographic Authentication,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2,General Authenticator Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.1,Physical Authenticators,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.2,Rate Limiting (Throttling),,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.3,Use of Biometrics,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.4,Attestation,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.5,Phishing Resistance,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.6,Verifier-CSP or IdP Communications,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.7,Replay Resistance,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.8,Authentication Intent,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.9,Restricted Authenticators,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.10,Activation Secrets,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.11,Connected Authenticators,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.12,Random Values,,No use case yet
-SP 800-63B-4 Authentication (AAL),3.2.13,Exportability,,No use case yet
-SP 800-63B-4 Authentication (AAL),4,Authenticator Event Management,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.1,Authenticator Binding,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.1.1,Binding at Enrollment,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.1.2,Post-Enrollment Binding,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.1.3,Binding to a Subscriber-Provided Authenticator,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.1.4,Renewal,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.2,Account Recovery,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.2.1,Account Recovery Methods,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.2.2,Recovery Requirements by IAL/AAL,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.2.3,Account Recovery Notification,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.3,"Loss, Theft, Damage, and Compromise",,No use case yet
-SP 800-63B-4 Authentication (AAL),4.4,Expiration,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.5,Invalidation,,No use case yet
-SP 800-63B-4 Authentication (AAL),4.6,Account Notifications,,No use case yet
-SP 800-63B-4 Authentication (AAL),5,Session Management,,No use case yet
-SP 800-63B-4 Authentication (AAL),5.1,Session Bindings,,No use case yet
-SP 800-63B-4 Authentication (AAL),5.1.1,Browser Cookies,,No use case yet
-SP 800-63B-4 Authentication (AAL),5.1.2,Access Tokens,,No use case yet
-SP 800-63B-4 Authentication (AAL),5.2,Reauthentication,,No use case yet
-SP 800-63B-4 Authentication (AAL),5.3,Session Monitoring,,No use case yet
-SP 800-63B-4 Authentication (AAL),6,Threats and Security Considerations,,No use case yet
-SP 800-63B-4 Authentication (AAL),6.1,Authenticator Threats,,No use case yet
-SP 800-63B-4 Authentication (AAL),6.2,Threat Mitigation Strategies,,No use case yet
-SP 800-63B-4 Authentication (AAL),6.3,Authenticator Recovery,,No use case yet
-SP 800-63B-4 Authentication (AAL),6.4,Session Attacks,,No use case yet
-SP 800-63B-4 Authentication (AAL),7,Privacy Considerations,,No use case yet
-SP 800-63B-4 Authentication (AAL),7.1,Privacy Risk Assessment,,No use case yet
-SP 800-63B-4 Authentication (AAL),7.2,Privacy Controls,,No use case yet
-SP 800-63B-4 Authentication (AAL),7.3,Use Limitation,,No use case yet
-SP 800-63B-4 Authentication (AAL),7.4,Agency-Specific Privacy Compliance,,No use case yet
-SP 800-63B-4 Authentication (AAL),8,Customer Experience Considerations,,No use case yet
-SP 800-63B-4 Authentication (AAL),8.1,Usability,,No use case yet
-SP 800-63B-4 Authentication (AAL),8.1.1,Common Usability Considerations for Authenticators,,No use case yet
-SP 800-63B-4 Authentication (AAL),8.1.2,Usability Considerations by Authenticator Type,,No use case yet
-SP 800-63B-4 Authentication (AAL),8.1.3,Summary of Usability Considerations,,No use case yet
-SP 800-63B-4 Authentication (AAL),8.1.4,Usability Considerations for Biometrics,,No use case yet
-SP 800-63B-4 Authentication (AAL),8.2,Customer Success Considerations,,No use case yet
-SP 800-63B-4 Authentication (AAL),9,Strength of Passwords,,No use case yet
-SP 800-63B-4 Authentication (AAL),9.1,Introduction,,No use case yet
-SP 800-63B-4 Authentication (AAL),9.2,Length,,No use case yet
-SP 800-63B-4 Authentication (AAL),9.3,Complexity,,No use case yet
-SP 800-63B-4 Authentication (AAL),9.4,Central vs. Local Verification,,No use case yet
-SP 800-63B-4 Authentication (AAL),9.5,Summary,,No use case yet
-SP 800-63B-4 Authentication (AAL),10,Syncable Authenticators,,No use case yet
-SP 800-63B-4 Authentication (AAL),10.1,Introduction,,No use case yet
-SP 800-63B-4 Authentication (AAL),10.2,Cloning Authentication Keys,,No use case yet
-SP 800-63B-4 Authentication (AAL),10.3,Implementation Requirements,,No use case yet
-SP 800-63B-4 Authentication (AAL),10.4,Sharing,,No use case yet
-SP 800-63B-4 Authentication (AAL),10.5,Example,,No use case yet
-SP 800-63B-4 Authentication (AAL),10.6,Security Considerations,,No use case yet
-SP 800-63B-4 Authentication (AAL),11,Glossary,,No use case yet
-SP 800-63B-4 Authentication (AAL),12,Change Log,,No use case yet
-SP 800-63C-4 Federation (FAL),FAL1,Federation Assurance Level 1,,No use case yet
-SP 800-63C-4 Federation (FAL),FAL2,Federation Assurance Level 2,,No use case yet
-SP 800-63C-4 Federation (FAL),FAL3,Federation Assurance Level 3,,No use case yet
-SP 800-63C-4 Federation (FAL),1,Introduction,,No use case yet
-SP 800-63C-4 Federation (FAL),1.1,Notations,,No use case yet
-SP 800-63C-4 Federation (FAL),1.1.1,Cryptographic Terminology,,No use case yet
-SP 800-63C-4 Federation (FAL),1.2,Document Structure,,No use case yet
-SP 800-63C-4 Federation (FAL),2,Federation Assurance Level (FAL),,No use case yet
-SP 800-63C-4 Federation (FAL),2.1,Common FAL Requirements,,No use case yet
-SP 800-63C-4 Federation (FAL),2.2,Federation Assurance Level 1 (FAL1),,No use case yet
-SP 800-63C-4 Federation (FAL),2.3,Federation Assurance Level 2 (FAL2),,No use case yet
-SP 800-63C-4 Federation (FAL),2.4,Federation Assurance Level 3 (FAL3),,No use case yet
-SP 800-63C-4 Federation (FAL),2.5,Requesting and Processing xALs,,No use case yet
-SP 800-63C-4 Federation (FAL),3,Common Federation Requirements,,No use case yet
-SP 800-63C-4 Federation (FAL),3.1,Federation Models,,No use case yet
-SP 800-63C-4 Federation (FAL),3.2,Roles,,No use case yet
-SP 800-63C-4 Federation (FAL),3.2.1,Credential Service Provider (CSP),,No use case yet
-SP 800-63C-4 Federation (FAL),3.2.2,Identity Provider (IdP),,No use case yet
-SP 800-63C-4 Federation (FAL),3.2.3,Relying Party (RP),,No use case yet
-SP 800-63C-4 Federation (FAL),3.3,Functions,,No use case yet
-SP 800-63C-4 Federation (FAL),3.3.1,Trust Agreement Management,,No use case yet
-SP 800-63C-4 Federation (FAL),3.3.2,Authorized Party,,No use case yet
-SP 800-63C-4 Federation (FAL),3.3.3,Proxied Federation,,No use case yet
-SP 800-63C-4 Federation (FAL),3.3.4,Fulfilling Roles and Functions of a Federation Model,,No use case yet
-SP 800-63C-4 Federation (FAL),3.4,Federated Identifiers,,No use case yet
-SP 800-63C-4 Federation (FAL),3.4.1,Pairwise Pseudonymous Identifiers (PPI),,No use case yet
-SP 800-63C-4 Federation (FAL),3.5,Trust Agreements,,No use case yet
-SP 800-63C-4 Federation (FAL),3.5.1,Bilateral Trust Agreements,,No use case yet
-SP 800-63C-4 Federation (FAL),3.5.2,Multilateral Trust Agreements,,No use case yet
-SP 800-63C-4 Federation (FAL),3.5.3,Redress Requirements,,No use case yet
-SP 800-63C-4 Federation (FAL),3.6,"Identifiers and Cryptographic Key Management for CSPs, IdPs, and RPs",,No use case yet
-SP 800-63C-4 Federation (FAL),3.6.1,Cryptographic Key Rotation,,No use case yet
-SP 800-63C-4 Federation (FAL),3.6.2,Cryptographic Key Storage,,No use case yet
-SP 800-63C-4 Federation (FAL),3.6.3,Software Attestations,,No use case yet
-SP 800-63C-4 Federation (FAL),3.7,Authentication and Attribute Disclosure,,No use case yet
-SP 800-63C-4 Federation (FAL),3.8,RP Subscriber Accounts,,No use case yet
-SP 800-63C-4 Federation (FAL),3.8.1,Account Linking,,No use case yet
-SP 800-63C-4 Federation (FAL),3.8.2,Account Resolution,,No use case yet
-SP 800-63C-4 Federation (FAL),3.8.3,Alternative Authentication Processes,,No use case yet
-SP 800-63C-4 Federation (FAL),3.9,Authenticated Sessions at the RP,,No use case yet
-SP 800-63C-4 Federation (FAL),3.10,Privacy Requirements,,No use case yet
-SP 800-63C-4 Federation (FAL),3.10.1,Transmitting Subscriber Information,,No use case yet
-SP 800-63C-4 Federation (FAL),3.10.2,Sharing Information Between CSPs,,No use case yet
-SP 800-63C-4 Federation (FAL),3.11,Security Controls,,No use case yet
-SP 800-63C-4 Federation (FAL),3.11.1,Protection From Assertion Injection Attacks,,No use case yet
-SP 800-63C-4 Federation (FAL),3.11.2,Protecting Subscriber Information,,No use case yet
-SP 800-63C-4 Federation (FAL),3.11.3,Storing Subscriber Information,,No use case yet
-SP 800-63C-4 Federation (FAL),3.12,Identity Attributes,,No use case yet
-SP 800-63C-4 Federation (FAL),3.12.1,Attribute Bundles,,No use case yet
-SP 800-63C-4 Federation (FAL),3.12.2,Derived Attribute Values,,No use case yet
-SP 800-63C-4 Federation (FAL),3.12.3,Identity APIs,,No use case yet
-SP 800-63C-4 Federation (FAL),3.13,Assertion Protection,,No use case yet
-SP 800-63C-4 Federation (FAL),3.13.1,Assertion Identifier,,No use case yet
-SP 800-63C-4 Federation (FAL),3.13.2,Signed Assertion,,No use case yet
-SP 800-63C-4 Federation (FAL),3.13.3,Encrypted Assertion,,No use case yet
-SP 800-63C-4 Federation (FAL),3.13.4,Audience Restriction,,No use case yet
-SP 800-63C-4 Federation (FAL),3.14,Bearer Assertions,,No use case yet
-SP 800-63C-4 Federation (FAL),3.15,Holder-of-Key Assertions,,No use case yet
-SP 800-63C-4 Federation (FAL),3.16,Bound Authenticators,,No use case yet
-SP 800-63C-4 Federation (FAL),3.16.1,RP-Provided Bound Authenticator Issuance,,No use case yet
-SP 800-63C-4 Federation (FAL),3.16.2,Subscriber-Provided Bound Authenticator Binding Ceremony,,No use case yet
-SP 800-63C-4 Federation (FAL),3.17,RP Processing of Holder-of-Key Assertions and Bound Authenticators,,No use case yet
-SP 800-63C-4 Federation (FAL),4,General-Purpose IdPs,,No use case yet
-SP 800-63C-4 Federation (FAL),4.1,IdP Account Provisioning,,No use case yet
-SP 800-63C-4 Federation (FAL),4.2,Federation Transaction,,No use case yet
-SP 800-63C-4 Federation (FAL),4.3,Trust Agreements,,No use case yet
-SP 800-63C-4 Federation (FAL),4.3.1,Pre-Established Trust Agreements,,No use case yet
-SP 800-63C-4 Federation (FAL),4.3.2,Subscriber-Driven Trust Agreement Establishment,,No use case yet
-SP 800-63C-4 Federation (FAL),4.4,Discovery and Registration,,No use case yet
-SP 800-63C-4 Federation (FAL),4.4.1,Manual Registration,,No use case yet
-SP 800-63C-4 Federation (FAL),4.4.2,Dynamic Registration,,No use case yet
-SP 800-63C-4 Federation (FAL),4.5,Subscriber Authentication at the IdP,,No use case yet
-SP 800-63C-4 Federation (FAL),4.6,Authentication and Attribute Disclosure,,No use case yet
-SP 800-63C-4 Federation (FAL),4.6.1,IdP-Controlled Decisions,,No use case yet
-SP 800-63C-4 Federation (FAL),4.6.2,RP-Controlled Decisions,,No use case yet
-SP 800-63C-4 Federation (FAL),4.6.3,Provisioning Models for RP Subscriber Accounts,,No use case yet
-SP 800-63C-4 Federation (FAL),4.6.4,Attribute Synchronization,,No use case yet
-SP 800-63C-4 Federation (FAL),4.6.5,Provisioning APIs,,No use case yet
-SP 800-63C-4 Federation (FAL),4.6.6,Collection of Additional Attributes by the RP,,No use case yet
-SP 800-63C-4 Federation (FAL),4.6.7,Time-Based Removal of RP Subscriber Accounts,,No use case yet
-SP 800-63C-4 Federation (FAL),4.7,Reauthentication and Session Requirements in Federated Environments,,No use case yet
-SP 800-63C-4 Federation (FAL),4.8,Shared Signaling,,No use case yet
-SP 800-63C-4 Federation (FAL),4.9,Assertion Contents,,No use case yet
-SP 800-63C-4 Federation (FAL),4.10,Assertion Requests,,No use case yet
-SP 800-63C-4 Federation (FAL),4.11,Assertion Presentation,,No use case yet
-SP 800-63C-4 Federation (FAL),4.11.1,Back-Channel Presentation,,No use case yet
-SP 800-63C-4 Federation (FAL),4.11.2,Front-Channel Presentation,,No use case yet
-SP 800-63C-4 Federation (FAL),5,Subscriber-Controlled Wallets,,No use case yet
-SP 800-63C-4 Federation (FAL),5.1,Issuing Attribute Bundles to the Subscriber-Controlled Wallet,,No use case yet
-SP 800-63C-4 Federation (FAL),5.1.1,Invalidating Attribute Bundles for the Subscriber-Controlled Wallet,,No use case yet
-SP 800-63C-4 Federation (FAL),5.2,Federation Transaction,,No use case yet
-SP 800-63C-4 Federation (FAL),5.3,Trust Agreements,,No use case yet
-SP 800-63C-4 Federation (FAL),5.3.1,CSPs and RPs,,No use case yet
-SP 800-63C-4 Federation (FAL),5.3.2,CSPs and Subscriber-Controlled Wallets,,No use case yet
-SP 800-63C-4 Federation (FAL),5.3.3,RPs and Subscriber-Controlled Wallets,,No use case yet
-SP 800-63C-4 Federation (FAL),5.3.4,FAL3 for Subscriber-Controlled Wallets,,No use case yet
-SP 800-63C-4 Federation (FAL),5.4,Wallet Activation,,No use case yet
-SP 800-63C-4 Federation (FAL),5.4.1,Key Storage,,No use case yet
-SP 800-63C-4 Federation (FAL),5.5,Discovery and Registration,,No use case yet
-SP 800-63C-4 Federation (FAL),5.6,Authentication and Attribute Disclosure,,No use case yet
-SP 800-63C-4 Federation (FAL),5.7,Assertion Requests,,No use case yet
-SP 800-63C-4 Federation (FAL),5.8,Assertion Contents,,No use case yet
-SP 800-63C-4 Federation (FAL),5.9,Assertion Presentation,,No use case yet
-SP 800-63C-4 Federation (FAL),5.10,Assertion Validation,,No use case yet
-SP 800-63C-4 Federation (FAL),5.11,RP Subscriber Accounts,,No use case yet
-SP 800-63C-4 Federation (FAL),6,Threats and Security Considerations,,No use case yet
-SP 800-63C-4 Federation (FAL),6.1,Federation Threats,,No use case yet
-SP 800-63C-4 Federation (FAL),6.2,Federation Threat Mitigation Strategies,,No use case yet
-SP 800-63C-4 Federation (FAL),7,Privacy Considerations,,No use case yet
-SP 800-63C-4 Federation (FAL),7.1,Minimizing Tracking and Profiling,,No use case yet
-SP 800-63C-4 Federation (FAL),7.2,Notice and Consent,,No use case yet
-SP 800-63C-4 Federation (FAL),7.3,Data Minimization,,No use case yet
-SP 800-63C-4 Federation (FAL),7.4,Agency-Specific Privacy Compliance,,No use case yet
-SP 800-63C-4 Federation (FAL),7.5,Blinding in Proxied Federation,,No use case yet
-SP 800-63C-4 Federation (FAL),8,Customer Experience Considerations,,No use case yet
-SP 800-63C-4 Federation (FAL),8.1,Usability,,No use case yet
-SP 800-63C-4 Federation (FAL),8.1.1,General Usability Considerations,,No use case yet
-SP 800-63C-4 Federation (FAL),8.1.2,Specific Usability Considerations,,No use case yet
-SP 800-63C-4 Federation (FAL),8.2,Customer Success Considerations,,No use case yet
-SP 800-63C-4 Federation (FAL),8.2.1,Provide a Clear Means for Selecting and Remembering IdPs,,No use case yet
-SP 800-63C-4 Federation (FAL),8.2.2,Provide Clear Paths to Support and Assistance,,No use case yet
-SP 800-63C-4 Federation (FAL),9,Examples,,No use case yet
-SP 800-63C-4 Federation (FAL),9.1,Mapping FALs to Common Federation Protocols,,No use case yet
-SP 800-63C-4 Federation (FAL),9.2,Direct Connection to an Agency’s IdP,,No use case yet
-SP 800-63C-4 Federation (FAL),9.3,Multilateral Federation Network,,No use case yet
-SP 800-63C-4 Federation (FAL),9.4,Issuance of a Credential to a Digital Wallet,,No use case yet
-SP 800-63C-4 Federation (FAL),9.5,Enterprise Application Single-Sign-On,,No use case yet
-SP 800-63C-4 Federation (FAL),9.6,Holder-of-Key FAL3 With a Smart Card,,No use case yet
-SP 800-63C-4 Federation (FAL),9.7,FAL3 With a Non-PKI Bound Authenticator,,No use case yet
-SP 800-63C-4 Federation (FAL),9.8,Holder-of-Key FAL3 With Referred Token Binding,,No use case yet
-SP 800-63C-4 Federation (FAL),9.9,Ephemeral Federated Attribute Exchange,,No use case yet
-SP 800-63C-4 Federation (FAL),9.10,Multiple Different Authorized Parties and Trust Agreements,,No use case yet
-SP 800-63C-4 Federation (FAL),9.11,Shared Pairwise Pseudonymous Identifiers for Multiple RPs,,No use case yet
-SP 800-63C-4 Federation (FAL),9.12,RP Authentication to an IdP,,No use case yet
-SP 800-63C-4 Federation (FAL),9.13,Cloud Wallet,,No use case yet
-SP 800-63C-4 Federation (FAL),10,Glossary,,No use case yet
-FICAM Architecture v3.3,Identity Management,Identity Management,,No use case yet
-FICAM Architecture v3.3,Identity Management - Creation,Creation,,No use case yet
-FICAM Architecture v3.3,Identity Management - Identity Proofing,Identity Proofing,,No use case yet
-FICAM Architecture v3.3,Identity Management - Provisioning,Provisioning,,No use case yet
-FICAM Architecture v3.3,Identity Management - Maintenance,Maintenance,,No use case yet
-FICAM Architecture v3.3,Identity Management - Identity Aggregation,Identity Aggregation,,No use case yet
-FICAM Architecture v3.3,Identity Management - Deactivation,Deactivation,,No use case yet
-FICAM Architecture v3.3,Credential Management,Credential Management,,No use case yet
-FICAM Architecture v3.3,Credential Management - Sponsorship,Sponsorship,,No use case yet
-FICAM Architecture v3.3,Credential Management - Registration,Registration,,No use case yet
-FICAM Architecture v3.3,Credential Management - Generation & Issuance,Generation & Issuance,,No use case yet
-FICAM Architecture v3.3,Credential Management - Maintenance,Maintenance,,No use case yet
-FICAM Architecture v3.3,Credential Management - Revocation,Revocation,,No use case yet
-FICAM Architecture v3.3,Access Management,Access Management,,No use case yet
-FICAM Architecture v3.3,Access Management - Digital Policy Administration,Digital Policy Administration,,No use case yet
-FICAM Architecture v3.3,Access Management - Authentication,Authentication,,No use case yet
-FICAM Architecture v3.3,Access Management - Authorization,Authorization,,No use case yet
-FICAM Architecture v3.3,Access Management - Privileged Access Management,Privileged Access Management,,No use case yet
-FICAM Architecture v3.3,Federation,Federation,,No use case yet
-FICAM Architecture v3.3,Federation - Policy Alignment,Policy Alignment,,No use case yet
-FICAM Architecture v3.3,Federation - Authentication Broker,Authentication Broker,,No use case yet
-FICAM Architecture v3.3,Federation - Attribute Exchange,Attribute Exchange,,No use case yet
-FICAM Architecture v3.3,Governance,Governance,,No use case yet
-FICAM Architecture v3.3,Governance - Identity Governance,Identity Governance,,No use case yet
-FICAM Architecture v3.3,Governance - Analytics,Analytics,,No use case yet
-FICAM Architecture v3.3,Governance - Mitigation,Mitigation,,No use case yet
-DoD ICAM Reference Design,C0,ICAM Capabilities,,No use case yet
-DoD ICAM Reference Design,C1,Core ICAM Capabilities,,No use case yet
-DoD ICAM Reference Design,C1.1,Identity Management,,No use case yet
-DoD ICAM Reference Design,C1.1.1,Person Entity,,No use case yet
-DoD ICAM Reference Design,C1.1.2,Non-Person Entity,,No use case yet
-DoD ICAM Reference Design,C1.1.3,Federated Entity,,No use case yet
-DoD ICAM Reference Design,C1.2,Credential Management,,No use case yet
-DoD ICAM Reference Design,C1.2.1,Internal Credential Management,,No use case yet
-DoD ICAM Reference Design,C1.2.2,External Credential Registration,,No use case yet
-DoD ICAM Reference Design,C1.3,Access Management,,No use case yet
-DoD ICAM Reference Design,C1.3.1,Resource Access Management,,No use case yet
-DoD ICAM Reference Design,C1.3.2,Provisioning,,No use case yet
-DoD ICAM Reference Design,C1.3.3,Authentication,,No use case yet
-DoD ICAM Reference Design,C1.3.4,Authorization,,No use case yet
-DoD ICAM Reference Design,C2,Access Accountability Capabilities,,No use case yet
-DoD ICAM Reference Design,C2.1,Log Collection and Consolidation,,No use case yet
-DoD ICAM Reference Design,C2.2,Access Review,,No use case yet
-DoD ICAM Reference Design,C2.3,Identity Resolution,,No use case yet
-DoD ICAM Reference Design,C3,Contact Data Capabilities,,No use case yet
-DoD ICAM Reference Design,C3.1,Contact Data Collection,,No use case yet
-DoD ICAM Reference Design,C3.2,Contact Data Lookup,,No use case yet
-DoD ICAM Federation Framework v1.0,3,Framework Policy,,No use case yet
-DoD ICAM Federation Framework v1.0,3.a,DoD will pursue a coordinated and comprehensive federation capability to facilitate the efficient use of DoD resources and promote information sharing both within DoD and between DoD and its external mission partners to the maximum extent possible,,No use case yet
-DoD ICAM Federation Framework v1.0,3.b,"All DoD-approved ICAM SPs will maintain a current authorization to operate, comply with all requirements for ICAM SPs in section 4.3 of this Federation Framework, federate in accordance with the requirements in Section 5 of this Federation Framework (i.e., the DoD FP), and submit a FPS to the FPMWG that complies with the DoD FP",,No use case yet
-DoD ICAM Federation Framework v1.0,3.c,All DoD ICAM Federations will be governed by this Framework,,No use case yet
-DoD ICAM Federation Framework v1.0,3.d,"The DoD will evaluate and approve proposed internal and external federation members by assessing their ICAM and federation practices against the IdP requirements in section 3.6 of DoD Instruction (DODI) 8520.03, the Federation Assurance Levels (FAL) in National Institute of Standards and Technology (NIST) SP 800-63C, the DoD FP of this Federation Framework, and any other criteria necessary to determine if the federation is sufficiently secure for the data being shared",,No use case yet
-DoD ICAM Federation Framework v1.0,3.e,Federations between Departments and Agencies on the U.S,,No use case yet
-DoD ICAM Federation Framework v1.0,4,Roles and Responsibilities,,No use case yet
-DoD ICAM Federation Framework v1.0,4.1,Federation Policy Management Authority (FPMA),,No use case yet
-DoD ICAM Federation Framework v1.0,4.1.a,"Serves as the DoD Federation Authority (FA) and establishes IFTAs with external DoD partners (e.g., federal, state and local, industry, or foreign partners)",,No use case yet
-DoD ICAM Federation Framework v1.0,4.1.b,"Serves as the DoD approval authority for FP, IFTAs, and DoD Component or ICAM SP FPSs",,No use case yet
-DoD ICAM Federation Framework v1.0,4.1.c,"Directs and oversees the conduct of the FPMWG and delegates, as deemed necessary",,No use case yet
-DoD ICAM Federation Framework v1.0,4.1.d,"Establishes parameters regarding expected and acceptable security criteria for DoD federations with internal and external partners, such as the Identity, Authenticator, and Federation Assurance Levels in accordance with NIST SP 800-63",,No use case yet
-DoD ICAM Federation Framework v1.0,4.1.e,"Develops the Federation participant community, including expanding the community through considering agreements with other federations that share mutually supportive mission objectives",,No use case yet
-DoD ICAM Federation Framework v1.0,4.1.f,Serves as arbiter for conflict resolution between DoD federation members and external partners,,No use case yet
-DoD ICAM Federation Framework v1.0,4.2,Federation Operator/Manager,,No use case yet
-DoD ICAM Federation Framework v1.0,4.2.a,"Establishes, operates, manages, and maintains the DoD ICAM federation hub",,No use case yet
-DoD ICAM Federation Framework v1.0,4.2.b,Validates and monitors federation membership to ensure compliance with FP,,No use case yet
-DoD ICAM Federation Framework v1.0,4.2.c,Deliver and standardize Application Programming Interfaces (API) and protocols to ensure interoperability among federation partners,,No use case yet
-DoD ICAM Federation Framework v1.0,4.2.d,"Provide a uniform interface (i.e., a dashboard) to share attack and compromise information in real-time",,No use case yet
-DoD ICAM Federation Framework v1.0,4.2.e,Collect and distribute analytical data among the federation members and the FPMWG,,No use case yet
-DoD ICAM Federation Framework v1.0,4.2.f,Post FPSs and IFTAs approved by the FPMA on a DoD Federation website,,No use case yet
-DoD ICAM Federation Framework v1.0,4.3,Approved DoD ICAM Service Providers,,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.a,Serve as the initial DoD internal federation members,,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.b,Assign a voting representative to the FPMWG,,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.c,"Document the practices, procedures, and processes to manage and maintain their ICAM services in a DoD Federation Practice Statement (FPS) in accordance with the FPS template in Attachment A",,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.d,Submit their approved FPS to the FPMWG for review and FPMA approval,,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.e,"Assess and audit their home IdP (i.e., their own IdP) operations on an annual basis, and submit results to the FPMWG within 30 days of the audit’s completion",,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.f,Ensure the minimum identity attributes identified in their FPS are included in any assertions issued by their home IdP,,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.g,Ensure additional identity attributes are available upon valid request of a Relying Party (RP) and provided by their home IdP to the RP,,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.h,"Provide written notice to the FPMA, no less than 30 days prior to planned changes in their IdP assertions",,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.i,"Designate a Federation POC to report compliance and operational status of Federation capabilities, and to represent the DoD ICAM SP at the FPMWG",,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.j,"Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities",,No use case yet
-DoD ICAM Federation Framework v1.0,4.3.k,"Support contested, degraded, or operationally limited environments and provide details on this support in their FPS",,No use case yet
-DoD ICAM Federation Framework v1.0,4.4,DoD Federation Policy Management Working Group,,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.a,"Serves as the initial governance forum for DoD components and Federation partners, to introduce nominees for Federation and examine DoD FP change requests (CR)",,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.b,"Reviews, manages, and audits Federation documentation",,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.c,Reviews CRs to the DoD FP and provide recommendations to the FPMA regarding CR approval,,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.d,"Reviews new FPSs, evaluate their compliance with the DoD FP, and provide recommendations regarding their approval to the FPMA",,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.e,Reviews proposed changes to approved FPSs and votes on whether the Chair should approval,,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.f,"Periodically assesses approved FPSs of DoD ISPs, and ensure they comply with the DoD FP",,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.g,"Ensure both internal and external federation members submit an annual self-assessment and audit of IdP operations to the FPMWG, and approve these assessments and audits based on the recommendation of the FPMWG",,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.h,Review written notices provided by internal and external federation members regarding planned changes to their IdP assertions,,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.i,Ensure the IdP assertions of DoD internal Federation members support the minimum identity attributes identified in their FPS,,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.j,"Ensure DoD external federation members’ FPs continue to align with the DoD FP via periodic re-mapping of each-other’s FPs after major FP updates, additional interoperability testing when DoD or the external partner makes changes or additions to its ICAM services, and periodic review of IFTAs",,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.k,Receive and review the annual audits of IdP operations submitted by DoD internal and external federation members and recommend approval or disapproval to the FPMA,,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.g-2,"If a DoD RP needs additional attributes for access management decisions, coordinate with the appropriate DoD internal federation members to ensure support",,No use case yet
-DoD ICAM Federation Framework v1.0,4.4.l,"Draft an FPMWG charter with further details on FPMWG membership, processes, procedures, and operations for signature by the FPMA",,No use case yet
-DoD ICAM Federation Framework v1.0,4.5,DoD Components,,No use case yet
-DoD ICAM Federation Framework v1.0,4.5.a,Provide representatives to participate in the FPMWG and other DoD ICAM Federation bodies as may be established in support of this Framework,,No use case yet
-DoD ICAM Federation Framework v1.0,4.5.b,Identify eligible external organizations and their trusted officers to join the DoD Federation and refer them to the FPMWG for evaluation of their FP,,No use case yet
-DoD ICAM Federation Framework v1.0,4.5.c,"In the event of a unique and urgent mission critical need, seek approval from their DoD Component chief information security officer and the FPMA to establish a bilateral trust agreement and federation with an internal or external federation partner outside of the DoD Federation",,No use case yet
-DoD ICAM Federation Framework v1.0,4.6,DoD External Federation Partners,,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.a,Establish a IFTA with the FPMA and operate in accordance with that agreement,,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.b,Operate their home IdP in accordance with the standards documented in the IFTA,,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.c,Successfully complete yearly self-assessments and audits of the IdP operations,,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.d,Ensure the minimum identity attributes identified in their IFTA are included in any assertions issued by their home IdPs,,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.e,Ensure additional identity attributes are available upon valid request from a DoD RP via their home IdP,,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.f,Give written notice no less than 30 days prior to planned changes in the Federation member IdP assertions or change in status of any DoD-approved federation member to the DoD FPMA,,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.g,"Notify the DoD FPMWG, in writing, of the successful completion of their annual audit and provide the results of the audit upon request",,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.h,"Designate a Federation POC for their organization to maintain compliance and operational status of Federation capabilities, and to communicate with DoD on federation-related matters",,No use case yet
-DoD ICAM Federation Framework v1.0,4.6.i,"Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities",,No use case yet
-DoD ICAM Federation Framework v1.0,5,Federation Policy,,No use case yet
-DoD ICAM Federation Framework v1.0,5.1,Identity Provider Technical Requirements,,No use case yet
-DoD ICAM Federation Framework v1.0,5.1.a,Perform authentication for end users/subscribers,,No use case yet
-DoD ICAM Federation Framework v1.0,5.1.b,Only allow DoD-approved methods of authentication,,No use case yet
-DoD ICAM Federation Framework v1.0,5.1.c,Provide minimum required person and non-person entity identity attributes,,No use case yet
-DoD ICAM Federation Framework v1.0,5.1.d,Generate assertions containing the following metadata,,No use case yet
-DoD ICAM Federation Framework v1.0,5.1.e,Disclose attributes through a data identity API rather than through the assertion itself,,No use case yet
-DoD ICAM Federation Framework v1.0,5.1.f,Each federation member will register the home IdP metadata with a Metadata Registration service provided by the Federation Operator,,No use case yet
-DoD ICAM Federation Framework v1.0,5.1.g,"When establishing a federation, the IdP shall disclose the details required to make a request to the RP or federation partner",,No use case yet
-DoD ICAM Federation Framework v1.0,5.2,Minimum Required Entity Identity Attributes,,No use case yet
-DoD ICAM Federation Framework v1.0,5.3,Reauthentication and Session Requirements,,No use case yet
-DoD ICAM Federation Framework v1.0,5.4,Establishing Federation Entity Identities (ID),,No use case yet
-DoD ICAM Federation Framework v1.0,5.5,Auditing and Continuous Monitoring Requirements,,No use case yet
-DoD ICAM Federation Framework v1.0,5.5.1,Types of Events Recorded,,No use case yet
-DoD ICAM Federation Framework v1.0,5.5.2,Continuous Monitoring for Authentication and Access,,No use case yet
-DoD ICAM Federation Framework v1.0,6,Federation Agreements,,No use case yet
-DoD ICAM Federation Framework v1.0,6.1,Agreements with a Single External Partner,,No use case yet
-DoD ICAM Federation Framework v1.0,6.2,Trust Agreements between DoD and other External Federations,,No use case yet
-DoD ICAM Federation Framework v1.0,6.2.a,Conduct identity management responsibilities,,No use case yet
-DoD ICAM Federation Framework v1.0,6.2.b,Share identity information,,No use case yet
-DoD ICAM Federation Framework v1.0,6.2.c,Use identity information that has been shared with them,,No use case yet
-DoD ICAM Federation Framework v1.0,6.2.d,Protect and secure identity information,,No use case yet
-DoD ICAM Federation Framework v1.0,6.2.e,Perform specific roles within the federation,,No use case yet
-DoD ICAM Federation Framework v1.0,6.2.f,Managing liability and legal issues,,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,GOVERN 1.5,"Ongoing monitoring and periodic review of the risk management process and its outcomes are planned, organizational roles and responsibilities are clearly defined, including determining the frequency of periodic review",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,GOVERN 1.6,Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities,,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,GOVERN 4.3,"Organizational practices are in place to enable AI testing, identification of incidents, and information sharing",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,GOVERN 6.1,"Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third party’s intellectual property or other rights",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,GOVERN 6.2,Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk,,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MANAGE 3.1,"AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MANAGE 3.2,Pre-trained models which are used for development are monitored as part of AI system regular  monitoring and maintenance,,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MANAGE 4.1,"Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MANAGE 4.3,"Incidents and errors are communicated to relevant AI actors including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MAP 1.6,"System requirements (e.g., “the system shall respect the privacy of its users”) are elicited from and understood by relevant AI actors.  Design decisions take socio-technical implications into account to address AI risks",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MAP 4.1,"Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third-party’s intellectual property or other rights",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MAP 4.2,Internal risk controls for components of the AI system including third-party AI technologies are identified and documented,,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MAP 5.1,"Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.4,The functionality and behavior of the AI system and its components – as identified in the MAP function – are monitored when in production,,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.6,"AI system is evaluated regularly for safety risks – as identified in the MAP function. The AI system to be deployed is demonstrated to be safe, its residual negative risk does not exceed the risk tolerance, and can fail safely, particularly if made to operate beyond its knowledge limits. Safety metrics implicate system reliability and robustness, real-time monitoring, and response times for AI system failures",,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.7,AI system security and resilience – as identified in the MAP function – are evaluated and documented,,No use case yet
-NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.10,Privacy risk of the AI system – as identified in the MAP function – is examined and documented,,No use case yet
-"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",,No use case yet
-"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,,No use case yet
-"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",,No use case yet
-"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-04,"Identity assertions are protected, conveyed, and verified",,No use case yet
-"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",,No use case yet
-"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-06,"Physical access to assets is managed, monitored, and enforced commensurate with risk",,No use case yet
-"COSIS SP 800-53 overlays (IR 8605 series, drafts)",AC-3,Access Enforcement,,No use case yet
-"COSIS SP 800-53 overlays (IR 8605 series, drafts)",AC-22,Publicly Accessible Content,,No use case yet
-dodztra,1,Continuous Authentication,,No use case yet
-dodztra,1.1,Continuous Multifactor Authentication,,No use case yet
-dodztra,1.2,Behavioral Biometrics,,No use case yet
-dodztra,2,"Conditional Authorization (Users, NPEs, M2M)",,No use case yet
-dodztra,2.1,Attribute-Based Access Control (ABAC),,No use case yet
-dodztra,2.2,Device Hygiene,,No use case yet
-dodztra,2.2.1,"Continuous, automated, Inventory & Telemetry",,No use case yet
-dodztra,2.2.2,Status Scans & Dynamic Instrumentation,,No use case yet
-dodztra,2.2.3,Dynamic Device Service Updates,,No use case yet
-dodztra,2.3,Just in Time Authorization,,No use case yet
-dodztra,2.4,Privileged Access Management,,No use case yet
+CISA ZTMM v2,id|Authentication,Authentication,IA-2,Authenticate every user before access
+CISA ZTMM v2,id|Authentication,Authentication,IA-2(1),Require MFA for privileged accounts
+CISA ZTMM v2,id|Authentication,Authentication,IA-2(2),Require MFA for every user
+CISA ZTMM v2,id|Authentication,Authentication,IA-2(8),Use replay-resistant authentication
+CISA ZTMM v2,id|Authentication,Authentication,IA-2(12),Accept PIV credentials
+CISA ZTMM v2,id|Authentication,Authentication,IA-11,Re-authenticate when risk or context changes
+CISA ZTMM v2,id|Identity Stores,Identity Stores,AC-2,Manage every account from request to removal
+CISA ZTMM v2,id|Identity Stores,Identity Stores,AC-2(1),"Automate joiner, mover and leaver changes"
+CISA ZTMM v2,id|Identity Stores,Identity Stores,IA-4,Assign each identity a unique identifier that is never reused
+CISA ZTMM v2,id|Risk Assessments,Risk Assessments,AC-2(12),Monitor accounts for atypical use
+CISA ZTMM v2,id|Risk Assessments,Risk Assessments,AC-2(13),Disable accounts that pose high risk
+CISA ZTMM v2,id|Risk Assessments,Risk Assessments,RA-3,Assess identity and access risk across the enterprise
+CISA ZTMM v2,id|Access Management,Access Management,AC-3,Enforce access decisions at every resource
+CISA ZTMM v2,id|Access Management,Access Management,AC-6,Grant only the access each identity needs
+CISA ZTMM v2,id|Access Management,Access Management,AC-6(5),Limit privileged accounts to defined roles
+CISA ZTMM v2,id|Access Management,Access Management,AC-12,End sessions when conditions are no longer met
+CISA ZTMM v2,id|Access Management,Access Management,AC-24,"Decide each agent tool call, not just the session"
+CISA ZTMM v2,id|Visibility & Analytics,Visibility and Analytics Capability,AC-2(12),Monitor accounts for atypical use
+CISA ZTMM v2,id|Visibility & Analytics,Visibility and Analytics Capability,AU-6,Review and analyze identity activity
+CISA ZTMM v2,id|Visibility & Analytics,Visibility and Analytics Capability,SI-4,Monitor systems for attacks and misuse
+CISA ZTMM v2,id|Automation & Orchestration,Automation and Orchestration Capability,AC-2(1),"Automate joiner, mover and leaver changes"
+CISA ZTMM v2,id|Automation & Orchestration,Automation and Orchestration Capability,AC-2(3),"Disable accounts that expire, go unused or are no longer needed"
+CISA ZTMM v2,id|Automation & Orchestration,Automation and Orchestration Capability,AC-2(13),Disable accounts that pose high risk
+CISA ZTMM v2,id|Governance,Governance Capability,AC-1,Set the access control policy the policy engine enforces
+CISA ZTMM v2,id|Governance,Governance Capability,AC-6(7),Review user privileges on a schedule
+CISA ZTMM v2,id|Governance,Governance Capability,IA-1,Set the identification and authentication policy
+DoW Zero Trust Strategy capabilities,1.1,User Inventory,AC-2,Manage every account from request to removal
+DoW Zero Trust Strategy capabilities,1.1,User Inventory,AC-2(9),End shared accounts for services and agents
+DoW Zero Trust Strategy capabilities,1.1,User Inventory,IA-4,Assign each identity a unique identifier that is never reused
+DoW Zero Trust Strategy capabilities,1.2,Conditional User Access,AC-3,Enforce access decisions at every resource
+DoW Zero Trust Strategy capabilities,1.2,Conditional User Access,AC-16,Attach attributes that access rules can use
+DoW Zero Trust Strategy capabilities,1.2,Conditional User Access,AC-24,"Decide each agent tool call, not just the session"
+DoW Zero Trust Strategy capabilities,1.3,Multi-Factor Authentication,IA-2(1),Require MFA for privileged accounts
+DoW Zero Trust Strategy capabilities,1.3,Multi-Factor Authentication,IA-2(2),Require MFA for every user
+DoW Zero Trust Strategy capabilities,1.3,Multi-Factor Authentication,IA-2(8),Use replay-resistant authentication
+DoW Zero Trust Strategy capabilities,1.3,Multi-Factor Authentication,IA-2(12),Accept PIV credentials
+DoW Zero Trust Strategy capabilities,1.4,Privileged Access Management,AC-2(7),Manage privileged accounts by role
+DoW Zero Trust Strategy capabilities,1.4,Privileged Access Management,AC-6(2),Use separate accounts for administration
+DoW Zero Trust Strategy capabilities,1.4,Privileged Access Management,AC-6(5),Limit privileged accounts to defined roles
+DoW Zero Trust Strategy capabilities,1.4,Privileged Access Management,AC-6(9),Log every use of privileged functions
+DoW Zero Trust Strategy capabilities,1.5,Identity Federation & User Credentialing,IA-2(12),Accept PIV credentials
+DoW Zero Trust Strategy capabilities,1.5,Identity Federation & User Credentialing,IA-5,Manage authenticators through their whole life
+DoW Zero Trust Strategy capabilities,1.5,Identity Federation & User Credentialing,IA-8,Authenticate users from outside the agency
+DoW Zero Trust Strategy capabilities,1.5,Identity Federation & User Credentialing,IA-8(1),Accept other agencies' PIV credentials
+DoW Zero Trust Strategy capabilities,1.5,Identity Federation & User Credentialing,IA-8(4),Use defined federation profiles
+DoW Zero Trust Strategy capabilities,1.6,"Behavioral, Contextual ID, and Biometrics",AC-2(12),Monitor accounts for atypical use
+DoW Zero Trust Strategy capabilities,1.7,Least Privileged Access,AC-6,Grant only the access each identity needs
+DoW Zero Trust Strategy capabilities,1.7,Least Privileged Access,AC-6(7),Review user privileges on a schedule
+DoW Zero Trust Strategy capabilities,1.8,Continuous Authentication,AC-12,End sessions when conditions are no longer met
+DoW Zero Trust Strategy capabilities,1.8,Continuous Authentication,IA-11,Re-authenticate when risk or context changes
+DoW Zero Trust Strategy capabilities,1.9,Integrated ICAM Platform,AC-2(1),"Automate joiner, mover and leaver changes"
+DoW Zero Trust Strategy capabilities,1.9,Integrated ICAM Platform,IA-13,Run identity providers and authorization servers as critical infrastructure
+SP 800-207 Zero Trust Architecture,Tenet 1,All data sources and computing services are considered resources,CM-8,"Inventory every component, agents included"
+SP 800-207 Zero Trust Architecture,Tenet 2,All communication is secured regardless of network location,SC-8,Protect data in transit
+SP 800-207 Zero Trust Architecture,Tenet 2,All communication is secured regardless of network location,SC-8(1),Encrypt traffic with approved cryptography
+SP 800-207 Zero Trust Architecture,Tenet 3,Access to individual enterprise resources is granted on a per-session basis,AC-12,End sessions when conditions are no longer met
+SP 800-207 Zero Trust Architecture,Tenet 3,Access to individual enterprise resources is granted on a per-session basis,SC-23,Protect session authenticity
+SP 800-207 Zero Trust Architecture,Tenet 4,"Access to resources is determined by dynamic policy—including the observable state of client identity, application/service, and the requesting asset—and may include other behavioral and environmental attributes",AC-3,Enforce access decisions at every resource
+SP 800-207 Zero Trust Architecture,Tenet 4,"Access to resources is determined by dynamic policy—including the observable state of client identity, application/service, and the requesting asset—and may include other behavioral and environmental attributes",AC-16,Attach attributes that access rules can use
+SP 800-207 Zero Trust Architecture,Tenet 4,"Access to resources is determined by dynamic policy—including the observable state of client identity, application/service, and the requesting asset—and may include other behavioral and environmental attributes",AC-19,Allow mobile devices only when they meet policy
+SP 800-207 Zero Trust Architecture,Tenet 5,The enterprise monitors and measures the integrity and security posture of all owned and associated assets,CA-7,Monitor controls continuously
+SP 800-207 Zero Trust Architecture,Tenet 5,The enterprise monitors and measures the integrity and security posture of all owned and associated assets,CM-6,"Enforce secure configuration settings, identity systems included"
+SP 800-207 Zero Trust Architecture,Tenet 6,All resource authentication and authorization are dynamic and strictly enforced before access is allowed,AC-3,Enforce access decisions at every resource
+SP 800-207 Zero Trust Architecture,Tenet 6,All resource authentication and authorization are dynamic and strictly enforced before access is allowed,IA-2,Authenticate every user before access
+SP 800-207 Zero Trust Architecture,Tenet 6,All resource authentication and authorization are dynamic and strictly enforced before access is allowed,IA-11,Re-authenticate when risk or context changes
+SP 800-207 Zero Trust Architecture,Tenet 7,"The enterprise collects as much information as possible about the current state of assets, network infrastructure and communications and uses it to improve its security posture",AU-6,Review and analyze identity activity
+SP 800-207 Zero Trust Architecture,Tenet 7,"The enterprise collects as much information as possible about the current state of assets, network infrastructure and communications and uses it to improve its security posture",AU-12,Generate audit records in every component
+SP 800-207 Zero Trust Architecture,PE,Policy engine,AC-3,Enforce access decisions at every resource
+SP 800-207 Zero Trust Architecture,PE,Policy engine,AC-24,"Decide each agent tool call, not just the session"
+SP 800-207 Zero Trust Architecture,PA,Policy administrator,AC-12,End sessions when conditions are no longer met
+SP 800-207 Zero Trust Architecture,PA,Policy administrator,SC-23,Protect session authenticity
+SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,AC-3,Enforce access decisions at every resource
+SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,AC-17,Control remote access without a VPN-only perimeter
+SP 800-207 Zero Trust Architecture,DS-DAP,Data access policies,AC-6,Grant only the access each identity needs
+SP 800-207 Zero Trust Architecture,DS-DAP,Data access policies,AC-16,Attach attributes that access rules can use
+SP 800-207 Zero Trust Architecture,DS-PKI,Enterprise public key infrastructure (PKI),IA-5(2),Validate public key authentication
+SP 800-207 Zero Trust Architecture,DS-PKI,Enterprise public key infrastructure (PKI),SC-17,Issue certificates under an approved policy
+SP 800-207 Zero Trust Architecture,DS-IDM,ID management system,AC-2,Manage every account from request to removal
+SP 800-207 Zero Trust Architecture,DS-IDM,ID management system,IA-4,Assign each identity a unique identifier that is never reused
+SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-1,Encrypted connection between service endpoints,SC-8(1),Encrypt traffic with approved cryptography
+SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-2,Service authentication,IA-9,Authenticate every service before it connects
+SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-3,Service to service authorization,AC-3,Enforce access decisions at every resource
+SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-3,Service to service authorization,AC-24,"Decide each agent tool call, not just the session"
+SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-4,End user authentication,IA-2,Authenticate every user before access
+SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-5,End user to resource authorization,AC-3,Enforce access decisions at every resource
+SP 800-207A ZTA for Cloud-Native Apps,ID-SEG-REC-5,End user to resource authorization,IA-13(3),"Issue delegated, short-lived tokens to agents"
+SP 1800-35 Implementing a ZTA,core-pdp,"Policy Decision Point (PDP), which consists of the Policy Engine (PE) and the Policy Administrator (PA)",AC-3,Enforce access decisions at every resource
+SP 1800-35 Implementing a ZTA,core-pdp,"Policy Decision Point (PDP), which consists of the Policy Engine (PE) and the Policy Administrator (PA)",AC-24,"Decide each agent tool call, not just the session"
+SP 1800-35 Implementing a ZTA,core-pdp,"Policy Decision Point (PDP), which consists of the Policy Engine (PE) and the Policy Administrator (PA)",SC-23,Protect session authenticity
+SP 1800-35 Implementing a ZTA,core-pep,Policy Enforcement Point (PEP),AC-3,Enforce access decisions at every resource
+SP 1800-35 Implementing a ZTA,core-pep,Policy Enforcement Point (PEP),AC-17,Control remote access without a VPN-only perimeter
+SP 1800-35 Implementing a ZTA,icam-identity-management,ICAM - Identity Management,AC-2,Manage every account from request to removal
+SP 1800-35 Implementing a ZTA,icam-identity-management,ICAM - Identity Management,IA-4,Assign each identity a unique identifier that is never reused
+SP 1800-35 Implementing a ZTA,icam-access-credential-management,ICAM - Access & Credential Management,AC-6,Grant only the access each identity needs
+SP 1800-35 Implementing a ZTA,icam-access-credential-management,ICAM - Access & Credential Management,IA-5,Manage authenticators through their whole life
+SP 1800-35 Implementing a ZTA,icam-federated-identity,ICAM - Federated Identity,IA-8,Authenticate users from outside the agency
+SP 1800-35 Implementing a ZTA,icam-federated-identity,ICAM - Federated Identity,IA-8(4),Use defined federation profiles
+SP 1800-35 Implementing a ZTA,icam-identity-governance,ICAM - Identity Governance,AC-5,Separate duties that should not sit with one person
+SP 1800-35 Implementing a ZTA,icam-identity-governance,ICAM - Identity Governance,AC-6(7),Review user privileges on a schedule
+SP 1800-35 Implementing a ZTA,icam-multi-factor-authentication,ICAM - Multi - Factor Authentication (MFA),IA-2(1),Require MFA for privileged accounts
+SP 1800-35 Implementing a ZTA,icam-multi-factor-authentication,ICAM - Multi - Factor Authentication (MFA),IA-2(2),Require MFA for every user
+SP 1800-35 Implementing a ZTA,sa-identity-monitoring,Security Analytics - Identity Monitoring,AC-2(12),Monitor accounts for atypical use
+SP 800-63-4 Digital Identity Risk Management,3.1,Define the Online Service,RA-2,Categorize information and systems by impact
+SP 800-63-4 Digital Identity Risk Management,3.2.1,Identify Impact Categories and Potential Harms,RA-2,Categorize information and systems by impact
+SP 800-63-4 Digital Identity Risk Management,3.2.1,Identify Impact Categories and Potential Harms,RA-3,Assess identity and access risk across the enterprise
+SP 800-63-4 Digital Identity Risk Management,3.2.2,Identify Potential Impact Levels,RA-2,Categorize information and systems by impact
+SP 800-63-4 Digital Identity Risk Management,3.2.3,Impact Analysis,RA-3,Assess identity and access risk across the enterprise
+SP 800-63-4 Digital Identity Risk Management,3.2.4,Determine the Combined Impact Level for Each User Group,RA-2,Categorize information and systems by impact
+SP 800-63-4 Digital Identity Risk Management,3.3.1,Assurance Levels,IA-2,Authenticate every user before access
+SP 800-63-4 Digital Identity Risk Management,3.3.1,Assurance Levels,IA-8(4),Use defined federation profiles
+SP 800-63-4 Digital Identity Risk Management,3.3.1,Assurance Levels,IA-12,Proof a person's identity before issuing credentials
+SP 800-63-4 Digital Identity Risk Management,3.3.2,Assurance Level Descriptions,IA-2,Authenticate every user before access
+SP 800-63-4 Digital Identity Risk Management,3.3.2,Assurance Level Descriptions,IA-8(4),Use defined federation profiles
+SP 800-63-4 Digital Identity Risk Management,3.3.2,Assurance Level Descriptions,IA-12,Proof a person's identity before issuing credentials
+SP 800-63-4 Digital Identity Risk Management,3.3.3,Initial Assurance Level Selection,IA-1,Set the identification and authentication policy
+SP 800-63-4 Digital Identity Risk Management,3.3.3,Initial Assurance Level Selection,RA-3,Assess identity and access risk across the enterprise
+SP 800-63-4 Digital Identity Risk Management,3.3.4,Identify Baseline Controls,IA-1,Set the identification and authentication policy
+SP 800-63-4 Digital Identity Risk Management,3.4.1,"Assess Privacy, Customer Experience, and Threat Resistance",PT-3,Collect and share only the identity data each purpose needs
+SP 800-63-4 Digital Identity Risk Management,3.4.1,"Assess Privacy, Customer Experience, and Threat Resistance",RA-3,Assess identity and access risk across the enterprise
+SP 800-63-4 Digital Identity Risk Management,3.4.2,Identify Compensating Controls,IA-1,Set the identification and authentication policy
+SP 800-63-4 Digital Identity Risk Management,3.4.2,Identify Compensating Controls,RA-3,Assess identity and access risk across the enterprise
+SP 800-63-4 Digital Identity Risk Management,3.4.3,Identify Supplemental Controls,IA-1,Set the identification and authentication policy
+SP 800-63-4 Digital Identity Risk Management,3.4.4,Digital Identity Acceptance Statement,IA-1,Set the identification and authentication policy
+SP 800-63-4 Digital Identity Risk Management,3.5.1,Evaluation Inputs,CA-7,Monitor controls continuously
+SP 800-63-4 Digital Identity Risk Management,3.5.2,Performance Metrics,CA-7,Monitor controls continuously
+SP 800-63-4 Digital Identity Risk Management,3.5.3,Measurement in Support of Customer Experience Outcomes,CA-7,Monitor controls continuously
+SP 800-63-4 Digital Identity Risk Management,3.6,Redress,PM-26,Give people a way to dispute identity decisions and get them fixed
+SP 800-63-4 Digital Identity Risk Management,3.7,"Cybersecurity, Fraud, and Identity Program Integrity",IR-4,Handle identity incidents end to end
+SP 800-63-4 Digital Identity Risk Management,3.7,"Cybersecurity, Fraud, and Identity Program Integrity",SI-4,Monitor systems for attacks and misuse
+SP 800-63-4 Digital Identity Risk Management,3.8,Artificial Intelligence and Machine Learning in Identity Systems,RA-3,Assess identity and access risk across the enterprise
+SP 800-63A-4 Identity Proofing (IAL),IAL1,Identity Assurance Level 1,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),IAL2,Identity Assurance Level 2,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),IAL2,Identity Assurance Level 2,IA-12(2),Collect identity evidence at the right strength
+SP 800-63A-4 Identity Proofing (IAL),IAL2,Identity Assurance Level 2,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),IAL3,Identity Assurance Level 3,IA-12(2),Collect identity evidence at the right strength
+SP 800-63A-4 Identity Proofing (IAL),IAL3,Identity Assurance Level 3,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),IAL3,Identity Assurance Level 3,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-63A-4 Identity Proofing (IAL),2.1.1,Process Flow,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),2.1.2,Identity Proofing Roles,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),2.1.3,Identity Proofing Types,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),2.1.3,Identity Proofing Types,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-63A-4 Identity Proofing (IAL),2.2,Core Attributes,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),2.3.1,Evidence Strength Requirements,IA-12(2),Collect identity evidence at the right strength
+SP 800-63A-4 Identity Proofing (IAL),2.3.2,Identity Evidence and Attribute Validation,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),2.4,Identity Verification,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),3.1,Identity Service Documentation and Records,AU-11,Retain logs as long as policy requires
+SP 800-63A-4 Identity Proofing (IAL),3.1,Identity Service Documentation and Records,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.2.1,CSP Fraud Management,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),3.2.1,CSP Fraud Management,SI-4,Monitor systems for attacks and misuse
+SP 800-63A-4 Identity Proofing (IAL),3.2.2,RP Fraud Management,SI-4,Monitor systems for attacks and misuse
+SP 800-63A-4 Identity Proofing (IAL),3.2.3,Treatment of Fraud Check Failures,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),3.2.3,Treatment of Fraud Check Failures,PM-26,Give people a way to dispute identity decisions and get them fixed
+SP 800-63A-4 Identity Proofing (IAL),3.3.1,Additional Privacy Protective Measures,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63A-4 Identity Proofing (IAL),3.4,General Customer Experience Requirements,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.5,General Security Requirements,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.5,General Security Requirements,SC-8,Protect data in transit
+SP 800-63A-4 Identity Proofing (IAL),3.6,Redress Requirements,PM-26,Give people a way to dispute identity decisions and get them fixed
+SP 800-63A-4 Identity Proofing (IAL),3.7,Additional Requirements for Federal Agencies,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.8,Requirements for Confirmation Codes,IA-12(5),Confirm the address of record and notify the person of every proofing
+SP 800-63A-4 Identity Proofing (IAL),3.9,Requirements for Continuation Codes,IA-12(5),Confirm the address of record and notify the person of every proofing
+SP 800-63A-4 Identity Proofing (IAL),3.10,Requirements for Notifications of Identity Proofing,IA-12(5),Confirm the address of record and notify the person of every proofing
+SP 800-63A-4 Identity Proofing (IAL),3.11,Requirements for the Use of Biometrics,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),3.12,Requirements for Visual Facial Image Comparison,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),3.13,Requirements for the Validation of Physical Evidence,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),3.14,Digital Injection Prevention and Forged Media Detection,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),3.15.1,Requirements for Trusted Referees,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.15.2,Uses of Trusted Referees,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.15.2,Uses of Trusted Referees,PM-26,Give people a way to dispute identity decisions and get them fixed
+SP 800-63A-4 Identity Proofing (IAL),3.15.3,Requirements for Applicant References,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.15.4,Uses of Applicant References,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.15.5,Establishing Applicant Reference Relationships,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.15.6,Requirements for Interacting With Minors,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),3.16,Elevating Subscriber IALs,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),4.0.1,Proofing Types,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),4.0.2,Evidence Collection,IA-12(2),Collect identity evidence at the right strength
+SP 800-63A-4 Identity Proofing (IAL),4.0.3,Evidence Validation,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.0.4,Attribute Validation,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.0.5,Verification Requirements,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.0.6,Remote Unattended Requirements,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.0.7,On-Site Attended Requirements,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-63A-4 Identity Proofing (IAL),4.0.8,On-Site Unattended Requirements,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-63A-4 Identity Proofing (IAL),4.0.9,Notification of Proofing,IA-12(5),Confirm the address of record and notify the person of every proofing
+SP 800-63A-4 Identity Proofing (IAL),4.1.1,Proofing Types,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),4.1.2,Evidence Collection,IA-12(2),Collect identity evidence at the right strength
+SP 800-63A-4 Identity Proofing (IAL),4.1.3,Evidence Validation,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.1.4,Attribute Validation,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.1.5,Verification Requirements,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.1.6,Remote Unattended Requirements,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.1.7,On-Site Attended Requirements,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-63A-4 Identity Proofing (IAL),4.1.8,On-Site Unattended Requirements,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-63A-4 Identity Proofing (IAL),4.1.9,Notification of Proofing,IA-12(5),Confirm the address of record and notify the person of every proofing
+SP 800-63A-4 Identity Proofing (IAL),4.2.1,Proofing Types,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),4.2.2,Attribute Requirements,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),4.2.2,Attribute Requirements,IA-12(2),Collect identity evidence at the right strength
+SP 800-63A-4 Identity Proofing (IAL),4.2.3,Evidence Validation,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.2.4,Attribute Validation,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.2.5,Verification Requirements,IA-12(3),Validate and verify identity evidence
+SP 800-63A-4 Identity Proofing (IAL),4.2.6,On-Site Attended Requirements — Colocated Agent,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-63A-4 Identity Proofing (IAL),4.2.7,On-Site Attended Requirements — Kiosk-Based,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
+SP 800-63A-4 Identity Proofing (IAL),4.2.8,Notification of Proofing,IA-12(5),Confirm the address of record and notify the person of every proofing
+SP 800-63A-4 Identity Proofing (IAL),4.3,Summary of Requirements,IA-12,Proof a person's identity before issuing credentials
+SP 800-63A-4 Identity Proofing (IAL),5.1,Subscriber Account Access,AC-2,Manage every account from request to removal
+SP 800-63A-4 Identity Proofing (IAL),5.1,Subscriber Account Access,IA-5,Manage authenticators through their whole life
+SP 800-63A-4 Identity Proofing (IAL),5.2,Subscriber Account Suspension or Termination,AC-2(3),"Disable accounts that expire, go unused or are no longer needed"
+SP 800-63A-4 Identity Proofing (IAL),5.3,Data Breach Notification,IR-4,Handle identity incidents end to end
+SP 800-63A-4 Identity Proofing (IAL),5.4,Multiple Subscriber Account Scenarios,IA-4,Assign each identity a unique identifier that is never reused
+SP 800-63B-4 Authentication (AAL),AAL1,Authentication Assurance Level 1,IA-2,Authenticate every user before access
+SP 800-63B-4 Authentication (AAL),AAL2,Authentication Assurance Level 2,IA-2(2),Require MFA for every user
+SP 800-63B-4 Authentication (AAL),AAL2,Authentication Assurance Level 2,IA-2(8),Use replay-resistant authentication
+SP 800-63B-4 Authentication (AAL),AAL3,Authentication Assurance Level 3,IA-2(8),Use replay-resistant authentication
+SP 800-63B-4 Authentication (AAL),AAL3,Authentication Assurance Level 3,IA-2(12),Accept PIV credentials
+SP 800-63B-4 Authentication (AAL),AAL3,Authentication Assurance Level 3,IA-5(2),Validate public key authentication
+SP 800-63B-4 Authentication (AAL),2.1.1,Permitted Authenticator Types,IA-2,Authenticate every user before access
+SP 800-63B-4 Authentication (AAL),2.1.2,Authenticator and Verifier Requirements,IA-2,Authenticate every user before access
+SP 800-63B-4 Authentication (AAL),2.1.3,Reauthentication,IA-11,Re-authenticate when risk or context changes
+SP 800-63B-4 Authentication (AAL),2.2.1,Authenticator and Verifier Requirements,IA-2(2),Require MFA for every user
+SP 800-63B-4 Authentication (AAL),2.2.1,Authenticator and Verifier Requirements,IA-2(8),Use replay-resistant authentication
+SP 800-63B-4 Authentication (AAL),2.2.2,Reauthentication,IA-11,Re-authenticate when risk or context changes
+SP 800-63B-4 Authentication (AAL),2.3.1,Permitted Authenticator Types,IA-2(12),Accept PIV credentials
+SP 800-63B-4 Authentication (AAL),2.3.2,Authenticator and Verifier Requirements,IA-2(12),Accept PIV credentials
+SP 800-63B-4 Authentication (AAL),2.3.2,Authenticator and Verifier Requirements,IA-5(2),Validate public key authentication
+SP 800-63B-4 Authentication (AAL),2.3.3,Reauthentication,IA-11,Re-authenticate when risk or context changes
+SP 800-63B-4 Authentication (AAL),2.4.1,Records Retention Policy,AU-11,Retain logs as long as policy requires
+SP 800-63B-4 Authentication (AAL),2.4.2,Privacy Requirements,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63B-4 Authentication (AAL),2.4.3,Redress Requirements,PM-26,Give people a way to dispute identity decisions and get them fixed
+SP 800-63B-4 Authentication (AAL),2.5,Summary of Requirements,IA-2,Authenticate every user before access
+SP 800-63B-4 Authentication (AAL),3.1.1,Look-Up Secrets,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),3.1.2,Out-of-Band Devices,IA-2(2),Require MFA for every user
+SP 800-63B-4 Authentication (AAL),3.1.3,Single-Factor OTP,IA-2(2),Require MFA for every user
+SP 800-63B-4 Authentication (AAL),3.1.4,Multi-Factor OTPs,IA-2(2),Require MFA for every user
+SP 800-63B-4 Authentication (AAL),3.1.5,Single-Factor Cryptographic Authentication,IA-5(2),Validate public key authentication
+SP 800-63B-4 Authentication (AAL),3.1.6,Multi-Factor Cryptographic Authentication,IA-2(12),Accept PIV credentials
+SP 800-63B-4 Authentication (AAL),3.1.6,Multi-Factor Cryptographic Authentication,IA-5(2),Validate public key authentication
+SP 800-63B-4 Authentication (AAL),3.2.1,Rate Limiting (Throttling),AC-7,Limit repeated failed sign-in attempts
+SP 800-63B-4 Authentication (AAL),3.2.2,Use of Biometrics,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),3.2.3,Attestation,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),3.2.4,Phishing Resistance,IA-2(8),Use replay-resistant authentication
+SP 800-63B-4 Authentication (AAL),3.2.4,Phishing Resistance,IA-2(12),Accept PIV credentials
+SP 800-63B-4 Authentication (AAL),3.2.5,Verifier-CSP or IdP Communications,SC-8,Protect data in transit
+SP 800-63B-4 Authentication (AAL),3.2.6,Authentication Intent,IA-2,Authenticate every user before access
+SP 800-63B-4 Authentication (AAL),3.2.7,Restricted Authenticators,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),3.2.8,Activation Secrets,AC-7,Limit repeated failed sign-in attempts
+SP 800-63B-4 Authentication (AAL),3.2.8,Activation Secrets,IA-5(1),Make passwords hard to guess and safe to store
+SP 800-63B-4 Authentication (AAL),3.2.9,Connected Authenticators,IA-2,Authenticate every user before access
+SP 800-63B-4 Authentication (AAL),3.2.10,Random Values,SC-13,"Use approved cryptography, including post-quantum"
+SP 800-63B-4 Authentication (AAL),3.2.11,Exportability,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.0.1,Binding at Enrollment,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.0.2,Binding to a Subscriber-Provided Authenticator,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.0.3,Renewal,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.1.1,Account Recovery Methods,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.1.2,Recovery Requirements by IAL/AAL,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.1.3,Account Recovery Notification,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.2,Expiration,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.3,Invalidation,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),4.3,Invalidation,PS-4,Remove access when a person leaves
+SP 800-63B-4 Authentication (AAL),4.4,Account Notifications,IA-5,Manage authenticators through their whole life
+SP 800-63B-4 Authentication (AAL),5.1.1,Browser Cookies,SC-23,Protect session authenticity
+SP 800-63B-4 Authentication (AAL),5.1.2,Access Tokens,SC-23,Protect session authenticity
+SP 800-63B-4 Authentication (AAL),5.2,Reauthentication,IA-11,Re-authenticate when risk or context changes
+SP 800-63B-4 Authentication (AAL),5.3,Session Monitoring,AC-2(12),Monitor accounts for atypical use
+SP 800-63B-4 Authentication (AAL),5.3,Session Monitoring,AC-12,End sessions when conditions are no longer met
+SP 800-63C-4 Federation (FAL),FAL1,Federation Assurance Level 1,IA-8,Authenticate users from outside the agency
+SP 800-63C-4 Federation (FAL),FAL1,Federation Assurance Level 1,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),FAL2,Federation Assurance Level 2,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),FAL2,Federation Assurance Level 2,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),FAL3,Federation Assurance Level 3,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),FAL3,Federation Assurance Level 3,SC-23,Protect session authenticity
+SP 800-63C-4 Federation (FAL),2.1,Common FAL Requirements,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),2.2,Federation Assurance Level 1 (FAL1),IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),2.3,Federation Assurance Level 2 (FAL2),CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),2.3,Federation Assurance Level 2 (FAL2),IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),2.4,Federation Assurance Level 3 (FAL3),IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),2.4,Federation Assurance Level 3 (FAL3),SC-23,Protect session authenticity
+SP 800-63C-4 Federation (FAL),2.5,Requesting and Processing xALs,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),3.1,Federation Models,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),3.2.1,Identity Provider (IdP),IA-13,Run identity providers and authorization servers as critical infrastructure
+SP 800-63C-4 Federation (FAL),3.2.2,Relying Party (RP),IA-8,Authenticate users from outside the agency
+SP 800-63C-4 Federation (FAL),3.3.1,Authorized Party,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),3.3.2,Proxied Federation,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),3.3.3,Fulfilling Roles and Functions of a Federation Model,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),3.4.1,Pairwise Pseudonymous Identifiers (PPI),IA-4,Assign each identity a unique identifier that is never reused
+SP 800-63C-4 Federation (FAL),3.4.1,Pairwise Pseudonymous Identifiers (PPI),PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),3.5.1,Bilateral Trust Agreements,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),3.5.2,Multilateral Trust Agreements,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),3.5.3,Redress Requirements,PM-26,Give people a way to dispute identity decisions and get them fixed
+SP 800-63C-4 Federation (FAL),3.6.1,Cryptographic Key Rotation,IA-13(1),Protect token-signing keys
+SP 800-63C-4 Federation (FAL),3.6.1,Cryptographic Key Rotation,SC-12,Manage cryptographic keys through their life
+SP 800-63C-4 Federation (FAL),3.6.2,Cryptographic Key Storage,IA-13(1),Protect token-signing keys
+SP 800-63C-4 Federation (FAL),3.6.3,Software Attestations,IA-13,Run identity providers and authorization servers as critical infrastructure
+SP 800-63C-4 Federation (FAL),3.7,Authentication and Attribute Disclosure,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),3.8.1,Account Linking,IA-4,Assign each identity a unique identifier that is never reused
+SP 800-63C-4 Federation (FAL),3.8.1,Account Linking,IA-8,Authenticate users from outside the agency
+SP 800-63C-4 Federation (FAL),3.8.2,Account Resolution,IA-4,Assign each identity a unique identifier that is never reused
+SP 800-63C-4 Federation (FAL),3.8.3,Alternative Authentication Processes,IA-8,Authenticate users from outside the agency
+SP 800-63C-4 Federation (FAL),3.9,Authenticated Sessions at the RP,AC-12,End sessions when conditions are no longer met
+SP 800-63C-4 Federation (FAL),3.9,Authenticated Sessions at the RP,SC-23,Protect session authenticity
+SP 800-63C-4 Federation (FAL),3.10.1,Transmitting Subscriber Information,SC-16,Send identity attributes with integrity across systems
+SP 800-63C-4 Federation (FAL),3.10.2,Sharing Information Between CSPs,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),3.10.2,Sharing Information Between CSPs,SC-16,Send identity attributes with integrity across systems
+SP 800-63C-4 Federation (FAL),3.11.1,Protection From Assertion Injection Attacks,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),3.11.2,Protecting Subscriber Information,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),3.11.3,Storing Subscriber Information,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),3.11.3,Storing Subscriber Information,SC-28,Protect data at rest
+SP 800-63C-4 Federation (FAL),3.12.1,Attribute Bundles,SC-16,Send identity attributes with integrity across systems
+SP 800-63C-4 Federation (FAL),3.12.2,Derived Attribute Values,AC-16,Attach attributes that access rules can use
+SP 800-63C-4 Federation (FAL),3.12.2,Derived Attribute Values,SC-16,Send identity attributes with integrity across systems
+SP 800-63C-4 Federation (FAL),3.12.3,Identity APIs,SC-16,Send identity attributes with integrity across systems
+SP 800-63C-4 Federation (FAL),3.13.1,Signed Assertion,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),3.13.1,Signed Assertion,SC-16,Send identity attributes with integrity across systems
+SP 800-63C-4 Federation (FAL),3.13.2,Encrypted Assertion,SC-8,Protect data in transit
+SP 800-63C-4 Federation (FAL),3.13.3,Audience Restriction,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),3.14,Bearer Assertions,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),3.15,Holder-of-Key Assertions,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),3.15,Holder-of-Key Assertions,SC-23,Protect session authenticity
+SP 800-63C-4 Federation (FAL),3.16.1,RP-Provided Bound Authenticator Issuance,IA-5,Manage authenticators through their whole life
+SP 800-63C-4 Federation (FAL),3.16.2,Subscriber-Provided Bound Authenticator Binding Ceremony,IA-5,Manage authenticators through their whole life
+SP 800-63C-4 Federation (FAL),3.17,RP Processing of Holder-of-Key Assertions and Bound Authenticators,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),4.1,IdP Account Provisioning,AC-2(1),"Automate joiner, mover and leaver changes"
+SP 800-63C-4 Federation (FAL),4.2,Federation Transaction,IA-8,Authenticate users from outside the agency
+SP 800-63C-4 Federation (FAL),4.3.1,Pre-Established Trust Agreements,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),4.3.2,Subscriber-Driven Trust Agreement Establishment,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),4.4.1,Manual Registration,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),4.4.2,Dynamic Registration,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),4.5,Subscriber Authentication at the IdP,IA-2,Authenticate every user before access
+SP 800-63C-4 Federation (FAL),4.6.1,IdP-Controlled Decisions,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),4.6.2,RP-Controlled Decisions,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),4.6.3,Provisioning Models for RP Subscriber Accounts,AC-2(1),"Automate joiner, mover and leaver changes"
+SP 800-63C-4 Federation (FAL),4.6.4,Attribute Synchronization,AC-2(1),"Automate joiner, mover and leaver changes"
+SP 800-63C-4 Federation (FAL),4.6.5,Provisioning APIs,AC-2(1),"Automate joiner, mover and leaver changes"
+SP 800-63C-4 Federation (FAL),4.6.6,Collection of Additional Attributes by the RP,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),4.6.7,Time-Based Removal of RP Subscriber Accounts,AC-2(3),"Disable accounts that expire, go unused or are no longer needed"
+SP 800-63C-4 Federation (FAL),4.7,Reauthentication and Session Requirements in Federated Environments,AC-12,End sessions when conditions are no longer met
+SP 800-63C-4 Federation (FAL),4.7,Reauthentication and Session Requirements in Federated Environments,IA-11,Re-authenticate when risk or context changes
+SP 800-63C-4 Federation (FAL),4.8,Shared Signaling,AC-12,End sessions when conditions are no longer met
+SP 800-63C-4 Federation (FAL),4.8,Shared Signaling,IA-11,Re-authenticate when risk or context changes
+SP 800-63C-4 Federation (FAL),4.9,Assertion Contents,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),4.9,Assertion Contents,SC-16,Send identity attributes with integrity across systems
+SP 800-63C-4 Federation (FAL),4.10,Assertion Requests,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),4.11.1,Back-Channel Presentation,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),4.11.1,Back-Channel Presentation,SC-8,Protect data in transit
+SP 800-63C-4 Federation (FAL),4.11.2,Front-Channel Presentation,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),4.11.2,Front-Channel Presentation,SC-8,Protect data in transit
+SP 800-63C-4 Federation (FAL),5.1.1,Invalidating Attribute Bundles for the Subscriber-Controlled Wallet,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),5.2,Federation Transaction,IA-8,Authenticate users from outside the agency
+SP 800-63C-4 Federation (FAL),5.3.1,CSPs and RPs,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),5.3.2,CSPs and Subscriber-Controlled Wallets,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),5.3.3,RPs and Subscriber-Controlled Wallets,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),5.3.4,FAL3 for Subscriber-Controlled Wallets,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),5.3.4,FAL3 for Subscriber-Controlled Wallets,SC-23,Protect session authenticity
+SP 800-63C-4 Federation (FAL),5.4.1,Key Storage,IA-13(1),Protect token-signing keys
+SP 800-63C-4 Federation (FAL),5.5,Discovery and Registration,CA-3,Approve and record every federation trust agreement
+SP 800-63C-4 Federation (FAL),5.6,Authentication and Attribute Disclosure,PT-3,Collect and share only the identity data each purpose needs
+SP 800-63C-4 Federation (FAL),5.7,Assertion Requests,IA-8(4),Use defined federation profiles
+SP 800-63C-4 Federation (FAL),5.8,Assertion Contents,SC-16,Send identity attributes with integrity across systems
+SP 800-63C-4 Federation (FAL),5.9,Assertion Presentation,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),5.10,Assertion Validation,IA-13(2),Verify every assertion and token received
+SP 800-63C-4 Federation (FAL),5.11,RP Subscriber Accounts,AC-2,Manage every account from request to removal
+FICAM Architecture v3.3,Identity Management - Creation,Creation,AC-2,Manage every account from request to removal
+FICAM Architecture v3.3,Identity Management - Creation,Creation,IA-4,Assign each identity a unique identifier that is never reused
+FICAM Architecture v3.3,Identity Management - Identity Proofing,Identity Proofing,IA-12,Proof a person's identity before issuing credentials
+FICAM Architecture v3.3,Identity Management - Identity Proofing,Identity Proofing,IA-12(2),Collect identity evidence at the right strength
+FICAM Architecture v3.3,Identity Management - Identity Proofing,Identity Proofing,IA-12(3),Validate and verify identity evidence
+FICAM Architecture v3.3,Identity Management - Provisioning,Provisioning,AC-2(1),"Automate joiner, mover and leaver changes"
+FICAM Architecture v3.3,Identity Management - Maintenance,Maintenance,IA-4(4),"Mark each person's status: employee, contractor, partner"
+FICAM Architecture v3.3,Identity Management - Maintenance,Maintenance,PS-5,Adjust access when a person changes roles
+FICAM Architecture v3.3,Identity Management - Identity Aggregation,Identity Aggregation,IA-4,Assign each identity a unique identifier that is never reused
+FICAM Architecture v3.3,Identity Management - Deactivation,Deactivation,AC-2(3),"Disable accounts that expire, go unused or are no longer needed"
+FICAM Architecture v3.3,Identity Management - Deactivation,Deactivation,PS-4,Remove access when a person leaves
+FICAM Architecture v3.3,Credential Management - Sponsorship,Sponsorship,IA-12,Proof a person's identity before issuing credentials
+FICAM Architecture v3.3,Credential Management - Registration,Registration,IA-12,Proof a person's identity before issuing credentials
+FICAM Architecture v3.3,Credential Management - Generation & Issuance,Generation & Issuance,IA-2(12),Accept PIV credentials
+FICAM Architecture v3.3,Credential Management - Generation & Issuance,Generation & Issuance,IA-5,Manage authenticators through their whole life
+FICAM Architecture v3.3,Credential Management - Maintenance,Maintenance,IA-5,Manage authenticators through their whole life
+FICAM Architecture v3.3,Credential Management - Revocation,Revocation,IA-5,Manage authenticators through their whole life
+FICAM Architecture v3.3,Credential Management - Revocation,Revocation,PS-4,Remove access when a person leaves
+FICAM Architecture v3.3,Access Management - Digital Policy Administration,Digital Policy Administration,AC-1,Set the access control policy the policy engine enforces
+FICAM Architecture v3.3,Access Management - Digital Policy Administration,Digital Policy Administration,AC-16,Attach attributes that access rules can use
+FICAM Architecture v3.3,Access Management - Authentication,Authentication,IA-2,Authenticate every user before access
+FICAM Architecture v3.3,Access Management - Authentication,Authentication,IA-2(1),Require MFA for privileged accounts
+FICAM Architecture v3.3,Access Management - Authentication,Authentication,IA-2(2),Require MFA for every user
+FICAM Architecture v3.3,Access Management - Authorization,Authorization,AC-3,Enforce access decisions at every resource
+FICAM Architecture v3.3,Access Management - Authorization,Authorization,AC-24,"Decide each agent tool call, not just the session"
+FICAM Architecture v3.3,Access Management - Privileged Access Management,Privileged Access Management,AC-2(7),Manage privileged accounts by role
+FICAM Architecture v3.3,Access Management - Privileged Access Management,Privileged Access Management,AC-6(5),Limit privileged accounts to defined roles
+FICAM Architecture v3.3,Federation - Policy Alignment,Policy Alignment,IA-8(4),Use defined federation profiles
+FICAM Architecture v3.3,Federation - Authentication Broker,Authentication Broker,IA-8,Authenticate users from outside the agency
+FICAM Architecture v3.3,Federation - Authentication Broker,Authentication Broker,IA-13,Run identity providers and authorization servers as critical infrastructure
+FICAM Architecture v3.3,Federation - Attribute Exchange,Attribute Exchange,SC-16,Send identity attributes with integrity across systems
+FICAM Architecture v3.3,Governance - Identity Governance,Identity Governance,AC-5,Separate duties that should not sit with one person
+FICAM Architecture v3.3,Governance - Identity Governance,Identity Governance,AC-6(7),Review user privileges on a schedule
+FICAM Architecture v3.3,Governance - Analytics,Analytics,AC-2(12),Monitor accounts for atypical use
+FICAM Architecture v3.3,Governance - Mitigation,Mitigation,AC-2(13),Disable accounts that pose high risk
+DoD ICAM Reference Design,C1.1.1,Person Entity,AC-2,Manage every account from request to removal
+DoD ICAM Reference Design,C1.1.1,Person Entity,IA-4,Assign each identity a unique identifier that is never reused
+DoD ICAM Reference Design,C1.1.2,Non-Person Entity,AC-2(9),End shared accounts for services and agents
+DoD ICAM Reference Design,C1.1.2,Non-Person Entity,IA-3,Identify and authenticate devices before they connect
+DoD ICAM Reference Design,C1.1.2,Non-Person Entity,IA-9,Authenticate every service before it connects
+DoD ICAM Reference Design,C1.1.3,Federated Entity,IA-8,Authenticate users from outside the agency
+DoD ICAM Reference Design,C1.2.1,Internal Credential Management,IA-5,Manage authenticators through their whole life
+DoD ICAM Reference Design,C1.2.2,External Credential Registration,IA-8(1),Accept other agencies' PIV credentials
+DoD ICAM Reference Design,C1.2.2,External Credential Registration,IA-8(2),Accept approved external authenticators
+DoD ICAM Reference Design,C1.3.1,Resource Access Management,AC-16,Attach attributes that access rules can use
+DoD ICAM Reference Design,C1.3.2,Provisioning,AC-2(1),"Automate joiner, mover and leaver changes"
+DoD ICAM Reference Design,C1.3.3,Authentication,IA-2,Authenticate every user before access
+DoD ICAM Reference Design,C1.3.4,Authorization,AC-3,Enforce access decisions at every resource
+DoD ICAM Reference Design,C2.1,Log Collection and Consolidation,AU-6(3),Correlate logs across repositories
+DoD ICAM Reference Design,C2.1,Log Collection and Consolidation,AU-12,Generate audit records in every component
+DoD ICAM Reference Design,C2.2,Access Review,AC-6(7),Review user privileges on a schedule
+DoD ICAM Reference Design,C2.3,Identity Resolution,IA-4,Assign each identity a unique identifier that is never reused
+DoD ICAM Reference Design,C3.1,Contact Data Collection,IA-4(4),"Mark each person's status: employee, contractor, partner"
+DoD ICAM Reference Design,C3.2,Contact Data Lookup,IA-4(4),"Mark each person's status: employee, contractor, partner"
+DoD ICAM Federation Framework v1.0,3.a,DoD will pursue a coordinated and comprehensive federation capability to facilitate the efficient use of DoD resources and promote information sharing both within DoD and between DoD and its external mission partners to the maximum extent possible,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,3.b,"All DoD-approved ICAM SPs will maintain a current authorization to operate, comply with all requirements for ICAM SPs in section 4.3 of this Federation Framework, federate in accordance with the requirements in Section 5 of this Federation Framework (i.e., the DoD FP), and submit a FPS to the FPMWG that complies with the DoD FP",CA-2,Assess whether zero trust controls work as intended
+DoD ICAM Federation Framework v1.0,3.b,"All DoD-approved ICAM SPs will maintain a current authorization to operate, comply with all requirements for ICAM SPs in section 4.3 of this Federation Framework, federate in accordance with the requirements in Section 5 of this Federation Framework (i.e., the DoD FP), and submit a FPS to the FPMWG that complies with the DoD FP",CA-7,Monitor controls continuously
+DoD ICAM Federation Framework v1.0,3.c,All DoD ICAM Federations will be governed by this Framework,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,3.d,"The DoD will evaluate and approve proposed internal and external federation members by assessing their ICAM and federation practices against the IdP requirements in section 3.6 of DoD Instruction (DODI) 8520.03, the Federation Assurance Levels (FAL) in National Institute of Standards and Technology (NIST) SP 800-63C, the DoD FP of this Federation Framework, and any other criteria necessary to determine if the federation is sufficiently secure for the data being shared",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,3.e,Federations between Departments and Agencies on the U.S,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,3.e,Federations between Departments and Agencies on the U.S,IA-8(1),Accept other agencies' PIV credentials
+DoD ICAM Federation Framework v1.0,4.1.a,"Serves as the DoD Federation Authority (FA) and establishes IFTAs with external DoD partners (e.g., federal, state and local, industry, or foreign partners)",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.1.b,"Serves as the DoD approval authority for FP, IFTAs, and DoD Component or ICAM SP FPSs",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.1.c,"Directs and oversees the conduct of the FPMWG and delegates, as deemed necessary",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.1.d,"Establishes parameters regarding expected and acceptable security criteria for DoD federations with internal and external partners, such as the Identity, Authenticator, and Federation Assurance Levels in accordance with NIST SP 800-63",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.1.d,"Establishes parameters regarding expected and acceptable security criteria for DoD federations with internal and external partners, such as the Identity, Authenticator, and Federation Assurance Levels in accordance with NIST SP 800-63",IA-13,Run identity providers and authorization servers as critical infrastructure
+DoD ICAM Federation Framework v1.0,4.1.e,"Develops the Federation participant community, including expanding the community through considering agreements with other federations that share mutually supportive mission objectives",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.1.f,Serves as arbiter for conflict resolution between DoD federation members and external partners,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.2.a,"Establishes, operates, manages, and maintains the DoD ICAM federation hub",IA-8,Authenticate users from outside the agency
+DoD ICAM Federation Framework v1.0,4.2.a,"Establishes, operates, manages, and maintains the DoD ICAM federation hub",IA-13,Run identity providers and authorization servers as critical infrastructure
+DoD ICAM Federation Framework v1.0,4.2.b,Validates and monitors federation membership to ensure compliance with FP,CA-7,Monitor controls continuously
+DoD ICAM Federation Framework v1.0,4.2.c,Deliver and standardize Application Programming Interfaces (API) and protocols to ensure interoperability among federation partners,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,4.2.d,"Provide a uniform interface (i.e., a dashboard) to share attack and compromise information in real-time",AC-16,Attach attributes that access rules can use
+DoD ICAM Federation Framework v1.0,4.2.d,"Provide a uniform interface (i.e., a dashboard) to share attack and compromise information in real-time",SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,4.2.e,Collect and distribute analytical data among the federation members and the FPMWG,AU-6(3),Correlate logs across repositories
+DoD ICAM Federation Framework v1.0,4.2.f,Post FPSs and IFTAs approved by the FPMA on a DoD Federation website,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.3.a,Serve as the initial DoD internal federation members,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.3.b,Assign a voting representative to the FPMWG,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.3.c,"Document the practices, procedures, and processes to manage and maintain their ICAM services in a DoD Federation Practice Statement (FPS) in accordance with the FPS template in Attachment A",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.3.d,Submit their approved FPS to the FPMWG for review and FPMA approval,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.3.e,"Assess and audit their home IdP (i.e., their own IdP) operations on an annual basis, and submit results to the FPMWG within 30 days of the audit’s completion",CA-2,Assess whether zero trust controls work as intended
+DoD ICAM Federation Framework v1.0,4.3.f,Ensure the minimum identity attributes identified in their FPS are included in any assertions issued by their home IdP,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,4.3.g,Ensure additional identity attributes are available upon valid request of a Relying Party (RP) and provided by their home IdP to the RP,AC-16,Attach attributes that access rules can use
+DoD ICAM Federation Framework v1.0,4.3.g,Ensure additional identity attributes are available upon valid request of a Relying Party (RP) and provided by their home IdP to the RP,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,4.3.h,"Provide written notice to the FPMA, no less than 30 days prior to planned changes in their IdP assertions",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.3.h,"Provide written notice to the FPMA, no less than 30 days prior to planned changes in their IdP assertions",CM-4,Analyze the security impact of a change before it is made
+DoD ICAM Federation Framework v1.0,4.3.i,"Designate a Federation POC to report compliance and operational status of Federation capabilities, and to represent the DoD ICAM SP at the FPMWG",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.3.j,"Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities",IA-13,Run identity providers and authorization servers as critical infrastructure
+DoD ICAM Federation Framework v1.0,4.3.j,"Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities",SC-8(1),Encrypt traffic with approved cryptography
+DoD ICAM Federation Framework v1.0,4.3.k,"Support contested, degraded, or operationally limited environments and provide details on this support in their FPS",CP-10,Restore identity and security services after a disruption
+DoD ICAM Federation Framework v1.0,4.4.a,"Serves as the initial governance forum for DoD components and Federation partners, to introduce nominees for Federation and examine DoD FP change requests (CR)",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.4.b,"Reviews, manages, and audits Federation documentation",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.4.c,Reviews CRs to the DoD FP and provide recommendations to the FPMA regarding CR approval,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.4.d,"Reviews new FPSs, evaluate their compliance with the DoD FP, and provide recommendations regarding their approval to the FPMA",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.4.e,Reviews proposed changes to approved FPSs and votes on whether the Chair should approval,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.4.f,"Periodically assesses approved FPSs of DoD ISPs, and ensure they comply with the DoD FP",CA-2,Assess whether zero trust controls work as intended
+DoD ICAM Federation Framework v1.0,4.4.g,"Ensure both internal and external federation members submit an annual self-assessment and audit of IdP operations to the FPMWG, and approve these assessments and audits based on the recommendation of the FPMWG",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.4.h,Review written notices provided by internal and external federation members regarding planned changes to their IdP assertions,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.4.i,Ensure the IdP assertions of DoD internal Federation members support the minimum identity attributes identified in their FPS,IA-13(2),Verify every assertion and token received
+DoD ICAM Federation Framework v1.0,4.4.j,"Ensure DoD external federation members’ FPs continue to align with the DoD FP via periodic re-mapping of each-other’s FPs after major FP updates, additional interoperability testing when DoD or the external partner makes changes or additions to its ICAM services, and periodic review of IFTAs",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.4.k,Receive and review the annual audits of IdP operations submitted by DoD internal and external federation members and recommend approval or disapproval to the FPMA,CA-2,Assess whether zero trust controls work as intended
+DoD ICAM Federation Framework v1.0,4.4.g-2,"If a DoD RP needs additional attributes for access management decisions, coordinate with the appropriate DoD internal federation members to ensure support",AC-16,Attach attributes that access rules can use
+DoD ICAM Federation Framework v1.0,4.4.g-2,"If a DoD RP needs additional attributes for access management decisions, coordinate with the appropriate DoD internal federation members to ensure support",SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,4.4.l,"Draft an FPMWG charter with further details on FPMWG membership, processes, procedures, and operations for signature by the FPMA",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.5.a,Provide representatives to participate in the FPMWG and other DoD ICAM Federation bodies as may be established in support of this Framework,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.5.b,Identify eligible external organizations and their trusted officers to join the DoD Federation and refer them to the FPMWG for evaluation of their FP,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.5.c,"In the event of a unique and urgent mission critical need, seek approval from their DoD Component chief information security officer and the FPMA to establish a bilateral trust agreement and federation with an internal or external federation partner outside of the DoD Federation",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.6.a,Establish a IFTA with the FPMA and operate in accordance with that agreement,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.6.b,Operate their home IdP in accordance with the standards documented in the IFTA,IA-13,Run identity providers and authorization servers as critical infrastructure
+DoD ICAM Federation Framework v1.0,4.6.c,Successfully complete yearly self-assessments and audits of the IdP operations,CA-2,Assess whether zero trust controls work as intended
+DoD ICAM Federation Framework v1.0,4.6.d,Ensure the minimum identity attributes identified in their IFTA are included in any assertions issued by their home IdPs,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,4.6.e,Ensure additional identity attributes are available upon valid request from a DoD RP via their home IdP,AC-16,Attach attributes that access rules can use
+DoD ICAM Federation Framework v1.0,4.6.e,Ensure additional identity attributes are available upon valid request from a DoD RP via their home IdP,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,4.6.f,Give written notice no less than 30 days prior to planned changes in the Federation member IdP assertions or change in status of any DoD-approved federation member to the DoD FPMA,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.6.f,Give written notice no less than 30 days prior to planned changes in the Federation member IdP assertions or change in status of any DoD-approved federation member to the DoD FPMA,CM-4,Analyze the security impact of a change before it is made
+DoD ICAM Federation Framework v1.0,4.6.g,"Notify the DoD FPMWG, in writing, of the successful completion of their annual audit and provide the results of the audit upon request",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.6.h,"Designate a Federation POC for their organization to maintain compliance and operational status of Federation capabilities, and to communicate with DoD on federation-related matters",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,4.6.i,"Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities",IA-13,Run identity providers and authorization servers as critical infrastructure
+DoD ICAM Federation Framework v1.0,4.6.i,"Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities",SC-8(1),Encrypt traffic with approved cryptography
+DoD ICAM Federation Framework v1.0,5.1.a,Perform authentication for end users/subscribers,IA-2,Authenticate every user before access
+DoD ICAM Federation Framework v1.0,5.1.a,Perform authentication for end users/subscribers,IA-8,Authenticate users from outside the agency
+DoD ICAM Federation Framework v1.0,5.1.b,Only allow DoD-approved methods of authentication,IA-2(1),Require MFA for privileged accounts
+DoD ICAM Federation Framework v1.0,5.1.b,Only allow DoD-approved methods of authentication,IA-8(2),Accept approved external authenticators
+DoD ICAM Federation Framework v1.0,5.1.c,Provide minimum required person and non-person entity identity attributes,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,5.1.d,Generate assertions containing the following metadata,IA-13,Run identity providers and authorization servers as critical infrastructure
+DoD ICAM Federation Framework v1.0,5.1.e,Disclose attributes through a data identity API rather than through the assertion itself,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,5.1.f,Each federation member will register the home IdP metadata with a Metadata Registration service provided by the Federation Operator,IA-8(4),Use defined federation profiles
+DoD ICAM Federation Framework v1.0,5.1.g,"When establishing a federation, the IdP shall disclose the details required to make a request to the RP or federation partner",CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,5.2,Minimum Required Entity Identity Attributes,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,5.3,Reauthentication and Session Requirements,AC-12,End sessions when conditions are no longer met
+DoD ICAM Federation Framework v1.0,5.3,Reauthentication and Session Requirements,IA-11,Re-authenticate when risk or context changes
+DoD ICAM Federation Framework v1.0,5.4,Establishing Federation Entity Identities (ID),IA-4,Assign each identity a unique identifier that is never reused
+DoD ICAM Federation Framework v1.0,5.5.1,Types of Events Recorded,AU-2,Decide which identity events to log
+DoD ICAM Federation Framework v1.0,5.5.2,Continuous Monitoring for Authentication and Access,AC-2(12),Monitor accounts for atypical use
+DoD ICAM Federation Framework v1.0,5.5.2,Continuous Monitoring for Authentication and Access,AU-6,Review and analyze identity activity
+DoD ICAM Federation Framework v1.0,6.1,Agreements with a Single External Partner,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,6.2.a,Conduct identity management responsibilities,AC-2,Manage every account from request to removal
+DoD ICAM Federation Framework v1.0,6.2.b,Share identity information,SC-16,Send identity attributes with integrity across systems
+DoD ICAM Federation Framework v1.0,6.2.c,Use identity information that has been shared with them,AC-3,Enforce access decisions at every resource
+DoD ICAM Federation Framework v1.0,6.2.c,Use identity information that has been shared with them,AC-16,Attach attributes that access rules can use
+DoD ICAM Federation Framework v1.0,6.2.d,Protect and secure identity information,SC-8(1),Encrypt traffic with approved cryptography
+DoD ICAM Federation Framework v1.0,6.2.d,Protect and secure identity information,SC-28(1),Encrypt stored data that must stay confidential
+DoD ICAM Federation Framework v1.0,6.2.e,Perform specific roles within the federation,CA-3,Approve and record every federation trust agreement
+DoD ICAM Federation Framework v1.0,6.2.f,Managing liability and legal issues,CA-3,Approve and record every federation trust agreement
+NIST AI RMF 1.0 + Generative AI Profile,GOVERN 1.5,"Ongoing monitoring and periodic review of the risk management process and its outcomes are planned, organizational roles and responsibilities are clearly defined, including determining the frequency of periodic review",CA-7,Monitor controls continuously
+NIST AI RMF 1.0 + Generative AI Profile,GOVERN 1.6,Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities,CM-8,"Inventory every component, agents included"
+NIST AI RMF 1.0 + Generative AI Profile,GOVERN 4.3,"Organizational practices are in place to enable AI testing, identification of incidents, and information sharing",CA-2,Assess whether zero trust controls work as intended
+NIST AI RMF 1.0 + Generative AI Profile,GOVERN 6.1,"Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third party’s intellectual property or other rights",AC-20,Govern access from systems the agency does not own or manage
+NIST AI RMF 1.0 + Generative AI Profile,GOVERN 6.2,Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk,CP-10,Restore identity and security services after a disruption
+NIST AI RMF 1.0 + Generative AI Profile,MANAGE 3.1,"AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented",AC-20,Govern access from systems the agency does not own or manage
+NIST AI RMF 1.0 + Generative AI Profile,MANAGE 3.1,"AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented",CA-7,Monitor controls continuously
+NIST AI RMF 1.0 + Generative AI Profile,MANAGE 3.2,Pre-trained models which are used for development are monitored as part of AI system regular  monitoring and maintenance,CM-14,Run only software and firmware with a valid signature
+NIST AI RMF 1.0 + Generative AI Profile,MANAGE 3.2,Pre-trained models which are used for development are monitored as part of AI system regular  monitoring and maintenance,SI-7,"Detect unauthorized changes to software, firmware and identity data"
+NIST AI RMF 1.0 + Generative AI Profile,MANAGE 4.1,"Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management",CA-7,Monitor controls continuously
+NIST AI RMF 1.0 + Generative AI Profile,MANAGE 4.1,"Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management",SI-4,Monitor systems for attacks and misuse
+NIST AI RMF 1.0 + Generative AI Profile,MANAGE 4.3,"Incidents and errors are communicated to relevant AI actors including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented",IR-4,Handle identity incidents end to end
+NIST AI RMF 1.0 + Generative AI Profile,MAP 1.6,"System requirements (e.g., “the system shall respect the privacy of its users”) are elicited from and understood by relevant AI actors.  Design decisions take socio-technical implications into account to address AI risks",RA-3,Assess identity and access risk across the enterprise
+NIST AI RMF 1.0 + Generative AI Profile,MAP 4.1,"Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third-party’s intellectual property or other rights",RA-3,Assess identity and access risk across the enterprise
+NIST AI RMF 1.0 + Generative AI Profile,MAP 4.2,Internal risk controls for components of the AI system including third-party AI technologies are identified and documented,AC-6,Grant only the access each identity needs
+NIST AI RMF 1.0 + Generative AI Profile,MAP 4.2,Internal risk controls for components of the AI system including third-party AI technologies are identified and documented,AC-24,"Decide each agent tool call, not just the session"
+NIST AI RMF 1.0 + Generative AI Profile,MAP 5.1,"Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented",RA-3,Assess identity and access risk across the enterprise
+NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.4,The functionality and behavior of the AI system and its components – as identified in the MAP function – are monitored when in production,SI-4,Monitor systems for attacks and misuse
+NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.6,"AI system is evaluated regularly for safety risks – as identified in the MAP function. The AI system to be deployed is demonstrated to be safe, its residual negative risk does not exceed the risk tolerance, and can fail safely, particularly if made to operate beyond its knowledge limits. Safety metrics implicate system reliability and robustness, real-time monitoring, and response times for AI system failures",CA-2,Assess whether zero trust controls work as intended
+NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.7,AI system security and resilience – as identified in the MAP function – are evaluated and documented,CA-2,Assess whether zero trust controls work as intended
+NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.7,AI system security and resilience – as identified in the MAP function – are evaluated and documented,RA-5,"Scan for vulnerabilities, identity infrastructure included"
+NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.10,Privacy risk of the AI system – as identified in the MAP function – is examined and documented,RA-3,Assess identity and access risk across the enterprise
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",AC-2,Manage every account from request to removal
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",AC-2(1),"Automate joiner, mover and leaver changes"
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",AC-2(3),"Disable accounts that expire, go unused or are no longer needed"
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",AC-2(9),End shared accounts for services and agents
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",IA-4,Assign each identity a unique identifier that is never reused
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",IA-5,Manage authenticators through their whole life
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",IA-5(1),Make passwords hard to guess and safe to store
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-01,"Identities and credentials for authorized users, services, and hardware are managed by the organization",PS-4,Remove access when a person leaves
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,IA-12,Proof a person's identity before issuing credentials
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,IA-12(2),Collect identity evidence at the right strength
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,IA-12(3),Validate and verify identity evidence
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",AC-7,Limit repeated failed sign-in attempts
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-2,Authenticate every user before access
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-2(1),Require MFA for privileged accounts
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-2(2),Require MFA for every user
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-2(8),Use replay-resistant authentication
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-2(12),Accept PIV credentials
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-3,Identify and authenticate devices before they connect
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-6,Hide authentication input as it is typed
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-8,Authenticate users from outside the agency
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-8(1),Accept other agencies' PIV credentials
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-8(2),Accept approved external authenticators
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-9,Authenticate every service before it connects
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-03,"Users, services, and hardware are authenticated",IA-11,Re-authenticate when risk or context changes
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-04,"Identity assertions are protected, conveyed, and verified",IA-8(4),Use defined federation profiles
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-04,"Identity assertions are protected, conveyed, and verified",IA-13,Run identity providers and authorization servers as critical infrastructure
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-04,"Identity assertions are protected, conveyed, and verified",IA-13(2),Verify every assertion and token received
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-04,"Identity assertions are protected, conveyed, and verified",IA-13(3),"Issue delegated, short-lived tokens to agents"
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-04,"Identity assertions are protected, conveyed, and verified",SC-16,Send identity attributes with integrity across systems
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-04,"Identity assertions are protected, conveyed, and verified",SC-23,Protect session authenticity
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-2(7),Manage privileged accounts by role
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-3,Enforce access decisions at every resource
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-5,Separate duties that should not sit with one person
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-6,Grant only the access each identity needs
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-6(2),Use separate accounts for administration
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-6(5),Limit privileged accounts to defined roles
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-6(7),Review user privileges on a schedule
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-12,End sessions when conditions are no longer met
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-16,Attach attributes that access rules can use
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-22,"Control who can post to public systems, and check what is posted"
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",AC-24,"Decide each agent tool call, not just the session"
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-05,"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",PS-5,Adjust access when a person changes roles
+"NIST Cyber AI Profile (IR 8596, draft)",PR.AA-06,"Physical access to assets is managed, monitored, and enforced commensurate with risk",PE-2,Authorize physical access from the authoritative identity
+"COSIS SP 800-53 overlays (IR 8605 series, drafts)",AC-3,Access Enforcement,AC-3,Enforce access decisions at every resource
+"COSIS SP 800-53 overlays (IR 8605 series, drafts)",AC-22,Publicly Accessible Content,AC-22,"Control who can post to public systems, and check what is posted"
+dodztra,1.1,Continuous Multifactor Authentication,IA-2(1),Require MFA for privileged accounts
+dodztra,1.1,Continuous Multifactor Authentication,IA-2(2),Require MFA for every user
+dodztra,1.1,Continuous Multifactor Authentication,IA-11,Re-authenticate when risk or context changes
+dodztra,1.2,Behavioral Biometrics,AC-2(12),Monitor accounts for atypical use
+dodztra,2.1,Attribute-Based Access Control (ABAC),AC-3,Enforce access decisions at every resource
+dodztra,2.1,Attribute-Based Access Control (ABAC),AC-16,Attach attributes that access rules can use
+dodztra,2.2.1,"Continuous, automated, Inventory & Telemetry",CM-8,"Inventory every component, agents included"
+dodztra,2.2.2,Status Scans & Dynamic Instrumentation,AC-19,Allow mobile devices only when they meet policy
+dodztra,2.2.2,Status Scans & Dynamic Instrumentation,RA-5,"Scan for vulnerabilities, identity infrastructure included"
+dodztra,2.2.3,Dynamic Device Service Updates,CM-6,"Enforce secure configuration settings, identity systems included"
+dodztra,2.2.3,Dynamic Device Service Updates,SI-2,Remediate flaws in risk order
+dodztra,2.3,Just in Time Authorization,AC-6(5),Limit privileged accounts to defined roles
+dodztra,2.4,Privileged Access Management,AC-2(7),Manage privileged accounts by role
+dodztra,2.4,Privileged Access Management,AC-6(5),Limit privileged accounts to defined roles
+dodztra,2.4,Privileged Access Management,AC-6(9),Log every use of privileged functions

@@ -40,7 +40,8 @@
    "id": "GV.OC-03",
    "title": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
    "level": "subcategory",
-   "parent": "GV.OC"
+   "parent": "GV.OC",
+   "identity": true
   },
   {
    "id": "GV.OC-04",
@@ -121,7 +122,8 @@
    "id": "GV.RM-03",
    "title": "Cybersecurity risk management activities and outcomes are included in enterprise risk management processes",
    "level": "subcategory",
-   "parent": "GV.RM"
+   "parent": "GV.RM",
+   "identity": true
   },
   {
    "id": "GV.RM-04",
@@ -164,7 +166,8 @@
    "id": "GV.RR-02",
    "title": "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",
    "level": "subcategory",
-   "parent": "GV.RR"
+   "parent": "GV.RR",
+   "identity": true
   },
   {
    "id": "GV.RR-03",
@@ -195,7 +198,8 @@
    "id": "GV.SC-02",
    "title": "Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
    "level": "subcategory",
-   "parent": "GV.SC"
+   "parent": "GV.SC",
+   "identity": true
   },
   {
    "id": "GV.SC-03",
@@ -276,7 +280,8 @@
    "id": "ID.AM-03",
    "title": "Representations of the organization's authorized network communication and internal and external network data flows are maintained",
    "level": "subcategory",
-   "parent": "ID.AM"
+   "parent": "ID.AM",
+   "identity": true
   },
   {
    "id": "ID.AM-04",
@@ -308,7 +313,8 @@
    "id": "ID.AM-08",
    "title": "Systems, hardware, software, services, and data are managed throughout their life cycles",
    "level": "subcategory",
-   "parent": "ID.AM"
+   "parent": "ID.AM",
+   "identity": true
   },
   {
    "id": "ID.BE",
@@ -409,7 +415,8 @@
    "id": "ID.IM-03",
    "title": "Improvements are identified from execution of operational processes, procedures, and activities",
    "level": "subcategory",
-   "parent": "ID.IM"
+   "parent": "ID.IM",
+   "identity": true
   },
   {
    "id": "ID.IM-04",
@@ -442,7 +449,8 @@
    "id": "ID.RA-03",
    "title": "Internal and external threats to the organization are identified and recorded",
    "level": "subcategory",
-   "parent": "ID.RA"
+   "parent": "ID.RA",
+   "identity": true
   },
   {
    "id": "ID.RA-04",
@@ -478,7 +486,8 @@
    "id": "ID.RA-09",
    "title": "The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
    "level": "subcategory",
-   "parent": "ID.RA"
+   "parent": "ID.RA",
+   "identity": true
   },
   {
    "id": "ID.RA-10",
@@ -1047,7 +1056,8 @@
    "id": "DE.AE-04",
    "title": "The estimated impact and scope of adverse events are understood",
    "level": "subcategory",
-   "parent": "DE.AE"
+   "parent": "DE.AE",
+   "identity": true
   },
   {
    "id": "DE.AE-05",
@@ -1085,7 +1095,8 @@
    "id": "DE.CM-01",
    "title": "Networks and network services are monitored to find potentially adverse events",
    "level": "subcategory",
-   "parent": "DE.CM"
+   "parent": "DE.CM",
+   "identity": true
   },
   {
    "id": "DE.CM-02",
@@ -1332,7 +1343,8 @@
    "id": "RS.MA-03",
    "title": "Incidents are categorized and prioritized",
    "level": "subcategory",
-   "parent": "RS.MA"
+   "parent": "RS.MA",
+   "identity": true
   },
   {
    "id": "RS.MA-04",
@@ -1364,7 +1376,8 @@
    "id": "RS.MI-02",
    "title": "Incidents are eradicated",
    "level": "subcategory",
-   "parent": "RS.MI"
+   "parent": "RS.MI",
+   "identity": true
   },
   {
    "id": "RS.MI-03",

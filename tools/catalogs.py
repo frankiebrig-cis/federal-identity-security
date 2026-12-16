@@ -723,8 +723,14 @@ def sp80063(vol):
     b, src = fetch(vol)
     s = b.decode("utf-8")
     num, items = [0, 0, 0], []
-    for lvl, hid, txt in re.findall(r'<h([1-3])[^>]*id="([^"]+)"[^>]*>(.*?)</h\1>', s, re.S):
+    norm = {}  # level -> True (normative) / False (informative), as each section declares it
+    for m in re.finditer(r'<h([1-3])[^>]*id="([^"]+)"[^>]*>(.*?)</h\1>(.{0,400})', s, re.S):
+        lvl, hid, txt, after = m.groups()
         lvl = int(lvl); t = re.sub(r"<[^>]+>", "", H.unescape(txt)).strip()
+        mark = re.search(r"This section is (informative|normative)", re.sub(r"<[^>]+>", "", after))
+        norm = {k: v for k, v in norm.items() if k < lvl}
+        if mark: norm[lvl] = mark.group(1) == "normative"
+        normative = next((norm[k] for k in sorted(norm, reverse=True)), False)
         if lvl == 1 and hid in SKIP63: num = [num[0], 0, 0]; skip = True; continue
         if lvl == 1: skip = False; num = [num[0] + 1, 0, 0]
         elif skip: continue
@@ -733,21 +739,22 @@ def sp80063(vol):
             for i in range(lvl, 3): num[i] = 0
         sec = ".".join(str(n) for n in num[:lvl])
         items.append({"id": sec, "title": t, "level": ("chapter", "section", "subsection")[lvl - 1],
-                      "anchor": SRC[vol] + "#" + hid, "identity": True} | ({"parent": sec.rsplit(".", 1)[0]} if lvl > 1 else {}))
+                      "anchor": SRC[vol] + "#" + hid, "normative": normative} | ({"identity": True} if normative else {})
+                     | ({"parent": sec.rsplit(".", 1)[0]} if lvl > 1 else {}))
     if vol in LEVELS:
         p, name = LEVELS[vol]
         items = [{"id": f"{p}{n}", "title": f"{name} {n}", "level": "assurance level", "identity": True} for n in (1, 2, 3)] + items
     vers = {"sp80063": "SP 800-63-4", "sp80063a": "SP 800-63A-4", "sp80063b": "SP 800-63B-4", "sp80063c": "SP 800-63C-4"}[vol]
     return {"framework": vol, "document": "sp80063", "release": "Rev 4 (final)", "edition": "800-63-4", "released": "2025-08-01",
             "source": src | {"name": f"NIST {vers} official HTML edition, numbered sections"},
-            "identityRule": "All sections (digital identity guidelines)", "items": items}
+            "identityRule": "The assurance levels and every section the volume marks normative; informative sections are listed but not flagged", "items": items}
 
 
 def main():
     arch = json.loads((ROOT / "data/architecture.json").read_text())
     uc = json.loads((ROOT / "data/use-cases.json").read_text())
-    used53 = {x for c in arch["components"] for x in c["sp80053Site"]} | {u["control"] for u in uc["useCases"]}
-    usedcsf = {x for c in arch["components"] for x in c["csfSite"]} | {x for u in uc["useCases"] for x in u["csf"]}
+    used53 = {x for c in arch["components"] for x in c["sp80053Site"]} | {x for u in uc["useCases"] for x in u["frameworks"].get("sp80053", [])}
+    usedcsf = {x for c in arch["components"] for x in c["csfSite"]} | {x for u in uc["useCases"] for x in u["frameworks"].get("csf", [])}
     xw171 = json.loads((ROOT / "data/crosswalks.json").read_text())
     save(CAT / "sp80053.json", sp80053(used53))
     save(CAT / "csf.json", csf(usedcsf))

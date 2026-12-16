@@ -833,6 +833,31 @@
      "M",
      "H"
     ]
+   },
+   "IA-12(4)": {
+    "title": "In-person Validation and Verification",
+    "baselines": [
+     "H"
+    ]
+   },
+   "IA-12(5)": {
+    "title": "Address Confirmation",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "PM-26": {
+    "title": "Complaint Management",
+    "baselines": [
+     "P"
+    ]
+   },
+   "PT-3": {
+    "title": "Personally Identifiable Information Processing Purposes",
+    "baselines": [
+     "P"
+    ]
    }
   }
  },
