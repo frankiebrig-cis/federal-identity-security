@@ -57,7 +57,16 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;p
 .res .k{grid-row:1/3;grid-column:2;align-self:center;font-size:12px;color:var(--mute);white-space:nowrap}
 .res .none{color:var(--mute);font-size:15px;padding:12px 0 0}
 /* explorer cards */
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:step}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:step}
+.flow .card h2{font-size:18px}.flow .card p{font-size:14px}
+.start{margin:0 0 26px}.sth{font-size:20px;margin:0 0 4px;font-weight:600}.sts{margin:0 0 12px;color:var(--mute);max-width:70ch}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px}
+.whob{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;min-height:88px}
+.whob b{font-size:18px}.whob span{font-size:14px;opacity:.92}.whob:hover{filter:brightness(1.08)}
+.chd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}.chd>summary::-webkit-details-marker{display:none}
+.chd>summary::before{content:"▸";color:var(--mute);font-size:18px;transition:transform .15s}.chd[open]>summary::before{transform:rotate(90deg)}.chd>summary h2{margin:0}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.who{grid-template-columns:1fr}}
 .card{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;padding:20px 22px 20px;text-decoration:none;counter-increment:step}
 .card::before{content:counter(step);font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 .card:hover{border-color:var(--acc)}
@@ -149,11 +158,12 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 <main class="wrap" id="main" tabindex="-1">
   <p class="eyebrow">Federal Identity Security</p>
   <h1>From federal policy to architecture to use cases</h1>
-  <p class="lede">Three connected explorers for federal identity programs. The <b>reference</b> maps the laws, orders, OMB memos, NIST standards and agency guidance that set the requirements. The <b>architecture</b> places them on a standards-based zero trust identity architecture. The <b>use cases</b> show how the architecture meets each requirement, with the evidence an assessor would examine.</p>
-  <p class="cta"><a class="cta-b" href="profile/">Build your profile</a><span>Federal civilian agency or DoD contractor: see the frameworks, components, use cases, gaps and deadlines that apply to you.</span></p>
+  <p class="lede">Federal identity requirements, from the policy that sets them to the <b>NIST SP 800-207 architecture</b> that carries them out and the <b>use cases</b> that show how, with the evidence an assessor would examine. Start with what applies to you.</p>
+  <div class="start" aria-labelledby="sth"><h2 id="sth" class="sth">Build your profile</h2><p class="sts">Pick who you are. You get the frameworks, components, use cases, gaps and deadlines that apply to you, and can open them in the Explorer.</p>
+    <div class="who"><a class="whob" href="profile/#p=civ"><b>Federal civilian agency</b><span>FISMA system: SP 800-53 baseline, SP 800-63-4 IAL/AAL/FAL, ZTMM, FICAM</span></a><a class="whob" href="profile/#p=dod"><b>DoD contractor handling CUI</b><span>DFARS 7012 and CMMC Level 2: SP 800-171 Rev 2</span></a></div></div>
 
   <div class="srch" role="search">
-    <label for="q">Search all three explorers</label>
+    <label for="q">Or search everything</label>
     <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="AC-2, M-26-15, PIV, token, agent…" autocomplete="off" aria-describedby="qhint" aria-controls="res">
     <p class="hint" id="qhint">Try <span id="tries"></span> · press <kbd>/</kbd> to search</p>
@@ -161,21 +171,14 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   <div class="res" id="res" aria-live="polite" hidden></div>
 
   <section class="blk" aria-labelledby="exh">
-    <h2 class="sec" id="exh">The explorers</h2>
-    <p class="sub">Each one links to the others: documents open their lineage, components open their architecture card, controls open their use case.</p>
+    <h2 class="sec" id="exh">Or browse the Explorer</h2>
+    <p class="sub">One page with five views. Anything you open links to everything it touches.</p>
     <ol class="flow" id="cards"></ol>
   </section>
 
   <section class="blk" aria-labelledby="huh">
-    <h2 class="sec" id="huh">How to use</h2>
-    <p class="sub">Four steps take any requirement from the policy that sets it to the evidence that shows it working, for people, machines and AI agents alike. Try them on your own requirement below.</p>
-    <ol class="steps">
-      <li><a href="explore/#v=items"><i>1</i><b>Find the requirement</b><span>In the <em>Explorer</em>, pick a framework under <em>Framework items</em>, or open a document under <em>Documents</em> to see what it implements and what implements it.</span><u>Framework items →</u></a></li>
-      <li><a href="explore/"><i>2</i><b>See where it lands</b><span>Under <em>Components</em>, open a component to see its plane, every document that defines, requires or guides it, its controls and the use cases that flow through it.</span><u>Components →</u></a></li>
-      <li><a href="explore/#v=uc"><i>3</i><b>See it work</b><span>Under <em>Use cases</em>, open one to see who acts, the flow through the components, the framework items it implements and the documents that drive it.</span><u>Use cases →</u></a></li>
-      <li><a href="#downloads"><i>4</i><b>Take the evidence</b><span>Each use case names the evidence an assessor examines. Download the tables, the workbook or the OSCAL component definition for your own tools.</span><u>Downloads →</u></a></li>
-    </ol>
-    <h3 class="sec2" id="chh">Follow a requirement through</h3>
+    <details class="chd"><summary><h2 class="sec" id="huh">Follow a requirement through</h2></summary>
+
     <p class="sub">Start from a document, an SP 800-53 control, a CSF 2.0 subcategory, an SP 800-171 requirement, an SP 800-63-4 level or a component. Every hop is a real link in the data: the component cites the document, carries the control, and the control’s use case runs through it. Use the pickers to try the other links.</p>
     <div class="cb">
       <div class="cbq"><label for="cbq">Start from</label><input id="cbq" type="search" placeholder="M-22-09, AC-2, PR.AA-05, 03.05.03, AAL3, PKI…" autocomplete="off" aria-controls="cbres"><ul class="cbres" id="cbres" role="listbox" hidden></ul></div>
@@ -184,6 +187,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     </div>
     <p class="via" id="cbvia" hidden></p>
     <ol class="chain" id="chain" aria-live="polite"></ol>
+    </details>
   </section>
 
   <section class="blk" aria-labelledby="rlh">
@@ -265,7 +269,7 @@ $("tries").innerHTML=["AC-2","M-26-15","PR.AA-05","token","agent","PIV"].map(t=>
 $("qhint").addEventListener("click",ev=>{const b=ev.target.closest("[data-try]");if(b){q.value=b.dataset.try;q.dispatchEvent(new Event("input"));q.focus()}});
 const q0=new URLSearchParams(location.search).get("q");if(q0){q.value=q0;search(q0)}
 /* ---------- explorer cards ---------- */
-$("cards").innerHTML=CARDS.map(c=>`<li><a class="card" href="${c.h}"><h2>${e(c.n)}</h2><p>${e(c.p)}</p><span class="nums">${c.nums.map(([v,l])=>`<span><b>${v}</b>${e(l)}</span>`).join("")}</span><span class="st">Open the explorer →<span>Data as of ${e(fmtD(c.asOf))}</span></span></a></li>`).join("");
+$("cards").innerHTML=CARDS.map(c=>`<li><a class="card" href="${c.h}"><h2>${e(c.n)}</h2><p>${e(c.p)}</p><span class="nums">${c.nums.map(([v,l])=>`<span><b>${v}</b>${e(l)}</span>`).join("")}</span><span class="st">Open →</span></a></li>`).join("");
 /* ---------- how to use: live chain builder ---------- */
 const CTO=["req","def","auth","guide","meas"];
 const SCN={p:"People",n:"Non-human identities",a:"AI agents"};

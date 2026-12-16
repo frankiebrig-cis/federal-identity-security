@@ -93,11 +93,12 @@ details.fwd summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
  <section class="step" id="s3" hidden><h2><i>3</i>Which frameworks apply?</h2><p>Preselected for your profile. Add or remove any. Counts are the identity requirements that apply at your level.</p><div class="fws" id="fws"></div></section>
  <section id="out" hidden>
   <div class="sum" id="sum"></div>
+  <p class="note"><a id="toex2" href="../explore/">Open your profile in the Explorer →</a> Every view there shows only what applies to you.</p>
   <section class="step"><h2>Your architecture</h2><p>The SP 800-207 layers. Highlighted components take part in at least one use case you need; the number is how many.</p><div class="lay" id="arch"></div></section>
   <section class="step"><h2>Your use cases</h2><p>Grouped by identity theme. Each one says how the architecture meets your requirements; open it for the steps, evidence and references.</p><div id="ucs"></div></section>
   <section class="step"><h2>Requirements by framework</h2><p>Every applicable requirement and the use cases that implement it. A requirement with no use case is a gap.</p><div id="reqs"></div></section>
   <section class="step"><h2>Your deadlines</h2><p id="msh"></p><div class="scroll"><table id="ms"><thead><tr><th>Date</th><th>Milestone</th><th>Source</th><th>Applies to</th></tr></thead><tbody></tbody></table></div></section>
-  <section class="step"><h2>Take it with you</h2><p>The link keeps your choices. The CSV lists every applicable requirement with its use cases and components.</p><div class="acts"><button type="button" class="btn pri" id="csv">Download CSV</button><button type="button" class="btn" id="copy">Copy link</button></div><p class="note" id="copied" aria-live="polite"></p></section>
+  <section class="step"><h2>Take it with you</h2><p>The link keeps your choices. The CSV lists every applicable requirement with its use cases and components.</p><div class="acts"><a class="btn pri" id="toex" href="../explore/">Open in the Explorer</a><button type="button" class="btn" id="csv">Download CSV</button><button type="button" class="btn" id="copy">Copy link</button></div><p class="note" id="copied" aria-live="polite"></p></section>
  </section>
 </div></main>
 <script>
@@ -134,7 +135,8 @@ function render(){renderWho();renderLv();renderFws();const p=P[S.p];$("out").hid
  const up=ms.filter(m=>m[0]>=today);$("msh").textContent=`${up.length} upcoming and ${ms.length-up.length} past, for ${p.milestones.slice(0,3).join(", ")}${p.milestones.length>3?" and related scopes":""}.`;
  $("ms").tBodies[0].innerHTML=[...up,...ms.filter(m=>m[0]<today).reverse()].map(m=>`<tr class="${m[0]<today?"past":""}"><td class="d">${e(m[1]||m[0])}</td><td>${e(m[2])}</td><td>${e(m[4])}</td><td>${e(m[3])}</td></tr>`).join("");
  save()}
-function save(){const h=new URLSearchParams();if(S.p){h.set("p",S.p);if(S.p==="civ"){h.set("lvl",S.lvl);h.set("ial",S.ial);h.set("fal",S.fal)}h.set("aal",S.aal);h.set("fw",S.fw.join(","))}const s=h.toString();history.replaceState(null,"",s?"#"+s:location.pathname)}
+function save(){const h=new URLSearchParams();if(S.p){h.set("p",S.p);if(S.p==="civ"){h.set("lvl",S.lvl);h.set("ial",S.ial);h.set("fal",S.fal)}h.set("aal",S.aal);h.set("fw",S.fw.join(","))}const s=h.toString();
+ {const x=new URLSearchParams(s);if(x.has("fw")){x.set("pfw",x.get("fw"));x.delete("fw")}const a=$("toex"),b=$("toex2");const href="../explore/"+(s?"#"+x:"");if(a)a.href=href;if(b)b.href=href}history.replaceState(null,"",s?"#"+s:location.pathname)}
 function load(){const h=new URLSearchParams(location.hash.slice(1));const p=h.get("p");if(!P[p])return;S.p=p;S.lvl=["L","M","H"].includes(h.get("lvl"))?h.get("lvl"):"M";["ial","aal","fal"].forEach(k=>{const v=+h.get(k);S[k]=[1,2,3].includes(v)?v:2});const f=h.get("fw");S.fw=f!==null?f.split(",").filter(k=>FW[k]):P[p].defaults.filter(k=>FW[k])}
 $("who").addEventListener("click",ev=>{const b=ev.target.closest("[data-p]");if(!b)return;if(S.p!==b.dataset.p){S.p=b.dataset.p;S.fw=P[S.p].defaults.filter(k=>FW[k])}render()});
 $("lv").addEventListener("change",ev=>{const t=ev.target;if(t.id==="lvl"){S.lvl=t.value;const n={L:1,M:2,H:3}[t.value];S.ial=S.aal=S.fal=n}else if(["ial","aal","fal"].includes(t.id))S[t.id]=+t.value;render()});
