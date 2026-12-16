@@ -4,6 +4,11 @@
   {
    "date": "2026-12-16",
    "area": "site",
+   "change": "The three explorers are now one Explorer (/explore/) with five views: Documents, Components, Use cases, Framework items and Milestones. One search and one identity theme filter apply to every view, each view adds its own filters and sort options, and every item opens in the same detail panel with links to what it touches (a document lists the components that cite it and the use cases it drives; a component lists its use cases; a framework item shows its official text and its use cases). The two control indexes are now the Framework items view; the Architecture reference index is folded into each document's details. The old /reference/, /architecture/ and /use-cases/ addresses redirect, including their deep links."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "site",
    "change": "Lighter pages: the reference map shows the first 8 cards of each long tier with a Show all button (all cards appear when a filter is on, and a selected lineage is always shown); the map legend is collapsed under How to read the map; the full reference table is collapsed and can be sorted by tier, newest, oldest, name or issuer. Use cases and Architecture keep search, theme (and Group by) in the main bar, move the rest under More filters (which shows how many are set), and add Sort options (use cases: theme, control number, most framework items, baseline; components: architecture order, name, most items in the shown framework), kept in the link. Reset on the use cases page no longer sets the No baseline filter."
   },
   {
