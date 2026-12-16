@@ -1,7 +1,7 @@
 {
  "$about": "Every reference document in the Federal Identity Security explorers, one joined record each: metadata, typed lineage (parents and children, each with its basis), identity themes, the control framework it sets, the architecture components that cite it, the use cases that rely on it and its dated milestones. Built from /data by build/build.py; do not edit by hand.",
  "site": "https://frankiebrig-cis.github.io/federal-identity-security/",
- "asOf": "2026-12-14",
+ "asOf": "2026-12-16",
  "count": 111,
  "otherSources": [
   {
@@ -84,6 +84,7 @@
    "tier": "Statutes",
    "issuer": "Congress",
    "date": "Dec 2014",
+   "issued": "2014-12",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -227,6 +228,7 @@
    "tier": "Statutes",
    "issuer": "Congress",
    "date": "Dec 2022",
+   "issued": "2022-12",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -281,14 +283,15 @@
    "tier": "Statutes",
    "issuer": "Congress / CISA rule",
    "date": "2022 · final rule at OIRA since Oct 1, 2026",
+   "issued": "2022-03-15",
    "status": "Draft, pending or verify",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Critical infrastructure"
    ],
-   "summary": "Incident reporting for critical infrastructure. CISA sent the final rule to OIRA on Oct 1, 2026 (RIN 1670-AA04); it has not been published, and reporting stays voluntary until it takes effect.",
-   "sourceUrl": "https://www.insideprivacy.com/critical-infrastructure/cisa-submits-final-circia-rule-for-omb-review/",
+   "summary": "Incident reporting for critical infrastructure. CISA sent the final rule to OIRA on Oct 1, 2026 (RIN 1670-AA04); still under review and unpublished as of Dec 16, 2026, and reporting stays voluntary until it takes effect.",
+   "sourceUrl": "https://www.cisa.gov/circia",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=circia",
    "identityThemes": [],
    "parents": [],
@@ -313,14 +316,15 @@
    "name": "Cybersecurity Information Sharing Act of 2015",
    "tier": "Statutes",
    "issuer": "Congress",
-   "date": "Expires Dec 11, 2026",
+   "date": "Extended through Mar 19, 2027",
+   "issued": "2015-12-18",
    "status": "Draft, pending or verify",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Critical infrastructure"
    ],
-   "summary": "Liability protection for sharing threat indicators. The Sept 2, 2026 continuing resolution extended it to Dec 11, 2026. A House stopgap introduced Dec 8, 2026 would extend it again; recheck after Dec 11.",
+   "summary": "Liability protection for sharing threat indicators. Continuing resolutions extended it to Dec 11, 2026 (signed Sept 2026) and then to Mar 19, 2027 (signed Dec 12, 2026). The FY27 NDAA proposes a 10-year reauthorization; recheck before Mar 19, 2027.",
    "sourceUrl": "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/automated-indicator-sharing-ais",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=cisa15",
    "identityThemes": [],
@@ -346,13 +350,13 @@
    ],
    "milestones": [
     {
-     "date": "2026-12-11",
-     "milestone": "Cybersecurity Information Sharing Act of 2015 expires unless extended",
+     "date": "2027-03-19",
+     "milestone": "Cybersecurity Information Sharing Act of 2015 expires unless extended again (CR signed Dec 12, 2026)",
      "appliesTo": "Information sharing",
      "themes": [
       "Identity logging and detection"
      ],
-     "dateSource": "Verified"
+     "dateSource": "Secondary source"
     }
    ]
   },
@@ -362,6 +366,7 @@
    "tier": "National strategy",
    "issuer": "White House",
    "date": "Released Dec 4, 2025",
+   "issued": "2025-12-04",
    "status": "Strategy",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -390,6 +395,7 @@
    "tier": "National strategy",
    "issuer": "White House / ONCD",
    "date": "Mar 6, 2026",
+   "issued": "2026-03-06",
    "status": "Strategy",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -462,6 +468,7 @@
    "tier": "National strategy",
    "issuer": "White House / ONCD",
    "date": "Mar 2023 · May 2024",
+   "issued": "2023-03",
    "status": "Superseded or amended",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -497,10 +504,11 @@
    "name": "America's AI Action Plan",
    "tier": "National strategy",
    "issuer": "White House / OSTP",
-   "date": "July 2025",
+   "date": "July 23, 2025",
+   "issued": "2025-07-23",
    "status": "Strategy",
    "identityCritical": false,
-   "rechecked": null,
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
@@ -546,6 +554,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Aug 2004",
+   "issued": "2004-08",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -641,6 +650,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "May 12, 2021",
+   "issued": "2021-05-12",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -752,6 +762,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Jan 16, 2025",
+   "issued": "2025-01-16",
    "status": "Superseded or amended",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -805,6 +816,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "June 6, 2025",
+   "issued": "2025-06-06",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -871,6 +883,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Mar 18, 2025",
+   "issued": "2025-03-18",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -889,7 +902,14 @@
      "basis": "Directs a review of NSM-22 and recommendations to revise or replace it"
     }
    ],
-   "children": [],
+   "children": [
+    {
+     "id": "anchor",
+     "name": "ANCHOR-CI (successor to CIPAC)",
+     "link": "Builds on",
+     "basis": "The establishment notice cites EO 14239 as the basis for its state and local Regional Coordinating Councils"
+    }
+   ],
    "framework": null,
    "citedBy": [],
    "useCases": [],
@@ -901,9 +921,10 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Aug 21, 2025",
+   "issued": "2025-08-21",
    "status": "Binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity"
    ],
@@ -940,6 +961,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Mar 6, 2026",
+   "issued": "2026-03-06",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -976,6 +998,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "June 2, 2026",
+   "issued": "2026-06-02",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -1020,9 +1043,10 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "June 22, 2026",
+   "issued": "2026-06-22",
    "status": "Binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Post-quantum",
     "Identity"
@@ -1107,25 +1131,25 @@
      "themes": [
       "Cryptography, PKI and PQC"
      ],
-     "dateSource": "Secondary source"
+     "dateSource": "Computed"
     },
     {
      "date": "2026-12-19",
-     "milestone": "EO 14412: first FAR rule due (covered contractors to use NIST PQC algorithms by Dec 31, 2030)",
+     "milestone": "EO 14412: FAR Council proposed rule due (covered contractors to comply with FIPS, incl. PQC, by Dec 31, 2030)",
      "appliesTo": "Contractors",
      "themes": [
       "Cryptography, PKI and PQC"
      ],
-     "dateSource": "Secondary source"
+     "dateSource": "Computed"
     },
     {
      "date": "2027-03-19",
-     "milestone": "EO 14412: second FAR rule due (contractor disclosure of cryptographic vulnerabilities)",
+     "milestone": "EO 14412: FAR Council proposed rule due (contractor vulnerability disclosure programs covering cryptographic vulnerabilities)",
      "appliesTo": "Contractors",
      "themes": [
       "Cryptography, PKI and PQC"
      ],
-     "dateSource": "Secondary source"
+     "dateSource": "Computed"
     },
     {
      "date": "2030-12-31",
@@ -1154,6 +1178,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "June 5, 2026",
+   "issued": "2026-06-05",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -1194,6 +1219,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "June 12, 2026",
+   "issued": "2026-06-12",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -1248,6 +1274,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Sept 29, 2026",
+   "issued": "2026-09-29",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -1290,14 +1317,15 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Apr 30, 2024",
+   "issued": "2024-04-30",
    "status": "Binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Critical infrastructure"
    ],
    "summary": "Replaced PPD-21 and makes CISA national coordinator. Still cited as current by GAO (May 2026) and CISA (Aug 2026); EO 14239 ordered a review, and no successor has been published.",
-   "sourceUrl": "https://www.presidency.ucsb.edu/documents/national-security-memorandum-critical-infrastructure-security-and-resilience",
+   "sourceUrl": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/04/30/national-security-memorandum-on-critical-infrastructure-security-and-resilience",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=nsm22",
    "identityThemes": [],
    "parents": [],
@@ -1325,10 +1353,11 @@
    "name": "M-19-17, ICAM Policy",
    "tier": "OMB policy",
    "issuer": "OMB",
-   "date": "May 2019",
+   "date": "May 21, 2019",
+   "issued": "2019-05-21",
    "status": "Binding",
    "identityCritical": true,
-   "rechecked": null,
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity"
    ],
@@ -1464,6 +1493,7 @@
    "tier": "OMB policy",
    "issuer": "OMB",
    "date": "Jan 26, 2022",
+   "issued": "2022-01-26",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -1658,6 +1688,7 @@
    "tier": "OMB policy",
    "issuer": "OMB",
    "date": "Apr 3, 2025 · M-26-04 Dec 11, 2025",
+   "issued": "2025-04-03",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -1718,6 +1749,7 @@
    "tier": "OMB policy",
    "issuer": "OMB",
    "date": "Jan 23, 2026",
+   "issued": "2026-01-23",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -1753,9 +1785,10 @@
    "tier": "OMB policy",
    "issuer": "OMB",
    "date": "May 22, 2026",
+   "issued": "2026-05-22",
    "status": "Binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Logging",
     "Identity"
@@ -1887,9 +1920,10 @@
    "tier": "OMB policy",
    "issuer": "OMB",
    "date": "June 24, 2026",
+   "issued": "2026-06-24",
    "status": "Binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Post-quantum",
     "Identity"
@@ -1980,17 +2014,17 @@
       "Cryptography, PKI and PQC",
       "Asset and software inventory"
      ],
-     "dateSource": "Secondary source"
+     "dateSource": "Computed"
     },
     {
      "date": "2027-12-31",
-     "milestone": "M-26-15 Phase 1 ends: strategy, planning and discovery, incl. crypto inventory with PIV, Federal PKI and identity signing keys",
+     "milestone": "M-26-15 Phase 1 ends: strategy, planning and discovery, incl. a cryptographic inventory covering HVAs and high-impact systems (PKI among the systems in scope)",
      "appliesTo": "FCEB",
      "themes": [
       "Cryptography, PKI and PQC",
       "Asset and software inventory"
      ],
-     "dateSource": "Secondary source"
+     "dateSource": "Verified"
     },
     {
      "date": "2028-12-31",
@@ -1999,7 +2033,7 @@
      "themes": [
       "Cryptography, PKI and PQC"
      ],
-     "dateSource": "Secondary source"
+     "dateSource": "Verified"
     }
    ]
   },
@@ -2009,9 +2043,10 @@
    "tier": "OMB policy",
    "issuer": "OMB",
    "date": "Aug 31, 2026",
+   "issued": "2026-08-31",
    "status": "Binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity"
    ],
@@ -2084,6 +2119,26 @@
      "dateSource": "Computed"
     },
     {
+     "date": "2026-12-29",
+     "milestone": "M-26-18: NIST publishes a Digital Identity Risk Management resource for SP 800-63-4",
+     "appliesTo": "NIST",
+     "themes": [
+      "Account and identity lifecycle",
+      "Federation, tokens and IdP keys"
+     ],
+     "dateSource": "Computed"
+    },
+    {
+     "date": "2027-04-28",
+     "milestone": "M-26-18: agencies complete Digital Identity Risk Management for in-scope public services",
+     "appliesTo": "FCEB",
+     "themes": [
+      "Account and identity lifecycle",
+      "Federation, tokens and IdP keys"
+     ],
+     "dateSource": "Computed"
+    },
+    {
      "date": "2027-08-31",
      "milestone": "M-26-18: High Impact Service Providers on Login.gov",
      "appliesTo": "FCEB",
@@ -2109,6 +2164,7 @@
    "tier": "OMB policy",
    "issuer": "OMB + CISA",
    "date": "Aug 3, 2026 · v1.1 Sept 1",
+   "issued": "2026-08-03",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -2232,6 +2288,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Jan 2022",
+   "issued": "2022-01",
    "status": "Standard",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -2363,15 +2420,16 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "June 12, 2026",
+   "issued": "2026-06-12",
    "status": "Draft, pending or verify",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity",
     "Post-quantum"
    ],
    "summary": "Initial working drafts adding ML-DSA and ML-KEM to the PIV card data model, command interface and algorithm tables; open-ended comment period on GitHub.",
-   "sourceUrl": "https://csrc.nist.gov/Projects/piv/publications",
+   "sourceUrl": "https://csrc.nist.gov/news/2026/pqc-updates-to-piv-standards-working-drafts",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=pivpqc",
    "identityThemes": [
     {
@@ -2424,9 +2482,10 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Final public draft Nov 14, 2024",
+   "issued": "2024-11-14",
    "status": "Draft, pending or verify",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity",
     "Zero trust"
@@ -2492,6 +2551,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Aug 1, 2025",
+   "issued": "2025-08-01",
    "status": "Standard",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -2687,6 +2747,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Sept 2020 · Release 5.2.0 Aug 27, 2025",
+   "issued": "2020-09",
    "status": "Standard",
    "identityCritical": true,
    "rechecked": "2026-12-10",
@@ -3009,15 +3070,16 @@
    "name": "Cybersecurity Framework 2.0",
    "tier": "NIST standards",
    "issuer": "NIST",
-   "date": "Feb 2024",
+   "date": "Feb 26, 2024",
+   "issued": "2024-02-26",
    "status": "Standard",
    "identityCritical": false,
-   "rechecked": null,
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity",
     "Risk management"
    ],
-   "summary": "Framework the FISMA metrics, CISA CPG 2.0 and the Cyber AI Profile (IR 8596) map to.",
+   "summary": "Framework the FISMA metrics, CISA CPG 2.0 and the Cyber AI Profile (IR 8596) map to. Still version 2.0 as of Dec 2026; NIST adds quick start guides rather than revising it.",
    "sourceUrl": "https://www.nist.gov/cyberframework",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=csf",
    "identityThemes": [
@@ -3216,9 +3278,10 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Aug 2020",
+   "issued": "2020-08",
    "status": "Standard",
    "identityCritical": false,
-   "rechecked": null,
+   "rechecked": "2026-12-16",
    "topics": [
     "Zero trust",
     "Identity"
@@ -3345,6 +3408,7 @@
    "tier": "NIST standards",
    "issuer": "NIST NCCoE",
    "date": "June 2025",
+   "issued": "2025-06",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -3471,6 +3535,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Sept 2023",
+   "issued": "2023-09",
    "status": "Standard",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -3568,6 +3633,7 @@
    "tier": "NIST standards",
    "issuer": "NIST / Commerce",
    "date": "Initiative Feb 17, 2026",
+   "issued": "2026-02-17",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -3601,7 +3667,7 @@
    "children": [
     {
      "id": "sp2400",
-     "name": "SP 2400-801 (draft), Evaluating SI-Driven Uplift",
+     "name": "SP 2400-801 (draft), Practices for Evaluating SI-Driven Uplift",
      "link": "Builds on",
      "basis": "CAISSI evaluation practice"
     },
@@ -3628,18 +3694,19 @@
   },
   {
    "id": "sp2400",
-   "name": "SP 2400-801 (draft), Evaluating SI-Driven Uplift",
+   "name": "SP 2400-801 (draft), Practices for Evaluating SI-Driven Uplift",
    "tier": "NIST standards",
    "issuer": "NIST CAISSI",
-   "date": "Draft Nov 24, 2026",
+   "date": "Initial public draft Nov 24, 2026 · comments to Feb 22, 2027",
+   "issued": "2026-11-24",
    "status": "Draft, pending or verify",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
    "summary": "Draft practices for measuring how much frontier models raise attacker capability; comments due Feb 22, 2027. Model-risk evidence rather than an identity control.",
-   "sourceUrl": "https://www.nist.gov/caissi",
+   "sourceUrl": "https://www.nist.gov/news-events/news/2026/11/toward-best-practices-evaluating-si-driven-uplift",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp2400",
    "identityThemes": [],
    "parents": [
@@ -3654,7 +3721,15 @@
    "framework": null,
    "citedBy": [],
    "useCases": [],
-   "milestones": []
+   "milestones": [
+    {
+     "date": "2027-02-22",
+     "milestone": "SP 2400-801 (Practices for Evaluating SI-Driven Uplift) initial public draft: comments due",
+     "appliesTo": "All federal (voluntary)",
+     "themes": [],
+     "dateSource": "Verified"
+    }
+   ]
   },
   {
    "id": "fips203",
@@ -3662,6 +3737,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Aug 13, 2024",
+   "issued": "2024-08-13",
    "status": "Standard",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -3726,6 +3802,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Aug 13, 2024",
+   "issued": "2024-08-13",
    "status": "Standard",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -3804,6 +3881,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Aug 13, 2024",
+   "issued": "2024-08-13",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -3855,13 +3933,14 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Pending",
+   "issued": null,
    "status": "Draft, pending or verify",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Post-quantum"
    ],
-   "summary": "Falcon-based signature standard with the smallest PQC signatures, useful for certificates. Submitted for approval Aug 28, 2025; no final standard found as of Dec 2026 (CAs will not ship it until final).",
+   "summary": "Falcon-based signature standard with the smallest PQC signatures, useful for certificates. Submitted for approval Aug 28, 2025; no draft or final published as of Dec 16, 2026, and NIST proposed fixed-point arithmetic changes on Sept 28, 2026 (CAs will not ship it until final).",
    "sourceUrl": "https://csrc.nist.gov/Presentations/2025/fips-206-fn-dsa-(falcon)",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fips206",
    "identityThemes": [
@@ -3909,6 +3988,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "v1.1 Feb 2022 · v1.2 IPD Dec 17, 2025",
+   "issued": "2022-02",
    "status": "Guidance",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -3960,6 +4040,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Jan 2023 · AI 600-1 July 2024",
+   "issued": "2023-01",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -4029,6 +4110,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Initial public draft Dec 9, 2026 · comments to Feb 8, 2027",
+   "issued": "2026-12-09",
    "status": "Draft, pending or verify",
    "identityCritical": true,
    "rechecked": "2026-12-14",
@@ -4099,6 +4181,7 @@
    "tier": "NIST standards",
    "issuer": "NIST NCCoE",
    "date": "Concept paper Feb 5, 2026 · design tenets Oct 27, 2026",
+   "issued": "2026-02-05",
    "status": "Draft, pending or verify",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -4218,6 +4301,7 @@
    "tier": "NIST IRs",
    "issuer": "NIST + CISA",
    "date": "Final Sept 15, 2026",
+   "issued": "2026-09-15",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -4364,6 +4448,7 @@
    "tier": "NIST IRs",
    "issuer": "NIST",
    "date": "Final Oct 27, 2026",
+   "issued": "2026-10-27",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -4479,9 +4564,10 @@
    "tier": "NIST IRs",
    "issuer": "NIST NCCoE",
    "date": "Preliminary draft Dec 16, 2025",
+   "issued": "2025-12-16",
    "status": "Draft, pending or verify",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
@@ -4557,6 +4643,7 @@
    "tier": "NIST IRs",
    "issuer": "NIST",
    "date": "Initial public draft Dec 11, 2026 · comments to Feb 12, 2027",
+   "issued": "2026-12-11",
    "status": "Draft, pending or verify",
    "identityCritical": true,
    "rechecked": "2026-12-14",
@@ -4634,6 +4721,7 @@
    "tier": "NIST IRs",
    "issuer": "NIST",
    "date": "Initial public draft Dec 11, 2026 · comments to Feb 12, 2027",
+   "issued": "2026-12-11",
    "status": "Draft, pending or verify",
    "identityCritical": false,
    "rechecked": "2026-12-14",
@@ -4670,6 +4758,7 @@
    "tier": "NIST IRs",
    "issuer": "NIST",
    "date": "Initial public draft Aug 21, 2026",
+   "issued": "2026-08-21",
    "status": "Draft, pending or verify",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -4724,15 +4813,16 @@
    "tier": "NIST IRs",
    "issuer": "NIST",
    "date": "Initial public draft May 29, 2026",
+   "issued": "2026-05-29",
    "status": "Draft, pending or verify",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Zero trust",
     "Identity"
    ],
    "summary": "Hardware-enabled security series; NIST files it under identity and access management. Useful for workload identity and attestation in a zero trust design.",
-   "sourceUrl": "https://csrc.nist.gov/Topics/Security-and-Privacy/identity-and-access-management",
+   "sourceUrl": "https://csrc.nist.gov/pubs/ir/8320/e/ipd",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ir8320e",
    "identityThemes": [
     {
@@ -4762,9 +4852,10 @@
    "tier": "NIST IRs",
    "issuer": "NIST",
    "date": "Initial public draft",
+   "issued": "2024",
    "status": "Draft, pending or verify",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity"
    ],
@@ -4820,6 +4911,7 @@
    "tier": "Directives and guidance",
    "issuer": "CISA",
    "date": "Dec 2024 · guidance upd July 27, 2026 · deadline Dec 31, 2026",
+   "issued": "2024-12",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -4957,6 +5049,7 @@
    "tier": "Directives and guidance",
    "issuer": "CISA",
    "date": "Feb 5, 2026",
+   "issued": "2026-02-05",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -5008,6 +5101,7 @@
    "tier": "Directives and guidance",
    "issuer": "CISA",
    "date": "June 10, 2026",
+   "issued": "2026-06-10",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -5074,6 +5168,7 @@
    "tier": "Directives and guidance",
    "issuer": "CISA",
    "date": "Oct 2017",
+   "issued": "2017-10",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -5104,6 +5199,7 @@
    "tier": "Directives and guidance",
    "issuer": "CISA",
    "date": "Apr 2023",
+   "issued": "2023-04",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -5299,15 +5395,16 @@
    "tier": "Directives and guidance",
    "issuer": "CISA",
    "date": "Aug 20, 2026",
+   "issued": "2026-08-20",
    "status": "Guidance",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Logging",
     "Identity"
    ],
    "summary": "Implementation guidance for M-26-14 and aligned to M-22-09 and ZTMM 2.0. Starts the clock: Agency Logging Plan via CyberScope by Nov 18, 2026; Level 1 maturity by Dec 18, 2026. Make IdP, PAM and token events first-class sources.",
-   "sourceUrl": "https://executivegov.com/articles/cisa-logging-reference-architecture",
+   "sourceUrl": "https://www.cisa.gov/resources-tools/resources/logging-reference-architecture",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=lra",
    "identityThemes": [
     {
@@ -5382,16 +5479,17 @@
    "name": "Careful Adoption of Agentic AI Services",
    "tier": "Directives and guidance",
    "issuer": "CISA + NSA, Five Eyes",
-   "date": "May 1, 2026",
+   "date": "Apr 30, 2026",
+   "issued": "2026-04-30",
    "status": "Guidance",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents",
     "Identity"
    ],
    "summary": "Six-agency Five Eyes guidance (CISA, NSA, ASD ACSC, CCCS, NCSC-NZ, NCSC-UK). Five risk categories led by privilege; each agent gets a distinct, cryptographically secured identity, short-lived credentials and least privilege.",
-   "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+   "sourceUrl": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=agentic",
    "identityThemes": [
     {
@@ -5480,6 +5578,7 @@
    "tier": "Directives and guidance",
    "issuer": "CISA + NSA, Five Eyes",
    "date": "Sept 15, 2026",
+   "issued": "2026-09-15",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -5580,6 +5679,7 @@
    "tier": "Directives and guidance",
    "issuer": "NSA",
    "date": "Sept 3, 2026",
+   "issued": "2026-09-03",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-14",
@@ -5638,6 +5738,7 @@
    "tier": "Directives and guidance",
    "issuer": "NSA",
    "date": "Primer + Discovery Jan 14, 2026 · Phase One/Two Jan 30, 2026",
+   "issued": "2026-01-14",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -5794,10 +5895,11 @@
    "name": "User Pillar CSI",
    "tier": "Directives and guidance",
    "issuer": "NSA",
-   "date": "Mar 2023",
+   "date": "Mar 14, 2023",
+   "issued": "2023-03-14",
    "status": "Guidance",
    "identityCritical": true,
-   "rechecked": null,
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity",
     "Zero trust"
@@ -5875,6 +5977,7 @@
    "tier": "Directives and guidance",
    "issuer": "NSA",
    "date": "2022 · updated 2026",
+   "issued": "2022",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -5948,14 +6051,15 @@
    "tier": "Directives and guidance",
    "issuer": "DoD CIO (Dept. of War)",
    "date": "Nov 2022",
+   "issued": "2022-11",
    "status": "Binding",
    "identityCritical": false,
-   "rechecked": null,
+   "rechecked": "2026-12-16",
    "topics": [
     "Zero trust",
     "Identity"
    ],
-   "summary": "Target-level zero trust (91 activities) across DoW by end of FY2027; the NSA ZIGs are its implementation playbooks. Strategy 2.0 (adds OT and weapon systems) is reported as published in early 2026 by secondary sources; not confirmed on a DoW site.",
+   "summary": "Target-level zero trust (91 activities) across DoW by end of FY2027; the NSA ZIGs are its implementation playbooks. Strategy 2.0 (adds OT and weapon systems) was expected in early 2026 but is not on a DoW site as of Dec 16, 2026.",
    "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=dodzt",
    "identityThemes": [
@@ -6063,6 +6167,7 @@
    "tier": "Directives and guidance",
    "issuer": "GSA / ICAM Subcommittee",
    "date": "WG Aug 12, 2026 · playbooks Mar 2026",
+   "issued": "2026-08-12",
    "status": "Draft, pending or verify",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -6227,10 +6332,11 @@
    "name": "Federal PKI trust infrastructure (FBCA G5)",
    "tier": "Directives and guidance",
    "issuer": "GSA FPKI",
-   "date": "G5 Phase 1 Aug 27, 2026 · G4 retiring from Dec 1, 2026",
+   "date": "G5 Phase 1 Aug 27, 2026 · G4 cross-certificates revoked Oct 5, 2026–Jan 11, 2027 · G4 final revocation tentatively Feb 24, 2027",
+   "issued": "2026-08-27",
    "status": "Guidance",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity"
    ],
@@ -6311,14 +6417,24 @@
      "dateSource": "Verified"
     },
     {
-     "date": "2026-12-01",
-     "milestone": "Federal Bridge CA G4 decommissioning begins",
+     "date": "2027-01-11",
+     "milestone": "Federal Bridge CA G4: affiliate cross-certificates revoked (G5 Phase 3)",
      "appliesTo": "Relying parties",
      "themes": [
       "Federation, tokens and IdP keys",
       "Cryptography, PKI and PQC"
      ],
-     "dateSource": "Secondary source"
+     "dateSource": "Verified"
+    },
+    {
+     "date": "2027-02-24",
+     "milestone": "Federal Bridge CA G4 certificate revoked by FCPCA G2 (G5 Phase 4, tentative)",
+     "appliesTo": "Relying parties",
+     "themes": [
+      "Federation, tokens and IdP keys",
+      "Cryptography, PKI and PQC"
+     ],
+     "dateSource": "Verified"
     }
    ]
   },
@@ -6328,6 +6444,7 @@
    "tier": "Directives and guidance",
    "issuer": "GSA FPKI",
    "date": "Draft FBCA PQC profile Apr 21, 2026",
+   "issued": "2026-04-21",
    "status": "Draft, pending or verify",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -6379,6 +6496,7 @@
    "tier": "Oversight",
    "issuer": "GAO",
    "date": "Feb 2024",
+   "issued": "2024-02",
    "status": "Guidance",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -6407,6 +6525,7 @@
    "tier": "Oversight",
    "issuer": "GAO",
    "date": "Nov 18, 2026",
+   "issued": "2026-11-18",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -6453,6 +6572,7 @@
    "tier": "Oversight",
    "issuer": "GAO",
    "date": "Oct 6, 2026 · reissued Oct 14",
+   "issued": "2026-10-06",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -6502,6 +6622,7 @@
    "tier": "Oversight",
    "issuer": "DHS OIG",
    "date": "Sept 21, 2026",
+   "issued": "2026-09-21",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -6556,6 +6677,7 @@
    "tier": "Statutes",
    "issuer": "Congress",
    "date": "Dec 2018",
+   "issued": "2018-12",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-10",
@@ -6603,6 +6725,7 @@
    "tier": "Regulations",
    "issuer": "NARA",
    "date": "2016",
+   "issued": "2016",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -6689,6 +6812,7 @@
    "tier": "Regulations",
    "issuer": "DoW",
    "date": "CMMC clause effective Nov 10, 2025",
+   "issued": "2025-11-10",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -6845,16 +6969,17 @@
    "tier": "Regulations",
    "issuer": "FAR Council",
    "date": "Proposed June 23, 2026",
+   "issued": "2026-06-23",
    "status": "Draft, pending or verify",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "CUI",
     "Identity",
     "Supply chain"
    ],
    "summary": "Would require all federal contractors handling CUI to meet SP 800-171 Rev 3, with an SF XXX form naming the CUI per contract and CUI incident reporting. Comments closed July 23, 2026; supersedes the Jan 2025 proposal. Not final.",
-   "sourceUrl": "https://www.hunton.com/government-contracts-intelligence-briefing/far-council-releases-updated-cui-proposed-rule-as-part-of-the-revolutionary-far-overhaul",
+   "sourceUrl": "https://www.federalregister.gov/documents/2026/06/23/2026-12559/federal-acquisition-regulation-revolutionary-federal-acquisition-regulation-overhaul-parts-1-2-4-33",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=farcui",
    "identityThemes": [
     {
@@ -6998,6 +7123,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Nov 2010",
+   "issued": "2010-11",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -7043,6 +7169,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Apr 15, 2025",
+   "issued": "2025-04-15",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -7074,6 +7201,7 @@
    "tier": "OMB policy",
    "issuer": "OMB OFCIO",
    "date": "Announced Aug 2026",
+   "issued": "2026-08",
    "status": "Draft, pending or verify",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -7104,6 +7232,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "May 14, 2024",
+   "issued": "2024-05-14",
    "status": "Standard",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -7280,6 +7409,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "May 13, 2026",
+   "issued": "2026-05-13",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -7340,6 +7470,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "May 2022 · upd Nov 1, 2024",
+   "issued": "2022-05",
    "status": "Standard",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -7421,6 +7552,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "June 30, 2026",
+   "issued": "2026-06-30",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -7458,14 +7590,15 @@
    "tier": "Directives and guidance",
    "issuer": "CISA + NSA, FBI, 15 partners",
    "date": "July 29, 2026",
+   "issued": "2026-07-29",
    "status": "Guidance",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Supply chain"
    ],
    "summary": "Replaces the 2021 NTIA baseline; adds ten required fields including SBOM author signature and component hash. Agencies decide whether to require SBOMs under M-26-05; AI SBOM guidance from the G7 (May 2026) is a supplement.",
-   "sourceUrl": "https://www.cyber.gov.au/publication/2026-minimum-elements-for-a-software-bill-of-materials-sbom",
+   "sourceUrl": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4558391/nsa-collaborates-with-cisa-to-co-author-the-updated-software-bill-of-materials/",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sbom",
    "identityThemes": [],
    "parents": [
@@ -7503,6 +7636,7 @@
    "tier": "Directives and guidance",
    "issuer": "DNI / DHS",
    "date": "Sept 2025 · DHS notices Oct 2026",
+   "issued": "2025-09",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -7542,9 +7676,10 @@
    "tier": "Directives and guidance",
    "issuer": "CISA + IT/Comms SCCs",
    "date": "Renewed through Jan 2026",
+   "issued": "2018",
    "status": "Draft, pending or verify",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Supply chain",
     "Critical infrastructure"
@@ -7566,6 +7701,7 @@
    "tier": "Directives and guidance",
    "issuer": "DoW CIO",
    "date": "Phase 2 suspended July 13, 2026",
+   "issued": "2026-07-13",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -7661,6 +7797,7 @@
    "tier": "Directives and guidance",
    "issuer": "CISA",
    "date": "Dec 11, 2025",
+   "issued": "2025-12-11",
    "status": "Guidance",
    "identityCritical": true,
    "rechecked": "2026-12-09",
@@ -7740,17 +7877,25 @@
    "tier": "Directives and guidance",
    "issuer": "DHS / CISA",
    "date": "July 1, 2026",
+   "issued": "2026-07-01",
    "status": "Guidance",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Critical infrastructure"
    ],
-   "summary": "New council framework under Homeland Security Act sec. 871 replacing CIPAC (disbanded March 2025): sector, cross-sector, industry and regional councils, with CISA Director approval of members.",
-   "sourceUrl": "https://www.everycrsreport.com/reports/IN12758.html",
+   "summary": "Advisory council framework DHS established under Homeland Security Act sec. 871 (notice published July 1, 2026), replacing CIPAC (disbanded March 2025): sector, cross-sector, industry and regional councils, with CISA Director approval of members. Ends after two years unless extended.",
+   "sourceUrl": "https://www.federalregister.gov/documents/2026/07/01/2026-13268/establishment-of-the-alliance-of-national-councils-for-homeland-operational-resiliencecritical",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=anchor",
    "identityThemes": [],
-   "parents": [],
+   "parents": [
+    {
+     "id": "eo14239",
+     "name": "EO 14239, State and Local Preparedness",
+     "link": "Builds on",
+     "basis": "The establishment notice cites EO 14239 as the basis for its state and local Regional Coordinating Councils"
+    }
+   ],
    "children": [],
    "framework": null,
    "citedBy": [],
@@ -7763,6 +7908,7 @@
    "tier": "Oversight",
    "issuer": "GAO",
    "date": "May 21, 2026",
+   "issued": "2026-05-21",
    "status": "Guidance",
    "identityCritical": false,
    "rechecked": "2026-12-09",
@@ -7793,6 +7939,7 @@
    "tier": "Statutes",
    "issuer": "Congress",
    "date": "Dec 18, 2014",
+   "issued": "2014-12-18",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -7824,6 +7971,7 @@
    "tier": "Statutes",
    "issuer": "Congress",
    "date": "Jan 1, 2021",
+   "issued": "2021-01-01",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -7854,6 +8002,7 @@
    "tier": "Statutes",
    "issuer": "Congress",
    "date": "Dec 2022",
+   "issued": "2022-12",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -7890,6 +8039,7 @@
    "tier": "Statutes",
    "issuer": "Congress",
    "date": "Dec 27, 2020",
+   "issued": "2020-12-27",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -7920,6 +8070,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "Jan 23, 2025",
+   "issued": "2025-01-23",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -7950,6 +8101,7 @@
    "tier": "Presidential direction",
    "issuer": "White House",
    "date": "May 4, 2022",
+   "issued": "2022-05-04",
    "status": "Binding",
    "identityCritical": true,
    "rechecked": "2026-12-10",
@@ -8014,6 +8166,7 @@
    "tier": "OMB policy",
    "issuer": "OMB",
    "date": "July 28, 2016",
+   "issued": "2016-07-28",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8057,6 +8210,7 @@
    "tier": "OMB policy",
    "issuer": "OMB",
    "date": "July 25, 2024",
+   "issued": "2024-07-25",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8094,6 +8248,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Dec 2018",
+   "issued": "2018-12",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8149,6 +8304,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Feb 2004",
+   "issued": "2004-02",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8212,6 +8368,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Mar 2006",
+   "issued": "2006-03",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8256,6 +8413,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Oct 2020 · upd Dec 2020",
+   "issued": "2020-10",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8301,6 +8459,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Jan 2022",
+   "issued": "2022-01",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8331,6 +8490,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Sept 2011 · 800-137A May 2020",
+   "issued": "2011-09",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8429,6 +8589,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Mar 2011",
+   "issued": "2011-03",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8478,6 +8639,7 @@
    "tier": "NIST standards",
    "issuer": "NIST",
    "date": "Sept 2012",
+   "issued": "2012-09",
    "status": "Standard",
    "identityCritical": false,
    "rechecked": "2026-12-10",
@@ -8508,6 +8670,7 @@
    "tier": "Directives and guidance",
    "issuer": "GSA FedRAMP",
    "date": "Rules June 24, 2026 · first 20x Class A Aug 25, 2026",
+   "issued": "2026-06-24",
    "status": "Binding",
    "identityCritical": false,
    "rechecked": "2026-12-10",

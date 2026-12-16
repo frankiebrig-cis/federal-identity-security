@@ -1,140 +1,155 @@
 {
- "$about": "Change log kept in the repository, newest first (not shown on the site). area: reference, architecture, use-cases, data or site.",
+ "$about": "Change log kept in the repository, newest first (not shown on the site). Each entry: date, area (reference, architecture, use-cases, data or site) and the change.",
  "entries": [
-  [
-   "2026-12-16",
-   "data",
-   "New references data source: downloads/references.json and references.csv (and a References sheet in the workbook) give every reference document as one joined record, with its lineage, identity themes, framework, citing components, use cases and milestones, plus the other sources the explorers use."
-  ],
-  [
-   "2026-12-16",
-   "reference",
-   "Recheck dates are now per document (field v holds the date) instead of a fixed Dec 9, 2026 label, so entries added or updated later show their own date. Source links added for EO 14239, EO 14338 (now named: Improving Our Nation Through Better Design), EO 14275 and ANCHOR-CI. Every page gains a meta description, share preview tags, an icon and a skip-to-content link."
-  ],
-  [
-   "2026-12-14",
-   "reference",
-   "Added NIST SI RMF 2.0 (SP 2400-101 initial public draft, Dec 9, 2026; draft successor to AI RMF 1.0) and the first COSIS drafts: IR 8605 (Overview and Methodology) and IR 8605A (Controls for Securing Predictive SI Systems), Dec 11, 2026. Comment deadlines Feb 8 and Feb 12, 2027 added to milestones; the agentic SI volume (2027) is a watch item."
-  ],
-  [
-   "2026-12-14",
-   "site",
-   "Follow a requirement through: each chain shows who its use case applies to (people, non-human identities, AI agents), and a Machine and workload identities example joins AI agent tokens (SP 800-207A → workload identity → IA-9)."
-  ],
-  [
-   "2026-12-14",
-   "site",
-   "Follow a requirement through: the example chips are labelled and now cover every identity theme, adding Least privilege (BOD 25-01 → privileged access management → AC-6(5)), Federation and tokens (IR 8587 → token and authorization service → IA-13(1)) and Identity and entitlement inventory (CIO FISMA metrics → identity governance → AC-6(7))."
-  ],
-  [
-   "2026-12-14",
-   "site",
-   "Landing page: new How to use section with four steps (find the requirement, see where it lands, see it work, take the evidence). Follow a requirement through is now a live chain builder: start from a document, SP 800-53 control, CSF 2.0 subcategory, SP 800-171 requirement, SP 800-63-4 level or component; pickers switch each hop; the five examples remain as starting points."
-  ],
-  [
-   "2026-12-14",
-   "site",
-   "Removed the What changed section from the landing page; Coming up now uses the full width. The change log stays in data/changelog.json."
-  ],
-  [
-   "2026-12-14",
-   "site",
-   "Every explorer has a header navigation: Federal Identity Security goes home, and Reference, Architecture and Use cases switch between the explorers. Opened outside the site, the links go to the published site."
-  ],
-  [
-   "2026-12-14",
-   "site",
-   "Landing page refreshed: explorer cards describe the framework mapping and the four links per use case; search finds SP 800-171 requirements and SP 800-63-4 levels; three new role entry points (CUI and CMMC, authentication, AI agents). New downloads: framework requirements to components, and every indexed control to its use cases; the use cases table adds SP 800-171, SP 800-63-4 and identity resolution."
-  ],
-  [
-   "2026-12-14",
-   "use-cases",
-   "The SP 800-53B baseline filter now opens on “No baseline”: the controls an agency must tailor in. Reset returns to it; links to a specific use case or filter open with any baseline."
-  ],
-  [
-   "2026-12-14",
-   "use-cases",
-   "Each use case now follows four numbered links: Reference, Architecture, Controls (SP 800-53, CSF 2.0, SP 800-171 Rev 3, Rev 2 / CMMC L2, SP 800-63-4) and Identity resolution. One Control index replaces the SP 800-53, CSF and FICAM tabs and maps every item the Architecture Explorer indexes to its use cases, flagging any with none. Counts moved to a compact row that follows the filters."
-  ],
-  [
-   "2026-12-14",
-   "reference",
-   "Every control framework in the dropdown now maps to the architecture: each requirement lists the components that carry it, with a link into the Architecture Explorer. The AI frameworks, which have no requirement list, show the components that cite them."
-  ],
-  [
-   "2026-12-14",
-   "architecture",
-   "New “Show on cards” options for SP 800-171 Rev 3, SP 800-171 Rev 2 / CMMC Level 2 and SP 800-63-4, derived from NIST's official SP 800-53 source controls (OSCAL), with a row for each in the component detail. Links accept #fw=."
-  ],
-  [
-   "2026-12-14",
-   "architecture",
-   "Control index is now filterable (search, framework, identity theme, plane) and includes SP 800-171 Rev 3, Rev 2 / CMMC L2 and SP 800-63-4. Count tiles became one compact row under the filters and follow the current filters."
-  ],
-  [
-   "2026-12-14",
-   "reference",
-   "Connection lines redraw whenever cards move (late font loads, reflow), and links to a document placed above its parent now run between the cards' facing edges instead of through them."
-  ],
-  [
-   "2026-12-14",
-   "reference",
-   "Count tiles moved out of the header into one compact row above the legend; the intro now uses the full width."
-  ],
-  [
-   "2026-12-14",
-   "reference",
-   "Added NSA's Best Practices for Cyber Hygiene CSI (Sept 3, 2026), linked to the Zero Trust Implementation Guidelines it builds toward."
-  ],
-  [
-   "2026-12-10",
-   "site",
-   "Phone navigation: tapping an item opens it full screen with a Back button (the phone's back button works too); filters fold behind one Filters button; view tabs and search stay pinned at the top; shorter intros."
-  ],
-  [
-   "2026-12-10",
-   "site",
-   "New landing page: search across all three explorers, traced requirement chains, entry points by role, upcoming milestones and this change log."
-  ],
-  [
-   "2026-12-10",
-   "data",
-   "All content moved to one shared data folder. New downloads: Excel workbook, CSV tables and an OSCAL 1.1.3 component definition."
-  ],
-  [
-   "2026-12-10",
-   "architecture",
-   "FICAM Architecture v3.3 alignment: every component mapped to FICAM services or marked outside ICAM scope, with playbook links."
-  ],
-  [
-   "2026-12-10",
-   "use-cases",
-   "Use Case Explorer launched: one use case for each of the 76 SP 800-53 controls the architecture carries, grouped by identity theme."
-  ],
-  [
-   "2026-12-10",
-   "architecture",
-   "SP 800-53 mappings checked against Release 5.2.0, with SP 800-53B baseline tags. Every citation now says why: defines, requires, guides, measures or authorizes."
-  ],
-  [
-   "2026-12-10",
-   "architecture",
-   "Plane view restored as the entry point: governance, access runtime, execution, data and protection, observability."
-  ],
-  [
-   "2026-12-10",
-   "reference",
-   "Every link now has a type and a basis, with a chronology check. Added the Risk Management Framework chain, FedRAMP and missing statutory anchors (108 documents, 125 links)."
-  ],
-  [
-   "2026-12-09",
-   "architecture",
-   "Architecture Explorer launched: 28 components from SP 1800-35 and the FICAM Architecture."
-  ],
-  [
-   "2026-12-09",
-   "reference",
-   "Reference Explorer isolated as its own explorer; 90 documents rechecked against official sources."
-  ]
+  {
+   "date": "2026-12-16",
+   "area": "data",
+   "change": "Data files restructured for readability: field names are written out (name, issuer, summary, sourceUrl and so on), every reference document gains an ISO 8601 issued date, control frameworks sit in one frameworks list, and identity themes in one list. JSON Schemas now cover all six data files and run before the build. The pages are unchanged; the Documents table and references downloads gain an Issued (ISO) column."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "data",
+   "change": "Review findings fixed: the six documents never rechecked are now rechecked (exact dates for the AI Action Plan, M-19-17, CSF 2.0 and the NSA User Pillar CSI; DoW Zero Trust Strategy 2.0 still not on a DoW site). Official sources replace news and mailing-list links for the Logging Reference Architecture (cisa.gov), Careful Adoption of Agentic AI Services and the 2026 SBOM minimum elements (nsa.gov) and ANCHOR-CI (Federal Register notice); ANCHOR-CI now builds on EO 14239, which its notice cites. JSON Schemas for reference, architecture and use-cases data, checked by the build and CI."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "reference",
+   "change": "Data rechecked against sources. CISA 2015 extended to Mar 19, 2027 (CR signed Dec 12); FBCA G4 retirement dates corrected to the GSA schedule (cross-certificates revoked Oct 5, 2026–Jan 11, 2027, final revocation tentatively Feb 24, 2027); EO 14412 FAR milestones are proposed rules and their dates are computed from the order; M-26-15 Phase 1 wording matches the memo. New milestones: M-26-18 NIST DIRM resource (Dec 29, 2026) and agency DIRM (Apr 28, 2027), SP 2400-801 comments (Feb 22, 2027). Official links replace secondary ones for CIRCIA, NSM-22 and the FAR CUI proposed rule; exact links for SP 2400-801, IR 8320E and the PIV PQC drafts. CIRCIA (still at OIRA) and FIPS 206 (no draft yet) confirmed unchanged."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "data",
+   "change": "New references data source: downloads/references.json and references.csv (and a References sheet in the workbook) give every reference document as one joined record, with its lineage, identity themes, framework, citing components, use cases and milestones, plus the other sources the explorers use."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "reference",
+   "change": "Recheck dates are now per document (field v holds the date) instead of a fixed Dec 9, 2026 label, so entries added or updated later show their own date. Source links added for EO 14239, EO 14338 (now named: Improving Our Nation Through Better Design), EO 14275 and ANCHOR-CI. Every page gains a meta description, share preview tags, an icon and a skip-to-content link."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "reference",
+   "change": "Added NIST SI RMF 2.0 (SP 2400-101 initial public draft, Dec 9, 2026; draft successor to AI RMF 1.0) and the first COSIS drafts: IR 8605 (Overview and Methodology) and IR 8605A (Controls for Securing Predictive SI Systems), Dec 11, 2026. Comment deadlines Feb 8 and Feb 12, 2027 added to milestones; the agentic SI volume (2027) is a watch item."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "site",
+   "change": "Follow a requirement through: each chain shows who its use case applies to (people, non-human identities, AI agents), and a Machine and workload identities example joins AI agent tokens (SP 800-207A → workload identity → IA-9)."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "site",
+   "change": "Follow a requirement through: the example chips are labelled and now cover every identity theme, adding Least privilege (BOD 25-01 → privileged access management → AC-6(5)), Federation and tokens (IR 8587 → token and authorization service → IA-13(1)) and Identity and entitlement inventory (CIO FISMA metrics → identity governance → AC-6(7))."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "site",
+   "change": "Landing page: new How to use section with four steps (find the requirement, see where it lands, see it work, take the evidence). Follow a requirement through is now a live chain builder: start from a document, SP 800-53 control, CSF 2.0 subcategory, SP 800-171 requirement, SP 800-63-4 level or component; pickers switch each hop; the five examples remain as starting points."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "site",
+   "change": "Removed the What changed section from the landing page; Coming up now uses the full width. The change log stays in data/changelog.json."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "site",
+   "change": "Every explorer has a header navigation: Federal Identity Security goes home, and Reference, Architecture and Use cases switch between the explorers. Opened outside the site, the links go to the published site."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "site",
+   "change": "Landing page refreshed: explorer cards describe the framework mapping and the four links per use case; search finds SP 800-171 requirements and SP 800-63-4 levels; three new role entry points (CUI and CMMC, authentication, AI agents). New downloads: framework requirements to components, and every indexed control to its use cases; the use cases table adds SP 800-171, SP 800-63-4 and identity resolution."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "use-cases",
+   "change": "The SP 800-53B baseline filter now opens on “No baseline”: the controls an agency must tailor in. Reset returns to it; links to a specific use case or filter open with any baseline."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "use-cases",
+   "change": "Each use case now follows four numbered links: Reference, Architecture, Controls (SP 800-53, CSF 2.0, SP 800-171 Rev 3, Rev 2 / CMMC L2, SP 800-63-4) and Identity resolution. One Control index replaces the SP 800-53, CSF and FICAM tabs and maps every item the Architecture Explorer indexes to its use cases, flagging any with none. Counts moved to a compact row that follows the filters."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "reference",
+   "change": "Every control framework in the dropdown now maps to the architecture: each requirement lists the components that carry it, with a link into the Architecture Explorer. The AI frameworks, which have no requirement list, show the components that cite them."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "architecture",
+   "change": "New “Show on cards” options for SP 800-171 Rev 3, SP 800-171 Rev 2 / CMMC Level 2 and SP 800-63-4, derived from NIST's official SP 800-53 source controls (OSCAL), with a row for each in the component detail. Links accept #fw=."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "architecture",
+   "change": "Control index is now filterable (search, framework, identity theme, plane) and includes SP 800-171 Rev 3, Rev 2 / CMMC L2 and SP 800-63-4. Count tiles became one compact row under the filters and follow the current filters."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "reference",
+   "change": "Connection lines redraw whenever cards move (late font loads, reflow), and links to a document placed above its parent now run between the cards' facing edges instead of through them."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "reference",
+   "change": "Count tiles moved out of the header into one compact row above the legend; the intro now uses the full width."
+  },
+  {
+   "date": "2026-12-14",
+   "area": "reference",
+   "change": "Added NSA's Best Practices for Cyber Hygiene CSI (Sept 3, 2026), linked to the Zero Trust Implementation Guidelines it builds toward."
+  },
+  {
+   "date": "2026-12-10",
+   "area": "site",
+   "change": "Phone navigation: tapping an item opens it full screen with a Back button (the phone's back button works too); filters fold behind one Filters button; view tabs and search stay pinned at the top; shorter intros."
+  },
+  {
+   "date": "2026-12-10",
+   "area": "site",
+   "change": "New landing page: search across all three explorers, traced requirement chains, entry points by role, upcoming milestones and this change log."
+  },
+  {
+   "date": "2026-12-10",
+   "area": "data",
+   "change": "All content moved to one shared data folder. New downloads: Excel workbook, CSV tables and an OSCAL 1.1.3 component definition."
+  },
+  {
+   "date": "2026-12-10",
+   "area": "architecture",
+   "change": "FICAM Architecture v3.3 alignment: every component mapped to FICAM services or marked outside ICAM scope, with playbook links."
+  },
+  {
+   "date": "2026-12-10",
+   "area": "use-cases",
+   "change": "Use Case Explorer launched: one use case for each of the 76 SP 800-53 controls the architecture carries, grouped by identity theme."
+  },
+  {
+   "date": "2026-12-10",
+   "area": "architecture",
+   "change": "SP 800-53 mappings checked against Release 5.2.0, with SP 800-53B baseline tags. Every citation now says why: defines, requires, guides, measures or authorizes."
+  },
+  {
+   "date": "2026-12-10",
+   "area": "architecture",
+   "change": "Plane view restored as the entry point: governance, access runtime, execution, data and protection, observability."
+  },
+  {
+   "date": "2026-12-10",
+   "area": "reference",
+   "change": "Every link now has a type and a basis, with a chronology check. Added the Risk Management Framework chain, FedRAMP and missing statutory anchors (108 documents, 125 links)."
+  },
+  {
+   "date": "2026-12-09",
+   "area": "architecture",
+   "change": "Architecture Explorer launched: 28 components from SP 1800-35 and the FICAM Architecture."
+  },
+  {
+   "date": "2026-12-09",
+   "area": "reference",
+   "change": "Reference Explorer isolated as its own explorer; 90 documents rechecked against official sources."
+  }
  ]
 }

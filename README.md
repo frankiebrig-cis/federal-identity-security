@@ -22,6 +22,9 @@ All content lives in `/data` as JSON. Edit the data there, never in the pages:
 | `data/controls.json` | SP 800-53 titles and SP 800-53B baselines (Release 5.2.0), CSF 2.0 titles |
 | `data/use-cases.json` | One use case per SP 800-53 control |
 | `data/changelog.json` | The change log on the landing page, newest first |
+| `data/crosswalks.json` | NIST crosswalks (SP 800-171r3, r2 to r3, SP 800-63) to SP 800-53, with their sources |
+
+Field names are written out so the files can be read and edited without a key. In `data/reference.json`, for example, each document has `id`, `name`, `tier`, `issuer`, `date` (as shown on the site), `issued` (ISO 8601: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, or `null` if not yet issued), `status`, `identityCritical`, `rechecked`, `topics`, `summary`, `sourceUrl` and optional `themeNotes`. Control frameworks sit in one `frameworks` list, each with its documents and the items it sets for each identity theme. Each schema in `build/schemas/` describes every field. `build/internal.py` turns the readable files into the compact shapes the pages and downloads use, so the published pages do not change when the data layout does.
 
 Then run `python3 build/build.py`. It checks the data (unknown ids, links with no basis, a parent newer than its child, controls with no use case, use case steps that miss the control, references a use case's components don't cite) and stops on any error. If the data is clean it writes the landing page and the three explorers from `build/templates/` and regenerates `/downloads`:
 
@@ -29,11 +32,11 @@ Then run `python3 build/build.py`. It checks the data (unknown ids, links with n
 - `references.json` and `references.csv`: every reference document as one joined record, with its typed lineage (parents and children with their basis), identity themes, the control framework it sets, the architecture components that cite it, the use cases that rely on it and its dated milestones, plus the other sources the explorers use (crosswalk data, FICAM playbooks, the SP 800-53 OSCAL catalog). The workbook carries the same table as its References sheet
 - `federal-identity-architecture.oscal-component-definition.json`: an OSCAL 1.1.3 component definition, validated against NIST's schema, with one component per architecture component and its SP 800-53 controls; implementation descriptions come from the use cases
 
-`python3 build/build.py --check` checks the data without writing anything. The pages stay single self-contained HTML files, so they also work outside GitHub Pages.
+`python3 build/build.py --check` checks the data without writing anything. The build first validates each data file against its JSON Schema in `build/schemas/` (field names, types, required fields, allowed values) when the `jsonschema` package is installed; CI always runs it. Point your editor at those schemas to get the same checks while you edit. The pages stay single self-contained HTML files, so they also work outside GitHub Pages.
 
 ## Content rules
 
-- Every reference entry traces to an official source and shows when it was last rechecked. In `data/reference.json`, `v` holds that recheck date (`YYYY-MM-DD`) or `0`; the build rejects a recheck date later than `asOf` and a rechecked document with no source URL (`u`).
+- Every reference entry traces to an official source and shows when it was last rechecked. In `data/reference.json`, `rechecked` holds that date (`YYYY-MM-DD`) or `null`; the build rejects a recheck date later than `asOf`, a rechecked document with no `sourceUrl`, and an `issued` date later than `asOf`.
 - Dated milestones are labeled **Verified** (rechecked against an official source), **Secondary source** (to be confirmed on the primary document) or **Computed** (worked out from a signing or publication date).
 - The explorers stay vendor-neutral.
 - Example designs, such as a single reference architecture for one use case, belong in the Use Case Explorer as examples. They are not the basis of the architecture or the controls.

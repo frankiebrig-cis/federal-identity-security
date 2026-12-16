@@ -1,163 +1,538 @@
 {
- "$about": "Control titles and baselines used by the architecture and use cases. Baselines: L, M, H letters; empty string means in no SP 800-53B baseline.",
+ "$about": "Control titles and SP 800-53B baselines used by the architecture and use cases. sp80053.controls: each control's title and the baselines (L, M, H) it is in; an empty list means no SP 800-53B baseline. csf.titles: CSF 2.0 subcategory text. Edit here, then run build/build.py.",
  "asOf": "2026-12-10",
  "sp80053": {
   "source": "NIST SP 800-53 Release 5.2.0 and SP 800-53B (NIST OSCAL content)",
-  "titles": {
-   "AC-2": "Account Management",
-   "AC-2(1)": "Automated System Account Management",
-   "AC-2(3)": "Disable Accounts",
-   "AC-2(7)": "Privileged User Accounts",
-   "AC-2(9)": "Restrictions on Use of Shared and Group Accounts",
-   "AC-2(12)": "Account Monitoring for Atypical Usage",
-   "AC-2(13)": "Disable Accounts for High-risk Individuals",
-   "AC-3": "Access Enforcement",
-   "AC-4": "Information Flow Enforcement",
-   "AC-5": "Separation of Duties",
-   "AC-6": "Least Privilege",
-   "AC-6(2)": "Non-privileged Access for Nonsecurity Functions",
-   "AC-6(5)": "Privileged Accounts",
-   "AC-6(7)": "Review of User Privileges",
-   "AC-6(9)": "Log Use of Privileged Functions",
-   "AC-12": "Session Termination",
-   "AC-16": "Security and Privacy Attributes",
-   "AC-17": "Remote Access",
-   "AC-19": "Access Control for Mobile Devices",
-   "AC-24": "Access Control Decisions",
-   "AU-2": "Event Logging",
-   "AU-3": "Content of Audit Records",
-   "AU-6": "Audit Record Review, Analysis, and Reporting",
-   "AU-6(3)": "Correlate Audit Record Repositories",
-   "AU-11": "Audit Record Retention",
-   "AU-12": "Audit Record Generation",
-   "CA-7": "Continuous Monitoring",
-   "CM-2": "Baseline Configuration",
-   "CM-6": "Configuration Settings",
-   "CM-8": "System Component Inventory",
-   "CM-12": "Information Location",
-   "IA-2": "Identification and Authentication (Organizational Users)",
-   "IA-2(1)": "Multi-factor Authentication to Privileged Accounts",
-   "IA-2(2)": "Multi-factor Authentication to Non-privileged Accounts",
-   "IA-2(8)": "Access to Accounts — Replay Resistant",
-   "IA-2(12)": "Acceptance of PIV Credentials",
-   "IA-4": "Identifier Management",
-   "IA-4(4)": "Identify User Status",
-   "IA-5": "Authenticator Management",
-   "IA-5(2)": "Public Key-based Authentication",
-   "IA-8": "Identification and Authentication (Non-organizational Users)",
-   "IA-8(1)": "Acceptance of PIV Credentials from Other Agencies",
-   "IA-8(2)": "Acceptance of External Authenticators",
-   "IA-8(4)": "Use of Defined Profiles",
-   "IA-9": "Service Identification and Authentication",
-   "IA-11": "Re-authentication",
-   "IA-12": "Identity Proofing",
-   "IA-12(2)": "Identity Evidence",
-   "IA-12(3)": "Identity Evidence Validation and Verification",
-   "IA-13": "Identity Providers and Authorization Servers",
-   "IA-13(1)": "Protection of Cryptographic Keys",
-   "IA-13(2)": "Verification of Identity Assertions and Access Tokens",
-   "IA-13(3)": "Token Management",
-   "IR-4": "Incident Handling",
-   "MP-3": "Media Marking",
-   "PM-5": "System Inventory",
-   "PM-16": "Threat Awareness Program",
-   "PS-4": "Personnel Termination",
-   "PS-5": "Personnel Transfer",
-   "RA-2": "Security Categorization",
-   "RA-5": "Vulnerability Monitoring and Scanning",
-   "SA-15(13)": "Logging Syntax",
-   "SC-7": "Boundary Protection",
-   "SC-8": "Transmission Confidentiality and Integrity",
-   "SC-8(1)": "Cryptographic Protection",
-   "SC-12": "Cryptographic Key Establishment and Management",
-   "SC-13": "Cryptographic Protection",
-   "SC-17": "Public Key Infrastructure Certificates",
-   "SC-23": "Session Authenticity",
-   "SC-28": "Protection of Information at Rest",
-   "SC-28(1)": "Cryptographic Protection",
-   "SI-2": "Flaw Remediation",
-   "SI-2(7)": "Root Cause Analysis",
-   "SI-3": "Malicious Code Protection",
-   "SI-4": "System Monitoring",
-   "SI-5": "Security Alerts, Advisories, and Directives"
-  },
-  "baselines": {
-   "AC-2": "LMH",
-   "AC-2(1)": "MH",
-   "AC-2(3)": "MH",
-   "AC-2(7)": "",
-   "AC-2(9)": "",
-   "AC-2(12)": "H",
-   "AC-2(13)": "MH",
-   "AC-3": "LMH",
-   "AC-4": "MH",
-   "AC-5": "MH",
-   "AC-6": "MH",
-   "AC-6(2)": "MH",
-   "AC-6(5)": "MH",
-   "AC-6(7)": "MH",
-   "AC-6(9)": "MH",
-   "AC-12": "MH",
-   "AC-16": "",
-   "AC-17": "LMH",
-   "AC-19": "LMH",
-   "AC-24": "",
-   "AU-2": "LMH",
-   "AU-3": "LMH",
-   "AU-6": "LMH",
-   "AU-6(3)": "MH",
-   "AU-11": "LMH",
-   "AU-12": "LMH",
-   "CA-7": "LMH",
-   "CM-2": "LMH",
-   "CM-6": "LMH",
-   "CM-8": "LMH",
-   "CM-12": "MH",
-   "IA-2": "LMH",
-   "IA-2(1)": "LMH",
-   "IA-2(2)": "LMH",
-   "IA-2(8)": "LMH",
-   "IA-2(12)": "LMH",
-   "IA-4": "LMH",
-   "IA-4(4)": "MH",
-   "IA-5": "LMH",
-   "IA-5(2)": "MH",
-   "IA-8": "LMH",
-   "IA-8(1)": "LMH",
-   "IA-8(2)": "LMH",
-   "IA-8(4)": "LMH",
-   "IA-9": "",
-   "IA-11": "LMH",
-   "IA-12": "MH",
-   "IA-12(2)": "MH",
-   "IA-12(3)": "MH",
-   "IA-13": "",
-   "IA-13(1)": "",
-   "IA-13(2)": "",
-   "IA-13(3)": "",
-   "IR-4": "LMH",
-   "MP-3": "MH",
-   "PM-5": "",
-   "PM-16": "",
-   "PS-4": "LMH",
-   "PS-5": "LMH",
-   "RA-2": "LMH",
-   "RA-5": "LMH",
-   "SA-15(13)": "",
-   "SC-7": "LMH",
-   "SC-8": "MH",
-   "SC-8(1)": "MH",
-   "SC-12": "LMH",
-   "SC-13": "LMH",
-   "SC-17": "MH",
-   "SC-23": "MH",
-   "SC-28": "MH",
-   "SC-28(1)": "MH",
-   "SI-2": "LMH",
-   "SI-2(7)": "",
-   "SI-3": "LMH",
-   "SI-4": "LMH",
-   "SI-5": "LMH"
+  "controls": {
+   "AC-2": {
+    "title": "Account Management",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-2(1)": {
+    "title": "Automated System Account Management",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-2(3)": {
+    "title": "Disable Accounts",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-2(7)": {
+    "title": "Privileged User Accounts",
+    "baselines": []
+   },
+   "AC-2(9)": {
+    "title": "Restrictions on Use of Shared and Group Accounts",
+    "baselines": []
+   },
+   "AC-2(12)": {
+    "title": "Account Monitoring for Atypical Usage",
+    "baselines": [
+     "H"
+    ]
+   },
+   "AC-2(13)": {
+    "title": "Disable Accounts for High-risk Individuals",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-3": {
+    "title": "Access Enforcement",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-4": {
+    "title": "Information Flow Enforcement",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-5": {
+    "title": "Separation of Duties",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-6": {
+    "title": "Least Privilege",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-6(2)": {
+    "title": "Non-privileged Access for Nonsecurity Functions",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-6(5)": {
+    "title": "Privileged Accounts",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-6(7)": {
+    "title": "Review of User Privileges",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-6(9)": {
+    "title": "Log Use of Privileged Functions",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-12": {
+    "title": "Session Termination",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-16": {
+    "title": "Security and Privacy Attributes",
+    "baselines": []
+   },
+   "AC-17": {
+    "title": "Remote Access",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-19": {
+    "title": "Access Control for Mobile Devices",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-24": {
+    "title": "Access Control Decisions",
+    "baselines": []
+   },
+   "AU-2": {
+    "title": "Event Logging",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AU-3": {
+    "title": "Content of Audit Records",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AU-6": {
+    "title": "Audit Record Review, Analysis, and Reporting",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AU-6(3)": {
+    "title": "Correlate Audit Record Repositories",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AU-11": {
+    "title": "Audit Record Retention",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AU-12": {
+    "title": "Audit Record Generation",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CA-7": {
+    "title": "Continuous Monitoring",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CM-2": {
+    "title": "Baseline Configuration",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CM-6": {
+    "title": "Configuration Settings",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CM-8": {
+    "title": "System Component Inventory",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CM-12": {
+    "title": "Information Location",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "IA-2": {
+    "title": "Identification and Authentication (Organizational Users)",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-2(1)": {
+    "title": "Multi-factor Authentication to Privileged Accounts",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-2(2)": {
+    "title": "Multi-factor Authentication to Non-privileged Accounts",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-2(8)": {
+    "title": "Access to Accounts — Replay Resistant",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-2(12)": {
+    "title": "Acceptance of PIV Credentials",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-4": {
+    "title": "Identifier Management",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-4(4)": {
+    "title": "Identify User Status",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "IA-5": {
+    "title": "Authenticator Management",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-5(2)": {
+    "title": "Public Key-based Authentication",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "IA-8": {
+    "title": "Identification and Authentication (Non-organizational Users)",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-8(1)": {
+    "title": "Acceptance of PIV Credentials from Other Agencies",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-8(2)": {
+    "title": "Acceptance of External Authenticators",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-8(4)": {
+    "title": "Use of Defined Profiles",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-9": {
+    "title": "Service Identification and Authentication",
+    "baselines": []
+   },
+   "IA-11": {
+    "title": "Re-authentication",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-12": {
+    "title": "Identity Proofing",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "IA-12(2)": {
+    "title": "Identity Evidence",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "IA-12(3)": {
+    "title": "Identity Evidence Validation and Verification",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "IA-13": {
+    "title": "Identity Providers and Authorization Servers",
+    "baselines": []
+   },
+   "IA-13(1)": {
+    "title": "Protection of Cryptographic Keys",
+    "baselines": []
+   },
+   "IA-13(2)": {
+    "title": "Verification of Identity Assertions and Access Tokens",
+    "baselines": []
+   },
+   "IA-13(3)": {
+    "title": "Token Management",
+    "baselines": []
+   },
+   "IR-4": {
+    "title": "Incident Handling",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "MP-3": {
+    "title": "Media Marking",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "PM-5": {
+    "title": "System Inventory",
+    "baselines": []
+   },
+   "PM-16": {
+    "title": "Threat Awareness Program",
+    "baselines": []
+   },
+   "PS-4": {
+    "title": "Personnel Termination",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "PS-5": {
+    "title": "Personnel Transfer",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "RA-2": {
+    "title": "Security Categorization",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "RA-5": {
+    "title": "Vulnerability Monitoring and Scanning",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SA-15(13)": {
+    "title": "Logging Syntax",
+    "baselines": []
+   },
+   "SC-7": {
+    "title": "Boundary Protection",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SC-8": {
+    "title": "Transmission Confidentiality and Integrity",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SC-8(1)": {
+    "title": "Cryptographic Protection",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SC-12": {
+    "title": "Cryptographic Key Establishment and Management",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SC-13": {
+    "title": "Cryptographic Protection",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SC-17": {
+    "title": "Public Key Infrastructure Certificates",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SC-23": {
+    "title": "Session Authenticity",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SC-28": {
+    "title": "Protection of Information at Rest",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SC-28(1)": {
+    "title": "Cryptographic Protection",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SI-2": {
+    "title": "Flaw Remediation",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SI-2(7)": {
+    "title": "Root Cause Analysis",
+    "baselines": []
+   },
+   "SI-3": {
+    "title": "Malicious Code Protection",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SI-4": {
+    "title": "System Monitoring",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SI-5": {
+    "title": "Security Alerts, Advisories, and Directives",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   }
   }
  },
  "csf": {

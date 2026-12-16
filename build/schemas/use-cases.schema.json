@@ -1,0 +1,189 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "data/use-cases.json",
+ "type": "object",
+ "properties": {
+  "$about": {
+   "type": "string"
+  },
+  "asOf": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "identityResolution": {
+   "type": "object",
+   "properties": {
+    "people": {
+     "type": "object",
+     "properties": {
+      "component": {
+       "type": "string",
+       "minLength": 1,
+       "description": "Component id"
+      },
+      "description": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "component",
+      "description"
+     ],
+     "additionalProperties": false
+    },
+    "nonHuman": {
+     "type": "object",
+     "properties": {
+      "component": {
+       "type": "string",
+       "minLength": 1,
+       "description": "Component id"
+      },
+      "description": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "component",
+      "description"
+     ],
+     "additionalProperties": false
+    },
+    "agents": {
+     "type": "object",
+     "properties": {
+      "component": {
+       "type": "string",
+       "minLength": 1,
+       "description": "Component id"
+      },
+      "description": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "component",
+      "description"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "additionalProperties": false
+  },
+  "useCases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "control": {
+      "type": "string",
+      "minLength": 1,
+      "description": "SP 800-53 control id"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "theme": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Theme id"
+     },
+     "appliesTo": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "people",
+        "nonHuman",
+        "agents"
+       ]
+      },
+      "minItems": 1
+     },
+     "csf": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "actors": {
+      "type": "string",
+      "minLength": 1
+     },
+     "trigger": {
+      "type": "string",
+      "minLength": 1
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "component": {
+         "type": "string",
+         "minLength": 1,
+         "description": "Component id"
+        },
+        "action": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "required": [
+        "component",
+        "action"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1
+     },
+     "outcome": {
+      "type": "string",
+      "minLength": 1
+     },
+     "evidence": {
+      "type": "string",
+      "minLength": 1
+     },
+     "references": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Document ids"
+     }
+    },
+    "required": [
+     "control",
+     "title",
+     "theme",
+     "appliesTo",
+     "csf",
+     "actors",
+     "trigger",
+     "steps",
+     "outcome",
+     "evidence",
+     "references"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "asOf",
+  "identityResolution",
+  "useCases"
+ ],
+ "additionalProperties": false
+}
