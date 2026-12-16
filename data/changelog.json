@@ -13,6 +13,11 @@
   ],
   [
    "2026-12-16",
+   "data",
+   "New references data source: downloads/references.json and references.csv (and a References sheet in the workbook) give every reference document as one joined record, with its lineage, identity themes, framework, citing components, use cases and milestones, plus the other sources the explorers use."
+  ],
+  [
+   "2026-12-16",
    "reference",
    "Recheck dates are now per document (field v holds the date) instead of a fixed Dec 9, 2026 label, so entries added or updated later show their own date. Source links added for EO 14239, EO 14338 (now named: Improving Our Nation Through Better Design), EO 14275 and ANCHOR-CI. Every page gains a meta description, share preview tags, an icon and a skip-to-content link."
   ],
