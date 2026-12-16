@@ -1,5 +1,5 @@
 {
- "$about": "Architecture Explorer data. components: the zero trust identity architecture, each with its layer, plane, SP 800-207 roles, where it is defined, its framework mappings (ZTMM 2.0, DoW capabilities, SP 800-53, CSF 2.0, FICAM), identity themes and the reference documents it cites, with a type and reason for each. The other keys are lookups for the ids components use. Edit here, then run build/build.py; build/schemas/architecture.schema.json documents every field. Components are layered by the NIST SP 800-207 logical components: the policy decision point (PE and PA), the policy enforcement point, and the data sources that feed the policy engine. nistComponent names the SP 1800-35 component each one maps to (see data/crosswalks/sp1835--sp800207.json).",
+ "$about": "Architecture Explorer data. components: the zero trust identity architecture, each with its layer, plane, SP 800-207 roles, where it is defined, its framework mappings (ZTMM 2.0, DoW capabilities, SP 800-53, CSF 2.0, FICAM), identity themes and the reference documents it cites, with a type and reason for each. The other keys are lookups for the ids components use. Edit here, then run build/build.py; build/schemas/architecture.schema.json documents every field. Components are layered by the NIST SP 800-207 logical components: the policy decision point (PE and PA), the policy enforcement point, and the data sources that feed the policy engine. The ID management data source is split along the FICAM services into Identity (identity store, proofing, non-human registry, governance) and ICAM (credentials, identity provider, federation). nistComponent names the SP 1800-35 component each one maps to (see data/crosswalks/sp1835--sp800207.json).",
  "asOf": "2026-12-16",
  "layers": [
   {
@@ -13,9 +13,14 @@
    "description": "SP 800-207 §3.1: enables, monitors and terminates connections between a subject and an enterprise resource, at the network tier or, per SP 800-207A, the identity tier."
   },
   {
-   "id": "idm",
-   "name": "Data source: ID management system",
-   "description": "SP 800-207 §3.1: creates, stores and manages enterprise user accounts and identity records, with their attributes, roles and access assignments; refined by the FICAM Architecture services."
+   "id": "idn",
+   "name": "Data source: ID management — Identity",
+   "description": "SP 800-207 §3.1 ID management system, split by this site along the FICAM Identity Management and Identity Governance services: the authoritative records of who each person, service and agent is, how that identity was proven, and governance of its accounts and entitlements from creation to removal."
+  },
+  {
+   "id": "icam",
+   "name": "Data source: ID management — ICAM",
+   "description": "SP 800-207 §3.1 ID management system, split by this site along the FICAM Credential Management, Access Management (authentication) and Federation services: the credentials and authenticators bound to proven identities, the identity provider that authenticates them, and federation that carries that trust across domains."
   },
   {
    "id": "pki",
@@ -549,7 +554,7 @@
    "id": "idstore",
    "name": "Authoritative identity store and lifecycle",
    "summary": "Creates, maintains, aggregates and deactivates identity records for employees, contractors and partners from authoritative sources; joiner, mover and leaver automation.",
-   "layer": "idm",
+   "layer": "idn",
    "nistComponent": "ICAM: identity management",
    "sp1835": [
     "icam-identity-management"
@@ -663,7 +668,7 @@
    "id": "proof",
    "name": "Identity proofing",
    "summary": "Verifies that a claimed identity matches a real person before credentials are issued, at the assurance level the risk assessment sets.",
-   "layer": "idm",
+   "layer": "idn",
    "nistComponent": "ICAM: identity management (proofing per SP 800-63A-4)",
    "sp1835": [
     "icam-identity-management"
@@ -746,7 +751,7 @@
    "id": "nhi",
    "name": "Non-human identity and agent registry",
    "summary": "System of record for service accounts, bots, workloads and AI agents: a distinct identity, an accountable human owner, purpose, permitted scope and an expiry, linked to the AI use-case inventory.",
-   "layer": "idm",
+   "layer": "idn",
    "nistComponent": "ICAM: identity management (non-human and agent identities, beyond SP 1800-35)",
    "sp1835": [
     "icam-identity-management"
@@ -970,7 +975,7 @@
    "id": "cred",
    "name": "Credential and authenticator management",
    "summary": "Sponsors, registers, issues, maintains and revokes credentials: PIV and derived PIV, FIDO2 authenticators, and recovery paths that do not fall back to weaker factors.",
-   "layer": "idm",
+   "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
    "sp1835": [
     "icam-access-credential-management"
@@ -1291,7 +1296,7 @@
    "id": "idp",
    "name": "Identity provider and authentication",
    "summary": "Authenticates people with phishing-resistant MFA (PIV or FIDO2), runs single sign-on and step-up, and supplies authentication strength to the policy engine.",
-   "layer": "idm",
+   "layer": "icam",
    "nistComponent": "ICAM: multi-factor authentication",
    "sp1835": [
     "icam-multi-factor-authentication"
@@ -1415,7 +1420,7 @@
    "id": "fed",
    "name": "Federation and authentication broker",
    "summary": "Establishes trust with partner domains and converts an authentication event into a signed assertion; exchanges attributes so other domains can decide access.",
-   "layer": "idm",
+   "layer": "icam",
    "nistComponent": "ICAM: federated identity",
    "sp1835": [
     "icam-federated-identity"
@@ -1811,7 +1816,7 @@
    "id": "iga",
    "name": "Identity governance",
    "summary": "Role and entitlement modeling, access requests and approvals, separation of duties, certifications, and analytics that find and correct access that conflicts with policy, for human and non-human identities.",
-   "layer": "idm",
+   "layer": "idn",
    "nistComponent": "ICAM: identity governance",
    "sp1835": [
     "icam-identity-governance"
