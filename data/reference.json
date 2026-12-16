@@ -3384,173 +3384,7 @@
    "documents": [
     {
      "document": "sp80053",
-     "itemLabel": "SP 800-53 Rev. 5 control",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "AC-2",
-        "title": "Account Management"
-       },
-       {
-        "id": "IA-4",
-        "title": "Identifier Management"
-       },
-       {
-        "id": "IA-12",
-        "title": "Identity Proofing"
-       },
-       {
-        "id": "PS-4",
-        "title": "Personnel Termination"
-       },
-       {
-        "id": "PS-5",
-        "title": "Personnel Transfer"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "IA-2(1)",
-        "title": "Multi-factor Authentication to Privileged Accounts"
-       },
-       {
-        "id": "IA-2(2)",
-        "title": "Multi-factor Authentication to Non-privileged Accounts"
-       },
-       {
-        "id": "IA-2(8)",
-        "title": "Access to Accounts — Replay Resistant"
-       },
-       {
-        "id": "IA-2(12)",
-        "title": "Acceptance of PIV Credentials"
-       },
-       {
-        "id": "IA-5",
-        "title": "Authenticator Management"
-       },
-       {
-        "id": "IA-11",
-        "title": "Re-authentication"
-       }
-      ],
-      "pam": [
-       {
-        "id": "AC-6(1)",
-        "title": "Authorize Access to Security Functions"
-       },
-       {
-        "id": "AC-6(2)",
-        "title": "Non-privileged Access for Nonsecurity Functions"
-       },
-       {
-        "id": "AC-6(5)",
-        "title": "Privileged Accounts"
-       },
-       {
-        "id": "AC-6(9)",
-        "title": "Log Use of Privileged Functions"
-       },
-       {
-        "id": "AC-6(10)",
-        "title": "Prohibit Non-privileged Users from Executing Privileged Functions"
-       },
-       {
-        "id": "AC-2(7)",
-        "title": "Privileged User Accounts"
-       },
-       {
-        "id": "AC-5",
-        "title": "Separation of Duties"
-       }
-      ],
-      "npe": [
-       {
-        "id": "IA-3",
-        "title": "Device Identification and Authentication"
-       },
-       {
-        "id": "IA-9",
-        "title": "Service Identification and Authentication"
-       },
-       {
-        "id": "IA-13",
-        "title": "Identity Providers and Authorization Servers"
-       },
-       {
-        "id": "CM-14",
-        "title": "Signed Components"
-       }
-      ],
-      "fed": [
-       {
-        "id": "IA-8",
-        "title": "Identification and Authentication (Non-organizational Users)"
-       },
-       {
-        "id": "IA-13",
-        "title": "Identity Providers and Authorization Servers"
-       },
-       {
-        "id": "SC-12",
-        "title": "Cryptographic Key Establishment and Management"
-       },
-       {
-        "id": "SC-23",
-        "title": "Session Authenticity"
-       }
-      ],
-      "log": [
-       {
-        "id": "AU-2",
-        "title": "Event Logging"
-       },
-       {
-        "id": "AU-6",
-        "title": "Audit Record Review, Analysis, and Reporting"
-       },
-       {
-        "id": "AU-12",
-        "title": "Audit Record Generation"
-       },
-       {
-        "id": "SI-4",
-        "title": "System Monitoring"
-       },
-       {
-        "id": "IR-4",
-        "title": "Incident Handling"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "SC-12",
-        "title": "Cryptographic Key Establishment and Management"
-       },
-       {
-        "id": "SC-13",
-        "title": "Cryptographic Protection"
-       },
-       {
-        "id": "SC-17",
-        "title": "Public Key Infrastructure Certificates"
-       },
-       {
-        "id": "IA-5(2)",
-        "title": "Public Key-based Authentication"
-       }
-      ],
-      "inv": [
-       {
-        "id": "CM-8",
-        "title": "System Component Inventory"
-       },
-       {
-        "id": "PM-5",
-        "title": "System Inventory"
-       }
-      ]
-     }
+     "itemLabel": "SP 800-53 Rev. 5 control"
     }
    ]
   },
@@ -3562,77 +3396,7 @@
    "documents": [
     {
      "document": "csf",
-     "itemLabel": "CSF 2.0 subcategory",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "PR.AA-01",
-        "title": "Identities and credentials for authorized users, services and hardware are managed"
-       },
-       {
-        "id": "PR.AA-02",
-        "title": "Identities are proofed and bound to credentials based on the context of interactions"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "PR.AA-03",
-        "title": "Users, services and hardware are authenticated"
-       }
-      ],
-      "pam": [
-       {
-        "id": "PR.AA-05",
-        "title": "Access permissions, entitlements and authorizations follow least privilege and separation of duties"
-       }
-      ],
-      "npe": [
-       {
-        "id": "PR.AA-01",
-        "title": "Identities and credentials for authorized users, services and hardware are managed"
-       },
-       {
-        "id": "PR.AA-03",
-        "title": "Users, services and hardware are authenticated"
-       }
-      ],
-      "fed": [
-       {
-        "id": "PR.AA-04",
-        "title": "Identity assertions are protected, conveyed and verified"
-       }
-      ],
-      "log": [
-       {
-        "id": "DE.CM-03",
-        "title": "Personnel activity and technology usage are monitored"
-       },
-       {
-        "id": "DE.CM-09",
-        "title": "Computing hardware, software and runtime environments are monitored"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "PR.DS-01",
-        "title": "Data-at-rest is protected"
-       },
-       {
-        "id": "PR.DS-02",
-        "title": "Data-in-transit is protected"
-       }
-      ],
-      "inv": [
-       {
-        "id": "ID.AM-01",
-        "title": "Inventories of hardware are maintained"
-       },
-       {
-        "id": "ID.AM-02",
-        "title": "Inventories of software, services and systems are maintained"
-       }
-      ]
-     }
+     "itemLabel": "CSF 2.0 subcategory"
     }
    ]
   },
@@ -3644,79 +3408,7 @@
    "documents": [
     {
      "document": "sp171",
-     "itemLabel": "SP 800-171 Rev 3 requirement",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "03.01.01",
-        "title": "Account Management"
-       },
-       {
-        "id": "03.05.05",
-        "title": "Identifier Management"
-       },
-       {
-        "id": "03.09.02",
-        "title": "Personnel Termination and Transfer"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "03.05.03",
-        "title": "Multi-Factor Authentication"
-       },
-       {
-        "id": "03.05.04",
-        "title": "Replay-Resistant Authentication"
-       }
-      ],
-      "pam": [
-       {
-        "id": "03.01.05",
-        "title": "Least Privilege"
-       },
-       {
-        "id": "03.01.06",
-        "title": "Least Privilege – Privileged Accounts"
-       },
-       {
-        "id": "03.01.07",
-        "title": "Least Privilege – Privileged Functions"
-       }
-      ],
-      "npe": [
-       {
-        "id": "03.05.01",
-        "title": "User Identification, Authentication, and Re-authentication"
-       },
-       {
-        "id": "03.05.02",
-        "title": "Device Identification and Authentication"
-       }
-      ],
-      "log": [
-       {
-        "id": "03.03.01",
-        "title": "Event Logging"
-       },
-       {
-        "id": "03.03.05",
-        "title": "Audit Record Review, Analysis, and Reporting"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "03.13.11",
-        "title": "Cryptographic Protection"
-       }
-      ],
-      "inv": [
-       {
-        "id": "03.04.10",
-        "title": "System Component Inventory"
-       }
-      ]
-     }
+     "itemLabel": "SP 800-171 Rev 3 requirement"
     }
    ],
    "themeNotes": {
@@ -3731,79 +3423,7 @@
    "documents": [
     {
      "document": "farcui",
-     "itemLabel": "SP 800-171 Rev 3 requirement (as proposed)",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "03.01.01",
-        "title": "Account Management"
-       },
-       {
-        "id": "03.05.05",
-        "title": "Identifier Management"
-       },
-       {
-        "id": "03.09.02",
-        "title": "Personnel Termination and Transfer"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "03.05.03",
-        "title": "Multi-Factor Authentication"
-       },
-       {
-        "id": "03.05.04",
-        "title": "Replay-Resistant Authentication"
-       }
-      ],
-      "pam": [
-       {
-        "id": "03.01.05",
-        "title": "Least Privilege"
-       },
-       {
-        "id": "03.01.06",
-        "title": "Least Privilege – Privileged Accounts"
-       },
-       {
-        "id": "03.01.07",
-        "title": "Least Privilege – Privileged Functions"
-       }
-      ],
-      "npe": [
-       {
-        "id": "03.05.01",
-        "title": "User Identification, Authentication, and Re-authentication"
-       },
-       {
-        "id": "03.05.02",
-        "title": "Device Identification and Authentication"
-       }
-      ],
-      "log": [
-       {
-        "id": "03.03.01",
-        "title": "Event Logging"
-       },
-       {
-        "id": "03.03.05",
-        "title": "Audit Record Review, Analysis, and Reporting"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "03.13.11",
-        "title": "Cryptographic Protection"
-       }
-      ],
-      "inv": [
-       {
-        "id": "03.04.10",
-        "title": "System Component Inventory"
-       }
-      ]
-     }
+     "itemLabel": "SP 800-171 Rev 3 requirement (as proposed)"
     }
    ],
    "themeNotes": {
@@ -3818,79 +3438,7 @@
    "documents": [
     {
      "document": "dfars",
-     "itemLabel": "SP 800-171 Rev 2 requirement",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "3.1.1",
-        "title": "Limit system access to authorized users, processes and devices"
-       },
-       {
-        "id": "3.5.5",
-        "title": "Prevent reuse of identifiers for a defined period"
-       },
-       {
-        "id": "3.9.2",
-        "title": "Protect CUI during and after personnel actions"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "3.5.3",
-        "title": "Use MFA for privileged accounts and for network access to non-privileged accounts"
-       },
-       {
-        "id": "3.5.4",
-        "title": "Use replay-resistant authentication"
-       }
-      ],
-      "pam": [
-       {
-        "id": "3.1.5",
-        "title": "Employ least privilege, including for privileged accounts"
-       },
-       {
-        "id": "3.1.6",
-        "title": "Use non-privileged accounts for nonsecurity functions"
-       },
-       {
-        "id": "3.1.7",
-        "title": "Prevent non-privileged users from executing privileged functions"
-       }
-      ],
-      "npe": [
-       {
-        "id": "3.5.1",
-        "title": "Identify users, processes and devices"
-       },
-       {
-        "id": "3.5.2",
-        "title": "Authenticate users, processes and devices"
-       }
-      ],
-      "log": [
-       {
-        "id": "3.3.1",
-        "title": "Create and retain audit logs"
-       },
-       {
-        "id": "3.3.5",
-        "title": "Correlate audit review, analysis and reporting"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "3.13.11",
-        "title": "Use FIPS-validated cryptography for CUI"
-       }
-      ],
-      "inv": [
-       {
-        "id": "3.4.1",
-        "title": "Establish baseline configurations and inventories"
-       }
-      ]
-     }
+     "itemLabel": "SP 800-171 Rev 2 requirement"
     }
    ],
    "themeNotes": {
@@ -3905,79 +3453,7 @@
    "documents": [
     {
      "document": "cmmc",
-     "itemLabel": "CMMC Level 2 (SP 800-171 Rev 2)",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "3.1.1",
-        "title": "Limit system access to authorized users, processes and devices"
-       },
-       {
-        "id": "3.5.5",
-        "title": "Prevent reuse of identifiers for a defined period"
-       },
-       {
-        "id": "3.9.2",
-        "title": "Protect CUI during and after personnel actions"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "3.5.3",
-        "title": "Use MFA for privileged accounts and for network access to non-privileged accounts"
-       },
-       {
-        "id": "3.5.4",
-        "title": "Use replay-resistant authentication"
-       }
-      ],
-      "pam": [
-       {
-        "id": "3.1.5",
-        "title": "Employ least privilege, including for privileged accounts"
-       },
-       {
-        "id": "3.1.6",
-        "title": "Use non-privileged accounts for nonsecurity functions"
-       },
-       {
-        "id": "3.1.7",
-        "title": "Prevent non-privileged users from executing privileged functions"
-       }
-      ],
-      "npe": [
-       {
-        "id": "3.5.1",
-        "title": "Identify users, processes and devices"
-       },
-       {
-        "id": "3.5.2",
-        "title": "Authenticate users, processes and devices"
-       }
-      ],
-      "log": [
-       {
-        "id": "3.3.1",
-        "title": "Create and retain audit logs"
-       },
-       {
-        "id": "3.3.5",
-        "title": "Correlate audit review, analysis and reporting"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "3.13.11",
-        "title": "Use FIPS-validated cryptography for CUI"
-       }
-      ],
-      "inv": [
-       {
-        "id": "3.4.1",
-        "title": "Establish baseline configurations and inventories"
-       }
-      ]
-     }
+     "itemLabel": "CMMC Level 2 (SP 800-171 Rev 2)"
     }
    ],
    "themeNotes": {
@@ -3992,81 +3468,7 @@
    "documents": [
     {
      "document": "ztmm",
-     "itemLabel": "ZTMM v2 function",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "Identity",
-        "title": "Identity Stores"
-       },
-       {
-        "id": "Cross-cutting",
-        "title": "Governance"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "Identity",
-        "title": "Authentication"
-       }
-      ],
-      "pam": [
-       {
-        "id": "Identity",
-        "title": "Access Management"
-       }
-      ],
-      "npe": [
-       {
-        "id": "Applications & Workloads",
-        "title": "Application Access"
-       },
-       {
-        "id": "Devices",
-        "title": "Asset & Supply Chain Risk Management"
-       }
-      ],
-      "fed": [
-       {
-        "id": "Identity",
-        "title": "Authentication"
-       },
-       {
-        "id": "Identity",
-        "title": "Identity Stores"
-       }
-      ],
-      "log": [
-       {
-        "id": "Identity",
-        "title": "Risk Assessments"
-       },
-       {
-        "id": "Cross-cutting",
-        "title": "Visibility & Analytics"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "Networks",
-        "title": "Traffic Encryption"
-       },
-       {
-        "id": "Data",
-        "title": "Data Encryption"
-       }
-      ],
-      "inv": [
-       {
-        "id": "Devices",
-        "title": "Asset & Supply Chain Risk Management"
-       },
-       {
-        "id": "Data",
-        "title": "Data Inventory Management"
-       }
-      ]
-     }
+     "itemLabel": "ZTMM v2 function"
     }
    ],
    "themeNotes": {
@@ -4081,101 +3483,7 @@
    "documents": [
     {
      "document": "dodzt",
-     "itemLabel": "DoW zero trust capability",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "1.1",
-        "title": "User Inventory"
-       },
-       {
-        "id": "1.9",
-        "title": "Integrated ICAM Platform"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "1.3",
-        "title": "Multi-Factor Authentication (MFA)"
-       },
-       {
-        "id": "1.8",
-        "title": "Continuous Authentication"
-       }
-      ],
-      "pam": [
-       {
-        "id": "1.2",
-        "title": "Conditional User Access"
-       },
-       {
-        "id": "1.4",
-        "title": "Privileged Access Management (PAM)"
-       },
-       {
-        "id": "1.7",
-        "title": "Least Privileged Access"
-       },
-       {
-        "id": "4.7",
-        "title": "Data Access Control"
-       }
-      ],
-      "npe": [
-       {
-        "id": "2.1",
-        "title": "Device Inventory"
-       },
-       {
-        "id": "2.3",
-        "title": "Device Authorization w/ Real Time Inspection"
-       },
-       {
-        "id": "3.4",
-        "title": "Resource Authorization & Integration"
-       }
-      ],
-      "fed": [
-       {
-        "id": "1.5",
-        "title": "Identity Federation & User Credentialing"
-       }
-      ],
-      "log": [
-       {
-        "id": "7.1",
-        "title": "Log All Traffic (Network, Data, Apps, Users)"
-       },
-       {
-        "id": "7.2",
-        "title": "Security Information and Event Management (SIEM)"
-       },
-       {
-        "id": "7.4",
-        "title": "User and Entity Behavior Analytics"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "4.5",
-        "title": "Data Encryption & Rights Management"
-       }
-      ],
-      "inv": [
-       {
-        "id": "1.1",
-        "title": "User Inventory"
-       },
-       {
-        "id": "2.1",
-        "title": "Device Inventory"
-       },
-       {
-        "id": "3.1",
-        "title": "Application Inventory"
-       }
-      ]
-     }
+     "itemLabel": "DoW zero trust capability"
     }
    ]
   },
@@ -4187,73 +3495,7 @@
    "documents": [
     {
      "document": "sp800207",
-     "itemLabel": "SP 800-207 tenet or role",
-     "itemsByTheme": {
-      "mfa": [
-       {
-        "id": "Tenet 6",
-        "title": "Authentication and authorization are dynamic and strictly enforced before access"
-       }
-      ],
-      "pam": [
-       {
-        "id": "Tenet 3",
-        "title": "Access is granted per session"
-       },
-       {
-        "id": "Tenet 4",
-        "title": "Access is set by dynamic policy, incl. client identity, application or service and asset state"
-       },
-       {
-        "id": "PE",
-        "title": "Policy engine"
-       },
-       {
-        "id": "PA",
-        "title": "Policy administrator"
-       },
-       {
-        "id": "PEP",
-        "title": "Policy enforcement point"
-       }
-      ],
-      "npe": [
-       {
-        "id": "Tenet 1",
-        "title": "All data sources and computing services are resources"
-       },
-       {
-        "id": "Tenet 4",
-        "title": "Access is set by dynamic policy, incl. client identity, application or service and asset state"
-       }
-      ],
-      "log": [
-       {
-        "id": "Tenet 5",
-        "title": "The enterprise monitors the integrity and security posture of all assets"
-       },
-       {
-        "id": "Tenet 7",
-        "title": "The enterprise collects as much state information as possible to improve its security posture"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "Tenet 2",
-        "title": "All communication is secured regardless of network location"
-       }
-      ],
-      "inv": [
-       {
-        "id": "Tenet 1",
-        "title": "All data sources and computing services are resources"
-       },
-       {
-        "id": "Tenet 5",
-        "title": "The enterprise monitors the integrity and security posture of all assets"
-       }
-      ]
-     }
+     "itemLabel": "SP 800-207 tenet or role"
     }
    ]
   },
@@ -4265,41 +3507,7 @@
    "documents": [
     {
      "document": "sp800207a",
-     "itemLabel": "Identity-based segmentation recommendation",
-     "itemsByTheme": {
-      "mfa": [
-       {
-        "id": "ID-SEG-REC-4",
-        "title": "End user authentication (phishing-resistant MFA, verifiable runtime token)"
-       }
-      ],
-      "pam": [
-       {
-        "id": "ID-SEG-REC-3",
-        "title": "Service-to-service authorization"
-       },
-       {
-        "id": "ID-SEG-REC-5",
-        "title": "End user-to-resource authorization"
-       }
-      ],
-      "npe": [
-       {
-        "id": "ID-SEG-REC-2",
-        "title": "Service authentication with short-lived, per-connection credentials (mTLS)"
-       },
-       {
-        "id": "ID-SEG-REC-3",
-        "title": "Service-to-service authorization"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "ID-SEG-REC-1",
-        "title": "Encrypted connections between service endpoints"
-       }
-      ]
-     }
+     "itemLabel": "Identity-based segmentation recommendation"
     }
    ]
   },
@@ -4311,117 +3519,7 @@
    "documents": [
     {
      "document": "sp1835",
-     "itemLabel": "Reference architecture component",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "ICAM: identity management",
-        "title": "Create, maintain and retire enterprise identities and their attributes"
-       },
-       {
-        "id": "ICAM: identity governance",
-        "title": "Policy-based access certification, separation of duties and lifecycle reviews"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "ICAM: multi-factor authentication",
-        "title": "Authenticate subjects with more than one factor before access"
-       },
-       {
-        "id": "ICAM: access and credential management",
-        "title": "Issue and manage credentials and the least-privilege access they convey"
-       }
-      ],
-      "pam": [
-       {
-        "id": "Core: policy engine (PE)",
-        "title": "Decide per-session access from policy and trust inputs"
-       },
-       {
-        "id": "Core: policy administrator (PA)",
-        "title": "Establish or shut down the session path on the PE's decision"
-       },
-       {
-        "id": "Core: policy enforcement point (PEP)",
-        "title": "Enable, monitor and end each subject-resource connection"
-       },
-       {
-        "id": "ICAM: access and credential management",
-        "title": "Issue and manage credentials and the least-privilege access they convey"
-       }
-      ],
-      "npe": [
-       {
-        "id": "Endpoint security: EDR/EPP",
-        "title": "Endpoint detection, response and protection for devices running workloads"
-       },
-       {
-        "id": "Endpoint security: UEM/MDM",
-        "title": "Unified endpoint and mobile device management and compliance"
-       },
-       {
-        "id": "Endpoint security: continuous diagnostics and mitigation (CDM)",
-        "title": "Inventory of enterprise devices and their posture, fed to the policy engine"
-       }
-      ],
-      "fed": [
-       {
-        "id": "ICAM: federated identity",
-        "title": "Trust and accept identities and assertions from other domains"
-       }
-      ],
-      "log": [
-       {
-        "id": "Security analytics: SIEM",
-        "title": "Collect and correlate security events across the enterprise"
-       },
-       {
-        "id": "Security analytics: SOAR",
-        "title": "Automate response playbooks from analytics findings"
-       },
-       {
-        "id": "Security analytics: identity monitoring",
-        "title": "Watch identity systems for compromise and misuse"
-       },
-       {
-        "id": "Security analytics: user behavior analytics",
-        "title": "Baseline subject behavior and flag anomalies to the policy engine"
-       },
-       {
-        "id": "Security analytics: security analytics and access monitoring",
-        "title": "Continuously re-evaluate access from monitoring signals"
-       },
-       {
-        "id": "Security analytics: threat intelligence",
-        "title": "Feed external threat information into policy decisions"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "Data security: data encryption",
-        "title": "Encrypt data at rest and in transit"
-       }
-      ],
-      "inv": [
-       {
-        "id": "Endpoint security: continuous diagnostics and mitigation (CDM)",
-        "title": "Inventory of enterprise devices and their posture, fed to the policy engine"
-       },
-       {
-        "id": "Data security: data discovery",
-        "title": "Locate and inventory enterprise data"
-       },
-       {
-        "id": "Security analytics: vulnerability scanning and assessment",
-        "title": "Find and assess vulnerabilities in enterprise assets"
-       },
-       {
-        "id": "Security analytics: network discovery",
-        "title": "Discover assets and connections on enterprise networks"
-       }
-      ]
-     }
+     "itemLabel": "Reference architecture component"
     }
    ]
   },
@@ -4433,51 +3531,7 @@
    "documents": [
     {
      "document": "sp80063",
-     "itemLabel": "DIRM step",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "DIRM 1",
-        "title": "Define the online service"
-       },
-       {
-        "id": "DIRM 2",
-        "title": "Conduct initial impact assessment"
-       },
-       {
-        "id": "DIRM 3",
-        "title": "Select initial assurance levels"
-       },
-       {
-        "id": "DIRM 4",
-        "title": "Tailor and document assurance level determinations"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "DIRM 3",
-        "title": "Select initial assurance levels"
-       }
-      ],
-      "fed": [
-       {
-        "id": "DIRM 3",
-        "title": "Select initial assurance levels"
-       }
-      ],
-      "log": [
-       {
-        "id": "DIRM 5",
-        "title": "Continuously evaluate and improve"
-       }
-      ],
-      "inv": [
-       {
-        "id": "DIRM 1",
-        "title": "Define the online service"
-       }
-      ]
-     }
+     "itemLabel": "DIRM step"
     }
    ],
    "themeNotes": {
@@ -4493,23 +3547,7 @@
    "documents": [
     {
      "document": "sp80063a",
-     "itemLabel": "SP 800-63-4 IAL",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "IAL1",
-        "title": "Claimed identity exists; core attributes validated against authoritative or credible sources"
-       },
-       {
-        "id": "IAL2",
-        "title": "More evidence and a more rigorous validation and verification process"
-       },
-       {
-        "id": "IAL3",
-        "title": "Adds an on-site, attended proofing session with a trained agent and at least one biometric"
-       }
-      ]
-     }
+     "itemLabel": "SP 800-63-4 IAL"
     }
    ],
    "themeNotes": {
@@ -4528,23 +3566,7 @@
    "documents": [
     {
      "document": "sp80063b",
-     "itemLabel": "SP 800-63-4 AAL",
-     "itemsByTheme": {
-      "mfa": [
-       {
-        "id": "AAL1",
-        "title": "Single- or multi-factor; basic confidence the claimant controls a bound authenticator"
-       },
-       {
-        "id": "AAL2",
-        "title": "Must offer a phishing-resistant option; syncable passkeys allowed"
-       },
-       {
-        "id": "AAL3",
-        "title": "Phishing-resistant, non-exportable keys; syncable passkeys not allowed"
-       }
-      ]
-     }
+     "itemLabel": "SP 800-63-4 AAL"
     }
    ],
    "themeNotes": {
@@ -4563,23 +3585,7 @@
    "documents": [
     {
      "document": "sp80063c",
-     "itemLabel": "SP 800-63-4 FAL",
-     "itemsByTheme": {
-      "fed": [
-       {
-        "id": "FAL1",
-        "title": "Basic protection for federation transactions, including against forged assertions"
-       },
-       {
-        "id": "FAL2",
-        "title": "Adds defenses against assertion injection"
-       },
-       {
-        "id": "FAL3",
-        "title": "Very high protection, including against identity provider compromise"
-       }
-      ]
-     }
+     "itemLabel": "SP 800-63-4 FAL"
     }
    ],
    "themeNotes": {
@@ -4598,111 +3604,7 @@
    "documents": [
     {
      "document": "ficam",
-     "itemLabel": "FICAM service",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "Identity Management",
-        "title": "Creation"
-       },
-       {
-        "id": "Identity Management",
-        "title": "Identity Proofing"
-       },
-       {
-        "id": "Identity Management",
-        "title": "Provisioning"
-       },
-       {
-        "id": "Identity Management",
-        "title": "Maintenance"
-       },
-       {
-        "id": "Identity Management",
-        "title": "Deactivation"
-       },
-       {
-        "id": "Credential Management",
-        "title": "Sponsorship"
-       },
-       {
-        "id": "Credential Management",
-        "title": "Revocation"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "Access Management",
-        "title": "Authentication"
-       },
-       {
-        "id": "Credential Management",
-        "title": "Registration"
-       },
-       {
-        "id": "Credential Management",
-        "title": "Generation & Issuance"
-       }
-      ],
-      "pam": [
-       {
-        "id": "Access Management",
-        "title": "Privileged Access Management"
-       },
-       {
-        "id": "Access Management",
-        "title": "Authorization"
-       },
-       {
-        "id": "Access Management",
-        "title": "Digital Policy Administration"
-       }
-      ],
-      "fed": [
-       {
-        "id": "Federation",
-        "title": "Policy Alignment"
-       },
-       {
-        "id": "Federation",
-        "title": "Authentication Broker"
-       },
-       {
-        "id": "Federation",
-        "title": "Attribute Exchange"
-       }
-      ],
-      "log": [
-       {
-        "id": "Governance",
-        "title": "Analytics"
-       },
-       {
-        "id": "Governance",
-        "title": "Mitigation"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "Credential Management",
-        "title": "Generation & Issuance"
-       },
-       {
-        "id": "Credential Management",
-        "title": "Revocation"
-       }
-      ],
-      "inv": [
-       {
-        "id": "Identity Management",
-        "title": "Identity Aggregation"
-       },
-       {
-        "id": "Governance",
-        "title": "Identity Governance"
-       }
-      ]
-     }
+     "itemLabel": "FICAM service"
     }
    ],
    "themeNotes": {
@@ -4717,73 +3619,7 @@
    "documents": [
     {
      "document": "dodicamrd",
-     "itemLabel": "ICAM capability",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "Identity Management",
-        "title": "Person Entity"
-       },
-       {
-        "id": "Access Management",
-        "title": "Provisioning"
-       },
-       {
-        "id": "Access Accountability",
-        "title": "Access Review"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "Access Management",
-        "title": "Authentication"
-       },
-       {
-        "id": "Credential Management",
-        "title": "Internal Credential Management"
-       }
-      ],
-      "pam": [
-       {
-        "id": "Access Management",
-        "title": "Authorization"
-       },
-       {
-        "id": "Access Management",
-        "title": "Resource Access Management"
-       },
-       {
-        "id": "Access Accountability",
-        "title": "Access Review"
-       }
-      ],
-      "npe": [
-       {
-        "id": "Identity Management",
-        "title": "Non-Person Entity"
-       }
-      ],
-      "fed": [
-       {
-        "id": "Identity Management",
-        "title": "Federated Entity"
-       },
-       {
-        "id": "Credential Management",
-        "title": "External Credential Registration"
-       }
-      ],
-      "log": [
-       {
-        "id": "Access Accountability",
-        "title": "Log Collection and Consolidation"
-       },
-       {
-        "id": "Access Accountability",
-        "title": "Identity Resolution"
-       }
-      ]
-     }
+     "itemLabel": "ICAM capability"
     }
    ]
   },
@@ -4795,53 +3631,7 @@
    "documents": [
     {
      "document": "dodicamff",
-     "itemLabel": "Federation requirement area",
-     "itemsByTheme": {
-      "mfa": [
-       {
-        "id": "IdP authentication",
-        "title": "IdPs authenticate only with DoD-approved methods"
-       }
-      ],
-      "npe": [
-       {
-        "id": "Scope",
-        "title": "Person and non-person entities (devices, services, processes)"
-       }
-      ],
-      "fed": [
-       {
-        "id": "Assertions",
-        "title": "Signed assertions carry subject, issuer, audience, timestamps and a unique ID"
-       },
-       {
-        "id": "Assurance levels",
-        "title": "Assertions state IAL, AAL and FAL (SP 800-63)"
-       },
-       {
-        "id": "Attributes",
-        "title": "Minimum attributes; more through a data API on relying party request"
-       },
-       {
-        "id": "Relying party sessions",
-        "title": "Relying parties manage their own sessions"
-       },
-       {
-        "id": "Entity identifiers",
-        "title": "Persistent, globally unique https entity IDs"
-       },
-       {
-        "id": "Trust agreements",
-        "title": "Mission partners join through an ICAM Federation Trust Agreement"
-       }
-      ],
-      "log": [
-       {
-        "id": "Audit and monitoring",
-        "title": "Annual third-party audit, tamper-evident logs, quarterly monitoring reports"
-       }
-      ]
-     }
+     "itemLabel": "Federation requirement area"
     }
    ]
   },
@@ -4853,53 +3643,7 @@
    "documents": [
     {
      "document": "airmf",
-     "itemLabel": "AI RMF subcategory",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "GOVERN 1.6",
-        "title": "Mechanisms are in place to inventory AI systems"
-       },
-       {
-        "id": "GOVERN 1.7",
-        "title": "Processes are in place to decommission and phase out AI systems safely"
-       }
-      ],
-      "npe": [
-       {
-        "id": "GOVERN 1.6",
-        "title": "Mechanisms are in place to inventory AI systems"
-       },
-       {
-        "id": "GOVERN 3.2",
-        "title": "Roles and responsibilities for human-AI configurations and oversight are defined"
-       },
-       {
-        "id": "MANAGE 2.4",
-        "title": "Mechanisms exist to supersede, disengage or deactivate AI systems that act outside intended use"
-       }
-      ],
-      "log": [
-       {
-        "id": "MEASURE 2.4",
-        "title": "AI system functionality and behavior are monitored in production"
-       },
-       {
-        "id": "MANAGE 4.1",
-        "title": "Post-deployment monitoring plans are implemented"
-       }
-      ],
-      "inv": [
-       {
-        "id": "GOVERN 1.6",
-        "title": "Mechanisms are in place to inventory AI systems"
-       },
-       {
-        "id": "GOVERN 6.1",
-        "title": "Policies address AI risks from third-party entities"
-       }
-      ]
-     }
+     "itemLabel": "AI RMF subcategory"
     }
    ],
    "themeNotes": {
@@ -4917,53 +3661,7 @@
    "documents": [
     {
      "document": "sirmf2",
-     "itemLabel": "SI RMF subcategory (draft)",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "GOVERN 1.6",
-        "title": "An inventory of SI systems is maintained, resourced by risk priority"
-       },
-       {
-        "id": "GOVERN 1.7",
-        "title": "Processes exist to retire or take SI systems offline within risk tolerance"
-       }
-      ],
-      "npe": [
-       {
-        "id": "GOVERN 1.6",
-        "title": "An inventory of SI systems is maintained, resourced by risk priority"
-       },
-       {
-        "id": "GOVERN 3.2",
-        "title": "Roles and responsibilities for human-SI configurations and oversight are defined"
-       },
-       {
-        "id": "MANAGE 2.4",
-        "title": "Mechanisms exist to supersede, disengage or deactivate SI systems that exceed risk tolerance or act outside intended use"
-       }
-      ],
-      "log": [
-       {
-        "id": "MEASURE 2.4",
-        "title": "SI system functionality and behavior are monitored in production"
-       },
-       {
-        "id": "MANAGE 4.1",
-        "title": "Post-deployment monitoring plans cover override, decommissioning, incident response and change management"
-       }
-      ],
-      "inv": [
-       {
-        "id": "GOVERN 1.6",
-        "title": "An inventory of SI systems is maintained, resourced by risk priority"
-       },
-       {
-        "id": "GOVERN 6.1",
-        "title": "Third-party SI components are tested and their risks managed"
-       }
-      ]
-     }
+     "itemLabel": "SI RMF subcategory (draft)"
     }
    ],
    "themeNotes": {
@@ -4981,77 +3679,7 @@
    "documents": [
     {
      "document": "ir8596",
-     "itemLabel": "Cyber AI Profile outcome (draft)",
-     "itemsByTheme": {
-      "lc": [
-       {
-        "id": "PR.AA-01",
-        "title": "Identities and credentials for authorized users, services and hardware are managed (applied to AI systems)"
-       },
-       {
-        "id": "PR.AA-02",
-        "title": "Identities are proofed and bound to credentials based on the context of interactions (applied to AI systems)"
-       }
-      ],
-      "mfa": [
-       {
-        "id": "PR.AA-03",
-        "title": "Users, services and hardware are authenticated (applied to AI systems)"
-       }
-      ],
-      "pam": [
-       {
-        "id": "PR.AA-05",
-        "title": "Access permissions, entitlements and authorizations follow least privilege and separation of duties (applied to AI systems)"
-       }
-      ],
-      "npe": [
-       {
-        "id": "PR.AA-01",
-        "title": "Identities and credentials for authorized users, services and hardware are managed (applied to AI systems)"
-       },
-       {
-        "id": "PR.AA-03",
-        "title": "Users, services and hardware are authenticated (applied to AI systems)"
-       }
-      ],
-      "fed": [
-       {
-        "id": "PR.AA-04",
-        "title": "Identity assertions are protected, conveyed and verified (applied to AI systems)"
-       }
-      ],
-      "log": [
-       {
-        "id": "DE.CM-03",
-        "title": "Personnel activity and technology usage are monitored (applied to AI systems)"
-       },
-       {
-        "id": "DE.CM-09",
-        "title": "Computing hardware, software and runtime environments are monitored (applied to AI systems)"
-       }
-      ],
-      "pqc": [
-       {
-        "id": "PR.DS-01",
-        "title": "Data-at-rest is protected (applied to AI systems)"
-       },
-       {
-        "id": "PR.DS-02",
-        "title": "Data-in-transit is protected (applied to AI systems)"
-       }
-      ],
-      "inv": [
-       {
-        "id": "ID.AM-01",
-        "title": "Inventories of hardware are maintained (applied to AI systems)"
-       },
-       {
-        "id": "ID.AM-02",
-        "title": "Inventories of software, services and systems are maintained (applied to AI systems)"
-       }
-      ]
-     }
+     "itemLabel": "Cyber AI Profile outcome (draft)"
     }
    ]
   },
@@ -5063,27 +3691,7 @@
    "documents": [
     {
      "document": "ir8605",
-     "itemLabel": "Interim SP 800-53 control",
-     "itemsByTheme": {
-      "npe": [
-       {
-        "id": "AC-2",
-        "title": "Account Management (interim, until the agentic SI volume publishes)"
-       },
-       {
-        "id": "AC-6",
-        "title": "Least Privilege (interim)"
-       },
-       {
-        "id": "IA-9",
-        "title": "Service Identification and Authentication (interim)"
-       },
-       {
-        "id": "IA-13",
-        "title": "Identity Providers and Authorization Servers (interim)"
-       }
-      ]
-     }
+     "itemLabel": "Interim SP 800-53 control"
     },
     {
      "document": "ir8605a",

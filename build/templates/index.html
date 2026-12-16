@@ -304,7 +304,7 @@ const CI=[];
 Object.entries(G.D).forEach(([id,v])=>CI.push({k:"Document",t:v[0],m:v[1],s:()=>setBy(t=>t.d===id)}));
 Object.keys(G.U).forEach(x=>CI.push({k:"SP 800-53",code:x,t:G.U[x][1],m:G.U[x][0],s:()=>setBy(t=>t.x===x)}));
 Object.entries(G.C).forEach(([id,v])=>CI.push({k:"Component",t:v[0],m:v[1]+" plane",s:()=>setBy(t=>t.c===id)}));
-Object.entries(G.X).forEach(([f,items])=>Object.entries(items).forEach(([k,[fn,tt,us]])=>CI.push({k:fn,code:k,t:tt,m:`${us.length} use case${us.length>1?"s":""}`,s:()=>setBy(t=>us.includes(t.x),`Starting from <b>${e(fn)} ${e(k)}</b> ${e(tt)}, carried by ${us.length>1?"these SP 800-53 controls: ":"SP 800-53 "}${e(us.join(", "))}.`)})));
+Object.entries(G.X).forEach(([f,items])=>Object.entries(items).forEach(([k,[fn,tt,us]])=>CI.push({k:fn,code:k,t:tt,m:`${us.length} use case${us.length>1?"s":""}`,s:()=>setBy(t=>us.includes(t.x),`Starting from <b>${e(fn)} ${e(k)}</b> ${e(tt)}, implemented by ${us.length>1?"these use cases: ":"the use case "}${e(us.join(", "))}.`)})));
 const cbq=$("cbq"),cbres=$("cbres");let cbHits=[],cbAt=-1;
 function cbSearch(v){v=v.trim().toLowerCase();if(!v){cbres.hidden=true;return}
   cbHits=CI.map(o=>{const code=(o.code||"").toLowerCase(),t=o.t.toLowerCase();const sc=code===v?0:code.startsWith(v)?1:t.startsWith(v)?2:(code+" "+t+" "+o.m.toLowerCase()).includes(v)?3:9;return [sc,o]}).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,10).map(a=>a[1]);cbAt=-1;

@@ -1342,18 +1342,18 @@ NIST AI RMF 1.0 + Generative AI Profile,MEASURE 2.10,Privacy risk of the AI syst
 "NIST Cyber AI Profile (IR 8596, draft)",PR.AA-06,"Physical access to assets is managed, monitored, and enforced commensurate with risk",PE-2,Authorize physical access from the authoritative identity
 "COSIS SP 800-53 overlays (IR 8605 series, drafts)",AC-3,Access Enforcement,AC-3,Enforce access decisions at every resource
 "COSIS SP 800-53 overlays (IR 8605 series, drafts)",AC-22,Publicly Accessible Content,AC-22,"Control who can post to public systems, and check what is posted"
-dodztra,1.1,Continuous Multifactor Authentication,IA-2(1),Require MFA for privileged accounts
-dodztra,1.1,Continuous Multifactor Authentication,IA-2(2),Require MFA for every user
-dodztra,1.1,Continuous Multifactor Authentication,IA-11,Re-authenticate when risk or context changes
-dodztra,1.2,Behavioral Biometrics,AC-2(12),Monitor accounts for atypical use
-dodztra,2.1,Attribute-Based Access Control (ABAC),AC-3,Enforce access decisions at every resource
-dodztra,2.1,Attribute-Based Access Control (ABAC),AC-16,Attach attributes that access rules can use
-dodztra,2.2.1,"Continuous, automated, Inventory & Telemetry",CM-8,"Inventory every component, agents included"
-dodztra,2.2.2,Status Scans & Dynamic Instrumentation,AC-19,Allow mobile devices only when they meet policy
-dodztra,2.2.2,Status Scans & Dynamic Instrumentation,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-dodztra,2.2.3,Dynamic Device Service Updates,CM-6,"Enforce secure configuration settings, identity systems included"
-dodztra,2.2.3,Dynamic Device Service Updates,SI-2,Remediate flaws in risk order
-dodztra,2.3,Just in Time Authorization,AC-6(5),Limit privileged accounts to defined roles
-dodztra,2.4,Privileged Access Management,AC-2(7),Manage privileged accounts by role
-dodztra,2.4,Privileged Access Management,AC-6(5),Limit privileged accounts to defined roles
-dodztra,2.4,Privileged Access Management,AC-6(9),Log every use of privileged functions
+DoD Zero Trust Reference Architecture v2.0,1.1,Continuous Multifactor Authentication,IA-2(1),Require MFA for privileged accounts
+DoD Zero Trust Reference Architecture v2.0,1.1,Continuous Multifactor Authentication,IA-2(2),Require MFA for every user
+DoD Zero Trust Reference Architecture v2.0,1.1,Continuous Multifactor Authentication,IA-11,Re-authenticate when risk or context changes
+DoD Zero Trust Reference Architecture v2.0,1.2,Behavioral Biometrics,AC-2(12),Monitor accounts for atypical use
+DoD Zero Trust Reference Architecture v2.0,2.1,Attribute-Based Access Control (ABAC),AC-3,Enforce access decisions at every resource
+DoD Zero Trust Reference Architecture v2.0,2.1,Attribute-Based Access Control (ABAC),AC-16,Attach attributes that access rules can use
+DoD Zero Trust Reference Architecture v2.0,2.2.1,"Continuous, automated, Inventory & Telemetry",CM-8,"Inventory every component, agents included"
+DoD Zero Trust Reference Architecture v2.0,2.2.2,Status Scans & Dynamic Instrumentation,AC-19,Allow mobile devices only when they meet policy
+DoD Zero Trust Reference Architecture v2.0,2.2.2,Status Scans & Dynamic Instrumentation,RA-5,"Scan for vulnerabilities, identity infrastructure included"
+DoD Zero Trust Reference Architecture v2.0,2.2.3,Dynamic Device Service Updates,CM-6,"Enforce secure configuration settings, identity systems included"
+DoD Zero Trust Reference Architecture v2.0,2.2.3,Dynamic Device Service Updates,SI-2,Remediate flaws in risk order
+DoD Zero Trust Reference Architecture v2.0,2.3,Just in Time Authorization,AC-6(5),Limit privileged accounts to defined roles
+DoD Zero Trust Reference Architecture v2.0,2.4,Privileged Access Management,AC-2(7),Manage privileged accounts by role
+DoD Zero Trust Reference Architecture v2.0,2.4,Privileged Access Management,AC-6(5),Limit privileged accounts to defined roles
+DoD Zero Trust Reference Architecture v2.0,2.4,Privileged Access Management,AC-6(9),Log every use of privileged functions
