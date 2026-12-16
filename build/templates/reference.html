@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference Explorer · Federal Identity Security</title>
+<meta name="description" content="The policy map for federal identity security: laws, national strategy, executive orders, OMB memos, NIST standards, CISA, NSA and GSA guidance and oversight reports, with typed lineage, identity themes, control frameworks and dated milestones.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Federal Identity Security">
+<meta property="og:title" content="Reference Explorer · Federal Identity Security">
+<meta property="og:description" content="The policy map for federal identity security: laws, national strategy, executive orders, OMB memos, NIST standards, CISA, NSA and GSA guidance and oversight reports, with typed lineage, identity themes, control frameworks and dated milestones.">
+<meta property="og:url" content="https://frankiebrig-cis.github.io/federal-identity-security/reference/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 4 6.5v8.2c0 7.4 5.1 13.4 12 15.3 6.9-1.9 12-7.9 12-15.3V6.5z%27 fill=%27%23ff4f00%27/%3E%3Cpath d=%27m10.5 16.2 3.8 3.8 7.4-7.6%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<style>.skip{position:absolute;left:8px;top:-48px;z-index:1000;padding:8px 14px;background:#ff4f00;color:#fff;font:600 14px/1.2 system-ui,sans-serif;border-radius:6px;text-decoration:none}.skip:focus{top:8px}main:focus{outline:none}</style>
 <meta name="claude:search" content="An interactive reference map, filtered with dropdowns, of US federal cybersecurity and identity policy, tiered from law and national strategy down through executive orders, OMB memos, NIST standards and interagency reports (NISTIRs), CUI and supply chain rules, CISA and NSA guidance, and oversight reports, with identity theme filters. Click any document to trace what it implements and what implements it; filter by topic, status or search. Works like a policy lineage chart or authority hierarchy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,6 +36,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<a class="skip" href="#ref">Skip to main content</a>
 <style>
 .hd{display:block}
 h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:600;text-wrap:balance}
@@ -93,7 +103,7 @@ h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margi
     <h1>Reference Explorer</h1>
   </div>
 </header>
-<main id="ref">
+<main id="ref" tabindex="-1">
 <section class="band intro">
   <div class="wrap hd">
     <div>
@@ -165,7 +175,7 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
       <span><i style="background:var(--mute)"></i>Guidance</span>
       <span><i style="border:1.5px dashed var(--mute)"></i>Draft, pending or verify</span>
       <span><i style="background:var(--line)"></i>Superseded or amended</span>
-      <span>★ Identity-critical</span><span>Dashed card: outside the filter, kept to complete the selected lineage</span><span>"controls": framework with control-level detail</span><span>✓ Rechecked against source Dec 9, 2026</span>
+      <span>★ Identity-critical</span><span>Dashed card: outside the filter, kept to complete the selected lineage</span><span>"controls": framework with control-level detail</span><span>✓ Rechecked against an official source (date in each document’s details)</span>
     </div>
     <div class="lgl"><b style="color:var(--ink)">Links</b><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Implements</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Authority (statute or role it is issued under)</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 4"/></svg>Required by (a policy requires its use)</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="10 3 2 3"/></svg>Amends, supersedes or orders revision</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 3"/></svg>Builds on</span><span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 4"/></svg>Oversees (audit or report)</span><span>Hover a line, or open a document, to see the basis for each link.</span></div>
   </details>
@@ -267,7 +277,7 @@ h2.sec{font-size:24px;letter-spacing:-.01em;margin:0 0 6px;font-weight:600}
 <section class="band" style="padding-top:8px">
   <div class="wrap">
     <h2 class="sec">Every reference, by tier</h2>
-    <p class="note">Same filters as the map. Status reflects what's in force for federal civilian agencies as of Dec 9, 2026. "✓ checked" means the date and status were rechecked against an official source in this pass; others carry over from the project baseline.</p>
+    <p class="note">Same filters as the map. Status reflects what's in force for federal civilian agencies as of each document's recheck date. "✓ checked" means the date and status were rechecked against an official source on the date shown; others carry over from the project baseline.</p>
     <div class="scroll"><table class="tbl stack" id="tbl"><thead><tr><th>Document</th><th>Issuer</th><th>Date</th><th>Status</th><th>Why it matters for identity security</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
@@ -278,8 +288,9 @@ const DATA=/*@DATA@*/null;
 const TIERS=DATA.TIERS;
 const AMAP=DATA.AMAP,COMPN=DATA.COMPN,ACITE=DATA.ACITE;
 const TOP=DATA.TOP;
-// s: binding | strategy | std | guidance | draft | super ; k: identity-critical ; v: 1 = rechecked against an official source Dec 9, 2026
+// s: binding | strategy | std | guidance | draft | super ; k: identity-critical ; v: date (YYYY-MM-DD) rechecked against an official source, or 0
 const D=DATA.D;
+const VD=v=>{const[y,m,d]=String(v).split("-");return ["Jan","Feb","Mar","Apr","May","June","July","Aug","Sept","Oct","Nov","Dec"][m-1]+" "+(+d)+", "+y};
 const THEMES=DATA.THEMES;
 const THN=Object.fromEntries(THEMES.map(t=>[t[0],t[1]]));
 const TH=DATA.TH;
@@ -306,7 +317,7 @@ const map=$("map"),wires=$("wires"),det=$("det");
 function vis(o){if(theme&&!(TH[o.id]&&TH[o.id][theme]))return false;if(topic==="Identity-critical"&&!o.k)return false;if(topic!=="All"&&topic!=="Identity-critical"&&!o.tp.includes(topic))return false;if(q){const h=(o.n+" "+o.w+" "+o.x+" "+o.d).toLowerCase();if(!h.includes(q))return false}return true}
 function up(id,acc){(by[id]?.p||[]).forEach(p=>{if(!acc.has(p)){acc.add(p);up(p,acc)}});return acc}
 function down(id,acc){(kids[id]||[]).forEach(c=>{if(!acc.has(c)){acc.add(c);down(c,acc)}});return acc}
-function tally(){const v=D.filter(vis);const c=s=>v.filter(o=>o.s===s).length;$("tally").innerHTML=[["k",v.filter(o=>o.k).length,"identity-critical"],["k",c("binding"),"binding"],["",c("std")+c("guidance"),"standards and guidance"],["",c("draft"),"draft or pending"],["",v.filter(o=>o.v).length,"rechecked Dec 9"]].map(a=>`<div class="${a[0]}"><b>${a[1]}</b><span>${a[2]}</span></div>`).join("")}
+function tally(){const v=D.filter(vis);const c=s=>v.filter(o=>o.s===s).length;$("tally").innerHTML=[["k",v.filter(o=>o.k).length,"identity-critical"],["k",c("binding"),"binding"],["",c("std")+c("guidance"),"standards and guidance"],["",c("draft"),"draft or pending"],["",v.filter(o=>o.v).length,"rechecked"]].map(a=>`<div class="${a[0]}"><b>${a[1]}</b><span>${a[2]}</span></div>`).join("")}
 function withState(p,fn){const o={topic,theme,fw,q};Object.assign(G,p);const r=fn();Object.assign(G,o);return r}
 const G={set topic(v){topic=v},set theme(v){theme=v},set fw(v){fw=v},set q(v){q=v}};
 function cnt(p){return withState(p,()=>D.filter(vis).length)}
@@ -325,7 +336,7 @@ function pickSel(){if(fw){sel=FWS.find(f=>f[0]===fw)[2][0];return}if(sel&&by[sel
 function render(){
  const L=lineage(sel);
  $("tiers").innerHTML=TIERS.map(([k,l,s])=>{const cs=D.filter(o=>o.t===k);const shown=cs.filter(o=>vis(o)||L.has(o.id));return `<div class="tier"><div class="tl"><b>${l}</b><span>${s}</span></div><div class="cards">${cs.map(o=>`<button class="card ${o.s}${vis(o)?"":L.has(o.id)?" ghost":" hide"}" data-id="${o.id}" aria-pressed="${o.id===sel}" ${!vis(o)&&L.has(o.id)?'title="Outside the current filter; shown because it is in the selected lineage"':""}>${o.k?'<span class="id" title="Identity-critical">★</span>':""}<span class="t">${esc(o.n)}</span><span class="m">${esc(o.w)} · ${esc(o.d)}${o.v?" ✓":""}${CTRL[o.id]?" · controls":""}</span></button>`).join("")}${shown.length?"":'<div class="empty">Nothing in this tier matches.</div>'}</div></div>`}).join("");
- const rows=[];TIERS.forEach(([k,l])=>{const v=D.filter(o=>o.t===k&&vis(o));if(!v.length)return;rows.push(`<tr class="grp"><td colspan="5">${l}</td></tr>`);v.forEach(o=>rows.push(`<tr><td>${o.u?`<a href="${esc(o.u)}">${esc(o.n)}</a>`:esc(o.n)}${o.k?" ★":""}</td><td>${esc(o.w)}</td><td>${esc(o.d)}</td><td>${SL[o.s]}${o.v?" · ✓ checked":""}</td><td>${esc(o.x)}</td></tr>`))});
+ const rows=[];TIERS.forEach(([k,l])=>{const v=D.filter(o=>o.t===k&&vis(o));if(!v.length)return;rows.push(`<tr class="grp"><td colspan="5">${l}</td></tr>`);v.forEach(o=>rows.push(`<tr><td>${o.u?`<a href="${esc(o.u)}">${esc(o.n)}</a>`:esc(o.n)}${o.k?" ★":""}</td><td>${esc(o.w)}</td><td>${esc(o.d)}</td><td>${SL[o.s]}${o.v?" · ✓ checked "+VD(o.v):""}</td><td>${esc(o.x)}</td></tr>`))});
  $("tbl").tBodies[0].innerHTML=rows.join("")||'<tr><td colspan="5">No documents match.</td></tr>';
  tally();mark();detail();drill();}
 function mark(){
@@ -366,7 +377,7 @@ const LTUP={auth:"Authority for",impl:"Implemented by",req:"Requires",build:"Bui
 function li(ids){return ids.length?`<ul>${ids.map(i=>`<li><button data-go="${i}">${esc(by[i].n)}</button></li>`).join("")}</ul>`:`<p style="color:var(--mute);font-size:14px">None on this map.</p>`}
 function detail(){
  const o=by[sel];if(!o){det.innerHTML='<p style="color:var(--mute)">Select a document on the map.</p>';return}
- det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="who">${esc(TIERS.find(t=>t[0]===o.t)[1])} · ${esc(o.w)}</div><h2>${esc(o.n)}</h2><div class="who">${esc(o.d)}</div><span class="pill ${o.s}">${SL[o.s]}</span>${o.k?'<span class="pill">★ Identity-critical</span>':""}${o.tp.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}<h3>What it does</h3><p>${esc(o.x)}</p>${TH[o.id]?`<h3>Identity themes</h3><ul>${Object.entries(TH[o.id]).map(([k,v])=>`<li style="font-size:14px;margin:6px 0"><b>${esc(THN[k])}:</b> ${esc(v)}</li>`).join("")}</ul>`:""}${FWKEY[o.id]?`<p><button class="lnk" data-fwopen="${FWKEY[o.id]}">Open framework view: themes to controls →</button></p>`:""}${CTRL[o.id]?`<h3>${esc(FW[o.id])}s${theme?" for "+esc(THN[theme]):" by theme"}</h3>${Object.entries(CTRL[o.id]).filter(([k])=>!theme||k===theme).map(([k,v])=>`${theme?"":`<p style="font-size:13px;color:var(--mute);margin:8px 0 2px">${esc(THN[k])}</p>`}<ul class="c3">${v.map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}</ul>`).join("")}`:""}<h3>Links up: where it comes from</h3>${lk(o.id,"up")}<h3>Links down: what comes from it</h3>${lk(o.id,"down")}<h3>Source check</h3><p style="font-size:14px">${o.v?"✓ Rechecked against an official or primary source on Dec 9, 2026.":"Carried from the project baseline; not rechecked in this pass."}</p>${o.u?`<a class="src" href="${esc(o.u)}">Open source document ↗</a>`:""}`;}
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="who">${esc(TIERS.find(t=>t[0]===o.t)[1])} · ${esc(o.w)}</div><h2>${esc(o.n)}</h2><div class="who">${esc(o.d)}</div><span class="pill ${o.s}">${SL[o.s]}</span>${o.k?'<span class="pill">★ Identity-critical</span>':""}${o.tp.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}<h3>What it does</h3><p>${esc(o.x)}</p>${TH[o.id]?`<h3>Identity themes</h3><ul>${Object.entries(TH[o.id]).map(([k,v])=>`<li style="font-size:14px;margin:6px 0"><b>${esc(THN[k])}:</b> ${esc(v)}</li>`).join("")}</ul>`:""}${FWKEY[o.id]?`<p><button class="lnk" data-fwopen="${FWKEY[o.id]}">Open framework view: themes to controls →</button></p>`:""}${CTRL[o.id]?`<h3>${esc(FW[o.id])}s${theme?" for "+esc(THN[theme]):" by theme"}</h3>${Object.entries(CTRL[o.id]).filter(([k])=>!theme||k===theme).map(([k,v])=>`${theme?"":`<p style="font-size:13px;color:var(--mute);margin:8px 0 2px">${esc(THN[k])}</p>`}<ul class="c3">${v.map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}</ul>`).join("")}`:""}<h3>Links up: where it comes from</h3>${lk(o.id,"up")}<h3>Links down: what comes from it</h3>${lk(o.id,"down")}<h3>Source check</h3><p style="font-size:14px">${o.v?"✓ Rechecked against an official or primary source on "+VD(o.v)+".":"Carried from the project baseline; not rechecked in this pass."}</p>${o.u?`<a class="src" href="${esc(o.u)}">Open source document ↗</a>`:""}`;}
 map.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id===sel&&window.innerWidth>1100?null:c.dataset.id;render();det.classList.add("open")});
 det.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}const fo=e.target.closest("[data-fwopen]");if(fo){setFw(fo.dataset.fwopen);return}if(e.target.closest(".x"))det.classList.remove("open")});
 $("drill").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}const tl=e.target.closest("[data-tile]");if(tl){setTheme(tl.dataset.tile===theme?"":tl.dataset.tile);return}const ad=e.target.closest("[data-alldocs]");if(ad){fw="";setTheme(ad.dataset.alldocs);return}const fo=e.target.closest("[data-fwopen]");if(fo){setFw(fo.dataset.fwopen);return}if(e.target.closest("[data-clearfw]")){setFw("");return}if(e.target.closest("[data-clear]"))setTheme("")});

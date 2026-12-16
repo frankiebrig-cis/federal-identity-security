@@ -36,8 +36,8 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
         return " ".join(b53.get(x, "")) or "No baseline"
 
     T = {}
-    T["Documents"] = (["ID", "Tier", "Name", "Issuer", "Date", "Status", "Identity-critical", "Verified", "Topics", "What it does", "Source URL"],
-        [[d["id"], tiers[d["t"]], d["n"], d["w"], d["d"], ref["statusLabels"].get(d["s"], d["s"]), "Yes" if d.get("k") else "", "Yes" if d.get("v") else "",
+    T["Documents"] = (["ID", "Tier", "Name", "Issuer", "Date", "Status", "Identity-critical", "Rechecked", "Topics", "What it does", "Source URL"],
+        [[d["id"], tiers[d["t"]], d["n"], d["w"], d["d"], ref["statusLabels"].get(d["s"], d["s"]), "Yes" if d.get("k") else "", d.get("v") or "",
           "; ".join(d.get("tp", [])), d.get("x", ""), d.get("u", "")] for d in ref["documents"]])
     T["Links"] = (["Child ID", "Child", "Link type", "Parent ID", "Parent", "Basis"],
         [[l["child"], docs[l["child"]]["n"], ref["linkTypes"][l["type"]], l["parent"], docs[l["parent"]]["n"], l["basis"]] for l in ref["links"]])
