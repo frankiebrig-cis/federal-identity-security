@@ -152,7 +152,7 @@ h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 </style>
 <header class="apphd">
   <div class="wrap">
-    <nav class="xnav" aria-label="Federal Identity Security explorers"><a class="home" href="../" data-nav="">Federal Identity Security</a><a href="../reference/" data-nav="reference/" aria-current="page">Reference</a><a href="../architecture/" data-nav="architecture/">Architecture</a><a href="../use-cases/" data-nav="use-cases/">Use cases</a></nav>
+    <nav class="xnav" aria-label="Federal Identity Security explorers"><a class="home" href="../" data-nav="">Federal Identity Security</a><a href="../profile/" data-nav="profile/">Your profile</a><a href="../reference/" data-nav="reference/" aria-current="page">Reference</a><a href="../architecture/" data-nav="architecture/">Architecture</a><a href="../use-cases/" data-nav="use-cases/">Use cases</a></nav>
     <h1>Reference Explorer</h1>
   </div>
 </header>
@@ -505,7 +505,7 @@ fromHash();
 /* shared header navigation: relative links on the site; the public site's links when the page is opened elsewhere (for example as an artifact) */
 (function(){const SITE="https://frankiebrig-cis.github.io/federal-identity-security/";
   const nav=document.querySelector(".xnav");if(!nav)return;
-  const onSite=/\/(reference|architecture|use-cases)\/?(index\.html)?$/.test(location.pathname);
+  const onSite=/\/(profile|reference|architecture|use-cases)\/?(index\.html)?$/.test(location.pathname);
   if(!onSite)nav.querySelectorAll("a[data-nav]").forEach(a=>{if(a.getAttribute("aria-current")==="page"){a.removeAttribute("href");return}a.href=SITE+a.dataset.nav;a.target="_blank";a.rel="noopener";a.title="Opens the published site"});
 })();
 /* Phone navigation shared by the three explorers (injected by build/build.py). */
