@@ -31,6 +31,11 @@
    "id": "res",
    "name": "Resource protection",
    "description": "SP 1800-35 resource protection: connectors and posture controls that sit with the applications and cloud workloads being protected"
+  },
+  {
+   "id": "gen",
+   "name": "General supporting components",
+   "description": "SP 1800-35 general components that support the builds: remote connectivity, certificate and configuration management, secure admin workstations and virtual desktops"
   }
  ],
  "planes": [
@@ -3212,6 +3217,253 @@
      "document": "sp1835",
      "type": "def",
      "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "epcomp",
+   "name": "Endpoint compliance",
+   "summary": "Checks that devices meet configuration and security policy before and during access.",
+   "placeholder": true,
+   "layer": "dev",
+   "nistComponent": "Endpoint security: endpoint compliance",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: Endpoint security: endpoint compliance"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Policy Enforcement & Compliance Monitoring"
+    }
+   ],
+   "dowCapabilities": [
+    "2.2"
+   ],
+   "ficamOutside": "Device compliance",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "paas",
+   "name": "PaaS and Kubernetes security",
+   "summary": "Secures platform services and container orchestration that host workloads.",
+   "placeholder": true,
+   "layer": "res",
+   "nistComponent": "Resource protection: PaaS/Kubernetes security",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: Resource protection: PaaS/Kubernetes security"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Application Threat Protections"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Workload platform security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "remcon",
+   "name": "Remote connectivity",
+   "summary": "Provides the remote access path (VPN or ZTNA client) that the enforcement point controls.",
+   "placeholder": true,
+   "layer": "gen",
+   "nistComponent": "General: remote connectivity",
+   "plane": "dat",
+   "sp800207Roles": [
+    "pep"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: General: remote connectivity"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "net",
+     "function": "Network Traffic Management"
+    }
+   ],
+   "dowCapabilities": [
+    "2.4"
+   ],
+   "ficamOutside": "Network access path",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "cfgmgmt",
+   "name": "Configuration management",
+   "summary": "Holds and enforces approved configurations for systems and devices.",
+   "placeholder": true,
+   "layer": "gen",
+   "nistComponent": "General: configuration management",
+   "plane": "gov",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: General: configuration management"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Policy Enforcement & Compliance Monitoring"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Configuration control",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "saw",
+   "name": "Secure admin workstation",
+   "summary": "Hardened workstation used only for administrative tasks.",
+   "placeholder": true,
+   "layer": "gen",
+   "nistComponent": "General: secure admin workstation",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: General: secure admin workstation"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Device Threat Protection"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Device hardening",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "vdi",
+   "name": "Virtual desktop",
+   "summary": "Hosted desktop that keeps data and sessions off the user's device.",
+   "placeholder": true,
+   "layer": "gen",
+   "nistComponent": "General: virtual desktop",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: General: virtual desktop"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Application Access"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Desktop delivery",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
     },
     {
      "document": "ztmm",
