@@ -1,0 +1,1212 @@
+{
+ "from": "sp1835",
+ "to": "sp80053",
+ "official": true,
+ "source": {
+  "url": "https://pages.nist.gov/zero-trust-architecture/_downloads/eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
+  "sha256": "940153bf3a198658cae055f79e0cc842861984b73859a2db5db859696921dfb7",
+  "name": "NIST SP 1800-35 Volume E: SP 800-53 control mappings, general reference architecture"
+ },
+ "pairs": [
+  {
+   "from": "core-pdp",
+   "to": "AC-3",
+   "relationship": "supports (integral to)",
+   "explanation": "The PA supports the enforcement of access decisions by conveying the access decision information from the PE to the PEP, where the decision can be enforced."
+  },
+  {
+   "from": "core-pdp",
+   "to": "AC-17",
+   "relationship": "supports (integral to)",
+   "explanation": "The PE authorizes each type of remote access to the system prior to allowing such connections. The PA supports the enforcement of remote access decisions by conveying the access decision information from the PE to the PEP, where the decision can be enforced."
+  },
+  {
+   "from": "core-pdp",
+   "to": "AC-19",
+   "relationship": "supports (integral to)",
+   "explanation": "The PE authorizes the connection of mobile devices to organizational systems. The PA conveys mobile device access decision information from the PE to the PEP, where the decision can be enforced."
+  },
+  {
+   "from": "core-pdp",
+   "to": "AC-20",
+   "relationship": "supports (integral to)",
+   "explanation": "The PE authorizes or denies access to systems that are used by but are not part of on-premises systems, and for which the organization has no direct control over the implementation of required controls or the assessment of control effectiveness. The PA conveys external system access decision information from the PE to the PEP, where the decision can be enforced."
+  },
+  {
+   "from": "core-pdp",
+   "to": "AC-24",
+   "relationship": "supports (integral to)",
+   "explanation": "The key function of the PE is to make access control decisions based on policy."
+  },
+  {
+   "from": "core-pdp",
+   "to": "SC-15",
+   "relationship": "supports (integral to)",
+   "explanation": "The PE permits or prohibits remote activation of collaborative computing devices and applications. The PA conveys collaborative computing device activation decision information from the PE to the PEP, where the decision can be enforced."
+  },
+  {
+   "from": "core-pep",
+   "to": "AC-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP enforces authorized access to the system based on valid access authorization or intended system usage."
+  },
+  {
+   "from": "core-pep",
+   "to": "AC-3",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP enforces access decisions."
+  },
+  {
+   "from": "core-pep",
+   "to": "AC-4",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP enforces approved authorizations for controlling the flow of information within the system and between connected systems. The data plane and control plane (networks) are logically separate. The PEP is the only component that can send and receive messages from both planes. It can protect the planes from each other and ensure that the control plane is not directly accessible by enterprise assets and resources."
+  },
+  {
+   "from": "core-pep",
+   "to": "AC-12",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can terminate connections to enforce compliance with policies."
+  },
+  {
+   "from": "core-pep",
+   "to": "AC-17",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can enforce remote access decisions."
+  },
+  {
+   "from": "core-pep",
+   "to": "AC-18",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can enforce wireless access decisions."
+  },
+  {
+   "from": "core-pep",
+   "to": "AC-19",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can enforce access decisions regarding connection to mobile devices."
+  },
+  {
+   "from": "core-pep",
+   "to": "AC-20",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can enforce access decisions regarding connection to external systems."
+  },
+  {
+   "from": "core-pep",
+   "to": "CA-7",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP monitors connections between a subject and an enterprise resource to detect prohibited or suspicious activity."
+  },
+  {
+   "from": "core-pep",
+   "to": "IR-4",
+   "relationship": "supports (integral to)",
+   "explanation": "If a resource is compromised, incidents are contained because attackers cannot move laterally from the compromised resource to any resources that are not also in that part of the enterprise guarded by the compromised resource’s PEP."
+  },
+  {
+   "from": "core-pep",
+   "to": "SC-7",
+   "relationship": "supports (example of)",
+   "explanation": "The PEP can enforce access decisions to key internal managed interfaces within the system including publicly accessible system components that are separated from internal organizational networks. It can prevent unauthorized access to the portions of the enterprise that it guards. If it is used to protect a single resource, it does not necessarily provide network segregation or network segmentation. However, it can be deployed to protect and segregate discrete network segments."
+  },
+  {
+   "from": "core-pep",
+   "to": "SC-15",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can enforce access decisions regarding activation of collaborative computing devices."
+  },
+  {
+   "from": "core-pep",
+   "to": "SC-23",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP is the only component that can send and receive messages from both the data and control planes. It can protect the planes from each other and ensure that the control plane is not directly accessible by enterprise assets and resources."
+  },
+  {
+   "from": "core-pep",
+   "to": "SC-32",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can enforce approved authorizations for controlling the flow of information within the system."
+  },
+  {
+   "from": "core-pep",
+   "to": "SC-41",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can enforce authorizations for access to I/O ports and devices."
+  },
+  {
+   "from": "core-pep",
+   "to": "SC-43",
+   "relationship": "supports (integral to)",
+   "explanation": "The PEP can enforce authorization and control of usage restrictions for system components."
+  },
+  {
+   "from": "core-pep",
+   "to": "SI-4",
+   "relationship": "supports (example of)",
+   "explanation": "The PEP monitors connections between a subject and an enterprise resource to detect prohibited or suspicious activity."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "AC-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Management function includes account management such as definition of the types of accounts allowed and specifically prohibited for use within the system, authorized users of the system, group and role membership, access authorizations (i.e., privileges), and assignment of organization-defined attributes for each account."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "AC-3",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Management function enforces approved authorizations associated with logical access to information and system resources in accordance with applicable access control policies."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "AC-4",
+   "relationship": "supports (precedes)",
+   "explanation": "The Identity Management function is a necessary component of access authorizations on which information flow enforcement depends."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "AC-5",
+   "relationship": "supports (integral to)",
+   "explanation": "Identity Management is used to define and manage digital representations of roles and associated access authorizations that are based on the principle of separation of duties, and it is used to assign users to roles that best match their responsibilities, based on the principle of separation of duties, and to manage each user’s roles as their responsibilities in the enterprise change, or as they leave employment."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "AC-6",
+   "relationship": "supports (integral to)",
+   "explanation": "Identity Management is used to define and manage digital representations of roles and associated access authorizations that are based on the principle of least privilege, and it is used to assign users to roles that best match their responsibilities, based on the principle of least privilege, and to manage each user’s roles as their responsibilities in the enterprise change, or as they leave employment."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "AC-17",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Management function authorizes each type of remote access to the system prior to allowing such connections."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "AC-24",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Management function is a mechanism for ensuring that organization-defined access control decisions are applied to access requests prior to access enforcement."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "IA-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Management function is necessary for unique identification and authentication of organizational users."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "IA-5",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Management function permits verification, as part of the initial authenticator distribution, of the identity of the individual receiving the authenticator."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "IA-8",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Management function is necessary for unique identification and authentication of non-organizational users."
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "PE-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Management function is the basis for authorization of credentials for facility access, including physical access to security-critical devices."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "AC-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The Access and Credential Management function includes account management such as definition of the types of accounts allowed and specifically prohibited for use within the system, authorized users of the system, group and role membership, access authorizations (i.e., privileges), and assignment of organization-defined attributes for each account by performing user authentication."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "AC-3",
+   "relationship": "supports (integral to)",
+   "explanation": "The Access and Credential Management function enforces approved authorizations for logical access to information and system resources in accordance with applicable access control policies."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "AC-4",
+   "relationship": "supports (precedes)",
+   "explanation": "The Access and Credential Management function is a necessary component of access authorizations on which information flow enforcement depends."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "AC-5",
+   "relationship": "supports (integral to)",
+   "explanation": "Access and Credential Management is used to define and manage digital representations of roles and associated access authorizations that are based on the principle of separation of duties, and it is used to assign users to roles that best match their responsibilities, based on the principle of separation of duties, and to manage each user’s roles as their responsibilities in the enterprise change, or as they leave employment."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "AC-6",
+   "relationship": "supports (integral to)",
+   "explanation": "Access and Credential Management is used to define and manage digital representations of roles and associated access authorizations that are based on the principle of least privilege, and it is used to assign users to roles that best match their responsibilities, based on the principle of least privilege, and to manage each user’s roles as their responsibilities in the enterprise change, or as they leave employment."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "AC-24",
+   "relationship": "supports (integral to)",
+   "explanation": "The Access and Credential Management function is a mechanism for ensuring that organization-defined access control decisions are applied to access requests prior to access enforcement using authentication."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "IA-1",
+   "relationship": "supports (integral to)",
+   "explanation": "The Access and Credential Management function is integral to implementation of the organization’s identification and authentication policies and procedures."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "IA-2",
+   "relationship": "supports (integral to)",
+   "explanation": "Access and Credential Management is a necessary element of uniquely identifying and authenticating organizational users. To determine whether an access is authorized, the Access and Credential Management component authenticates the user or device that is requesting access by verifying the credentials that are bound to the user or device and asserted as part of the access request. These credentials must be asserted for this IDAM component to be able to authenticate the user request."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "IA-3",
+   "relationship": "supports (precedes)",
+   "explanation": "The Access and Credential Management function is necessary in order to uniquely identify and authenticate organization-defined devices and/or types of devices."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "IA-5",
+   "relationship": "supports (integral to)",
+   "explanation": "The Access and Credential Management function permits verification, as part of the initial authenticator distribution, of the identity of the individual receiving the authenticator."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "IA-8",
+   "relationship": "supports (integral to)",
+   "explanation": "The Access and Credential Management function is necessary for unique identification and authentication of non-organizational users."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "IA-9",
+   "relationship": "supports (integral to)",
+   "explanation": "The Access and Credential Management function is necessary for authorization of user/system connections to services employing identification and authentication mechanisms."
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "IR-4",
+   "relationship": "supports (example of)",
+   "explanation": "If a legitimate user’s credentials are stolen and an attacker uses them to gain unauthorized access to a resource, the Access and Credential Management component will limit the attacker to accessing only those resources that the legitimate user’s role allows."
+  },
+  {
+   "from": "icam-federated-identity",
+   "to": "IA-5",
+   "relationship": "supports (example of)",
+   "explanation": "An extension of IA-5 (9) requires acceptance and verification of federated or PKI credentials."
+  },
+  {
+   "from": "icam-federated-identity",
+   "to": "IA-8",
+   "relationship": "supports (example of)",
+   "explanation": "Extensions of IA-8 (5 and 6) require acceptance and verification of federated or PKI credentials."
+  },
+  {
+   "from": "icam-federated-identity",
+   "to": "IA-12",
+   "relationship": "supports (example of)",
+   "explanation": "An extension of IA-12 (6) calls for accepting externally proofed identities, a fundamental component of managing federated identities across agencies and organizations."
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "AC-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Governance function includes account management such as authorized users of the system, access authorizations (i.e., privileges), and assignment of organization-defined attributes."
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "AC-3",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Governance function enforces approved authorizations for logical access to information and system resources by identified users in accordance with applicable access control policies."
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "AC-4",
+   "relationship": "supports (precedes)",
+   "explanation": "The Identity Governance function is a necessary component of the identity component of access authorizations on which information flow enforcement depends."
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "AC-5",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Governance component can manage access permissions and authorizations in a way that incorporates the separation of duties principle."
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "AC-6",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Governance component can manage access permissions and authorizations in a way that incorporates the least privilege principle."
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "AC-24",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Governance function is a mechanism for ensuring that organization-defined access control decisions are applied to access requests prior to access enforcement and that organization-defined access control decisions are applied to access requests prior to access enforcement using authentication."
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "AU-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Governance component logs all identity management activities in accordance with policy and regulations."
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "AU-12",
+   "relationship": "supports (integral to)",
+   "explanation": "The Identity Governance component audits all identity management activities in accordance with policy and regulations."
+  },
+  {
+   "from": "icam-multi-factor-authentication",
+   "to": "IA-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The MFA component enables users to be authenticated using a second factor, which is required for access to privileged accounts and processes and in some cases, non-privileged accounts and processes."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "AC-1",
+   "relationship": "supports (integral to)",
+   "explanation": "UEM/MDM devices enforce access control policies and procedures and associated access controls."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "AC-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM can monitor the use of accounts user activity for prohibited use."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "AC-6",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM can be used to configure devices to provide only essential capabilities."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "AC-17",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM enforces usage restrictions, configuration and connection requirements, and implementation guidance for each type of remote access allowed and authorizes each type of remote access to the system prior to allowing such connections. May use encrypted VPNs to enhance confidentiality and integrity for remote connections."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "AC-18",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM enforces configuration requirements, connection requirements, and implementation guidance for each type of wireless access and authorizes each type of wireless access to the system prior to allowing such connections. An AC-18 extension (1) requires protection of wireless access to the system using authentication of users and devices and encryption."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "AC-19",
+   "relationship": "supports (integral to)",
+   "explanation": "The UDM/MDM enforces configuration requirements, connection requirements, and implementation guidance for organization-controlled mobile devices, to include when such devices are outside of controlled areas and authorizes the connection of mobile devices to organizational systems."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "AC-20",
+   "relationship": "supports (integral to)",
+   "explanation": "The UDM/MDM enforces organization-defined controls asserted to be implemented on external systems consistent with the trust relationships established with other organizations owning, operating, and/or maintaining external systems, allowing only authorized individuals to access the system from external systems and processing, storing, or transmitting organization-controlled information using external systems."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "CA-7",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM enforces configuration of the system to provide only organization-defined mission essential capabilities. The UEM/MDM can monitor user activity to ensure that users are granted only the minimum access necessary to perform an operation and that such access is granted only for the minimum amount of time necessary."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "CM-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM ensures that the devices are compliant with organizational policy in terms of having the expected baseline installation and configuration of software and firmware."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "CM-4",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM ensures that the devices are compliant with organizational policy regarding analysis of changes to the system to determine potential security and privacy impacts prior to change implementation."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "CM-5",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM enforces physical and logical access restrictions associated with changes to the system."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "CM-6",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM enforces configuration settings for components employed within the system that reflect the most restrictive mode consistent with operational requirements using organization-defined common secure configurations and implements the configuration settings."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "CM-10",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM can monitor user activity for violation of usage restrictions."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "CM-11",
+   "relationship": "supports (example of)",
+   "explanation": "The UEM/MDM can monitor user activity to enforce software installation policies."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "CM-14",
+   "relationship": "supports (example of)",
+   "explanation": "The UEM/MDM may use integrity checking to verify updates prior to installing them. It may also use integrity checking to verify compliance of device software and firmware."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "IR-4",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM performs many activities that help to contain and mitigate incidents, such as detecting and disabling malware, viruses, and other malicious or unauthorized traffic; repairing infected files when possible; and providing alerts and recommending remediation actions when suspicious activity or malicious activity is detected on a device. It also encrypts data stored on the device, which limits the data’s usefulness if it is exfiltrated."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "MP-6",
+   "relationship": "supports (example of)",
+   "explanation": "The UEM/MDM can remotely delete applications and data from devices as needed according to policy (not complete sanitization)."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "MP-7",
+   "relationship": "supports (example of)",
+   "explanation": "The UEM/MDM can restrict the use of removable media as required by policy."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "PM-5",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM installs, manages, configures, and updates applications on UEM/MDM managed devices, so it provides inventory information regarding these applications."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "RA-3",
+   "relationship": "supports (example of)",
+   "explanation": "The UEM/MDM may be able to identify device vulnerabilities by updating software, for example. The UEM/MDM may monitor for suspicious activity; detect and disable malware, viruses, and other malicious traffic; and repair infected files. The UEM/MDM can mitigate and remediate vulnerabilities and threats that it detects in device software, firmware, and configuration by enforcing the organization’s vulnerability management policies."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "RA-5",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM can monitor device software, firmware, and configurations for vulnerabilities and threats."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "SC-18",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM may be able to detect unauthorized mobile code."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "SC-3",
+   "relationship": "supports (example of)",
+   "explanation": "The UEM/MDM can restrict access to security functions using access control mechanisms and by implementing least privilege capabilities."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "SC-8",
+   "relationship": "supports (example of)",
+   "explanation": "The UEM/MDM can provide cryptographic protection for transmitted information."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "SC-13",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM may provide cryptographic protection to support a variety of security solutions."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "SC-28",
+   "relationship": "supports (example of)",
+   "explanation": "The UEM/MDM can provide cryptographic protection for data that is stored onsite."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "SI-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM mitigates and remediates vulnerabilities that it detects in device software, firmware, and configuration."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "SI-3",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM prevents, detects, and disables malware, viruses, and other malicious traffic. It also repairs infected files when possible. When malicious code is detected, it provides alerts and may recommend remediation action."
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "SI-4",
+   "relationship": "supports (integral to)",
+   "explanation": "The UEM/MDM monitors the device for unauthorized software and connections. The UEM/MDM monitors the system to detect attacks and indicators of potential attacks in accordance with organization-defined monitoring objectives and unauthorized local, network, and remote connections to identify unauthorized use of the system."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "AC-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP can monitor the use of accounts."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "AC-4",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may include a firewall that blocks unauthorized connections to and from the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "AC-17",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may include a firewall that blocks unauthorized connections to and from the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "AC-19",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may include a firewall that blocks unauthorized connections to and from the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "AC-20",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may include a firewall that blocks unauthorized connections to and from the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "CA-7",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP scans the device to detect missing patches or outdated software and report them."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "CM-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP ensures that the devices are compliant with organizational policy in terms of having the expected baseline installation and configuration of software. It is a prerequisite that the compliance policies incorporate appropriate security principles."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "CM-7",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP can be used to configure devices to provide only essential capabilities."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "CM-8",
+   "relationship": "supports (integral to)",
+   "explanation": "For a device to have EDR/EPP software installed on it, the device must be known to be part of the organization’s inventory."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "IR-4",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP performs many activities that help to contain incidents, such as detecting and disabling malware, viruses, and other malicious or unauthorized traffic; repairing infected files when possible; and providing alerts and recommending remediation actions when suspicious activity or malicious activity is detected on a device. It also encrypts data stored on the device, which limits the data’s usefulness if it is exfiltrated."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "MP-2",
+   "relationship": "supports (example of)",
+   "explanation": "The EDR/EPP can restrict the use of removable media as required by policy."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "MP-6",
+   "relationship": "supports (example of)",
+   "explanation": "The EDR/EPP can remotely delete applications and data from devices as needed according to policy (not full sanitization)."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "MP-7",
+   "relationship": "supports (example of)",
+   "explanation": "The EDR/EPP can restrict the use of organization-defined types of system media on organization-defined systems or system."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "PM-5",
+   "relationship": "supports (example of)",
+   "explanation": "The EDR/EPP inventories software on the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "RA-3",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP supports Identification of threats to and vulnerabilities in the system by scanning the device to detect missing patches or outdated software and reporting them. The EDR/EPP also detects malware, viruses, and other signature-based threats."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SC-7",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may include a firewall that blocks unauthorized traffic to and from the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SC-8",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may encrypt data sent from the device and may include a firewall that blocks unauthorized traffic to and from the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SC-10",
+   "relationship": "supports (example of)",
+   "explanation": "The EDR/EPP can monitor user activity to enforce usage restrictions."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SC-11",
+   "relationship": "supports (example of)",
+   "explanation": "The EDR/EPP can monitor activity to enforce software installation policies."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SC-13",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may encrypt data sent from the device or stored on the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SC-15",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may include a firewall that blocks unauthorized remote activation of collaborative computing devices and applications."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SC-18",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may be able to detect unauthorized mobile code."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SC-28",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP may encrypt data stored on the device."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SI-2",
+   "relationship": "supports (example of)",
+   "explanation": "The EDR/EPP can mitigate and remediate vulnerabilities and threats that it detects in device software, firmware, and configuration by enforcing the organization’s vulnerability management policies."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SI-3",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP detects and disable malware, viruses, and other signature-based threats."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SI-4",
+   "relationship": "supports (integral to)",
+   "explanation": "The EDR/EPP monitors the device for unauthorized software and connections."
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "SI-7",
+   "relationship": "supports (example of)",
+   "explanation": "The EDR/EPP may use integrity checking to verify updates prior to installing them. It may also use integrity checking to verify compliance of device software and firmware."
+  },
+  {
+   "from": "ep-endpoint-compliance",
+   "to": "SI-3",
+   "relationship": "supports (example of)",
+   "explanation": "SI-3 requires configuration of malicious code protection mechanisms to perform periodic scans of the system. A key function of the Vulnerability Scanning and Assessment component is to perform vulnerability scans."
+  },
+  {
+   "from": "ep-endpoint-compliance",
+   "to": null,
+   "relationship": "supports (integral to)",
+   "explanation": "A key function of the Vulnerability Scanning and Assessment component is to perform vulnerability scans."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "AU-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The SIEM logs security information and event activity as required by policy."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "AU-6",
+   "relationship": "supports (integral to)",
+   "explanation": "The SIEM collects security and event information from many components. This data may be analyzed to understand attack targets and methods. Security analysts rely at least in part on SIEM data to help them determine the impact of events."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "AU-7",
+   "relationship": "supports (example of)",
+   "explanation": "The SIEM logs can provide helpful data that can help with forensic analysis of cybersecurity incidents."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "CA-7",
+   "relationship": "supports (integral to)",
+   "explanation": "The SIEM collects security and event information from many components."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "IR-4",
+   "relationship": "supports (integral to)",
+   "explanation": "The SIEM collects security and event information from many components. This data may be analyzed to understand attack targets and methods and the impact of cybersecurity incidents."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "IR-5",
+   "relationship": "supports (integral to)",
+   "explanation": "The SIEM collects security and event information from many components to support tracking and documentation of events. The SIEM logs can be examined as an indirect and non-real-time method of monitoring network activity to detect anomalous behavior and other indicators of potential cybersecurity events."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "RA-3",
+   "relationship": "supports (integral to)",
+   "explanation": "Security analysts rely at least in part on SIEM data to help them determine the impact of events."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "RA-5",
+   "relationship": "supports (integral to)",
+   "explanation": "The SIEM acts as a vulnerability scanning and assessment tool."
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "SC-7",
+   "relationship": "supports (integral to)",
+   "explanation": "The SIEM collects and correlates event information. The SIEM logs can be examined as an indirect and non-real-time method of monitoring network activity to detect anomalous behavior and other indicators of potential cybersecurity events."
+  },
+  {
+   "from": "sa-security-controls-validation",
+   "to": "AC-4",
+   "relationship": "supports (integral to)",
+   "explanation": "Provides visibility into network traffic and transaction flows necessary to validate controls intended to enforce approved authorizations for controlling the flow of information within the system and between connected systems."
+  },
+  {
+   "from": "sa-security-controls-validation",
+   "to": "CA-2",
+   "relationship": "supports (integral to)",
+   "explanation": "Provides visibility into network traffic and transaction flows necessary to validate assessment of controls in the system and its environment of operation to determine the extent to which the controls are implemented correctly, operating as intended, and producing the desired outcome with respect to meeting established security and privacy requirement."
+  },
+  {
+   "from": "sa-security-controls-validation",
+   "to": "CA-7",
+   "relationship": "is supported by (integral to)",
+   "explanation": "The network must be monitored to have visibility into network traffic."
+  },
+  {
+   "from": "sa-security-controls-validation",
+   "to": "SI-4",
+   "relationship": "is supported by (integral to)",
+   "explanation": "To determine what security controls should be implemented and validated, the organization should have a good understanding of what communication and data flows are needed to support the organization’s mission. This understanding can be obtained by mapping organizational communication and data flows."
+  },
+  {
+   "from": "sa-security-controls-validation",
+   "to": "SI-10",
+   "relationship": "supports (integral to)",
+   "explanation": "Security Controls Validation is used to test and verify the inputs to detection processes and other ZTA cybersecurity controls."
+  },
+  {
+   "from": "sa-identity-monitoring",
+   "to": "AC-3",
+   "relationship": "supports (integral to)",
+   "explanation": "Monitoring the identities of subjects supports enforcement of approved authorizations for logical access to information and system resources in accordance with applicable access control policies."
+  },
+  {
+   "from": "sa-identity-monitoring",
+   "to": "AC-24",
+   "relationship": "supports (integral to)",
+   "explanation": "Monitoring the identities of subjects supports ensuring that organization-defined access control decisions are applied to each access request prior to access enforcement."
+  },
+  {
+   "from": "sa-identity-monitoring",
+   "to": "IA-2",
+   "relationship": "is supported by (integral to)",
+   "explanation": "Uniquely identifying and authenticating users and associating that unique identification with processes acting on behalf of those users are necessary to effectively monitor the identities of subjects. In order to be able to monitor the activity of particular subjects for risks, those subjects must have been issued digital identities."
+  },
+  {
+   "from": "sa-identity-monitoring",
+   "to": "IA-4",
+   "relationship": "is supported by (integral to)",
+   "explanation": "Management of identifiers is necessary for effective monitoring of subject identities."
+  },
+  {
+   "from": "sa-identity-monitoring",
+   "to": "IA-8",
+   "relationship": "is supported by (integral to)",
+   "explanation": "Uniquely identifying and authenticating users and associating that unique identification with processes acting on behalf of those users are necessary to effectively monitor the identities of subjects. In order to be able to monitor the activity of particular subjects for risks, those subjects must have been issued digital identities."
+  },
+  {
+   "from": "sa-user-behavior-analytics",
+   "to": "AC-2",
+   "relationship": "supports (integral to)",
+   "explanation": "Performing user behavior analytics is an essential part of monitoring the activity of personnel to detect potential cybersecurity events."
+  },
+  {
+   "from": "sa-user-behavior-analytics",
+   "to": "CA-7",
+   "relationship": "is supported by (integral to)",
+   "explanation": "Continuous monitoring provides the information required for analysis of user behavior."
+  },
+  {
+   "from": "sa-security-monitoring",
+   "to": "AC-2",
+   "relationship": "is supported by (example of)",
+   "explanation": "Detection of unauthorized actions is assisted by knowing the access authorizations for each account."
+  },
+  {
+   "from": "sa-security-monitoring",
+   "to": "AC-4",
+   "relationship": "supports (example of)",
+   "explanation": "One way to detect unauthorized information flows (e.g., exfiltration) is to notice differences between expected flows and actual flows."
+  },
+  {
+   "from": "sa-security-monitoring",
+   "to": "CA-7",
+   "relationship": "is supported by (integral to)",
+   "explanation": "Continuous monitoring is necessary for security monitoring functions."
+  },
+  {
+   "from": "sa-security-monitoring",
+   "to": "SI-4",
+   "relationship": "supports (example of)",
+   "explanation": "System monitoring capabilities are achieved through a variety of tools and techniques including intrusion detection, scanning tools, audit record monitoring, and network monitoring."
+  },
+  {
+   "from": "sa-application-protection-and-response",
+   "to": "SI-3",
+   "relationship": "supports (example of)",
+   "explanation": "Use of an application protection response component is one way to detect malicious code."
+  },
+  {
+   "from": "sa-application-protection-and-response",
+   "to": "SI-8",
+   "relationship": "supports (example of)",
+   "explanation": "Use of an application protection response component is one way to detect spam."
+  },
+  {
+   "from": "sa-cloud-access-permission-manager",
+   "to": "AC-2",
+   "relationship": "supports (example of)",
+   "explanation": "This component provides the visibility and control necessary to specify authorized users of the system and access authorizations for each account."
+  },
+  {
+   "from": "sa-cloud-access-permission-manager",
+   "to": "AC-3",
+   "relationship": "supports (example of)",
+   "explanation": "This component provides the visibility and control necessary to enforce approved authorizations for logical access to information and systems resources."
+  },
+  {
+   "from": "sa-cloud-access-permission-manager",
+   "to": "AC-6",
+   "relationship": "supports (example of)",
+   "explanation": "This component provides the visibility and control necessary to enforce least privilege."
+  },
+  {
+   "from": "sa-cloud-access-permission-manager",
+   "to": "AC-24",
+   "relationship": "supports (example of)",
+   "explanation": "This component provides the visibility and control necessary for access control decisions."
+  },
+  {
+   "from": "sa-endpoint-monitoring",
+   "to": "CA-7",
+   "relationship": "is supported by (integral to)",
+   "explanation": "Continuous monitoring is essential for detecting unauthorized software on endpoints and is also a good way to detect unauthorized devices and connections."
+  },
+  {
+   "from": "sa-vulnerability-scanning-and-assessment",
+   "to": null,
+   "relationship": "supports (integral to)",
+   "explanation": "A key function of the Vulnerability Scanning and Assessment component is to perform vulnerability scans."
+  },
+  {
+   "from": "sa-security-orchestration-automation-and-response",
+   "to": "CP-10",
+   "relationship": "supports (integral to)",
+   "explanation": "A SOAR can provide for the recovery and reconstitution of the system to a known state within an organization-defined time period consistent with recovery time and recovery point objectives after a disruption, compromise, or failure."
+  },
+  {
+   "from": "sa-security-orchestration-automation-and-response",
+   "to": "IR-4",
+   "relationship": "supports (example of)",
+   "explanation": "The SOAR can be used to implement an incident handling capability for incidents that is consistent with the incident response plan and includes preparation, detection and analysis, containment, eradication, and recovery."
+  },
+  {
+   "from": "sa-traffic-inspection",
+   "to": "CA-7",
+   "relationship": "supports (integral to)",
+   "explanation": "Traffic inspection is an essential part of monitoring the network to detect potential cybersecurity events."
+  },
+  {
+   "from": "sa-network-discovery",
+   "to": "AU-13",
+   "relationship": "supports (integral to)",
+   "explanation": "A key function of Network Discovery is to monitor the network to find, identify, and document unknown and/or unexpected devices and activity that may pose a threat to the organization."
+  },
+  {
+   "from": "sa-network-discovery",
+   "to": "CA-7",
+   "relationship": "supports (example of)",
+   "explanation": "A key function of Network Discovery is to monitor the network."
+  },
+  {
+   "from": "sa-network-discovery",
+   "to": "RA-3",
+   "relationship": "supports (example of)",
+   "explanation": "Network Discovery can support risk assessment through predictive cyber analytics using automated threat discovery and response (which includes broad-based collection, context-based analysis, and adaptive response capabilities), automated workflow operations, and machine assisted decision tools."
+  },
+  {
+   "from": "sa-network-discovery",
+   "to": "SC-7",
+   "relationship": "supports (example of)",
+   "explanation": "Key functions of the Network Discovery component include monitoring and controlling communications at the external managed interfaces to the system and at key internal managed interfaces within the system."
+  },
+  {
+   "from": "sa-network-discovery",
+   "to": "SI-4",
+   "relationship": "supports (example of)",
+   "explanation": "Key functions of the Network Discovery component include monitoring the system to detect attacks and indicators of potential attacks; unauthorized local, network, and remote connections and identifying unauthorized use of the system."
+  },
+  {
+   "from": "sa-network-monitoring",
+   "to": "AU-13",
+   "relationship": "supports (integral to)",
+   "explanation": "A key function of Network Monitoring is to monitor the network to find, identify, and document unknown and/or unexpected devices and activity that may pose a threat to the organization. Note that the EDR/EPP can monitor the device for unauthorized network connections. Other network monitoring technologies can be used instead of EDR/EPP to do this."
+  },
+  {
+   "from": "sa-network-monitoring",
+   "to": "CA-7",
+   "relationship": "supports (integral to)",
+   "explanation": "A key function of Network Monitoring is to monitor the network at all times."
+  },
+  {
+   "from": "sa-network-monitoring",
+   "to": "RA-3",
+   "relationship": "supports (example of)",
+   "explanation": "Network Monitoring can support risk assessment through predictive cyber analytics using automated threat discovery and response (which includes broad-based collection, context-based analysis, and adaptive response capabilities), automated workflow operations, and machine assisted decision tools."
+  },
+  {
+   "from": "sa-network-monitoring",
+   "to": "SC-7",
+   "relationship": "supports (integral to)",
+   "explanation": "Key functions of the Network monitoring component include monitoring and controlling communications at the external managed interfaces to the system and at key internal managed interfaces within the system. Note that the PEP may be used to monitor connections between a subject and an enterprise resource to detect prohibited or suspicious activity. However, it must not necessarily be configured to do so. Network monitoring may also be provided by other mechanisms besides a PEP."
+  },
+  {
+   "from": "sa-network-monitoring",
+   "to": "SI-4",
+   "relationship": "supports (example of)",
+   "explanation": "Key functions of the Network Monitoring component include monitoring the system to detect attacks and indicators of potential attacks; unauthorized local, network, and remote connections and identifying unauthorized use of the system."
+  },
+  {
+   "from": "sa-security-analytics-and-access-monitoring",
+   "to": "AC-4",
+   "relationship": "supports (example of)",
+   "explanation": "One way to validate that cloud resource access conforms to policy is to have a set of expected access flows against which to compare observed access sessions."
+  },
+  {
+   "from": "sa-security-analytics-and-access-monitoring",
+   "to": "CA-7",
+   "relationship": "is supported by (integral to)",
+   "explanation": "Network access within the cloud must be monitored in order to have visibility into cloud resource access sessions."
+  },
+  {
+   "from": "sa-security-analytics-and-access-monitoring",
+   "to": "SI-4",
+   "relationship": "supports (example of)",
+   "explanation": "Network access within the cloud must be monitored in order to have visibility into cloud resource access sessions."
+  },
+  {
+   "from": "ds-data-discovery",
+   "to": "SC-28",
+   "relationship": "supports (example of)",
+   "explanation": "Finding and classifying data stored in the cloud and on-premises helps ensure that it can be protected appropriately."
+  },
+  {
+   "from": "ds-data-encryption",
+   "to": "AC-17",
+   "relationship": "supports (example of)",
+   "explanation": "Data Encryption devices implement cryptographic mechanisms to protect the confidentiality and integrity of remote access sessions [AC-17 (2)]."
+  },
+  {
+   "from": "ds-data-encryption",
+   "to": "SC-8",
+   "relationship": "supports (integral to)",
+   "explanation": "Data Encryption devices protect information from unauthorized disclosure and modification during transmission."
+  },
+  {
+   "from": "ds-data-encryption",
+   "to": "SC-12",
+   "relationship": "supports (example of)",
+   "explanation": "Some Data Encryption devices establish and manage cryptographic keys when cryptography is employed. Others use keys provided by other key management components."
+  },
+  {
+   "from": "ds-data-access-protection",
+   "to": "AC-16",
+   "relationship": "supports (example of)",
+   "explanation": "Provides a means to associate security and privacy attributes with organization-defined security and privacy attribute values."
+  },
+  {
+   "from": "ds-data-access-protection",
+   "to": "SC-4",
+   "relationship": "supports (example of)",
+   "explanation": "Classifying, labeling, and providing policy-based protection of the data according to its label is one way to help protect data stored in the cloud and on-premises from unauthorized and unintended information transfer via shared system resources."
+  },
+  {
+   "from": "ds-data-access-protection",
+   "to": "SC-28",
+   "relationship": "supports (example of)",
+   "explanation": "Preventing unauthorized access and minimizing the risk of data theft and data leaks protects information at rest."
+  },
+  {
+   "from": "gen-remote-connectivity",
+   "to": "AC-17",
+   "relationship": "supports (integral to)",
+   "explanation": "Requiring remote users to access the enterprise via VPN is one mechanism that helps manage remote access."
+  },
+  {
+   "from": "gen-remote-connectivity",
+   "to": "AC-20",
+   "relationship": "supports (integral to)",
+   "explanation": "Limiting external users to access the enterprise via VPN is one mechanism that helps manage remote access."
+  },
+  {
+   "from": "gen-remote-connectivity",
+   "to": "CA-7",
+   "relationship": "supports (example of)",
+   "explanation": "Traffic sent on the VPN can be monitored to detect prohibited or suspicious activity."
+  },
+  {
+   "from": "gen-remote-connectivity",
+   "to": "SC-8",
+   "relationship": "supports (example of)",
+   "explanation": "VPNs encrypt data in transit."
+  },
+  {
+   "from": "gen-remote-connectivity",
+   "to": "SC-13",
+   "relationship": "supports (integral to)",
+   "explanation": "VPNs encrypt data in transit."
+  },
+  {
+   "from": "gen-certificate-management",
+   "to": "AC-16",
+   "relationship": "supports (integral to)",
+   "explanation": "Proofing server identities requires TLS certificates."
+  },
+  {
+   "from": "gen-certificate-management",
+   "to": "IA-2",
+   "relationship": "supports (integral to)",
+   "explanation": "Verification of the identity of servers depends on the issuance, use, and management of TLS certificates."
+  },
+  {
+   "from": "gen-certificate-management",
+   "to": "SC-8",
+   "relationship": "supports (integral to)",
+   "explanation": "The setup of encrypted TLS transport connections depends on TLS certificates."
+  },
+  {
+   "from": "gen-certificate-management",
+   "to": "SC-16",
+   "relationship": "supports (integral to)",
+   "explanation": "TLS transport connections provide integrity checking on their traffic, and the setup of TLS connections depends on TLS certificates."
+  },
+  {
+   "from": "gen-certificate-management",
+   "to": "SI-7",
+   "relationship": "supports (integral to)",
+   "explanation": "TLS transport connections provide integrity checking on their traffic, and the setup of TLS connections depends on TLS certificates."
+  },
+  {
+   "from": "gen-configuration-management",
+   "to": "CM-2",
+   "relationship": "supports (integral to)",
+   "explanation": "The configuration management component is a tool that helps the organization create and maintain a baseline configuration of IT systems."
+  },
+  {
+   "from": "gen-configuration-management",
+   "to": "CM-6",
+   "relationship": "supports (integral to)",
+   "explanation": "The configuration management component is a tool that helps the organization create and maintain configuration settings."
+  },
+  {
+   "from": "gen-secure-admin-workstation",
+   "to": "CM-7",
+   "relationship": "supports (example of)",
+   "explanation": "Use of a dedicated workstation that is configured securely is one way to ensure that the workstation will provide only essential capabilities in accordance with the principle of least functionality."
+  },
+  {
+   "from": "gen-virtual-desktop",
+   "to": "SC-8",
+   "relationship": "supports (example of)",
+   "explanation": "Encryption of the streamed desktop content protects this data while in transit."
+  },
+  {
+   "from": "rp-cloud-workload-protection",
+   "to": "AU-13",
+   "relationship": "is supported by (example of)",
+   "explanation": "Cloud workload protection relies on the ability to monitor traffic to and from the cloud and web applications and to provide visibility into workload behavior to help detect and respond to incidents."
+  },
+  {
+   "from": "rp-cloud-workload-protection",
+   "to": "CM-7",
+   "relationship": "supports (example of)",
+   "explanation": "The cloud workload protection component provides visibility into and the ability to configure workloads to help ensure that they provide only essential capabilities."
+  },
+  {
+   "from": "rp-cloud-workload-protection",
+   "to": "IR-4",
+   "relationship": "supports (example of)",
+   "explanation": "The cloud workload protection component is designed to react to detected incidents in real-time to prevent security events from developing."
+  },
+  {
+   "from": "rp-cloud-workload-protection",
+   "to": "SC-3",
+   "relationship": "supports (example of)",
+   "explanation": "One way to secure cloud workloads is to segment the cloud data center into small segments, define security controls for each segment, and run one workload on each segment to protect individual workloads and isolate them from each other so malware and breaches cannot migrate from workload to workload."
+  },
+  {
+   "from": "rp-cloud-workload-protection",
+   "to": "SC-39",
+   "relationship": "supports (example of)",
+   "explanation": "One way to secure cloud workloads is to segment the cloud data center into small segments, define security controls for each segment, and run one workload on each segment to protect individual workloads and isolate them from each other so malware and breaches cannot migrate from workload to workload. The cloud workload protection component may implement micro-segmentation or use hypervisors to isolate workloads."
+  },
+  {
+   "from": "rp-cloud-workload-protection",
+   "to": "SI-4",
+   "relationship": "is supported by (example of)",
+   "explanation": "Cloud workload protection relies on the ability to monitor traffic to and from the cloud and web applications and to provide visibility into workload behavior to help detect and respond to incidents."
+  },
+  {
+   "from": "rp-cloud-security-posture-management",
+   "to": "PL-9",
+   "relationship": "supports (example of)",
+   "explanation": "Automated tools (e.g., security information and event management tools and enterprise security monitoring and management tools) can improve the accuracy, consistency, and availability of information associated with central management of controls and processes. Automation can also provide data aggregation and data correlation capabilities; alerting mechanisms; and dashboards to support risk-based decision-making within the organization."
+  },
+  {
+   "from": "rp-cloud-security-posture-management",
+   "to": "CA-7",
+   "relationship": "is supported by (integral to)",
+   "explanation": "The cloud security posture management component relies on the ability to monitor traffic to and from the cloud and web applications and to provide visibility required for continuous assessment of the security posture of cloud resources."
+  },
+  {
+   "from": "rp-cloud-security-posture-management",
+   "to": "PM-5",
+   "relationship": "supports (example of)",
+   "explanation": "The cloud security posture management component can inventory software in the cloud."
+  },
+  {
+   "from": "rp-cloud-security-posture-management",
+   "to": "RA-5",
+   "relationship": "supports (example of)",
+   "explanation": "The cloud security posture management component continually scans and assesses the security posture of cloud resources."
+  },
+  {
+   "from": "rp-cloud-security-posture-management",
+   "to": "SI-4",
+   "relationship": "is supported by (example of)",
+   "explanation": "The cloud security posture management component relies on system monitoring for assessment of the security posture of cloud resources."
+  },
+  {
+   "from": "rp-application-connector",
+   "to": "SC-7",
+   "relationship": "supports (example of)",
+   "explanation": "Boundary protection includes dynamic isolation and segregation of components. The application connector segregates a resource/application from the rest of the network."
+  },
+  {
+   "from": "rp-paas-kubernetes-security",
+   "to": "SC-7",
+   "relationship": "supports (example of)",
+   "explanation": "The PaaS/Kubernetes security component segregates a resource or Pod from the rest of the network."
+  }
+ ]
+}

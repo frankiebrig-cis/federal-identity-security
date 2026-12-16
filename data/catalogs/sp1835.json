@@ -1,0 +1,238 @@
+{
+ "framework": "sp1835",
+ "document": "sp1835",
+ "release": "Final",
+ "released": "2025-06",
+ "source": {
+  "url": "https://pages.nist.gov/zero-trust-architecture/_downloads/eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
+  "sha256": "940153bf3a198658cae055f79e0cc842861984b73859a2db5db859696921dfb7",
+  "name": "NIST SP 1800-35 Volume E mappings: general ZTA reference architecture logical components"
+ },
+ "identityRule": "Core PDP and PEP components and ICAM components",
+ "items": [
+  {
+   "id": "core-pdp",
+   "title": "Policy Decision Point (PDP), which consists of the Policy Engine (PE) and the Policy Administrator (PA)",
+   "group": "Core",
+   "function": "The PE decides whether to grant, deny, or revoke access to a resource based on enterprise policy, information from supporting components, and a trust algorithm. The PA executes the PE’s policy decision by sending commands to a PEP that establishes and shuts down the communication path between subject and resource.",
+   "identity": true
+  },
+  {
+   "id": "core-pep",
+   "title": "Policy Enforcement Point (PEP)",
+   "group": "Core",
+   "function": "Guards the trust zone that hosts one or more enterprise resources; establishes, monitors, and terminates the connection between subject and resource as directed by the PA; forwards requests to and receives commands from the PA",
+   "identity": true
+  },
+  {
+   "id": "icam-identity-management",
+   "title": "ICAM - Identity Management",
+   "group": "ICAM",
+   "function": "Creates and manages enterprise user and device accounts, identity records, role information, and access attributes that form the basis of access decisions within an organization to ensure the correct subjects have the appropriate access to the correct resources at the appropriate time.",
+   "identity": true
+  },
+  {
+   "id": "icam-access-credential-management",
+   "title": "ICAM - Access & Credential Management",
+   "group": "ICAM",
+   "function": "Manages access to resources by performing user and device authentication (e.g., SSO and MFA) and using identity, role, and access attributes to determine which access requests are authorized.",
+   "identity": true
+  },
+  {
+   "id": "icam-federated-identity",
+   "title": "ICAM - Federated Identity",
+   "group": "ICAM",
+   "function": "Aggregates and correlates all attributes relating to an identity or object that is being authorized by a ZTA. It enables users of one domain to securely access data or systems of another domain seamlessly, and without the need for completely redundant user administration. Federated identity encompasses the traditional ICAM data, supports identities that may be part of a larger federated ICAM community, and may include non-enterprise employees.",
+   "identity": true
+  },
+  {
+   "id": "icam-identity-governance",
+   "title": "ICAM - Identity Governance",
+   "group": "ICAM",
+   "function": "Provides policy-based, centralized, automated processes to manage user identity and access control functions (e.g., ensuring segregation of duties, role management, logging, auditing, access reviews, analytics, and reporting) to ensure compliance with requirements and regulations.",
+   "identity": true
+  },
+  {
+   "id": "icam-multi-factor-authentication",
+   "title": "ICAM - Multi - Factor Authentication (MFA)",
+   "group": "ICAM",
+   "function": "Authenticates user identity by requiring the user to provide not only something they know (e.g., a password), but also something they have (e.g., a token).",
+   "identity": true
+  },
+  {
+   "id": "ep-unified-endpoint-management-mobile-device-management",
+   "title": "Endpoint Security - Unified Endpoint Management (UEM)/Mobile Device Management (MDM)",
+   "group": "Endpoint Security",
+   "function": "Manages and secures enterprise desktop computers, laptops, and/or mobile devices in accordance with enterprise policy to protect applications and data; ensure device compliance; mitigate and remediate vulnerabilities and threats; monitor for suspicious activity to prevent and detect intrusions; prevent, detect, and disable malware, viruses, and other malicious or unauthorized traffic; repair infected files when possible; provide alerts and recommend remediation actions; and encrypt data.\nPushes enterprise applications and updates to devices, enables users to download enterprise applications that they are authorized to access, remotely deletes all applications and data from devices if needed, tracks user activity on devices, and detects and addresses security issues on the device."
+  },
+  {
+   "id": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "title": "Endpoint Security - Endpoint Detection and Response (EDR)/ Endpoint Protection Platform (EPP)",
+   "group": "Endpoint Security",
+   "function": "Detects and stops threats to endpoints through an integrated suite of endpoint protection technologies including antivirus, data encryption, intrusion prevention, EDR, and data loss prevention (DLP). May include mechanisms that are designed to protect applications and data; ensure device compliance with policies regarding hardware, firmware, software, and configuration; monitor endpoints for vulnerabilities, suspicious activity, intrusion, infection, and malware; block unauthorized traffic; disable malware and repair infections; manage and administer software and updates; monitor behavior and critical data; and enable endpoints to be tracked, troubleshooted, and wiped, if necessary."
+  },
+  {
+   "id": "ep-endpoint-compliance",
+   "title": "Endpoint Security - Endpoint Compliance",
+   "group": "Endpoint Security",
+   "function": "Performs device health checks by validating specific tools or services within the endpoint including antivirus, data encryption, intrusion prevention, EPP, and firewall."
+  },
+  {
+   "id": "sa-security-information-and-event-management",
+   "title": "Security Analytics - Security Information and Event Management (SIEM)",
+   "group": "Security Analytics",
+   "function": "Collects and consolidates security information and security event data from many sources; correlates and analyzes the data to help detect anomalies and recognize potential threats and vulnerabilities; and logs the data to adhere to data compliance requirements."
+  },
+  {
+   "id": "sa-security-controls-validation",
+   "title": "Security Analytics - Security Controls Validation",
+   "group": "Security Analytics",
+   "function": "Validates the ZTA cybersecurity controls implemented through visibility into network traffic and transaction flows."
+  },
+  {
+   "id": "sa-identity-monitoring",
+   "title": "Security Analytics - Identity Monitoring",
+   "group": "Security Analytics",
+   "function": "Monitors the identity of subjects to detect and send alerts for indicators that user accounts or credentials may be compromised, or to detect sign-in risks for a particular access session.",
+   "identity": true
+  },
+  {
+   "id": "sa-user-behavior-analytics",
+   "title": "Security Analytics - User Behavior Analytics",
+   "group": "Security Analytics",
+   "function": "Monitors and analyzes user behavior to detect unusual patterns or anomalies that might indicate an attack."
+  },
+  {
+   "id": "sa-security-monitoring",
+   "title": "Security Analytics - Security Monitoring",
+   "group": "Security Analytics",
+   "function": "Monitors and detects malicious or suspicious user actions based on access activity"
+  },
+  {
+   "id": "sa-application-protection-and-response",
+   "title": "Security Analytics - Application Protection and Response",
+   "group": "Security Analytics",
+   "function": "Protects particular applications from phishing, spam, malware and other zero day attacks"
+  },
+  {
+   "id": "sa-cloud-access-permission-manager",
+   "title": "Security Analytics - Cloud Access Permission Manager",
+   "group": "Security Analytics",
+   "function": "Provides visibility and control of permissions used by identities in various cloud platforms"
+  },
+  {
+   "id": "sa-endpoint-monitoring",
+   "title": "Security Analytics - Endpoint Monitoring",
+   "group": "Security Analytics",
+   "function": "Discovers all IP-connected endpoints and performs continuous collection, examination, and analysis of software versions, configurations, and other information regarding hosts (devices or VMs) that are connected to the network"
+  },
+  {
+   "id": "sa-vulnerability-scanning-and-assessment",
+   "title": "Security Analytics - Vulnerability Scanning and Assessment",
+   "group": "Security Analytics",
+   "function": "Scans and assesses the enterprise infrastructure and resources for security risks; identifies vulnerabilities and misconfigurations; and provides remediation guidance regarding investigating and prioritizing responses to incidents."
+  },
+  {
+   "id": "sa-security-orchestration-automation-and-response",
+   "title": "Security Analytics - Security Orchestration, Automation, and Response (SOAR)",
+   "group": "Security Analytics",
+   "function": "Integrates the SIEM and other security tools into a single pane of glass to support generation of insights into threats and help track, manage, and resolve cybersecurity incidents. Executes predefined incident response workflows to automatically analyze information and orchestrate the operations required to respond."
+  },
+  {
+   "id": "sa-traffic-inspection",
+   "title": "Security Analytics - Traffic Inspection",
+   "group": "Security Analytics",
+   "function": "Intercepts, examines, and records relevant traffic transmitted on the network."
+  },
+  {
+   "id": "sa-network-discovery",
+   "title": "Security Analytics - Network Discovery",
+   "group": "Security Analytics",
+   "function": "Discovers, classifies, and assesses the risk posed by devices and users on the network."
+  },
+  {
+   "id": "sa-network-monitoring",
+   "title": "Security Analytics - Network Monitoring",
+   "group": "Security Analytics",
+   "function": "Aggregates and analyzes network telemetry—information generated by network devices—to provide network visibility both on premises and in clouds and to detect and respond to threats"
+  },
+  {
+   "id": "sa-security-analytics-and-access-monitoring",
+   "title": "Security Analytics - Security Analytics and Access Monitoring",
+   "group": "Security Analytics",
+   "function": "Monitors cloud resource access sessions for conformance to policy"
+  },
+  {
+   "id": "ds-data-discovery",
+   "title": "Data Security - Data Discovery",
+   "group": "Data Security",
+   "function": "Scans and classifies digital assets, including unstructured data"
+  },
+  {
+   "id": "ds-data-encryption",
+   "title": "Data Security - Data Encryption",
+   "group": "Data Security",
+   "function": "Provides strong encryption and key management capabilities for both structured and unstructured data both on premises and in the cloud"
+  },
+  {
+   "id": "ds-data-access-protection",
+   "title": "Data Security - Data Access Protection",
+   "group": "Data Security",
+   "function": "Restricts access to/actions on data based on permanent or transient attributes of the entity accessing the data, with the ability to revoke access as needed. Includes all data access policies and rules needed to secure access to enterprise information and resources. DLP may be provided by this component."
+  },
+  {
+   "id": "gen-remote-connectivity",
+   "title": "General - Remote Connectivity",
+   "group": "General",
+   "function": "Enables authorized remote users to securely access the inside of the enterprise. (Once inside, the ZTA manages the user’s access to resources.)"
+  },
+  {
+   "id": "gen-certificate-management",
+   "title": "General - Certificate Management",
+   "group": "General",
+   "function": "Provides automated capabilities to issue, install, inspect, revoke, renew, and otherwise manage TLS certificates."
+  },
+  {
+   "id": "gen-configuration-management",
+   "title": "General - Configuration Management",
+   "group": "General",
+   "function": "Enables the management and configuration of resources such as virtual machines and containers on-premises and in other clouds"
+  },
+  {
+   "id": "gen-secure-admin-workstation",
+   "title": "General - Secure Admin Workstation",
+   "group": "General",
+   "function": "Securely configured workstation that is dedicated to performing sensitive tasks."
+  },
+  {
+   "id": "gen-virtual-desktop",
+   "title": "General - Virtual Desktop",
+   "group": "General",
+   "function": "Enables the secure streaming of the desktop experience from the cloud to an endpoint or handheld device."
+  },
+  {
+   "id": "rp-cloud-workload-protection",
+   "title": "Resource Protection - Cloud Workload Protection",
+   "group": "Resource Protection",
+   "function": "Secures cloud workloads to protect them from known security risks and provides alerts to enable real-time reaction to prevent security events from developing. Monitors traffic to and from cloud and web applications and provides session control to prevents sensitive information from leaving."
+  },
+  {
+   "id": "rp-cloud-security-posture-management",
+   "title": "Resource Protection - Cloud Security Posture Management",
+   "group": "Resource Protection",
+   "function": "Continually assesses the security posture of cloud resources."
+  },
+  {
+   "id": "rp-application-connector",
+   "title": "Resource Protection - Application Connector",
+   "group": "Resource Protection",
+   "function": "Component that is deployed to be the front-end for an internal resource (whether located on-premises or in the cloud) and act as a proxy for it. Requests to access the resource are directed to the connector, which responds by initiating a secure connection to the PEP. A connector enables access to a resource to be controlled without requiring the resource to be visible on the network."
+  },
+  {
+   "id": "rp-paas-kubernetes-security",
+   "title": "Resource Protection - PaaS/Kubernetes security",
+   "group": "Resource Protection",
+   "function": "Create a per-pod secure connection to the PEP, enabling authorized service to service and service to resource communication without the Pod or the resource visible on the Internet."
+  }
+ ]
+}
