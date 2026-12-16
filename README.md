@@ -18,11 +18,15 @@ All content lives in `/data` as JSON. Edit the data there, never in the pages:
 | File | Holds |
 | --- | --- |
 | `data/reference.json` | Reference documents, typed links (child, parent, type, basis), identity-theme notes, framework controls, dated milestones |
-| `data/architecture.json` | The 49 components (21 are placeholders, marked `placeholder: true`, for components a framework names that are not mapped yet), layered by the NIST SP 1800-35 reference architecture (core, ICAM, endpoint security, security analytics, data security, resource protection, general), with the SP 1800-35 component each implements, plane, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
+| `data/architecture.json` | The 49 components (21 are placeholders, marked `placeholder: true`, for components a framework names that are not mapped yet), layered by the NIST SP 1800-35 reference architecture (core, ICAM, endpoint security, security analytics, data security, resource protection, general), with the SP 1800-35 component each implements and its SP 1800-35 Vol E ids (`sp1835`), plane, SP 800-53 and CSF 2.0 site refinements (`sp80053Site`, `csfSite`) on top of the official SP 1800-35 base controls, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
 | `data/controls.json` | SP 800-53 titles and SP 800-53B baselines (Release 5.2.0), CSF 2.0 titles |
 | `data/use-cases.json` | One use case per SP 800-53 control |
 | `data/changelog.json` | The change log on the landing page, newest first |
 | `data/crosswalks.json` | NIST crosswalks (SP 800-171r3, r2 to r3, SP 800-63) to SP 800-53, with their sources |
+| `data/catalogs/<framework>.json` | Each framework's full catalog at its latest official release, identity-relevant items flagged, with source URL and SHA-256 |
+| `data/crosswalks/<from>--<to>.json` | Framework-to-framework crosswalks, each marked official or site-authored |
+
+`tools/catalogs.py` rebuilds the catalogs and crosswalks from the official files (cached in `.cache/`, not committed). For hosts that refuse automated downloads (cisa.gov, dodcio.defense.gov) save the PDF to `.cache/<key>.pdf` first; the tool names the file it needs.
 
 Field names are written out so the files can be read and edited without a key. In `data/reference.json`, for example, each document has `id`, `name`, `tier`, `issuer`, `date` (as shown on the site), `issued` (ISO 8601: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, or `null` if not yet issued), `status`, `identityCritical`, `rechecked`, `topics`, `summary`, `sourceUrl` and optional `themeNotes`. Control frameworks sit in one `frameworks` list, each with its documents and the items it sets for each identity theme. Each schema in `build/schemas/` describes every field. `build/internal.py` turns the readable files into the compact shapes the pages and downloads use, so the published pages do not change when the data layout does.
 
