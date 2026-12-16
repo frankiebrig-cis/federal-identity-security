@@ -1,0 +1,690 @@
+{
+ "framework": "dodfed",
+ "document": "dodicamff",
+ "release": "Version 1.0 (Nov 26, 2024)",
+ "edition": "v1.0",
+ "released": "2024-11-26",
+ "source": {
+  "url": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
+  "sha256": "50511afab250fa16e12349f5cb4cb48a90ae04e3a044a8f32c4f7c39f4c926d5",
+  "name": "DoD ICAM Federation Framework v1.0, sections 3-6: policy, roles, federation policy and agreements"
+ },
+ "identityRule": "All items (the framework is wholly about identity federation)",
+ "items": [
+  {
+   "id": "3",
+   "title": "Framework Policy",
+   "level": "section",
+   "identity": true
+  },
+  {
+   "id": "3.a",
+   "title": "DoD will pursue a coordinated and comprehensive federation capability to facilitate the efficient use of DoD resources and promote information sharing both within DoD and between DoD and its external mission partners to the maximum extent possible",
+   "parent": "3",
+   "level": "requirement",
+   "text": "DoD will pursue a coordinated and comprehensive federation capability to facilitate the efficient use of DoD resources and promote information sharing both within DoD and between DoD and its external mission partners to the maximum extent possible.",
+   "identity": true
+  },
+  {
+   "id": "3.b",
+   "title": "All DoD-approved ICAM SPs will maintain a current authorization to operate, comply with all requirements for ICAM SPs in section 4.3 of this Federation Framework, federate in accordance with the requirements in Section 5 of this Federation Framework (i.e., the DoD FP), and submit a FPS to the FPMWG that complies with the DoD FP",
+   "parent": "3",
+   "level": "requirement",
+   "text": "All DoD-approved ICAM SPs will maintain a current authorization to operate, comply with all requirements for ICAM SPs in section 4.3 of this Federation Framework, federate in accordance with the requirements in Section 5 of this Federation Framework (i.e., the DoD FP), and submit a FPS to the FPMWG that complies with the DoD FP.",
+   "identity": true
+  },
+  {
+   "id": "3.c",
+   "title": "All DoD ICAM Federations will be governed by this Framework",
+   "parent": "3",
+   "level": "requirement",
+   "text": "All DoD ICAM Federations will be governed by this Framework. Internal DoD federation members (e.g., ICAM SPs) will operate under FPSs aligned to the DoD FP. External DoD federation members will adhere to the IFTAs established between the DoD and the external partner.",
+   "identity": true
+  },
+  {
+   "id": "3.d",
+   "title": "The DoD will evaluate and approve proposed internal and external federation members by assessing their ICAM and federation practices against the IdP requirements in section 3.6 of DoD Instruction (DODI) 8520.03, the Federation Assurance Levels (FAL) in National Institute of Standards and Technology (NIST) SP 800-63C, the DoD FP of this Federation Framework, and any other criteria necessary to determine if the federation is sufficiently secure for the data being shared",
+   "parent": "3",
+   "level": "requirement",
+   "text": "The DoD will evaluate and approve proposed internal and external federation members by assessing their ICAM and federation practices against the IdP requirements in section 3.6 of DoD Instruction (DODI) 8520.03, the Federation Assurance Levels (FAL) in National Institute of Standards and Technology (NIST) SP 800-63C, the DoD FP of this Federation Framework, and any other criteria necessary to determine if the federation is sufficiently secure for the data being shared.",
+   "identity": true
+  },
+  {
+   "id": "3.e",
+   "title": "Federations between Departments and Agencies on the U.S",
+   "parent": "3",
+   "level": "requirement",
+   "text": "Federations between Departments and Agencies on the U.S. Secret Fabric (to include SIPRNet) shall comply with this Framework and the appropriate Committee on National Security Systems (CNSS) issuances.",
+   "identity": true
+  },
+  {
+   "id": "4",
+   "title": "Roles and Responsibilities",
+   "level": "section",
+   "text": "This section identifies roles and responsibilities required to maintain secure ICAM transactions between federation members.",
+   "identity": true
+  },
+  {
+   "id": "4.1",
+   "title": "Federation Policy Management Authority (FPMA)",
+   "parent": "4",
+   "level": "section",
+   "text": "The DoD CIO is the DoD FPMA. The FPMA:",
+   "identity": true
+  },
+  {
+   "id": "4.1.a",
+   "title": "Serves as the DoD Federation Authority (FA) and establishes IFTAs with external DoD partners (e.g., federal, state and local, industry, or foreign partners)",
+   "parent": "4.1",
+   "level": "requirement",
+   "text": "Serves as the DoD Federation Authority (FA) and establishes IFTAs with external DoD partners (e.g., federal, state and local, industry, or foreign partners).",
+   "identity": true
+  },
+  {
+   "id": "4.1.b",
+   "title": "Serves as the DoD approval authority for FP, IFTAs, and DoD Component or ICAM SP FPSs",
+   "parent": "4.1",
+   "level": "requirement",
+   "text": "Serves as the DoD approval authority for FP, IFTAs, and DoD Component or ICAM SP FPSs.",
+   "identity": true
+  },
+  {
+   "id": "4.1.c",
+   "title": "Directs and oversees the conduct of the FPMWG and delegates, as deemed necessary",
+   "parent": "4.1",
+   "level": "requirement",
+   "text": "Directs and oversees the conduct of the FPMWG and delegates, as deemed necessary.",
+   "identity": true
+  },
+  {
+   "id": "4.1.d",
+   "title": "Establishes parameters regarding expected and acceptable security criteria for DoD federations with internal and external partners, such as the Identity, Authenticator, and Federation Assurance Levels in accordance with NIST SP 800-63",
+   "parent": "4.1",
+   "level": "requirement",
+   "text": "Establishes parameters regarding expected and acceptable security criteria for DoD federations with internal and external partners, such as the Identity, Authenticator, and Federation Assurance Levels in accordance with NIST SP 800-63.",
+   "identity": true
+  },
+  {
+   "id": "4.1.e",
+   "title": "Develops the Federation participant community, including expanding the community through considering agreements with other federations that share mutually supportive mission objectives",
+   "parent": "4.1",
+   "level": "requirement",
+   "text": "Develops the Federation participant community, including expanding the community through considering agreements with other federations that share mutually supportive mission objectives.",
+   "identity": true
+  },
+  {
+   "id": "4.1.f",
+   "title": "Serves as arbiter for conflict resolution between DoD federation members and external partners",
+   "parent": "4.1",
+   "level": "requirement",
+   "text": "Serves as arbiter for conflict resolution between DoD federation members and external partners.",
+   "identity": true
+  },
+  {
+   "id": "4.2",
+   "title": "Federation Operator/Manager",
+   "parent": "4",
+   "level": "section",
+   "text": "The DoD Defense Information Systems Agency (DISA) is designated as the DoD ICAM Federation Operator/Manager (FO/FM). The FO/FM:",
+   "identity": true
+  },
+  {
+   "id": "4.2.a",
+   "title": "Establishes, operates, manages, and maintains the DoD ICAM federation hub",
+   "parent": "4.2",
+   "level": "requirement",
+   "text": "Establishes, operates, manages, and maintains the DoD ICAM federation hub. The Federation Hub shall have, at a minimum, the capability to: 1. Register federation members. 2. Establish and maintain discovery functions. 3. Provides a mechanism to restrict the operations of specific Federation members in the event of a cybersecurity incident in the member network.",
+   "identity": true
+  },
+  {
+   "id": "4.2.b",
+   "title": "Validates and monitors federation membership to ensure compliance with FP",
+   "parent": "4.2",
+   "level": "requirement",
+   "text": "Validates and monitors federation membership to ensure compliance with FP.",
+   "identity": true
+  },
+  {
+   "id": "4.2.c",
+   "title": "Deliver and standardize Application Programming Interfaces (API) and protocols to ensure interoperability among federation partners",
+   "parent": "4.2",
+   "level": "requirement",
+   "text": "Deliver and standardize Application Programming Interfaces (API) and protocols to ensure interoperability among federation partners.",
+   "identity": true
+  },
+  {
+   "id": "4.2.d",
+   "title": "Provide a uniform interface (i.e., a dashboard) to share attack and compromise information in real-time",
+   "parent": "4.2",
+   "level": "requirement",
+   "text": "Provide a uniform interface (i.e., a dashboard) to share attack and compromise information in real-time.",
+   "identity": true
+  },
+  {
+   "id": "4.2.e",
+   "title": "Collect and distribute analytical data among the federation members and the FPMWG",
+   "parent": "4.2",
+   "level": "requirement",
+   "text": "Collect and distribute analytical data among the federation members and the FPMWG.",
+   "identity": true
+  },
+  {
+   "id": "4.2.f",
+   "title": "Post FPSs and IFTAs approved by the FPMA on a DoD Federation website",
+   "parent": "4.2",
+   "level": "requirement",
+   "text": "Post FPSs and IFTAs approved by the FPMA on a DoD Federation website.",
+   "identity": true
+  },
+  {
+   "id": "4.3",
+   "title": "Approved DoD ICAM Service Providers",
+   "parent": "4",
+   "level": "section",
+   "text": "The DoD-approved ICAM SPs:",
+   "identity": true
+  },
+  {
+   "id": "4.3.a",
+   "title": "Serve as the initial DoD internal federation members",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Serve as the initial DoD internal federation members.",
+   "identity": true
+  },
+  {
+   "id": "4.3.b",
+   "title": "Assign a voting representative to the FPMWG",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Assign a voting representative to the FPMWG.",
+   "identity": true
+  },
+  {
+   "id": "4.3.c",
+   "title": "Document the practices, procedures, and processes to manage and maintain their ICAM services in a DoD Federation Practice Statement (FPS) in accordance with the FPS template in Attachment A",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Document the practices, procedures, and processes to manage and maintain their ICAM services in a DoD Federation Practice Statement (FPS) in accordance with the FPS template in Attachment A.",
+   "identity": true
+  },
+  {
+   "id": "4.3.d",
+   "title": "Submit their approved FPS to the FPMWG for review and FPMA approval",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Submit their approved FPS to the FPMWG for review and FPMA approval.",
+   "identity": true
+  },
+  {
+   "id": "4.3.e",
+   "title": "Assess and audit their home IdP (i.e., their own IdP) operations on an annual basis, and submit results to the FPMWG within 30 days of the audit’s completion",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Assess and audit their home IdP (i.e., their own IdP) operations on an annual basis, and submit results to the FPMWG within 30 days of the audit’s completion.",
+   "identity": true
+  },
+  {
+   "id": "4.3.f",
+   "title": "Ensure the minimum identity attributes identified in their FPS are included in any assertions issued by their home IdP",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Ensure the minimum identity attributes identified in their FPS are included in any assertions issued by their home IdP.",
+   "identity": true
+  },
+  {
+   "id": "4.3.g",
+   "title": "Ensure additional identity attributes are available upon valid request of a Relying Party (RP) and provided by their home IdP to the RP",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Ensure additional identity attributes are available upon valid request of a Relying Party (RP) and provided by their home IdP to the RP.",
+   "identity": true
+  },
+  {
+   "id": "4.3.h",
+   "title": "Provide written notice to the FPMA, no less than 30 days prior to planned changes in their IdP assertions",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Provide written notice to the FPMA, no less than 30 days prior to planned changes in their IdP assertions. If operational issues or security concerns require a Federation member to take immediate action, notice shall be provided to the FPMA within 1 hour.",
+   "identity": true
+  },
+  {
+   "id": "4.3.i",
+   "title": "Designate a Federation POC to report compliance and operational status of Federation capabilities, and to represent the DoD ICAM SP at the FPMWG",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Designate a Federation POC to report compliance and operational status of Federation capabilities, and to represent the DoD ICAM SP at the FPMWG.",
+   "identity": true
+  },
+  {
+   "id": "4.3.j",
+   "title": "Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities.",
+   "identity": true
+  },
+  {
+   "id": "4.3.k",
+   "title": "Support contested, degraded, or operationally limited environments and provide details on this support in their FPS",
+   "parent": "4.3",
+   "level": "requirement",
+   "text": "Support contested, degraded, or operationally limited environments and provide details on this support in their FPS.",
+   "identity": true
+  },
+  {
+   "id": "4.4",
+   "title": "DoD Federation Policy Management Working Group",
+   "parent": "4",
+   "level": "section",
+   "text": "The FPMWG is an action officer-level working group, under the authority, direction, and control of the FPMA. The DoD CIO, Director of Capability Oversight (CO), serves as the chairperson for the FPMWG. The FPMWG:",
+   "identity": true
+  },
+  {
+   "id": "4.4.a",
+   "title": "Serves as the initial governance forum for DoD components and Federation partners, to introduce nominees for Federation and examine DoD FP change requests (CR)",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Serves as the initial governance forum for DoD components and Federation partners, to introduce nominees for Federation and examine DoD FP change requests (CR).",
+   "identity": true
+  },
+  {
+   "id": "4.4.b",
+   "title": "Reviews, manages, and audits Federation documentation",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Reviews, manages, and audits Federation documentation.",
+   "identity": true
+  },
+  {
+   "id": "4.4.c",
+   "title": "Reviews CRs to the DoD FP and provide recommendations to the FPMA regarding CR approval",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Reviews CRs to the DoD FP and provide recommendations to the FPMA regarding CR approval.",
+   "identity": true
+  },
+  {
+   "id": "4.4.d",
+   "title": "Reviews new FPSs, evaluate their compliance with the DoD FP, and provide recommendations regarding their approval to the FPMA",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Reviews new FPSs, evaluate their compliance with the DoD FP, and provide recommendations regarding their approval to the FPMA.",
+   "identity": true
+  },
+  {
+   "id": "4.4.e",
+   "title": "Reviews proposed changes to approved FPSs and votes on whether the Chair should approval",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Reviews proposed changes to approved FPSs and votes on whether the Chair should approval.",
+   "identity": true
+  },
+  {
+   "id": "4.4.f",
+   "title": "Periodically assesses approved FPSs of DoD ISPs, and ensure they comply with the DoD FP",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Periodically assesses approved FPSs of DoD ISPs, and ensure they comply with the DoD FP.",
+   "identity": true
+  },
+  {
+   "id": "4.4.g",
+   "title": "Ensure both internal and external federation members submit an annual self-assessment and audit of IdP operations to the FPMWG, and approve these assessments and audits based on the recommendation of the FPMWG",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Ensure both internal and external federation members submit an annual self-assessment and audit of IdP operations to the FPMWG, and approve these assessments and audits based on the recommendation of the FPMWG.",
+   "identity": true
+  },
+  {
+   "id": "4.4.h",
+   "title": "Review written notices provided by internal and external federation members regarding planned changes to their IdP assertions",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Review written notices provided by internal and external federation members regarding planned changes to their IdP assertions.",
+   "identity": true
+  },
+  {
+   "id": "4.4.i",
+   "title": "Ensure the IdP assertions of DoD internal Federation members support the minimum identity attributes identified in their FPS",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Ensure the IdP assertions of DoD internal Federation members support the minimum identity attributes identified in their FPS.",
+   "identity": true
+  },
+  {
+   "id": "4.4.j",
+   "title": "Ensure DoD external federation members’ FPs continue to align with the DoD FP via periodic re-mapping of each-other’s FPs after major FP updates, additional interoperability testing when DoD or the external partner makes changes or additions to its ICAM services, and periodic review of IFTAs",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Ensure DoD external federation members’ FPs continue to align with the DoD FP via periodic re-mapping of each-other’s FPs after major FP updates, additional interoperability testing when DoD or the external partner makes changes or additions to its ICAM services, and periodic review of IFTAs.",
+   "identity": true
+  },
+  {
+   "id": "4.4.k",
+   "title": "Receive and review the annual audits of IdP operations submitted by DoD internal and external federation members and recommend approval or disapproval to the FPMA",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Receive and review the annual audits of IdP operations submitted by DoD internal and external federation members and recommend approval or disapproval to the FPMA. The FPMWG will maintain records of the federation member audits for a minimum of five years.",
+   "identity": true
+  },
+  {
+   "id": "4.4.g-2",
+   "title": "If a DoD RP needs additional attributes for access management decisions, coordinate with the appropriate DoD internal federation members to ensure support",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "If a DoD RP needs additional attributes for access management decisions, coordinate with the appropriate DoD internal federation members to ensure support.",
+   "note": "The source repeats the letter g in section 4.4",
+   "identity": true
+  },
+  {
+   "id": "4.4.l",
+   "title": "Draft an FPMWG charter with further details on FPMWG membership, processes, procedures, and operations for signature by the FPMA",
+   "parent": "4.4",
+   "level": "requirement",
+   "text": "Draft an FPMWG charter with further details on FPMWG membership, processes, procedures, and operations for signature by the FPMA.",
+   "identity": true
+  },
+  {
+   "id": "4.5",
+   "title": "DoD Components",
+   "parent": "4",
+   "level": "section",
+   "text": "DoD Components shall:",
+   "identity": true
+  },
+  {
+   "id": "4.5.a",
+   "title": "Provide representatives to participate in the FPMWG and other DoD ICAM Federation bodies as may be established in support of this Framework",
+   "parent": "4.5",
+   "level": "requirement",
+   "text": "Provide representatives to participate in the FPMWG and other DoD ICAM Federation bodies as may be established in support of this Framework.",
+   "identity": true
+  },
+  {
+   "id": "4.5.b",
+   "title": "Identify eligible external organizations and their trusted officers to join the DoD Federation and refer them to the FPMWG for evaluation of their FP",
+   "parent": "4.5",
+   "level": "requirement",
+   "text": "Identify eligible external organizations and their trusted officers to join the DoD Federation and refer them to the FPMWG for evaluation of their FP.",
+   "identity": true
+  },
+  {
+   "id": "4.5.c",
+   "title": "In the event of a unique and urgent mission critical need, seek approval from their DoD Component chief information security officer and the FPMA to establish a bilateral trust agreement and federation with an internal or external federation partner outside of the DoD Federation",
+   "parent": "4.5",
+   "level": "requirement",
+   "text": "In the event of a unique and urgent mission critical need, seek approval from their DoD Component chief information security officer and the FPMA to establish a bilateral trust agreement and federation with an internal or external federation partner outside of the DoD Federation. The DoD FPMA must be notified in writing, with risks identified and mitigations documented in both the notice and the DoD Component’s FPS (if applicable). The FPMA shall have final approval authority.",
+   "identity": true
+  },
+  {
+   "id": "4.6",
+   "title": "DoD External Federation Partners",
+   "parent": "4",
+   "level": "section",
+   "text": "DoD external partners will do the following to become and remain DoD external federation members:",
+   "identity": true
+  },
+  {
+   "id": "4.6.a",
+   "title": "Establish a IFTA with the FPMA and operate in accordance with that agreement",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Establish a IFTA with the FPMA and operate in accordance with that agreement.",
+   "identity": true
+  },
+  {
+   "id": "4.6.b",
+   "title": "Operate their home IdP in accordance with the standards documented in the IFTA",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Operate their home IdP in accordance with the standards documented in the IFTA.",
+   "identity": true
+  },
+  {
+   "id": "4.6.c",
+   "title": "Successfully complete yearly self-assessments and audits of the IdP operations",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Successfully complete yearly self-assessments and audits of the IdP operations.",
+   "identity": true
+  },
+  {
+   "id": "4.6.d",
+   "title": "Ensure the minimum identity attributes identified in their IFTA are included in any assertions issued by their home IdPs",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Ensure the minimum identity attributes identified in their IFTA are included in any assertions issued by their home IdPs.",
+   "identity": true
+  },
+  {
+   "id": "4.6.e",
+   "title": "Ensure additional identity attributes are available upon valid request from a DoD RP via their home IdP",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Ensure additional identity attributes are available upon valid request from a DoD RP via their home IdP.",
+   "identity": true
+  },
+  {
+   "id": "4.6.f",
+   "title": "Give written notice no less than 30 days prior to planned changes in the Federation member IdP assertions or change in status of any DoD-approved federation member to the DoD FPMA",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Give written notice no less than 30 days prior to planned changes in the Federation member IdP assertions or change in status of any DoD-approved federation member to the DoD FPMA. If operational issues or security concerns require the Federation member to take immediate action, notice shall be provided within 24 hours.",
+   "identity": true
+  },
+  {
+   "id": "4.6.g",
+   "title": "Notify the DoD FPMWG, in writing, of the successful completion of their annual audit and provide the results of the audit upon request",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Notify the DoD FPMWG, in writing, of the successful completion of their annual audit and provide the results of the audit upon request.",
+   "identity": true
+  },
+  {
+   "id": "4.6.h",
+   "title": "Designate a Federation POC for their organization to maintain compliance and operational status of Federation capabilities, and to communicate with DoD on federation-related matters",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Designate a Federation POC for their organization to maintain compliance and operational status of Federation capabilities, and to communicate with DoD on federation-related matters.",
+   "identity": true
+  },
+  {
+   "id": "4.6.i",
+   "title": "Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities",
+   "parent": "4.6",
+   "level": "requirement",
+   "text": "Employ appropriately tailored security controls (to include control enhancements) from the moderate or high baseline of security controls defined in SP 800-53 or equivalent federal (e.g., FEDRAMP) or industry standard for all Federation capabilities.",
+   "identity": true
+  },
+  {
+   "id": "5",
+   "title": "Federation Policy",
+   "level": "section",
+   "text": "This section outlines the DoD Federation Policy. The following are the technical requirements supporting federation.",
+   "identity": true
+  },
+  {
+   "id": "5.1",
+   "title": "Identity Provider Technical Requirements",
+   "parent": "5",
+   "level": "section",
+   "text": "An IdP is a system that performs direct authentication of entities based on their credentials and issues assertions derived from those credentials. Assertions may contain attribute information in addition to identity information. The DoD Federation will have internal IdPs operated by Approved ICAM Providers and external IdPs operated by external Federation members who join the DoD Federation. The following is a list of requirements for IdPs:",
+   "identity": true
+  },
+  {
+   "id": "5.1.a",
+   "title": "Perform authentication for end users/subscribers",
+   "parent": "5.1",
+   "level": "requirement",
+   "text": "Perform authentication for end users/subscribers.",
+   "identity": true
+  },
+  {
+   "id": "5.1.b",
+   "title": "Only allow DoD-approved methods of authentication",
+   "parent": "5.1",
+   "level": "requirement",
+   "text": "Only allow DoD-approved methods of authentication.",
+   "identity": true
+  },
+  {
+   "id": "5.1.c",
+   "title": "Provide minimum required person and non-person entity identity attributes",
+   "parent": "5.1",
+   "level": "requirement",
+   "text": "Provide minimum required person and non-person entity identity attributes.",
+   "identity": true
+  },
+  {
+   "id": "5.1.d",
+   "title": "Generate assertions containing the following metadata",
+   "parent": "5.1",
+   "level": "requirement",
+   "text": "Generate assertions containing the following metadata: 1. Subject: Identifier for the party the assertion is about 2. Issuer: IdP Identifier issuing the assertion 3. Audience: Identifier for RP (assertion consumer) 4. Issuance: assertion timestamp 5. Expiration: time assertion expires and should no longer be accepted by RP 6. Identifier: Value uniquely identifying the assertion 7. Signature: Digital signature of assertion including public key of IdP (for certificate-based authentication) 8. Authentication: Timestamp when IdP verified presence of subscriber at the IdP through a primary authentication event. 9. Attribute metadata (see NIST Interagency or Internal Reports (NISTIR) 8112) 10. NIST SP 800-63A Identity Assurance Level (IAL) when identity proofed attributes are being asserted. 11. NIST SP 800-63B Authenticator Assurance Level (AAL) when an authentication event is being asserted. 12. NIST SP 800-63C Federation Assurance Level (FAL) of the assertion.",
+   "identity": true
+  },
+  {
+   "id": "5.1.e",
+   "title": "Disclose attributes through a data identity API rather than through the assertion itself",
+   "parent": "5.1",
+   "level": "requirement",
+   "text": "Disclose attributes through a data identity API rather than through the assertion itself.",
+   "identity": true
+  },
+  {
+   "id": "5.1.f",
+   "title": "Each federation member will register the home IdP metadata with a Metadata Registration service provided by the Federation Operator",
+   "parent": "5.1",
+   "level": "requirement",
+   "text": "Each federation member will register the home IdP metadata with a Metadata Registration service provided by the Federation Operator. IdPs will register the following metadata at a minimum: • Role Descriptor. • Entity ID. • Affiliation Descriptor. • Contact Person. • Organization URL.",
+   "identity": true
+  },
+  {
+   "id": "5.1.g",
+   "title": "When establishing a federation, the IdP shall disclose the details required to make a request to the RP or federation partner",
+   "parent": "5.1",
+   "level": "requirement",
+   "text": "When establishing a federation, the IdP shall disclose the details required to make a request to the RP or federation partner: • The list of attributes provided. • The possible range of IAL, AAL, and FAL supported by the IdP.",
+   "identity": true
+  },
+  {
+   "id": "5.2",
+   "title": "Minimum Required Entity Identity Attributes",
+   "parent": "5",
+   "level": "section",
+   "text": "Attributes allow the right entity to obtain the right information from a participating relying party. Attributes will be detailed in the Trust Agreements.",
+   "identity": true
+  },
+  {
+   "id": "5.3",
+   "title": "Reauthentication and Session Requirements",
+   "parent": "5",
+   "level": "section",
+   "text": "In a federated environment, the RP manages its sessions separately from any sessions at the IdP. The session at the RP starts when the RP processes the federation protocol from the IdP. At the time of a federated login, the subscriber may have an existing session at the IdP, which may be used as part of the authentication process to the RP. The IdP shall communicate any information it has regarding the time of the latest authentication event at the IdP, and the RP may use this information in determining its access policies. Depending on the capabilities of the federation protocol in use, the IdP should allow the RP to request that the subscriber re-authenticate at the IdP as part of a federation request. The subscriber is capable of terminating sessions with the IdP and RP independently of one another. The RP will not assume that the subscriber has an active session at the IdP past the establishment of the federated log in. The IdP will not assume that termination of the subscriber’s session at the IdP will propagate to any sessions that subscriber would have at downstream RPs.",
+   "identity": true
+  },
+  {
+   "id": "5.4",
+   "title": "Establishing Federation Entity Identities (ID)",
+   "parent": "5",
+   "level": "section",
+   "text": "A Federation Entity Identity (ID) is a globally unique name for a Federation entity, i.e., your IdP or SP. It is how other services identify your entity. Like any other unique identifiers, you share to interoperate with others, making sure your identifier is clear, unique, and permanent is critical for successful continued operation of your service(s). Make every effort to choose an ID that will persist indefinitely. Services that interoperate with you, use your ID to look up your metadata. Changing an ID once your service (IdP or SP) is in operation leads to complicated change management efforts across all federation members. Tips for creating a clear, meaningful ID: • An ID SHOULD be an absolute URL starting with “https://” • The URL SHOULD NOT contain a port number, a query string, or a fragment identifier • The host part of the URL SHOULD NOT contain the substring “www” • The URL SHOULD NOT end with a slash (/) • An ID SHOULD NOT be more than 30 characters in length • Include the substring \"idp\" in an IdP ID • Include the substring \"sp\" in an SP ID Additional notes: An ID is a name. It need not be a resolvable web location. SAML entity IDs must be a Universal Resource Identifier (URI). An ID is a persistent identifier, not a web location. An ID need not resolve to an actual web resource. Examples of IDs IdP names: • https://USA_DoD.mil/idp_01 • https://USA_NAVY.mil/idp01 • https://UK_MOD.gov.uk/idp01 SP names: • https://USA_DoD_comanage.example.mil/sp • https://wiki.cs.example.org/sp",
+   "identity": true
+  },
+  {
+   "id": "5.5",
+   "title": "Auditing and Continuous Monitoring Requirements",
+   "parent": "5",
+   "level": "section",
+   "text": "IdPs of internal DoD-approved ICAM Service Providers and external member IdPs, will be audited upon joining the Federation. In the initial process of completing the Federation Practice Statement or a Federation Trust Agreement, the applying member will conduct a self-assessment using the auditing criteria in section 2.1 of the Federation Practice Statement. Upon successfully completing the self-assessment, the FPMA will identify an approved third-party assessor to complete an independent audit in accordance with NISTIR 8149 “Developing Trust Frameworks to Support Identity Federations”. This audit must be reviewed on an annual basis, whenever there is a significant change in the operation of the IdP or an observed incident resulting in a significant loss. Audit log files will be generated and stored in a tamper-evident manner for all events relating to the security of the IdP. All security audit logs, both electronic and non-electronic, will be retained and made available during compliance audits. Components should follow standard cybersecurity guidance with respect to logging and audits. For example, DoDI 8520.03 includes the following requirements for IdPs: 4(d) Be audited at least annually to verify that operation is in accordance with the IdP's documentation 4(m) Log all authentication requests and maintain logs sufficient to support review of logs for evidence of fraudulent activity. Other existing DoD Cybersecurity policies set the standards for how long audit logs need to be retained. There is an expectation that IdPs will follow these DoD policies. Nothing in this policy relieves DoD Components or Members of the Federation of the need to perform auditing and logging in compliance with existing policy.",
+   "identity": true
+  },
+  {
+   "id": "5.5.1",
+   "title": "Types of Events Recorded",
+   "parent": "5.5",
+   "level": "section",
+   "text": "Security auditing capabilities of IdP and FO operating system and applications will be enabled during installation and initial configuration. At a minimum, each audit record will include the following (either recorded automatically or manually for each auditable event): • The type of event; • The date and time the event occurred. • Success or failure where appropriate, and • The identity of the entity and/or operator that caused the event. • Time shall be synchronized with an authoritative time source to within three minutes. • A message from any source requesting an action by the IdP or FO is an auditable event; the corresponding audit record must also include message date and time, source, destination, and contents. Where events cannot be electronically logged, the IdP and FO shall supplement electronic audit logs with physical logs as necessary. • Other activities to be monitored will include: o Authentication transactions o Access of resources at a relying party o Additional attribute request transactions from the relying party to validate entitlements o End-to-end Transaction encryption NOTE: Use DoD minimum requirements detailed in the FPS and Zero Trust monitoring and auditing minimum capabilities",
+   "identity": true
+  },
+  {
+   "id": "5.5.2",
+   "title": "Continuous Monitoring for Authentication and Access",
+   "parent": "5.5",
+   "level": "section",
+   "text": "Identity federation is a framework of trust between parties for the purpose of validating user identity, issuing user authentication claims or assertions and conveying information as attributes that would be needed to authorize access to resources. Participating organizations are unrelated except for specific Federation entity agreements for accessing the requested data or resources. In this context, there is a need to have a continuous monitoring capability that can track authentication and access transactions from multiple IdPs and federation SPs. Continuous monitoring reports will be submitted to the Federation Policy Management Working Group quarterly. Guidance for continuous monitoring can be found in NIST 800-137.",
+   "identity": true
+  },
+  {
+   "id": "6",
+   "title": "Federation Agreements",
+   "level": "section",
+   "identity": true
+  },
+  {
+   "id": "6.1",
+   "title": "Agreements with a Single External Partner",
+   "parent": "6",
+   "level": "section",
+   "text": "Comply with this ICAM Federation Framework and use the template at Appendix B. May be considered a Bilateral agreement.",
+   "identity": true
+  },
+  {
+   "id": "6.2",
+   "title": "Trust Agreements between DoD and other External Federations",
+   "parent": "6",
+   "level": "section",
+   "text": "If it becomes necessary to establish a single federation with multiple external partners, DoD will seek to negotiate a trust framework in addition to bilateral IFTAs. A trust framework is the set of rules and policies that govern how the federation members will operate and interact. The trust framework will serve as the basis for any multilateral agreements and will help enable the trust and governance of a federation’s operations among the Federation members. The trust framework rules and policies will include, but not be limited to, how members will:",
+   "identity": true
+  },
+  {
+   "id": "6.2.a",
+   "title": "Conduct identity management responsibilities",
+   "parent": "6.2",
+   "level": "requirement",
+   "text": "Conduct identity management responsibilities.",
+   "identity": true
+  },
+  {
+   "id": "6.2.b",
+   "title": "Share identity information",
+   "parent": "6.2",
+   "level": "requirement",
+   "text": "Share identity information.",
+   "identity": true
+  },
+  {
+   "id": "6.2.c",
+   "title": "Use identity information that has been shared with them",
+   "parent": "6.2",
+   "level": "requirement",
+   "text": "Use identity information that has been shared with them.",
+   "identity": true
+  },
+  {
+   "id": "6.2.d",
+   "title": "Protect and secure identity information",
+   "parent": "6.2",
+   "level": "requirement",
+   "text": "Protect and secure identity information.",
+   "identity": true
+  },
+  {
+   "id": "6.2.e",
+   "title": "Perform specific roles within the federation",
+   "parent": "6.2",
+   "level": "requirement",
+   "text": "Perform specific roles within the federation; and",
+   "identity": true
+  },
+  {
+   "id": "6.2.f",
+   "title": "Managing liability and legal issues",
+   "parent": "6.2",
+   "level": "requirement",
+   "text": "Managing liability and legal issues.",
+   "identity": true
+  }
+ ]
+}

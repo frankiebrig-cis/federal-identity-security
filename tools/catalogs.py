@@ -35,12 +35,14 @@ SRC = {
     "ir8605a": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8605a.ipd.pdf",
     "ztmm": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf",
     "dowzt": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
+    "dodfed": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
 OFFLINE = "--offline" in sys.argv
 # Hosts that refuse automated downloads: save the official file to .cache/<key><suffix> by hand.
-MANUAL = {"ztmm": "cisa.gov refuses automated downloads", "dowzt": "dodcio.defense.gov refuses automated downloads"}
+MANUAL = {"ztmm": "cisa.gov refuses automated downloads", "dowzt": "dodcio.defense.gov refuses automated downloads",
+          "dodfed": "dodcio.defense.gov refuses automated downloads"}
 
 
 def fetch(key):
@@ -485,6 +487,45 @@ def dowzt():
             "identityRule": "User pillar capabilities", "items": items}
 
 
+# ---------- DoD ICAM Federation Framework v1.0: sections 3-6 and their lettered requirements ----------
+def dodfed():
+    import subprocess, tempfile
+    b, src = fetch("dodfed")
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        L = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, text=True, check=True).stdout.split("\n")
+    start = next(i for i, l in enumerate(L) if re.match(r"^3 Framework Policy", l))
+    end = next(i for i, l in enumerate(L) if re.match(r"^7 Federation Framework References", l))
+    items, sec, cur, foot = [], None, None, False
+    for l in L[start:end]:
+        m = re.match(r"^([3-6](?:\.\d){0,2})\s+([A-Z].+)$", l)
+        if m:
+            sec = cur = {"id": m[1], "title": m[2].strip(), "level": "section", "text": ""}
+            if "." in m[1]: sec["parent"] = m[1].rsplit(".", 1)[0]
+            items.append(sec); continue
+        if re.match(r"\s*UNCLASSIFIED\s*$", l): foot = False; continue  # page header: body resumes
+        if re.match(r"\s*\d+\s*$", l): foot = True; continue  # footnote marker or page number: skip to next page
+        if foot or not l.strip(): continue
+        m = re.match(r"^\s{2,10}([a-z])\.\s+(.*)$", l)
+        if m:
+            pid = sec["id"]; rid = f"{pid}.{m[1]}"
+            n = sum(1 for i in items if i["id"].split("-")[0] == rid)
+            cur = {"id": rid + (f"-{n + 1}" if n else ""), "parent": pid, "level": "requirement", "text": m[2].strip()}
+            if n: cur["note"] = f"The source repeats the letter {m[1]} in section {pid}"
+            items.append(cur); continue
+        if cur: cur["text"] = (cur["text"] + " " + l.strip()).strip()
+    if len(items) < 60: sys.exit(f"DoD ICAM Federation Framework: only {len(items)} items")
+    for i in items:
+        i["text"] = re.sub(r"(\w)- (\w)", r"\1-\2", re.sub(r"\s+", " ", i["text"])).strip()
+        if i["level"] == "requirement": i["title"] = re.split(r"(?<=[.:;])\s", i["text"], 1)[0].rstrip(".:;")
+        if not i["text"]: del i["text"]
+        i["identity"] = True
+    items = [{k: i[k] for k in ("id", "title", "parent", "level", "text", "note", "identity") if k in i} for i in items]
+    return {"framework": "dodfed", "document": "dodicamff", "release": "Version 1.0 (Nov 26, 2024)", "edition": "v1.0", "released": "2024-11-26",
+            "source": src | {"name": "DoD ICAM Federation Framework v1.0, sections 3-6: policy, roles, federation policy and agreements"},
+            "identityRule": "All items (the framework is wholly about identity federation)", "items": items}
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -534,7 +575,7 @@ def main():
     c, x = cyberai(json.loads((CAT / "csf.json").read_text())); save(CAT / "cyberai.json", c); save(XW / "cyberai--csf.json", x)
     c, x = cosis(); save(CAT / "cosis.json", c); save(XW / "cosis--sp80053.json", x)
     save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
-    save(CAT / "ztmm.json", ztmm()); save(CAT / "dowzt.json", dowzt())
+    save(CAT / "ztmm.json", ztmm()); save(CAT / "dowzt.json", dowzt()); save(CAT / "dodfed.json", dodfed())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
 
