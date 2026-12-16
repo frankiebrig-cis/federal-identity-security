@@ -173,6 +173,44 @@ def arch_frameworks(CATS, uc):
     return {"FWN": FWN, "FWC": FWC, "TREQ": TREQ, "OWNN": OWN}
 
 
+PROFILES = [  # first profiles (Frankie, Dec 16, 2026): the frameworks each starts with, the optional ones, and whose milestones apply
+    {"id": "civ", "name": "Federal civilian agency", "who": "A civilian (FCEB) agency system under FISMA",
+     "level": "impact", "defaults": ["sp80053", "csf", "ztmm", "sp80063", "sp80063a", "sp80063b", "sp80063c", "ficam", "sp800207", "sp800207a"],
+     "optional": ["sp1835", "airmf", "cyberai", "cosis"],
+     "milestones": ["FCEB", "All federal", "All federal (voluntary framework)", "All federal (voluntary)", "CFO Act agencies", "FCEB and contractors", "Relying parties"]},
+    {"id": "dod", "name": "DoD contractor handling CUI", "who": "A contractor system that processes CUI under DFARS 252.204-7012 and CMMC Level 2",
+     "level": "cmmc", "defaults": ["r2", "cmmc"], "optional": ["r3", "csf", "sp80063b"],
+     "milestones": ["Contractors", "FCEB and contractors"]},
+]
+# SP 800-63-4 sections written for one assurance level; every other normative section applies at every level
+XAL = {"sp80063a": {"IAL1": 1, "IAL2": 2, "IAL3": 3, "4.0": 1, "4.1": 2, "4.2": 3},
+       "sp80063b": {"AAL1": 1, "AAL2": 2, "AAL3": 3, "2.1": 1, "2.2": 2, "2.3": 3},
+       "sp80063c": {"FAL1": 1, "FAL2": 2, "FAL3": 3, "2.2": 1, "2.3": 2, "2.4": 3}}
+
+
+def profile_data(ref, arch, uc, CATS, M):
+    keys = list(dict.fromkeys(k for p in PROFILES for k in p["defaults"] + p["optional"]))
+    cat = {k: (n, items) for k, n, items in CATS}
+    def lvl(key, i):
+        for pre, n in XAL.get(key, {}).items():
+            if i == pre or i.startswith(pre + "."): return n
+        return 0
+    FW = []
+    for k in keys:
+        if k not in cat or k not in M: continue
+        n, items = cat[k]
+        FW.append([k, n, {i: [items[i].get("title", ""), "".join(items[i].get("baselines", [])) if k == "sp80053" else lvl(k, i), [x[0] for x in v]]
+                          for i, v in M[k].items() if i in items}])
+    docs = {d["id"]: d["n"] for d in ref["documents"]}
+    return {"PROFILES": PROFILES, "FW": FW,
+            "UC": {u["control"]: [u["t"], u["th"], list(dict.fromkeys(s for s, a in u["st"]))] for u in uc["useCases"]},
+            "COMP": {c["id"]: [c["n"], c["g"]] for c in arch["components"]},
+            "LAYERS": [[g[0], g[1]] for g in arch["groups"]],
+            "THEMES": [[t[0], t[1]] for t in ref["themes"]],
+            "MS": [[m["d"], m.get("dl", ""), m["t"], m["app"], docs.get(m.get("doc"), "")] for m in ref["milestones"]],
+            "ASOF": ref.get("asOf", "")}
+
+
 # ---------------------------------------------------------------- checks
 def check(ref, arch, ctl, uc):
     errs, warns = [], []
@@ -576,6 +614,7 @@ def main():
         "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {**arch_frameworks(CATS, uc)}, mobile=True),
         "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc) | {"UCM": M, "IR": uc["identityResolution"], "CATS": [[k, n] for k, n, _ in CATS],
             "CT": {k: {i: items[i].get("title", "") for i in M[k]} for k, _, items in CATS if k not in ("sp80053", "csf")}}, mobile=True),
+        "profile/index.html": render("profile.html", profile_data(ref, arch, uc, CATS, M), mobile=True),
         "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog, A, M)),
     }
     for path, html in pages.items():

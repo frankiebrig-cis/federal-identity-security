@@ -182,7 +182,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="apphd"><div class="wrap"><nav class="xnav" aria-label="Federal Identity Security explorers"><a class="home" href="../" data-nav="">Federal Identity Security</a><a href="../reference/" data-nav="reference/">Reference</a><a href="../architecture/" data-nav="architecture/" aria-current="page">Architecture</a><a href="../use-cases/" data-nav="use-cases/">Use cases</a></nav><h1>Architecture Explorer</h1></div></header>
+<header class="apphd"><div class="wrap"><nav class="xnav" aria-label="Federal Identity Security explorers"><a class="home" href="../" data-nav="">Federal Identity Security</a><a href="../profile/" data-nav="profile/">Your profile</a><a href="../reference/" data-nav="reference/">Reference</a><a href="../architecture/" data-nav="architecture/" aria-current="page">Architecture</a><a href="../use-cases/" data-nav="use-cases/">Use cases</a></nav><h1>Architecture Explorer</h1></div></header>
 <section class="band" style="padding-bottom:12px">
   <div class="wrap hd">
     <p class="lede">A standards-based zero trust identity architecture. Components are organized by the <b>NIST SP 800-207</b> logical components (the policy decision point, the enforcement point and the data sources that feed the decision), refined by the <b>FICAM Architecture</b> services (the ID management data source is split into an <b>Identity</b> layer and an <b>ICAM</b> layer) and mapped to their <b>SP 1800-35</b> counterparts, with <b>SP 800-207A</b> for workloads and the NIST and Five Eyes agent identity guidance for AI agents. Every component ties back to the reference documents that apply to it and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities.</p>
@@ -383,7 +383,7 @@ window.__arch={C,S,sync};
 /* shared header navigation: relative links on the site; the public site's links when the page is opened elsewhere (for example as an artifact) */
 (function(){const SITE="https://frankiebrig-cis.github.io/federal-identity-security/";
   const nav=document.querySelector(".xnav");if(!nav)return;
-  const onSite=/\/(reference|architecture|use-cases)\/?(index\.html)?$/.test(location.pathname);
+  const onSite=/\/(profile|reference|architecture|use-cases)\/?(index\.html)?$/.test(location.pathname);
   if(!onSite)nav.querySelectorAll("a[data-nav]").forEach(a=>{if(a.getAttribute("aria-current")==="page"){a.removeAttribute("href");return}a.href=SITE+a.dataset.nav;a.target="_blank";a.rel="noopener";a.title="Opens the published site"});
 })();
 /* Phone navigation shared by the three explorers (injected by build/build.py). */

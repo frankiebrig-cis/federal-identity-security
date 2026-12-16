@@ -5,6 +5,7 @@ Vendor-neutral explorers for federal identity security, published with GitHub Pa
 | Path | Explorer | Status |
 | --- | --- | --- |
 | `/` | Landing page linking the explorers | Live |
+| `/profile/` | **Build your profile:** pick Federal civilian agency (impact level and IAL/AAL/FAL) or DoD contractor handling CUI (CMMC Level 2) to see the applicable identity requirements in each framework, the components and use cases that meet them, gaps and deadlines; shareable link and CSV | Live |
 | `/reference/` | **Reference Explorer:** policy map from law and national strategy down to oversight, with lineage, identity-theme and control-framework drill-downs, and a dated-milestones view (`/reference/#milestones`); `/reference/#doc=ID` opens one document | Live |
 | `/architecture/` | **Architecture Explorer:** 28 components organized by the NIST SP 800-207 logical components (PDP, PEP, data sources), refined by the FICAM Architecture and mapped to SP 1800-35, tied to its reference documents and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities; control and reference indexes | Live |
 | `/use-cases/` | **Use Case Explorer:** 126 use cases that say how the architecture implements each framework's identity controls and requirements, mapped directly item by item (no crosswalk), grouped by identity theme, with components and planes, evidence and driving references; a control index for every framework; `/use-cases/#uc=AC-2` opens one use case | Live |

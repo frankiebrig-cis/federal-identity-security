@@ -30,6 +30,10 @@ p.sub{margin:0 0 14px;color:var(--mute);font-size:15px;max-width:70ch}
 section.blk{margin-top:44px}
 .lede{margin:0 0 24px;max-width:66ch;color:var(--mute);font-size:17px}
 .lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 28px}
+.cta-b{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;font-size:17px}
+.cta-b:hover{filter:brightness(1.08)}
+.cta span{color:var(--mute);font-size:15px;max-width:52ch}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* search */
 .srch{position:relative}
@@ -145,7 +149,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 <main class="wrap" id="main" tabindex="-1">
   <p class="eyebrow">Federal Identity Security</p>
   <h1>From federal policy to architecture to use cases</h1>
-  <p class="lede">Three connected explorers for federal identity programs. The <b>reference</b> maps the laws, orders, OMB memos, NIST standards and agency guidance that set the requirements. The <b>architecture</b> places them on a standards-based zero trust identity architecture. The <b>use cases</b> show each control at work, with the evidence an assessor would examine.</p>
+  <p class="lede">Three connected explorers for federal identity programs. The <b>reference</b> maps the laws, orders, OMB memos, NIST standards and agency guidance that set the requirements. The <b>architecture</b> places them on a standards-based zero trust identity architecture. The <b>use cases</b> show how the architecture meets each requirement, with the evidence an assessor would examine.</p>
+  <p class="cta"><a class="cta-b" href="profile/">Build your profile</a><span>Federal civilian agency or DoD contractor: see the frameworks, components, use cases, gaps and deadlines that apply to you.</span></p>
 
   <div class="srch" role="search">
     <label for="q">Search all three explorers</label>
