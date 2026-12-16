@@ -34,7 +34,8 @@
      "description"
     ],
     "additionalProperties": false
-   }
+   },
+   "description": "NIST SP 1800-35 component groups"
   },
   "planes": {
    "type": "array",
@@ -178,6 +179,11 @@
       "type": "string",
       "minLength": 1,
       "description": "Layer id"
+     },
+     "nistComponent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The NIST SP 1800-35 component it implements"
      },
      "plane": {
       "type": "string",
@@ -324,6 +330,7 @@
      "name",
      "summary",
      "layer",
+     "nistComponent",
      "plane",
      "sp800207Roles",
      "definedIn",

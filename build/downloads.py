@@ -44,8 +44,8 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
     T["Milestones"] = (["Date", "Milestone", "Document ID", "Document", "Applies to", "Identity themes", "Date source"],
         [[m["d"], m["t"], m.get("doc", ""), docs[m["doc"]]["n"] if m.get("doc") in docs else "", m.get("app", ""),
           "; ".join(themes.get(t, t) for t in m.get("th", [])), src.get(m.get("src"), [m.get("src", "")])[0]] for m in ref["milestones"]])
-    T["Components"] = (["ID", "Component", "Plane", "Layer", "What it does", "Defined in", "SP 800-53", "CSF 2.0", "ZTMM 2.0", "DoW ZT capabilities", "FICAM services", "FICAM playbooks", "Identity themes"],
-        [[c["id"], c["n"], planes[c["plane"]], groups[c["g"]], c["x"], "; ".join(c["def"]), "; ".join(c["s53"]), "; ".join(c["csf"]),
+    T["Components"] = (["ID", "Component", "Plane", "Layer", "NIST SP 1800-35 component", "What it does", "Defined in", "SP 800-53", "CSF 2.0", "ZTMM 2.0", "DoW ZT capabilities", "FICAM services", "FICAM playbooks", "Identity themes"],
+        [[c["id"], c["n"], planes[c["plane"]], groups[c["g"]], c.get("n35", ""), c["x"], "; ".join(c["def"]), "; ".join(c["s53"]), "; ".join(c["csf"]),
           "; ".join(f"{arch['ztmmPillars'][p]}: {f}" for p, f in c["ztmm"]), "; ".join(c["dow"]),
           "; ".join(f"{fic[a]}: {s}" for a, s in c["ficam"]) if "ficam" in c else "Outside ICAM scope: " + c["ficamOutside"],
           "; ".join(arch["ficamPlaybooks"][p][0] for p in c.get("playbooks", [])), "; ".join(themes[t] for t in c["th"])] for c in arch["components"]])

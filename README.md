@@ -18,7 +18,7 @@ All content lives in `/data` as JSON. Edit the data there, never in the pages:
 | File | Holds |
 | --- | --- |
 | `data/reference.json` | Reference documents, typed links (child, parent, type, basis), identity-theme notes, framework controls, dated milestones |
-| `data/architecture.json` | The 28 components with plane, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
+| `data/architecture.json` | The 28 components, layered by the NIST SP 1800-35 reference architecture (core, ICAM, endpoint security, security analytics, data security), with the SP 1800-35 component each implements, plane, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
 | `data/controls.json` | SP 800-53 titles and SP 800-53B baselines (Release 5.2.0), CSF 2.0 titles |
 | `data/use-cases.json` | One use case per SP 800-53 control |
 | `data/changelog.json` | The change log on the landing page, newest first |

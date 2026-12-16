@@ -3,6 +3,11 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "area": "architecture",
+   "change": "Components layered by the NIST SP 1800-35 general ZTA reference architecture: Core (PE, PA, PEP), ICAM, Endpoint security, Security analytics and Data security replace the eight site-defined layers. Each component names the SP 1800-35 component it implements (nistComponent), shown on the Architecture Explorer and in components.csv. Vulnerability and posture management and continuous access evaluation move to Security analytics, as in SP 1800-35."
+  },
+  {
+   "date": "2026-12-16",
    "area": "reference",
    "change": "Frameworks separated and added (22 in all). SP 800-171 Rev 3, the FAR CUI proposed rule, SP 800-171 Rev 2 (DFARS 7012) and CMMC Level 2 are separate entries; SP 800-63-4 is split into its base risk-management volume and 63A-4 (IAL), 63B-4 (AAL) and 63C-4 (FAL), each level listed. New: FICAM Architecture v3.3 services, DoD ICAM Reference Design capabilities, DoD ICAM Federation Framework v1.0 (Nov 2024), DoW Zero Trust Strategy capabilities, SP 800-207 tenets and roles, and SP 800-207A identity-based segmentation recommendations. FICAM, DoW capabilities and 800-207 roles show the architecture components that carry them. New reference documents: DoD ICAM Reference Design, DoD ICAM Federation Framework, SP 800-63A-4, 63B-4 and 63C-4."
   },
