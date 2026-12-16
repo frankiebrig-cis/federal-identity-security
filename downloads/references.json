@@ -3729,7 +3729,119 @@
     }
    ],
    "children": [],
-   "framework": null,
+   "framework": {
+    "label": "Reference architecture component",
+    "byTheme": {
+     "Account and identity lifecycle": [
+      {
+       "id": "ICAM: identity management",
+       "title": "Create, maintain and retire enterprise identities and their attributes"
+      },
+      {
+       "id": "ICAM: identity governance",
+       "title": "Policy-based access certification, separation of duties and lifecycle reviews"
+      }
+     ],
+     "Phishing-resistant MFA": [
+      {
+       "id": "ICAM: multi-factor authentication",
+       "title": "Authenticate subjects with more than one factor before access"
+      },
+      {
+       "id": "ICAM: access and credential management",
+       "title": "Issue and manage credentials and the least-privilege access they convey"
+      }
+     ],
+     "Least privilege and privileged access": [
+      {
+       "id": "Core: policy engine (PE)",
+       "title": "Decide per-session access from policy and trust inputs"
+      },
+      {
+       "id": "Core: policy administrator (PA)",
+       "title": "Establish or shut down the session path on the PE's decision"
+      },
+      {
+       "id": "Core: policy enforcement point (PEP)",
+       "title": "Enable, monitor and end each subject-resource connection"
+      },
+      {
+       "id": "ICAM: access and credential management",
+       "title": "Issue and manage credentials and the least-privilege access they convey"
+      }
+     ],
+     "Non-person identities": [
+      {
+       "id": "Endpoint security: EDR/EPP",
+       "title": "Endpoint detection, response and protection for devices running workloads"
+      },
+      {
+       "id": "Endpoint security: UEM/MDM",
+       "title": "Unified endpoint and mobile device management and compliance"
+      },
+      {
+       "id": "Endpoint security: continuous diagnostics and mitigation (CDM)",
+       "title": "Inventory of enterprise devices and their posture, fed to the policy engine"
+      }
+     ],
+     "Federation, tokens and IdP keys": [
+      {
+       "id": "ICAM: federated identity",
+       "title": "Trust and accept identities and assertions from other domains"
+      }
+     ],
+     "Identity logging and detection": [
+      {
+       "id": "Security analytics: SIEM",
+       "title": "Collect and correlate security events across the enterprise"
+      },
+      {
+       "id": "Security analytics: SOAR",
+       "title": "Automate response playbooks from analytics findings"
+      },
+      {
+       "id": "Security analytics: identity monitoring",
+       "title": "Watch identity systems for compromise and misuse"
+      },
+      {
+       "id": "Security analytics: user behavior analytics",
+       "title": "Baseline subject behavior and flag anomalies to the policy engine"
+      },
+      {
+       "id": "Security analytics: security analytics and access monitoring",
+       "title": "Continuously re-evaluate access from monitoring signals"
+      },
+      {
+       "id": "Security analytics: threat intelligence",
+       "title": "Feed external threat information into policy decisions"
+      }
+     ],
+     "Cryptography, PKI and PQC": [
+      {
+       "id": "Data security: data encryption",
+       "title": "Encrypt data at rest and in transit"
+      }
+     ],
+     "Asset and software inventory": [
+      {
+       "id": "Endpoint security: continuous diagnostics and mitigation (CDM)",
+       "title": "Inventory of enterprise devices and their posture, fed to the policy engine"
+      },
+      {
+       "id": "Data security: data discovery",
+       "title": "Locate and inventory enterprise data"
+      },
+      {
+       "id": "Security analytics: vulnerability scanning and assessment",
+       "title": "Find and assess vulnerabilities in enterprise assets"
+      },
+      {
+       "id": "Security analytics: network discovery",
+       "title": "Discover assets and connections on enterprise networks"
+      }
+     ]
+    }
+   },
    "citedBy": [
     {
      "id": "pe",
@@ -3786,6 +3898,174 @@
      "citation": "Defines it",
      "reason": "Threat intelligence as a policy-engine input in the NCCoE builds",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=ti"
+    },
+    {
+     "id": "sctlv",
+     "name": "Security controls validation",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=sctlv"
+    },
+    {
+     "id": "netdisc",
+     "name": "Network discovery",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=netdisc"
+    },
+    {
+     "id": "secmon",
+     "name": "Security monitoring",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=secmon"
+    },
+    {
+     "id": "apr",
+     "name": "Application protection and response",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=apr"
+    },
+    {
+     "id": "netmon",
+     "name": "Network monitoring",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=netmon"
+    },
+    {
+     "id": "tinsp",
+     "name": "Traffic inspection",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=tinsp"
+    },
+    {
+     "id": "epmon",
+     "name": "Endpoint monitoring",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epmon"
+    },
+    {
+     "id": "fwa",
+     "name": "Firmware assurance",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=fwa"
+    },
+    {
+     "id": "cmgmt",
+     "name": "Centralized management",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cmgmt"
+    },
+    {
+     "id": "dinteg",
+     "name": "Data integrity",
+     "plane": "Data and protection",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dinteg"
+    },
+    {
+     "id": "davail",
+     "name": "Data availability",
+     "plane": "Data and protection",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=davail"
+    },
+    {
+     "id": "daudit",
+     "name": "Data auditing and compliance",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=daudit"
+    },
+    {
+     "id": "appcon",
+     "name": "Application connector",
+     "plane": "Data and protection",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=appcon"
+    },
+    {
+     "id": "cwp",
+     "name": "Cloud workload protection",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cwp"
+    },
+    {
+     "id": "cspm",
+     "name": "Cloud security posture management",
+     "plane": "Observability",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cspm"
+    },
+    {
+     "id": "epcomp",
+     "name": "Endpoint compliance",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epcomp"
+    },
+    {
+     "id": "paas",
+     "name": "PaaS and Kubernetes security",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=paas"
+    },
+    {
+     "id": "remcon",
+     "name": "Remote connectivity",
+     "plane": "Data and protection",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=remcon"
+    },
+    {
+     "id": "cfgmgmt",
+     "name": "Configuration management",
+     "plane": "Governance",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cfgmgmt"
+    },
+    {
+     "id": "saw",
+     "name": "Secure admin workstation",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=saw"
+    },
+    {
+     "id": "vdi",
+     "name": "Virtual desktop",
+     "plane": "Execution",
+     "citation": "Defines it",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=vdi"
     }
    ],
    "useCases": [
@@ -5893,6 +6173,174 @@
      "citation": "Measures it",
      "reason": "Optimal maturity: continuous validation of identity and session",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cae"
+    },
+    {
+     "id": "sctlv",
+     "name": "Security controls validation",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=sctlv"
+    },
+    {
+     "id": "netdisc",
+     "name": "Network discovery",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=netdisc"
+    },
+    {
+     "id": "secmon",
+     "name": "Security monitoring",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=secmon"
+    },
+    {
+     "id": "apr",
+     "name": "Application protection and response",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=apr"
+    },
+    {
+     "id": "netmon",
+     "name": "Network monitoring",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=netmon"
+    },
+    {
+     "id": "tinsp",
+     "name": "Traffic inspection",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=tinsp"
+    },
+    {
+     "id": "epmon",
+     "name": "Endpoint monitoring",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epmon"
+    },
+    {
+     "id": "fwa",
+     "name": "Firmware assurance",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=fwa"
+    },
+    {
+     "id": "cmgmt",
+     "name": "Centralized management",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cmgmt"
+    },
+    {
+     "id": "dinteg",
+     "name": "Data integrity",
+     "plane": "Data and protection",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dinteg"
+    },
+    {
+     "id": "davail",
+     "name": "Data availability",
+     "plane": "Data and protection",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=davail"
+    },
+    {
+     "id": "daudit",
+     "name": "Data auditing and compliance",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=daudit"
+    },
+    {
+     "id": "appcon",
+     "name": "Application connector",
+     "plane": "Data and protection",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=appcon"
+    },
+    {
+     "id": "cwp",
+     "name": "Cloud workload protection",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cwp"
+    },
+    {
+     "id": "cspm",
+     "name": "Cloud security posture management",
+     "plane": "Observability",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cspm"
+    },
+    {
+     "id": "epcomp",
+     "name": "Endpoint compliance",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epcomp"
+    },
+    {
+     "id": "paas",
+     "name": "PaaS and Kubernetes security",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=paas"
+    },
+    {
+     "id": "remcon",
+     "name": "Remote connectivity",
+     "plane": "Data and protection",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=remcon"
+    },
+    {
+     "id": "cfgmgmt",
+     "name": "Configuration management",
+     "plane": "Governance",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cfgmgmt"
+    },
+    {
+     "id": "saw",
+     "name": "Secure admin workstation",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=saw"
+    },
+    {
+     "id": "vdi",
+     "name": "Virtual desktop",
+     "plane": "Execution",
+     "citation": "Measures it",
+     "reason": "ZTMM 2.0 function(s) this component would carry",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=vdi"
     }
    ],
    "useCases": [],

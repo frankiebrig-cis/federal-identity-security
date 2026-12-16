@@ -246,6 +246,7 @@ SP 800-171 Rev 2 / CMMC L2,3.4.1,Establish baseline configurations and inventori
 "SP 800-63-4 (IAL, AAL, FAL)",FAL3,"Very high protection, including against identity provider compromise",IA-13(2),Verify every assertion and token received,Via the controls that apply the level
 "SP 800-63-4 (IAL, AAL, FAL)",FAL3,"Very high protection, including against identity provider compromise",IA-13(3),"Issue delegated, short-lived tokens to agents",Via the controls that apply the level
 "SP 800-63-4 (IAL, AAL, FAL)",FAL3,"Very high protection, including against identity provider compromise",SC-23,Protect session authenticity,Via the controls that apply the level
+ZTMM 2.0,Applications & Workloads: Accessible Applications,,,No use case yet,
 ZTMM 2.0,Applications & Workloads: Application Access,,AC-2,Manage every account from request to removal,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Access,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Access,,AC-2(9),End shared accounts for services and agents,Through a component in the flow
@@ -266,6 +267,7 @@ ZTMM 2.0,Applications & Workloads: Application Access,,IR-4,Handle identity inci
 ZTMM 2.0,Applications & Workloads: Application Access,,SC-8,Protect data in transit,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Access,,SC-12,Manage cryptographic keys through their life,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Access,,SC-23,Protect session authenticity,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Security Testing,,,No use case yet,
 ZTMM 2.0,Applications & Workloads: Application Threat Protections,,CA-7,Monitor controls continuously,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Threat Protections,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Threat Protections,,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
@@ -280,6 +282,7 @@ ZTMM 2.0,Data: Data Access,,MP-3,Mark controlled unclassified information,Throug
 ZTMM 2.0,Data: Data Access,,SC-8,Protect data in transit,Through a component in the flow
 ZTMM 2.0,Data: Data Access,,SC-28,Protect data at rest,Through a component in the flow
 ZTMM 2.0,Data: Data Access,,SC-28(1),Encrypt stored data that must stay confidential,Through a component in the flow
+ZTMM 2.0,Data: Data Availability,,,No use case yet,
 ZTMM 2.0,Data: Data Categorization,,AC-16,Attach attributes that access rules can use,Through a component in the flow
 ZTMM 2.0,Data: Data Categorization,,CM-12,Know where sensitive information lives,Through a component in the flow
 ZTMM 2.0,Data: Data Categorization,,MP-3,Mark controlled unclassified information,Through a component in the flow

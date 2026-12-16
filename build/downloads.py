@@ -44,8 +44,8 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
     T["Milestones"] = (["Date", "Milestone", "Document ID", "Document", "Applies to", "Identity themes", "Date source"],
         [[m["d"], m["t"], m.get("doc", ""), docs[m["doc"]]["n"] if m.get("doc") in docs else "", m.get("app", ""),
           "; ".join(themes.get(t, t) for t in m.get("th", [])), src.get(m.get("src"), [m.get("src", "")])[0]] for m in ref["milestones"]])
-    T["Components"] = (["ID", "Component", "Plane", "Layer", "What it does", "Defined in", "SP 800-53", "CSF 2.0", "ZTMM 2.0", "DoW ZT capabilities", "FICAM services", "FICAM playbooks", "Identity themes"],
-        [[c["id"], c["n"], planes[c["plane"]], groups[c["g"]], c["x"], "; ".join(c["def"]), "; ".join(c["s53"]), "; ".join(c["csf"]),
+    T["Components"] = (["ID", "Component", "Plane", "Layer", "NIST SP 1800-35 component", "Status", "What it does", "Defined in", "SP 800-53", "CSF 2.0", "ZTMM 2.0", "DoW ZT capabilities", "FICAM services", "FICAM playbooks", "Identity themes"],
+        [[c["id"], c["n"], planes[c["plane"]], groups[c["g"]], c.get("n35", ""), "Placeholder" if c.get("ph") else "Mapped", c["x"], "; ".join(c["def"]), "; ".join(c["s53"]), "; ".join(c["csf"]),
           "; ".join(f"{arch['ztmmPillars'][p]}: {f}" for p, f in c["ztmm"]), "; ".join(c["dow"]),
           "; ".join(f"{fic[a]}: {s}" for a, s in c["ficam"]) if "ficam" in c else "Outside ICAM scope: " + c["ficamOutside"],
           "; ".join(arch["ficamPlaybooks"][p][0] for p in c.get("playbooks", [])), "; ".join(themes[t] for t in c["th"])] for c in arch["components"]])
@@ -73,7 +73,7 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
         return T
     # framework requirement -> architecture component (what the Reference Explorer's framework panel shows)
     fs = {f[0]: f for f in ref["frameworkSets"]}
-    src_key = {"sp80053": "sp80053", "csf": "csf", "ztmm": "ztmm", "r3": "sp171", "r2": "dfars", "sp80063": "sp80063levels", "ficam": "ficam", "dowzt": "dodzt", "sp800207": "sp800207"}
+    src_key = {"sp80053": "sp80053", "csf": "csf", "ztmm": "ztmm", "r3": "sp171", "r2": "dfars", "sp80063": "sp80063levels", "ficam": "ficam", "dowzt": "dodzt", "sp800207": "sp800207", "sp1835": "sp1835"}
     title = {}
     for k, sk in src_key.items():
         for v in ref["frameworkControls"][sk].values():
@@ -220,7 +220,7 @@ def write_xlsx(out, T, counts):
         ("Documents: the policy map, from statutes to oversight.", False),
         ("Links: typed lineage between documents (implements, authority, required by, amends, builds on, oversees), each with its basis.", False),
         ("Milestones: dated requirements; Date source says whether a date is verified, secondary or computed.", False),
-        ("Components: the 28 architecture components with their plane, frameworks and FICAM services.", False),
+        ("Components: every architecture component with its plane, frameworks and FICAM services; Status marks placeholders that a framework names but that are not mapped yet.", False),
         ("Citations: why each component cites each reference document.", False),
         ("Component controls: one row per component and SP 800-53, CSF 2.0 or FICAM item.", False),
         ("Use cases: one per SP 800-53 control, with the SP 800-171, SP 800-63-4 and identity resolution it maps to; Use case steps: one row per step.", False),

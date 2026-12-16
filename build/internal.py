@@ -78,7 +78,8 @@ def architecture(a):
            "dowCapabilities": a["dowCapabilities"]}
     comps = []
     for c in a["components"]:
-        o = {"id": c["id"], "g": c["layer"], "n": c["name"], "x": c["summary"], "r": c["sp800207Roles"]}
+        o = {"id": c["id"], "g": c["layer"], "n35": c["nistComponent"], "n": c["name"], "x": c["summary"], "r": c["sp800207Roles"]}
+        if c.get("placeholder"): o["ph"] = 1
         if "sp800207DataSources" in c: o["ds"] = c["sp800207DataSources"]
         o |= {"def": c["definedIn"], "ztmm": [[z["pillar"], z["function"]] for z in c["ztmm"]], "dow": c["dowCapabilities"],
               "s53": c["sp80053"], "csf": c["csf"], "th": c["themes"], "plane": c["plane"],

@@ -4201,6 +4201,128 @@
    ]
   },
   {
+   "id": "sp1835",
+   "name": "SP 1800-35 Implementing a ZTA",
+   "description": "NCCoE practice guide (June 2025): a general zero trust reference architecture of core components (policy engine, policy administrator, enforcement points) and supporting ICAM, endpoint security, security analytics, data security and resource protection components, shown in 19 example builds. The Architecture Explorer layers its components by these groups.",
+   "primaryDocument": "sp1835",
+   "documents": [
+    {
+     "document": "sp1835",
+     "itemLabel": "Reference architecture component",
+     "itemsByTheme": {
+      "lc": [
+       {
+        "id": "ICAM: identity management",
+        "title": "Create, maintain and retire enterprise identities and their attributes"
+       },
+       {
+        "id": "ICAM: identity governance",
+        "title": "Policy-based access certification, separation of duties and lifecycle reviews"
+       }
+      ],
+      "mfa": [
+       {
+        "id": "ICAM: multi-factor authentication",
+        "title": "Authenticate subjects with more than one factor before access"
+       },
+       {
+        "id": "ICAM: access and credential management",
+        "title": "Issue and manage credentials and the least-privilege access they convey"
+       }
+      ],
+      "pam": [
+       {
+        "id": "Core: policy engine (PE)",
+        "title": "Decide per-session access from policy and trust inputs"
+       },
+       {
+        "id": "Core: policy administrator (PA)",
+        "title": "Establish or shut down the session path on the PE's decision"
+       },
+       {
+        "id": "Core: policy enforcement point (PEP)",
+        "title": "Enable, monitor and end each subject-resource connection"
+       },
+       {
+        "id": "ICAM: access and credential management",
+        "title": "Issue and manage credentials and the least-privilege access they convey"
+       }
+      ],
+      "npe": [
+       {
+        "id": "Endpoint security: EDR/EPP",
+        "title": "Endpoint detection, response and protection for devices running workloads"
+       },
+       {
+        "id": "Endpoint security: UEM/MDM",
+        "title": "Unified endpoint and mobile device management and compliance"
+       },
+       {
+        "id": "Endpoint security: continuous diagnostics and mitigation (CDM)",
+        "title": "Inventory of enterprise devices and their posture, fed to the policy engine"
+       }
+      ],
+      "fed": [
+       {
+        "id": "ICAM: federated identity",
+        "title": "Trust and accept identities and assertions from other domains"
+       }
+      ],
+      "log": [
+       {
+        "id": "Security analytics: SIEM",
+        "title": "Collect and correlate security events across the enterprise"
+       },
+       {
+        "id": "Security analytics: SOAR",
+        "title": "Automate response playbooks from analytics findings"
+       },
+       {
+        "id": "Security analytics: identity monitoring",
+        "title": "Watch identity systems for compromise and misuse"
+       },
+       {
+        "id": "Security analytics: user behavior analytics",
+        "title": "Baseline subject behavior and flag anomalies to the policy engine"
+       },
+       {
+        "id": "Security analytics: security analytics and access monitoring",
+        "title": "Continuously re-evaluate access from monitoring signals"
+       },
+       {
+        "id": "Security analytics: threat intelligence",
+        "title": "Feed external threat information into policy decisions"
+       }
+      ],
+      "pqc": [
+       {
+        "id": "Data security: data encryption",
+        "title": "Encrypt data at rest and in transit"
+       }
+      ],
+      "inv": [
+       {
+        "id": "Endpoint security: continuous diagnostics and mitigation (CDM)",
+        "title": "Inventory of enterprise devices and their posture, fed to the policy engine"
+       },
+       {
+        "id": "Data security: data discovery",
+        "title": "Locate and inventory enterprise data"
+       },
+       {
+        "id": "Security analytics: vulnerability scanning and assessment",
+        "title": "Find and assess vulnerabilities in enterprise assets"
+       },
+       {
+        "id": "Security analytics: network discovery",
+        "title": "Discover assets and connections on enterprise networks"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "sp80063",
    "name": "SP 800-63-4 Digital Identity Risk Management",
    "description": "The base volume (Aug 2025): the Digital Identity Risk Management process that selects and tailors IAL, AAL and FAL for each online service. The levels themselves are in 63A-4, 63B-4 and 63C-4, listed separately.",

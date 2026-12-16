@@ -1,36 +1,21 @@
 {
- "$about": "Architecture Explorer data. components: the zero trust identity architecture, each with its layer, plane, SP 800-207 roles, where it is defined, its framework mappings (ZTMM 2.0, DoW capabilities, SP 800-53, CSF 2.0, FICAM), identity themes and the reference documents it cites, with a type and reason for each. The other keys are lookups for the ids components use. Edit here, then run build/build.py; build/schemas/architecture.schema.json documents every field.",
+ "$about": "Architecture Explorer data. components: the zero trust identity architecture, each with its layer, plane, SP 800-207 roles, where it is defined, its framework mappings (ZTMM 2.0, DoW capabilities, SP 800-53, CSF 2.0, FICAM), identity themes and the reference documents it cites, with a type and reason for each. The other keys are lookups for the ids components use. Edit here, then run build/build.py; build/schemas/architecture.schema.json documents every field. Components are layered by the NIST SP 1800-35 general ZTA reference architecture; nistComponent names the SP 1800-35 component each one implements.",
  "asOf": "2026-12-14",
  "layers": [
   {
    "id": "core",
-   "name": "Policy decision and enforcement",
-   "description": "SP 800-207 core: the policy engine and administrator decide; enforcement points act on every request"
+   "name": "Core: policy decision and enforcement",
+   "description": "SP 1800-35 core components (SP 800-207 §3.1): the policy engine and administrator decide; enforcement points act on every request"
   },
   {
-   "id": "idm",
-   "name": "Identity management",
-   "description": "FICAM identity management: who and what exists, with an owner and a lifecycle"
-  },
-  {
-   "id": "cred",
-   "name": "Credential management and cryptography",
-   "description": "FICAM credential management: credentials, certificates and the keys behind them"
-  },
-  {
-   "id": "acc",
-   "name": "Access management and federation",
-   "description": "FICAM access management and federation: authenticate, authorize, broker trust across domains"
-  },
-  {
-   "id": "gov",
-   "name": "Governance",
-   "description": "FICAM governance: reviews, separation of duties, analytics and mitigation"
+   "id": "icam",
+   "name": "Identity, credential and access management (ICAM)",
+   "description": "SP 1800-35 ICAM: identity management, access and credential management, federated identity, identity governance and MFA, refined by the FICAM Architecture services"
   },
   {
    "id": "dev",
-   "name": "Endpoint and asset",
-   "description": "SP 1800-35 endpoint security: device state as a policy input"
+   "name": "Endpoint security",
+   "description": "SP 1800-35 endpoint security: EDR/EPP, UEM/MDM and CDM supply device state as a policy input"
   },
   {
    "id": "ana",
@@ -40,7 +25,17 @@
   {
    "id": "dat",
    "name": "Data security",
-   "description": "SP 1800-35 data security: classify, protect and control access to the resource itself"
+   "description": "SP 1800-35 data security: discover, classify, protect and control access to the resource itself"
+  },
+  {
+   "id": "res",
+   "name": "Resource protection",
+   "description": "SP 1800-35 resource protection: connectors and posture controls that sit with the applications and cloud workloads being protected"
+  },
+  {
+   "id": "gen",
+   "name": "General supporting components",
+   "description": "SP 1800-35 general components that support the builds: remote connectivity, certificate and configuration management, secure admin workstations and virtual desktops"
   }
  ],
  "planes": [
@@ -237,6 +232,7 @@
    "name": "Policy engine",
    "summary": "Makes the final grant, deny or revoke decision for each request, using a trust algorithm over identity, device, resource and risk inputs.",
    "layer": "core",
+   "nistComponent": "Core: policy engine (PE)",
    "plane": "acc",
    "sp800207Roles": [
     "pe"
@@ -322,6 +318,7 @@
    "name": "Policy administrator",
    "summary": "Carries out the engine's decision: establishes, refreshes or ends the session and issues the session credential or token the enforcement point checks.",
    "layer": "core",
+   "nistComponent": "Core: policy administrator (PA)",
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -386,6 +383,7 @@
    "name": "Network-tier enforcement point",
    "summary": "Gateway, ZTNA broker or application connector in front of a resource; the resource stays unreachable until the policy administrator opens the path.",
    "layer": "core",
+   "nistComponent": "Core: policy enforcement point (PEP)",
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -457,6 +455,7 @@
    "name": "Identity-tier enforcement point",
    "summary": "API gateway, sidecar proxy or service mesh that authenticates and authorizes every service-to-service and agent call on workload identity, not network location.",
    "layer": "core",
+   "nistComponent": "Core: policy enforcement point (PEP), identity tier per SP 800-207A",
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -529,7 +528,8 @@
    "id": "idstore",
    "name": "Authoritative identity store and lifecycle",
    "summary": "Creates, maintains, aggregates and deactivates identity records for employees, contractors and partners from authoritative sources; joiner, mover and leaver automation.",
-   "layer": "idm",
+   "layer": "icam",
+   "nistComponent": "ICAM: identity management",
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -637,7 +637,8 @@
    "id": "proof",
    "name": "Identity proofing",
    "summary": "Verifies that a claimed identity matches a real person before credentials are issued, at the assurance level the risk assessment sets.",
-   "layer": "idm",
+   "layer": "icam",
+   "nistComponent": "ICAM: identity management (proofing per SP 800-63A-4)",
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -710,7 +711,8 @@
    "id": "nhi",
    "name": "Non-human identity and agent registry",
    "summary": "System of record for service accounts, bots, workloads and AI agents: a distinct identity, an accountable human owner, purpose, permitted scope and an expiry, linked to the AI use-case inventory.",
-   "layer": "idm",
+   "layer": "icam",
+   "nistComponent": "ICAM: identity management (non-human and agent identities, beyond SP 1800-35)",
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -829,7 +831,8 @@
    "id": "wid",
    "name": "Workload identity",
    "summary": "Issues short-lived, attested cryptographic identities to services, workloads and agent runtimes (SPIFFE-style), so every hop can authenticate without shared secrets.",
-   "layer": "idm",
+   "layer": "icam",
+   "nistComponent": "ICAM: identity management (workload identity per SP 800-207A)",
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -921,7 +924,8 @@
    "id": "cred",
    "name": "Credential and authenticator management",
    "summary": "Sponsors, registers, issues, maintains and revokes credentials: PIV and derived PIV, FIDO2 authenticators, and recovery paths that do not fall back to weaker factors.",
-   "layer": "cred",
+   "layer": "icam",
+   "nistComponent": "ICAM: access and credential management",
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1019,7 +1023,8 @@
    "id": "pki",
    "name": "Public key infrastructure and trust stores",
    "summary": "Issues and validates certificates for PIV, devices, servers and workloads; relying parties keep Federal PKI trust anchors and path validation current.",
-   "layer": "cred",
+   "layer": "icam",
+   "nistComponent": "ICAM: access and credential management",
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1116,7 +1121,8 @@
    "id": "kms",
    "name": "Key management and HSM",
    "summary": "Generates, protects, rotates and retires the keys behind certificates, token signing and encryption, with narrowly scoped signing keys and a crypto inventory for the PQC migration.",
-   "layer": "cred",
+   "layer": "icam",
+   "nistComponent": "ICAM: access and credential management (signing keys per IR 8587)",
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1219,7 +1225,8 @@
    "id": "idp",
    "name": "Identity provider and authentication",
    "summary": "Authenticates people with phishing-resistant MFA (PIV or FIDO2), runs single sign-on and step-up, and supplies authentication strength to the policy engine.",
-   "layer": "acc",
+   "layer": "icam",
+   "nistComponent": "ICAM: multi-factor authentication",
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1321,7 +1328,8 @@
    "id": "fed",
    "name": "Federation and authentication broker",
    "summary": "Establishes trust with partner domains and converts an authentication event into a signed assertion; exchanges attributes so other domains can decide access.",
-   "layer": "acc",
+   "layer": "icam",
+   "nistComponent": "ICAM: federated identity",
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1420,7 +1428,8 @@
    "id": "sts",
    "name": "Token and authorization service",
    "summary": "Mints, exchanges and verifies short-lived, audience-restricted tokens and assertions, including delegated tokens for agents acting for a person; rejects tokens minted outside approved environments.",
-   "layer": "acc",
+   "layer": "icam",
+   "nistComponent": "ICAM: access and credential management (tokens per IR 8587)",
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -1501,7 +1510,8 @@
    "id": "authz",
    "name": "Authorization policy",
    "summary": "Holds the attribute- and role-based rules the policy engine evaluates: who or what may reach which resource, under which conditions, with least privilege by default.",
-   "layer": "acc",
+   "layer": "icam",
+   "nistComponent": "ICAM: access and credential management",
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -1596,7 +1606,8 @@
    "id": "pam",
    "name": "Privileged access management",
    "summary": "Removes standing privilege: eligibility, just-in-time elevation, approval, session brokering and recording for administrative and Tier 0 access.",
-   "layer": "acc",
+   "layer": "icam",
+   "nistComponent": "ICAM: access and credential management",
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1677,7 +1688,8 @@
    "id": "iga",
    "name": "Identity governance",
    "summary": "Role and entitlement modeling, access requests and approvals, separation of duties, certifications, and analytics that find and correct access that conflicts with policy, for human and non-human identities.",
-   "layer": "gov",
+   "layer": "icam",
+   "nistComponent": "ICAM: identity governance",
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -1785,6 +1797,7 @@
    "name": "Asset inventory and CDM",
    "summary": "Discovers and inventories hardware, software and cloud tenants, and delivers asset state to the policy engine; the CDM program feeds agency and CISA dashboards.",
    "layer": "dev",
+   "nistComponent": "Endpoint security: continuous diagnostics and mitigation (CDM)",
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -1868,6 +1881,7 @@
    "name": "Device management and compliance (UEM/MDM)",
    "summary": "Manages and secures endpoints from one console and reports device compliance as a signal for access decisions.",
    "layer": "dev",
+   "nistComponent": "Endpoint security: UEM/MDM",
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -1930,6 +1944,7 @@
    "name": "Endpoint detection and protection (EDR/EPP)",
    "summary": "Protects endpoints against malware and intrusion and reports endpoint risk to analytics and the policy engine.",
    "layer": "dev",
+   "nistComponent": "Endpoint security: EDR/EPP",
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -1984,7 +1999,8 @@
    "id": "vuln",
    "name": "Vulnerability and posture management",
    "summary": "Finds vulnerabilities and misconfigurations across endpoints, identity infrastructure and cloud tenants (including SCuBA baselines and cloud entitlements) and drives remediation.",
-   "layer": "dev",
+   "layer": "ana",
+   "nistComponent": "Security analytics: vulnerability scanning and assessment; cloud access permission manager",
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2074,6 +2090,7 @@
    "name": "Logging pipeline",
    "summary": "Collects, normalizes and retains identity, access, token and privileged-session events from every component, to the maturity levels set by M-26-14.",
    "layer": "ana",
+   "nistComponent": "Security analytics: centralized log collection (SP 800-207 activity logs)",
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2147,6 +2164,7 @@
    "name": "SIEM and SOAR",
    "summary": "Correlates events across components, detects threats and runs automated response playbooks, including revoking access and sessions.",
    "layer": "ana",
+   "nistComponent": "Security analytics: SIEM and SOAR",
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2221,6 +2239,7 @@
    "name": "Identity threat detection and behavior analytics",
    "summary": "Detects compromised or misused identities, tokens and directories (credential theft, token replay, AD abuse, anomalous agent behavior) and feeds risk to the policy engine.",
    "layer": "ana",
+   "nistComponent": "Security analytics: identity monitoring and user behavior analytics",
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2299,6 +2318,7 @@
    "name": "Continuous access evaluation",
    "summary": "Re-evaluates live sessions when risk, device posture or entitlements change, and propagates revocation to token services and enforcement points.",
    "layer": "ana",
+   "nistComponent": "Security analytics: security analytics and access monitoring",
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -2377,6 +2397,7 @@
    "name": "Threat intelligence",
    "summary": "Brings known and emerging threat information, such as compromised credentials and attacker infrastructure, into detection and policy decisions.",
    "layer": "ana",
+   "nistComponent": "Security analytics: threat intelligence",
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2432,6 +2453,7 @@
    "name": "Data discovery and classification",
    "summary": "Finds and labels sensitive data, including CUI, so access policy and release controls can act on the label.",
    "layer": "dat",
+   "nistComponent": "Data security: data discovery; classification, labeling and sanitization",
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -2498,6 +2520,7 @@
    "name": "Data access protection and encryption",
    "summary": "Enforces attribute-based access at the data layer, prevents exfiltration and encrypts data at rest and in transit, with PQC for data that must stay protected long term.",
    "layer": "dat",
+   "nistComponent": "Data security: data access protection and exfiltration; data encryption",
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -2576,6 +2599,876 @@
      "document": "cmmc",
      "type": "meas",
      "reason": "Assessment of contractor CUI protection"
+    }
+   ]
+  },
+  {
+   "id": "sctlv",
+   "name": "Security controls validation",
+   "summary": "Tests that deployed controls work as intended, for example through breach and attack simulation.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: security controls validation",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "comp"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: security controls validation"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "xc",
+     "function": "Governance"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Assurance of security controls",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "netdisc",
+   "name": "Network discovery",
+   "summary": "Finds the assets and connections on enterprise networks so the inventory stays complete.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: network discovery",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: network discovery"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Asset & Supply Chain Risk Management"
+    },
+    {
+     "pillar": "xc",
+     "function": "Visibility & Analytics"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Asset discovery",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "secmon",
+   "name": "Security monitoring",
+   "summary": "Monitors the enterprise for security events outside the identity systems.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: security monitoring",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "logs"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: security monitoring"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "xc",
+     "function": "Visibility & Analytics"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Enterprise detection",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "apr",
+   "name": "Application protection and response",
+   "summary": "Detects and responds to attacks on running applications.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: application protection and response",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "logs"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: application protection and response"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Application Threat Protections"
+    },
+    {
+     "pillar": "app",
+     "function": "Application Security Testing"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Application security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "netmon",
+   "name": "Network monitoring",
+   "summary": "Watches network traffic and flows for anomalies.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: network monitoring",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "logs"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: network monitoring"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "net",
+     "function": "Network Traffic Management"
+    },
+    {
+     "pillar": "xc",
+     "function": "Visibility & Analytics"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Network security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "tinsp",
+   "name": "Traffic inspection",
+   "summary": "Inspects traffic content, including decrypted sessions, for threats and policy violations.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: traffic inspection",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "logs"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: traffic inspection"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "net",
+     "function": "Network Traffic Management"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Network security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "epmon",
+   "name": "Endpoint monitoring",
+   "summary": "Collects endpoint telemetry for analytics, beyond what EDR acts on locally.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: endpoint monitoring",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: endpoint monitoring"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Policy Enforcement & Compliance Monitoring"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Endpoint security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "fwa",
+   "name": "Firmware assurance",
+   "summary": "Verifies device firmware integrity as an input to device trust.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: firmware assurance",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: firmware assurance"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Device Threat Protection"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Device integrity",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "cmgmt",
+   "name": "Centralized management",
+   "summary": "Manages the configuration of the security tools themselves from one place.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: centralized management",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: centralized management"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "xc",
+     "function": "Automation & Orchestration"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Security tool management",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "dinteg",
+   "name": "Data integrity",
+   "summary": "Detects and prevents unauthorized change to data.",
+   "placeholder": true,
+   "layer": "dat",
+   "nistComponent": "Data security: data integrity",
+   "plane": "dat",
+   "sp800207Roles": [
+    "pep"
+   ],
+   "definedIn": [
+    "SP 1800-35 data security: data integrity"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "data",
+     "function": "Data Access"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Data protection",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "davail",
+   "name": "Data availability",
+   "summary": "Keeps data available through backup, replication and recovery.",
+   "placeholder": true,
+   "layer": "dat",
+   "nistComponent": "Data security: data availability",
+   "plane": "dat",
+   "sp800207Roles": [
+    "pep"
+   ],
+   "definedIn": [
+    "SP 1800-35 data security: data availability"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "data",
+     "function": "Data Availability"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Resilience",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "daudit",
+   "name": "Data auditing and compliance",
+   "summary": "Audits data access and checks it against compliance requirements.",
+   "placeholder": true,
+   "layer": "dat",
+   "nistComponent": "Data security: auditing and compliance",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "comp"
+   ],
+   "definedIn": [
+    "SP 1800-35 data security: auditing and compliance"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "xc",
+     "function": "Governance"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Compliance",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "appcon",
+   "name": "Application connector",
+   "summary": "Connects private applications to the enforcement point without exposing them to the network.",
+   "placeholder": true,
+   "layer": "res",
+   "nistComponent": "Resource protection: application connector",
+   "plane": "dat",
+   "sp800207Roles": [
+    "pep"
+   ],
+   "definedIn": [
+    "SP 1800-35 resource protection: application connector"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Accessible Applications"
+    },
+    {
+     "pillar": "app",
+     "function": "Application Access"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Network access path",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "cwp",
+   "name": "Cloud workload protection",
+   "summary": "Protects cloud workloads at runtime and reports their state.",
+   "placeholder": true,
+   "layer": "res",
+   "nistComponent": "Resource protection: cloud workload protection",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 resource protection: cloud workload protection"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Application Threat Protections"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Workload security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "cspm",
+   "name": "Cloud security posture management",
+   "summary": "Finds misconfiguration in cloud accounts and services.",
+   "placeholder": true,
+   "layer": "res",
+   "nistComponent": "Resource protection: cloud security posture management",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "comp"
+   ],
+   "definedIn": [
+    "SP 1800-35 resource protection: cloud security posture management"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Policy Enforcement & Compliance Monitoring"
+    },
+    {
+     "pillar": "xc",
+     "function": "Governance"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Cloud configuration",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "epcomp",
+   "name": "Endpoint compliance",
+   "summary": "Checks that devices meet configuration and security policy before and during access.",
+   "placeholder": true,
+   "layer": "dev",
+   "nistComponent": "Endpoint security: endpoint compliance",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: Endpoint security: endpoint compliance"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Policy Enforcement & Compliance Monitoring"
+    }
+   ],
+   "dowCapabilities": [
+    "2.2"
+   ],
+   "ficamOutside": "Device compliance",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "paas",
+   "name": "PaaS and Kubernetes security",
+   "summary": "Secures platform services and container orchestration that host workloads.",
+   "placeholder": true,
+   "layer": "res",
+   "nistComponent": "Resource protection: PaaS/Kubernetes security",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: Resource protection: PaaS/Kubernetes security"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Application Threat Protections"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Workload platform security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "remcon",
+   "name": "Remote connectivity",
+   "summary": "Provides the remote access path (VPN or ZTNA client) that the enforcement point controls.",
+   "placeholder": true,
+   "layer": "gen",
+   "nistComponent": "General: remote connectivity",
+   "plane": "dat",
+   "sp800207Roles": [
+    "pep"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: General: remote connectivity"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "net",
+     "function": "Network Traffic Management"
+    }
+   ],
+   "dowCapabilities": [
+    "2.4"
+   ],
+   "ficamOutside": "Network access path",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "cfgmgmt",
+   "name": "Configuration management",
+   "summary": "Holds and enforces approved configurations for systems and devices.",
+   "placeholder": true,
+   "layer": "gen",
+   "nistComponent": "General: configuration management",
+   "plane": "gov",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: General: configuration management"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Policy Enforcement & Compliance Monitoring"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Configuration control",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "saw",
+   "name": "Secure admin workstation",
+   "summary": "Hardened workstation used only for administrative tasks.",
+   "placeholder": true,
+   "layer": "gen",
+   "nistComponent": "General: secure admin workstation",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: General: secure admin workstation"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Device Threat Protection"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Device hardening",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "vdi",
+   "name": "Virtual desktop",
+   "summary": "Hosted desktop that keeps data and sessions off the user's device.",
+   "placeholder": true,
+   "layer": "gen",
+   "nistComponent": "General: virtual desktop",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 Volume E mappings: General: virtual desktop"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Application Access"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Desktop delivery",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
     }
    ]
   }

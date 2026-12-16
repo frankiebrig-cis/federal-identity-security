@@ -65,6 +65,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .cc:hover{border-color:var(--ink)}
 .cc.hit{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
 .cc.dim{opacity:.4}
+.cc.ph{border-style:dashed;background:transparent}
+.cc .phl{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .cc.sel{outline:2px solid var(--acc);outline-offset:1px;background:var(--accs)}
 .rs{display:flex;flex-wrap:wrap;gap:4px}
 p.rs{margin:0}
@@ -236,7 +238,7 @@ function lensGroups(){
   if(S.lens==="ztmm")return Object.entries(PILL).map(([k,n])=>({n:k==="xc"?"Cross-cutting capabilities":n+" pillar",d:"Components with a ZTMM 2.0 "+(k==="xc"?"cross-cutting capability":"function in this pillar"),items:C.filter(c=>c.ztmm.some(z=>z[0]===k))})).filter(g=>g.items.length);
 }
 function card(c){const m=match(c),items=fwItems(c,S.fw),none=FWC[S.fw]&&!items.length;
-  return `<button type="button" class="cc${m&&!none?"":" dim"}${filtered()&&m?" hit":""}${S.sel===c.id?" sel":""}" data-id="${c.id}" aria-pressed="${S.sel===c.id}"><b>${e(c.n)}</b><span class="rs">${rolesOf(c)}</span>${S.fw?`<span class="fx">${items.slice(0,6).map(x=>`<i>${e(x)}</i>`).join("")}</span>`:""}</button>`}
+  return `<button type="button" class="cc${c.ph?" ph":""}${m&&!none?"":" dim"}${filtered()&&m?" hit":""}${S.sel===c.id?" sel":""}" data-id="${c.id}" aria-pressed="${S.sel===c.id}">${c.ph?`<span class="phl">Placeholder</span>`:""}<b>${e(c.n)}</b><span class="rs">${rolesOf(c)}</span>${S.fw?`<span class="fx">${items.slice(0,6).map(x=>`<i>${e(x)}</i>`).join("")}</span>`:""}</button>`}
 function renderMap(){
   $("map").innerHTML=lensGroups().map(g=>`<section class="grp"><div class="gh"><h3>${e(g.n)}</h3><p>${e(g.d)}</p>${g.r?`<p class="g207">SP 800-207 · ${e(g.r)}</p>`:""}</div><div class="gc">${g.items.map(card).join("")}</div></section>`).join("");
   const n=C.filter(match).length;
@@ -248,7 +250,8 @@ function renderDetail(){
   const c=BY[S.sel];
   const g=GROUPS.find(x=>x[0]===c.g);
   const refs=c.refs.map(id=>RB[id]).filter(Boolean);const CORD=Object.keys(CT);const tierI=t=>Object.keys(TIERN).indexOf(t);
-  d.innerHTML=`<p class="k">${e(g[1])}</p><h3>${e(c.n)}</h3><p>${e(c.x)}</p>
+  d.innerHTML=`<p class="k">${e(g[1])}${c.ph?" · placeholder":""}</p><h3>${e(c.n)}</h3><p>${e(c.x)}</p>${c.ph?`<p class="mute">Placeholder: named by a framework but not mapped yet. Controls, identity themes and use cases come with the crosswalks.</p>`:""}
+  <h5>NIST SP 1800-35 component</h5><p class="rs">${e(c.n35||"")}</p>
   <h5>Plane</h5><p class="rs">${e((PLANES.find(p=>p[0]===PLANE_OF[c.id])||["","—"])[1])} <span class="mute">· SP 800-207 ${e((PLANES.find(p=>p[0]===PLANE_OF[c.id])||["","","",""])[3])}</span></p>
   <h5>SP 800-207 role</h5><p class="rs">${rolesOf(c)}</p>
   <h5>Defined in <span class="pv pv-src">Defined in source</span></h5><ul class="dl">${c.def.map(x=>`<li>${e(x)}</li>`).join("")}</ul>

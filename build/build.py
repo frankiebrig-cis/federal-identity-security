@@ -84,6 +84,12 @@ def fw_arch(ref, arch, xw):
         A["ficam"][k] = pack({c["id"]: "d" for c in C if [fa.get(r[0], r[0]), r[1]] in [list(f) for f in c.get("ficam") or []]})
     A["dowzt"] = {k: pack({c["id"]: "d" for c in C if k in c["dow"]}) for k in reqs("dodzt")}
     A["sp800207"] = {k: pack({c["id"]: "d" for c in C if k.lower() in c["r"]}) for k in reqs("sp800207") if not k.startswith("Tenet")}
+
+    def n35(k, c):  # "Group: component" item -> components whose SP 1800-35 component is in that group and names it
+        g, n = k.split(": ", 1)
+        cg, cn = c["n35"].split(": ", 1)
+        return g == cg and n.lower() in cn.lower()
+    A["sp1835"] = {k: pack({c["id"]: "d" for c in C if n35(k, c)}) for k in reqs("sp1835")}
     return A
 
 
@@ -274,7 +280,7 @@ def reference_data(ref):
 def arch_data(ref, arch, ctl):
     C = []
     for c in arch["components"]:
-        C.append({k: c[k] for k in ("id", "g", "n", "x", "r", "ds", "def", "ztmm", "dow", "s53", "csf", "th") if k in c} | {"refs": [x[0] for x in c["cites"]]})
+        C.append({k: c[k] for k in ("id", "g", "n35", "ph", "n", "x", "r", "ds", "def", "ztmm", "dow", "s53", "csf", "th") if k in c} | {"refs": [x[0] for x in c["cites"]]})
     return {
         "REFS": [{k: d.get(k, "") for k in ("id", "t", "n", "w", "d", "s", "u")} for d in ref["documents"]],
         "GROUPS": arch["groups"], "R207": arch["roles207"], "DS207": arch["dataSources207"], "PILL": arch["ztmmPillars"],
