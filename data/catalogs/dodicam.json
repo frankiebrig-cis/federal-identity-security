@@ -1,0 +1,181 @@
+{
+ "framework": "dodicam",
+ "document": "dodicamrd",
+ "release": "Version 1.0 (June 2020)",
+ "edition": "v1.0",
+ "released": "2020-06",
+ "source": {
+  "url": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
+  "sha256": "dcb03101a9593a4da247f9e0a777b47011f21d1314f59cfc50d538bea9fcd6fa",
+  "name": "DoD Enterprise ICAM Reference Design v1.0, Figure 3 ICAM Capability Taxonomy (CV-2) and section 2.2 descriptions"
+ },
+ "identityRule": "All capabilities (the design is wholly about ICAM)",
+ "items": [
+  {
+   "id": "C0",
+   "title": "ICAM Capabilities",
+   "level": "taxonomy root",
+   "identity": true
+  },
+  {
+   "id": "C1",
+   "title": "Core ICAM Capabilities",
+   "level": "capability",
+   "identity": true,
+   "parent": "C0",
+   "statement": "As defined by the FICAM Architecture, ICAM is “the set of security disciplines that allows an organization to enable the right [entity] to access the right resource at the right time for the right reason.” The FICAM architecture defines five lower level capabilities as:      Identity Management allows an organization to construct a trusted digital identity based on an entity’s defining attributes"
+  },
+  {
+   "id": "C1.1",
+   "title": "Identity Management",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1",
+   "statement": "The baseline requirement for ICAM services is identity management. Entities must be assigned a persistent unique identifier. Attributes can then be bound to the identifier to define a digital identity. A single entity may be assigned different identifiers in different contexts. If these different contexts interconnect, it may be necessary to map identifiers from one context to another. While attributes associated with a digital identity change and evolve over time, digital identities never truly expire. Instead, a digital identity may be deactivated. Attributes may be categorized into different types, such as identity, contact, and authorization, depending on how they are managed and used. Person entity identity attributes are generally managed as part of a human resources function, and may include name, rank, and organizational affiliation. Contact attributes are used to find and contact other entities, such as physical location, telephone number, and email address. Authorization attributes are used to support provisioning and access control decisions, such as clearance, training completion, and COI membership. Entitlements are an example of authorization attributes that are used to determine which information systems or resources within systems that an entity is authorized to access. Each attribute should be managed at a single source and distributed as needed. 13"
+  },
+  {
+   "id": "C1.1.1",
+   "title": "Person Entity",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.1",
+   "statement": "Person entities must be assigned an identifier that is persistent and unique within the context where it is used, which might be DoD enterprise, DoD Component, COI, or local. If a COI or local information system has a combination of users who are registered at the DoD enterprise level and users who are managed locally, digital identities for DoD enterprise registered users must be mapped to their DoD enterprise identifier to support access accountability. Person entities include people, but person entities may also be roles. For most use cases, roles should be defined as attributes of the people authorized to hold those roles. When distinct identities for roles are required, such as for IT privileged user accounts and representation of organizational affiliation for systems that do not support multiple roles based on a single identity, the role identity must be tightly bound to the individual who is acting in that role to support attribution. Because attributes, credentials, and entitlements may be associated with roles, digital identities for roles must also be managed. A role may be linked to a specific individual, such as an organizational relationship or a privileged user identity. A role may also be shared by multiple person entities, either concurrently such as membership in a group or sequentially such as a watch officer station that is staffed by different people at different times. For DoD internal community members and beneficiaries, identity information for person entities is managed at the DoD enterprise level by the Defense Manpower Data Center (DMDC). Person entities are assigned a unique ten digit number identifier by the Person Data Repository (PDR) when the person is first associated with the DoD, which is known as the Electronic Data Interchange Person Identifier (EDIPI). This number is permanently assigned and unchanging. In addition, person entities are assigned 14"
+  },
+  {
+   "id": "C1.1.2",
+   "title": "Non-Person Entity",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.1",
+   "statement": "NPEs include physical devices, systems, and processes that are assigned identifiers and may be issued credentials to support authentication and authorization. Accountability for the behavior of NPEs must be linked directly or through a chain of accountability to an individual or organization sponsor. The identity of the sponsor should be an attribute linked to the NPE. The following are examples of NPEs, note that a single NPE may fit in more than one of these categories."
+  },
+  {
+   "id": "C1.1.3",
+   "title": "Federated Entity",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.1",
+   "statement": "Identities for federated entities are managed external to the DoD enterprise. Where external entities are assigned identifiers by their own identity management system, these identifiers may be adopted and used by the DoD as part of the federation agreement if these identifiers are persistent and their construction means that there will be no chance of collision with DoD internal identifiers. If a persistent, unique identifier is not provided by a federated identity management system, a DoD enterprise, DoD Component, COI, or local identifier must be assigned and mapped to the external credential. Identities managed in accordance with Federal standards including HSPD-12 and NIST FIPS 201 allow DoD to have a high level of confidence in these identities, credentials, and associated attributes. For some federated entities, DoD may implement agreements to obtain identity attributes from the federated identity managers. Data exchange capabilities for these mission partners include:    Identity registration management to obtain identifiers for mission partner entities and verify that those identifiers are persistent and will not cause collisions within the DoD enterprise, or to assign identifiers if the federated partner is not able to provide persistent unique identifiers    Data exchange to provide attributes that can be cached by the DoD    Sponsorship to identify whether specific person entities are approved by a DoD sponsor for having access to DoD resources"
+  },
+  {
+   "id": "C1.2",
+   "title": "Credential Management",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1",
+   "statement": "Credentials and their associated authenticators are the interface between real-world entities and digital identities. Credentials and authenticators are provided to entities and are then used by those entities to authenticate when requesting access to resources. Credentials are bound to one or more identifiers that"
+  },
+  {
+   "id": "C1.2.1",
+   "title": "Internal Credential Management",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.2",
+   "statement": "CSPs must support the following lifecycle management activities when issuing credentials to entities."
+  },
+  {
+   "id": "C1.2.2",
+   "title": "External Credential Registration",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.2",
+   "statement": "Many DoD mission partners perform identity management within their own enterprises and issue credentials to their entities. When these services are operated at a sufficient level of assurance, these credentials may be authenticated by DoD relying parties instead of issuing new credentials to these 18"
+  },
+  {
+   "id": "C1.3",
+   "title": "Access Management",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1",
+   "statement": "As defined in the FICAM Architecture, access management is “the set of practices that enables only those permitted the ability to perform an action on a particular resource.” As shown in Figure 2 – Core ICAM High-Level Operational Concept Graphic (OV-1) in Section 2, implementing access management includes resource management and provisioning that are performed prior to runtime, and authentication and authorization that are performed at runtime. Authentication is supported by identity management and credential management. Authorization is supported by resource management and provisioning. Attribute-Based Access Control (ABAC), a specific type of access authorization, is supported by identity management as it relies on real-time access to valid authorization attributes. Verifying entity identity and authorization to access resources is a foundational element of ZT, and must be performed within the context of the resource being accessed. 2.2.1.3.1     Resource Access Management Resource management and data tagging are not in scope for the ICAM Reference Design, but resource access management, including the ability to properly relate a resource to an ICAM process, is a critical dependency for proper access determination. The DoD is developing a Data Reference Architecture to address data resources, but for ICAM, the term resource is broader than data. A resource is anything to which an entity can request access. Resources may be:        Sets of information such as structured data in a database or unstructured data in a document        Services such as e-mail or word processing        NPEs        Facilities, buildings, or protected areas within buildings        Conference rooms or shared work spaces Resources may be hosted at DoD sites, by DoD mission partners, or in private, public, or hybrid clouds. Although attribution of who accessed what resource is always important, some resources also require maintaining an accurate number of authorized users for licensing purposes or require a record of who is pre-authorized to access the resource to support audits. Understanding these constraints is important when defining access rules for resources, and when determining if access to the resource is a candidate for dynamic provisioning or dynamic access. See Section 2.2.1.3.2 for more information on dynamic provisioning and Section 2.2.1.3.4 for more information on dynamic access. Access to resources may be managed through rules applied by the information system that hosts the resource, or the resource itself may be tagged with attributes that link its access to a specific rule. Resources may also be tagged with additional attributes that may be used by a content data lookup service. In all cases, rules must be developed by the resource owner that specify how access to that resource is to be granted, and these rules must be codified into digital policy rules. Management of these digital policy rules can be performed at a DoD enterprise or DoD Component level for some"
+  },
+  {
+   "id": "C1.3.1",
+   "title": "Resource Access Management",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.3",
+   "statement": "Resource management and data tagging are not in scope for the ICAM Reference Design, but resource access management, including the ability to properly relate a resource to an ICAM process, is a critical dependency for proper access determination. The DoD is developing a Data Reference Architecture to address data resources, but for ICAM, the term resource is broader than data. A resource is anything to which an entity can request access. Resources may be:        Sets of information such as structured data in a database or unstructured data in a document        Services such as e-mail or word processing        NPEs        Facilities, buildings, or protected areas within buildings        Conference rooms or shared work spaces Resources may be hosted at DoD sites, by DoD mission partners, or in private, public, or hybrid clouds. Although attribution of who accessed what resource is always important, some resources also require maintaining an accurate number of authorized users for licensing purposes or require a record of who is pre-authorized to access the resource to support audits. Understanding these constraints is important when defining access rules for resources, and when determining if access to the resource is a candidate for dynamic provisioning or dynamic access. See Section 2.2.1.3.2 for more information on dynamic provisioning and Section 2.2.1.3.4 for more information on dynamic access. Access to resources may be managed through rules applied by the information system that hosts the resource, or the resource itself may be tagged with attributes that link its access to a specific rule. Resources may also be tagged with additional attributes that may be used by a content data lookup service. In all cases, rules must be developed by the resource owner that specify how access to that resource is to be granted, and these rules must be codified into digital policy rules. Management of these digital policy rules can be performed at a DoD enterprise or DoD Component level for some"
+  },
+  {
+   "id": "C1.3.2",
+   "title": "Provisioning",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.3",
+   "statement": "Provisioning is the process of granting and revoking authorizations to entities for specific access rights to resources, known as entitlements. Provisioning entitlement processes must verify that the entity meets the requirements defined in the digital policy rule defined for the resource. Provisioning entitlements may be either manual or dynamic or a hybrid of both. This section specifically addresses provisioning for Role Based Access Control (RBAC). Provisioning and de-provisioning of attributes used for ABAC is discussed in Section 2.2.1.1. Manual provisioning of entitlements requires a person entity to participate in the provisioning process by validating that the entity meets the digital policy rule requirements. Manual provisioning is performed when dynamic provisioning is not available, when one or more attribute values needed to satisfy the digital policy rule are not available on-line, or when digital policy rules do not support dynamic provisioning. For example, if the digital policy rule for a resource includes a requirement for manager approval, then the entitlement cannot be fully automated. Manual provisioning cannot be performed real-time. An entity can request access to a resource but will not be granted the entitlement to access that resource until the manual process is completed. When manual provisioning is required, digital policy rules should be documented to support consistent provisioning and to support future dynamic provisioning processes. Dynamic provisioning of entitlements can be performed entirely without human intervention and can be implemented when the digital policy rules for access to the resource can be resolved by verifying that attribute values for the entity meet the requirements in the policy rule. Dynamic provisioning can happen at defined periodic intervals, in response to a request from an entity or a manager, or it can be triggered by an information system itself when an unanticipated user requests access to a resource. De-provisioning of entitlements should occur when an entity no longer requires access to a resource to perform its job function, or when an entity is no longer eligible to be provisioned access to the resource as a result of changes in either the entity’s attributes or the digital policy rules governing access to the resource. De-provisioning actions should be triggered when a user changes roles within an organization, when a user leaves an organization, at the end of a pre-determined period of time, or when other attribute values change that impact authorization. Manually provisioned entitlements may require manual de-provisioning when no longer valid unless they can be linked to dynamic triggers such as a the end of a contract. Where dynamic provisioning is used, de-provisioning must be implemented using the same dynamic processes. For some resources, a periodic access review must also be performed to verify"
+  },
+  {
+   "id": "C1.3.3",
+   "title": "Authentication",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.3",
+   "statement": "Authentication is the process by which a claimed identity is confirmed, generally through the use of a credential. Credentials are validated by the CSP, either directly, or through artifacts generated or published by the CSP. Credentials may contain the identifier for the digital identity, or, for federated credentials, may contain an identifier that must be mapped to the internal identifier. As described in Section 2.2.1.1 and Section 2.2.1.2, different types of credentials have different assurance levels and are appropriate for authentication to resources at different levels of sensitivity as described in DoD Instruction 8520.03, Identity Authentication for Information Systems. Entities must be authenticated prior to providing access to resources, except for resources that have been approved as publicly releasable. In addition, authentication should only be valid for a limited duration, and entities should be required to re-authenticate, especially after a period of inactivity. Appropriate duration is dependent on the information system and type of resource being accessed. Information systems can directly authenticate entities. For direct authentication, the information system must be able to perform the following:    Request and accept the authenticator provided by the entity    Validate the credential by interfacing with the CSP or consuming validation artifacts produced by the CSP to determine that: o The CSP is trusted o The identity proofing of the entity was of sufficient strength (e.g., IAL) o The credential presented by the entity is of sufficient strength (e.g., AAL) o The credential has not expired or been revoked    For MFA credentials, ensure each factor has been validated    Map the identifier contained in the credential to the appropriate DoD enterprise, DoD Component, COI, or local identifier While performing direct authentication maintains security by relying only on validation via the CSP, implementing direct authentication, especially in a federated environment where mission partner entities have credentials issued by multiple external CSPs, has proven to be difficult, impractical, expensive, and in some cases technically infeasible. As an alternative to performing direct authentication, one or more information systems can be hosted behind an in-line reverse proxy IdP. The reverse proxy IdP performs all of the authentication functions on behalf of the information systems, and then provides a customized authentication assertion to each information system using a format that can be consumed by the information system without requiring changes to the existing capabilities of the information systems. Reverse proxy IdPs can also be used to support authentication of the endpoint device and establish network connectivity prior to authenticating the entity. Information systems can also be configured to consume standards-based assertions from IdPs. Assertions are digitally signed data artifacts that contain the identifier of the entity that has been authenticated by the IdP, the IAL and AAL of the original authentication, and can optionally contain other attributes about the entity. NIST SP 800-63C defines three federation assurance levels for authentication assertions. FAL1 requires the assertion to be digitally signed. FAL2 requires the data in the assertion to be encrypted as well as signed. FAL3 includes an additional step known as “holder of 21"
+  },
+  {
+   "id": "C1.3.4",
+   "title": "Authorization",
+   "level": "capability",
+   "identity": true,
+   "parent": "C1.3",
+   "statement": "Authorization is the process of determining if the entity can be provided access to the requested resource based on the digital policy rule the resource owner identified for the resource. Authorization takes place after the entity has been authenticated. Authorization requires either that the entity has been provisioned for access (see Section 2.2.1.3.2) or that access can be dynamically authorized through ABAC. Authorization at the network level to the requested resource should follow the ZT Architecture principle, which dynamically evaluates the authorization policy rule using the user’s identity, the endpoint’s NPE identity, attributes about the user, the endpoint, and the context such as time of day and geo-location. If a grant decision is made, Software Defined Networking (SDN) dynamically creates a micro-segment network path to provide access. The authorization decision should also be logged. Authorization to access resources that are tied to provisioned entitlements requires checking the entitlements, which are either cached locally by the information system or are maintained in the appropriate provisioning system. For legacy information systems that are accessed via a reverse proxy IdP, the reverse proxy may determine authorization and request the resource on behalf of the entity."
+  },
+  {
+   "id": "C2",
+   "title": "Access Accountability Capabilities",
+   "level": "capability",
+   "identity": true,
+   "parent": "C0",
+   "statement": "Access accountability supports accountability of person entities and the owners of NPEs for the actions of these entities. It also provides forensics and support for detection of entities that are attempting unauthorized access to DoD resources or access that is not aligned to the entity’s role or function. ICAM supports access accountability through three lower level capabilities:    Log Collection and Consolidation creates and makes available event logs for ICAM events including credential issuance, credential revocation, authentication, and access decisions    Access Review allows supervisors and other approving officials to view provisioned accesses for their employees and other sponsored entities to confirm that only those access rights needed to perform the entity’s job function have been granted    Identity Resolution is a DoD enterprise, DoD Component, or COI level service that reviews digital identities to determine if a single real-world entity has more than one digital identity, and supports consolidation of the multiple digital identities into a single digital identity Access accountability capabilities are shown on the plane at the bottom of Figure 2. Although audit is out of scope for ICAM, access accountability capabilities provide information that can be used to support audits. For example, ICAM logs can be used to support insider threat detection, and access review is an important compensating control for financial audits. ICAM logs can also be used to support development of risk scores for risk adaptive digital policy rules. 2.2.2.1 Log Collection and Consolidation Access accountability is about holding people accountable for their actions when they access DoD resources, and for holding people or organizations accountable for the actions of NPEs that access DoD resources. It also provides forensics and support for detection of unauthorized attempts to access to DoD resources. ICAM supports access accountability in two ways: by creating and maintaining event logs recording ICAM related activity, and by enabling access to these activity records. Information systems and services performing authentication and authorization must log ICAM events. Creation of ICAM event"
+  },
+  {
+   "id": "C2.1",
+   "title": "Log Collection and Consolidation",
+   "level": "capability",
+   "identity": true,
+   "parent": "C2",
+   "statement": "Access accountability is about holding people accountable for their actions when they access DoD resources, and for holding people or organizations accountable for the actions of NPEs that access DoD resources. It also provides forensics and support for detection of unauthorized attempts to access to DoD resources. ICAM supports access accountability in two ways: by creating and maintaining event logs recording ICAM related activity, and by enabling access to these activity records. Information systems and services performing authentication and authorization must log ICAM events. Creation of ICAM event"
+  },
+  {
+   "id": "C2.2",
+   "title": "Access Review",
+   "level": "capability",
+   "identity": true,
+   "parent": "C2",
+   "statement": "Unlike log collection, consolidation, and review, which provide information about what resources an entity has actually attempted or succeeded in accessing, access review is a process used to verify that the set of resources that an entity is authorized to access is limited to what is needed to perform that entity’s job function. Access reviews can be performed by the manager for a person entity or by the sponsor of an NPE, or may be performed by an information system owner to verify that all entities that have access have appropriate need to know. Access review may be required for some types of resources, such as financial systems. Access reviews may also be performed to mitigate the concern of a single entity collecting too many access rights over a long period of time when additional entitlements are granted when the entity changes job function, but entitlements needed to perform the previous job function are not removed."
+  },
+  {
+   "id": "C2.3",
+   "title": "Identity Resolution",
+   "level": "capability",
+   "identity": true,
+   "parent": "C2",
+   "statement": "Enterprise-wide identity management and credential registration services help to implement a single digital identity for a real-world entity across the DoD. However, manual processes and elevation of digital identities originally managed at a DoD Component, COI, or local level can result in a single real-world entity having more than one digital identity. Identity resolution is the process used to review digital identities and map distinct digital identities to a single digital identity if they represent a single real-world entity. Identity resolution is implemented using a combination of automated processes that monitor digital identity information and flag potential duplicates and manual review to determine if the potential duplicate should be consolidated to a single identity. Where a single real-world entity has multiple roles and has been issued different credentials for use with different roles, each role may have its own identifier, but the roles should be linked in an identity management system to allow mapping the distinct identifiers to the single real-world entity. Examples of different identifiers for different roles include:"
+  },
+  {
+   "id": "C3",
+   "title": "Contact Data Capabilities",
+   "level": "capability",
+   "identity": true,
+   "parent": "C0",
+   "statement": "Contact data provides the ability to obtain contact information about how to locate and communicate with person entities as well as relevant resources and NPEs. Examples of resources and NPEs that could be included in the contact data capability are: conference rooms, email lists, organizational calendars, and information systems. Attributes that may help distinguish a person entity include display name, name, rank, location, and organizational affiliations. Attributes for NPEs include URL, IP address, fully qualified domain name, and what resources are managed by the NPE. Attributes that may help contact an entity include telephone numbers, physical addresses, email addresses, encryption certificates, and contact preferences. These attributes are managed and made available using the same or similar systems as other ICAM services, which is why they are included in the scope of ICAM.2 ICAM supports two lower level capabilities for contact data lookup:    Contact Data Collection collects contact information for a COI into a single data store. Contact information may include mission partner entities as well as DoD internal community members"
+  },
+  {
+   "id": "C3.1",
+   "title": "Contact Data Collection",
+   "level": "capability",
+   "identity": true,
+   "parent": "C3",
+   "statement": "Contact data collection requires obtaining contact attributes from one or more repositories, including identity managers, entity data repositories, and attribute services. Contact data collection also requires normalization to guard the integrity and validity of the collection. Where available, contact attributes should be obtained from authoritative sources. However, contact attributes may be self-asserted and may be locally maintained if they are only of interest at a COI or local level. 2.2.3.2 Contact Data Lookup Contact data lookup should be implemented primarily as robust, user-friendly search capabilities, but may also include the ability to browse through structured records. Contact data may include Personally Identifiable Information (PII), other Controlled Unclassified Information (CUI) or information with a restricted need to know. Contact data must have appropriate confidentiality and access control protections. These capabilities should enable a person to search for entities in a variety of ways, including the following:"
+  },
+  {
+   "id": "C3.2",
+   "title": "Contact Data Lookup",
+   "level": "capability",
+   "identity": true,
+   "parent": "C3",
+   "statement": "Contact data lookup should be implemented primarily as robust, user-friendly search capabilities, but may also include the ability to browse through structured records. Contact data may include Personally Identifiable Information (PII), other Controlled Unclassified Information (CUI) or information with a restricted need to know. Contact data must have appropriate confidentiality and access control protections. These capabilities should enable a person to search for entities in a variety of ways, including the following:"
+  }
+ ]
+}
