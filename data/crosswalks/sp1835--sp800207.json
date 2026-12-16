@@ -1,0 +1,233 @@
+{
+ "from": "sp1835",
+ "to": "sp800207",
+ "official": false,
+ "source": {
+  "name": "Site-authored from SP 1800-35 Vol B (General ZTA Reference Architecture): its core components are the SP 800-207 PE, PA and PEP, and its supporting components are the policy information points that SP 800-207 calls data sources. Each pair names the SP 800-207 component that the SP 1800-35 component implements. Secure admin workstation and virtual desktop are subject systems with no SP 800-207 logical component.",
+  "url": "https://pages.nist.gov/zero-trust-architecture/VolumeB/architecture.html"
+ },
+ "pairs": [
+  {
+   "from": "core-pdp",
+   "to": "PE",
+   "relationship": "partial",
+   "explanation": "SP 1800-35 Vol B: the PE and PA together comprise the PDP (as in SP 800-207 §3.1)"
+  },
+  {
+   "from": "core-pdp",
+   "to": "PA",
+   "relationship": "partial",
+   "explanation": "Same: the PDP is the PE plus the PA"
+  },
+  {
+   "from": "core-pep",
+   "to": "PEP",
+   "relationship": "equivalent",
+   "explanation": "SP 1800-35 Vol B uses the SP 800-207 PEP definition"
+  },
+  {
+   "from": "icam-identity-management",
+   "to": "DS-IDM",
+   "relationship": "equivalent",
+   "explanation": "Account, identity record, role and attribute management is the SP 800-207 ID management system"
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "DS-IDM",
+   "relationship": "partial",
+   "explanation": "Authentication and access attributes feed the PE as ID management information"
+  },
+  {
+   "from": "icam-access-credential-management",
+   "to": "DS-PKI",
+   "relationship": "partial",
+   "explanation": "Credential management issues the certificates the enterprise PKI covers"
+  },
+  {
+   "from": "icam-federated-identity",
+   "to": "DS-IDM",
+   "relationship": "partial",
+   "explanation": "Federated identity extends the ID management system across domains"
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "DS-IDM",
+   "relationship": "partial",
+   "explanation": "Governance of identities and access is part of ID management"
+  },
+  {
+   "from": "icam-identity-governance",
+   "to": "DS-DAP",
+   "relationship": "partial",
+   "explanation": "Segregation-of-duties and access rules are data access policies"
+  },
+  {
+   "from": "icam-multi-factor-authentication",
+   "to": "DS-IDM",
+   "relationship": "partial",
+   "explanation": "Authentication of the subject feeds the PE with ID management information"
+  },
+  {
+   "from": "ep-unified-endpoint-management-mobile-device-management",
+   "to": "DS-CDM",
+   "relationship": "partial",
+   "explanation": "Device inventory, configuration and state reported to the PE"
+  },
+  {
+   "from": "ep-endpoint-detection-and-response-endpoint-protection-platform",
+   "to": "DS-CDM",
+   "relationship": "partial",
+   "explanation": "Endpoint threat and health state reported to the PE"
+  },
+  {
+   "from": "ep-endpoint-compliance",
+   "to": "DS-CDM",
+   "relationship": "equivalent",
+   "explanation": "Device health checks are the CDM system's device-state input"
+  },
+  {
+   "from": "sa-security-information-and-event-management",
+   "to": "DS-SIEM",
+   "relationship": "equivalent",
+   "explanation": "Same component in both"
+  },
+  {
+   "from": "sa-security-controls-validation",
+   "to": "DS-COMP",
+   "relationship": "partial",
+   "explanation": "Validates that controls are in effect: compliance evidence"
+  },
+  {
+   "from": "sa-identity-monitoring",
+   "to": "DS-SIEM",
+   "relationship": "partial",
+   "explanation": "Identity compromise alerts are SIEM analytics on identity events"
+  },
+  {
+   "from": "sa-user-behavior-analytics",
+   "to": "DS-SIEM",
+   "relationship": "partial",
+   "explanation": "Behavior anomalies are SIEM analytics"
+  },
+  {
+   "from": "sa-security-monitoring",
+   "to": "DS-LOGS",
+   "relationship": "partial",
+   "explanation": "Monitors access activity: network and system activity logs"
+  },
+  {
+   "from": "sa-application-protection-and-response",
+   "to": "DS-TI",
+   "relationship": "partial",
+   "explanation": "Phishing, malware and zero-day signals for applications are threat intelligence inputs"
+  },
+  {
+   "from": "sa-cloud-access-permission-manager",
+   "to": "DS-DAP",
+   "relationship": "partial",
+   "explanation": "Visibility and control of cloud permissions: data access policies"
+  },
+  {
+   "from": "sa-endpoint-monitoring",
+   "to": "DS-CDM",
+   "relationship": "partial",
+   "explanation": "Continuous collection of endpoint software and configuration state"
+  },
+  {
+   "from": "sa-vulnerability-scanning-and-assessment",
+   "to": "DS-CDM",
+   "relationship": "partial",
+   "explanation": "SP 800-207 places vulnerability and patch state in the CDM system"
+  },
+  {
+   "from": "sa-security-orchestration-automation-and-response",
+   "to": "DS-SIEM",
+   "relationship": "partial",
+   "explanation": "Automates response on SIEM findings"
+  },
+  {
+   "from": "sa-traffic-inspection",
+   "to": "DS-LOGS",
+   "relationship": "partial",
+   "explanation": "Records network traffic: network activity logs"
+  },
+  {
+   "from": "sa-network-discovery",
+   "to": "DS-CDM",
+   "relationship": "partial",
+   "explanation": "Discovers and assesses devices on the network: asset state"
+  },
+  {
+   "from": "sa-network-monitoring",
+   "to": "DS-LOGS",
+   "relationship": "partial",
+   "explanation": "Network telemetry: network activity logs"
+  },
+  {
+   "from": "sa-security-analytics-and-access-monitoring",
+   "to": "DS-LOGS",
+   "relationship": "partial",
+   "explanation": "Monitors resource access sessions against policy"
+  },
+  {
+   "from": "ds-data-discovery",
+   "to": "DS-DAP",
+   "relationship": "partial",
+   "explanation": "Classifies data so data access policies can apply"
+  },
+  {
+   "from": "ds-data-encryption",
+   "to": "DS-PKI",
+   "relationship": "partial",
+   "explanation": "Encryption and key management; SP 800-207 names only the PKI for keys and certificates"
+  },
+  {
+   "from": "ds-data-access-protection",
+   "to": "DS-DAP",
+   "relationship": "equivalent",
+   "explanation": "SP 1800-35 Vol B: includes all data access policies and rules"
+  },
+  {
+   "from": "gen-remote-connectivity",
+   "to": "PEP",
+   "relationship": "partial",
+   "explanation": "Gateway for remote users; once inside, the ZTA's PEPs govern access"
+  },
+  {
+   "from": "gen-certificate-management",
+   "to": "DS-PKI",
+   "relationship": "equivalent",
+   "explanation": "Issues, renews and revokes the enterprise's certificates"
+  },
+  {
+   "from": "gen-configuration-management",
+   "to": "DS-CDM",
+   "relationship": "partial",
+   "explanation": "Configuration of VMs and containers: resource state"
+  },
+  {
+   "from": "rp-cloud-workload-protection",
+   "to": "DS-CDM",
+   "relationship": "partial",
+   "explanation": "Workload security state and alerts reported to the PE"
+  },
+  {
+   "from": "rp-cloud-security-posture-management",
+   "to": "DS-COMP",
+   "relationship": "partial",
+   "explanation": "Continuous posture assessment against policy: compliance"
+  },
+  {
+   "from": "rp-application-connector",
+   "to": "PEP",
+   "relationship": "partial",
+   "explanation": "Front-end proxy for a resource: the resource-side part of an SP 800-207 §3.2.1 agent/gateway PEP"
+  },
+  {
+   "from": "rp-paas-kubernetes-security",
+   "to": "PEP",
+   "relationship": "partial",
+   "explanation": "Per-pod connection to the PEP (sidecar enforcement, as in SP 800-207A)"
+  }
+ ]
+}
