@@ -1,5 +1,6 @@
 """Downloads built from /data: CSV tables, one Excel workbook and an OSCAL component definition."""
 import csv, json, hashlib, uuid, datetime, pathlib
+ROOT_DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 
 SITE = "https://frankiebrig-cis.github.io/federal-identity-security/"
 NS = SITE + "ns"
@@ -89,37 +90,23 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
                 rows.append(["SP 800-63-4 (IAL, AAL, FAL)" if k == "sp80063" else fs[k][1], shown, title.get((k, req), "") if k not in ("ztmm", "ficam") else "", cid, comps[cid]["n"] if cid else "No component yet",
                              {"d": "Direct", "b": "Base control only", "": ""}[how], via])
     T["Framework requirements"] = (["Framework", "Requirement", "Title", "Component ID", "Component", "Match", "Via SP 800-53"], rows)
-    # every item the Architecture Explorer indexes -> use cases
-    fn = {"s53": "SP 800-53 Rev. 5", "csf": "CSF 2.0", "r3": "SP 800-171 Rev 3", "r2": "SP 800-171 Rev 2 / CMMC L2", "sp80063": "SP 800-63-4 (IAL, AAL, FAL)",
-          "ztmm": "ZTMM 2.0", "dow": "DoW ZT capabilities", "ficam": "FICAM v3.3 services"}
-    how = {"s53": "Use case for the control", "csf": "Listed by the use case", "r3": "Via SP 800-53 source controls", "r2": "Via matching Rev 3 requirements",
-           "sp80063": "Via the controls that apply the level", "ztmm": "Through a component in the flow", "dow": "Through a component in the flow", "ficam": "Through a component in the flow"}
-    def label(k, key):
-        if k == "s53": return key, t53.get(key, "")
-        if k == "csf": return key, tcsf.get(key, "")
-        if k in ("r3", "r2", "sp80063"): return key, title.get((k, key), "")
-        if k == "ztmm": p_, f_ = key.split("|"); return f"{arch['ztmmPillars'][p_]}: {f_}", ""
-        if k == "dow": return key, arch["dowCapabilities"].get(key, "")
-        a_, s_ = key.split("|"); return f"{fic[a_]}: {s_}", ""
+    # every identity item of every framework catalog -> the use cases that list it (mapped directly)
+    cats = {f.stem: json.loads(f.read_text()) for f in sorted((ROOT_DATA / "catalogs").glob("*.json"))}
+    fname = {f[0]: f[1] for f in ref["frameworkSets"]}
     ucs = {u["control"]: u for u in uc["useCases"]}
     rows = []
     for k, items in M.items():
+        titles = {i["id"]: i.get("title", "") for i in cats[k]["items"]}
         for key, us in items.items():
-            item, t = label(k, key)
-            for ctl_, h in us or [["", ""]]:
-                rows.append([fn[k], item, t, ctl_, ucs[ctl_]["t"] if ctl_ else "No use case yet", ("Base control" if h == "b" else how[k]) if ctl_ else ""])
-    T["Control use cases"] = (["Framework", "Item", "Title", "Use case control", "Use case", "How it maps"], rows)
-    # use case: derived controls and identity resolution, appended to the Use cases table
-    inv = {f: {} for f in ("r3", "r2", "sp80063")}
-    for f in inv:
-        for key, us in M[f].items():
-            for ctl_, _ in us:
-                inv[f].setdefault(ctl_, []).append(key)
+            for ctl_, _ in us or [["", ""]]:
+                rows.append([fname.get(k, k), key, titles.get(key, ""), ctl_, ucs[ctl_]["t"] if ctl_ else "No use case yet"])
+    T["Control use cases"] = (["Framework", "Item", "Title", "Use case", "Use case summary"], rows)
     ir = uc["identityResolution"]
     head, urows = T["Use cases"]
-    T["Use cases"] = (head + ["SP 800-171 Rev 3", "SP 800-171 Rev 2 / CMMC L2", "SP 800-63-4", "Identity resolution"],
-        [r + ["; ".join(inv["r3"].get(r[0], [])), "; ".join(inv["r2"].get(r[0], [])), "; ".join(inv["sp80063"].get(r[0], [])),
-              "; ".join(f"{scope[k]} → {comps[ir[k][0]]['n']}" for k in ucs[r[0]]["sc"])] for r in urows])
+    order = [k for k in M if k not in ("sp80053", "csf")]
+    T["Use cases"] = (head + [fname.get(k, k) for k in order] + ["Identity resolution"],
+        [r + ["; ".join(ucs[r[0]]["fw"].get(k, [])) for k in order] +
+         ["; ".join(f"{scope[k]} → {comps[ir[k][0]]['n']}" for k in ucs[r[0]]["sc"])] for r in urows])
     return T
 
 

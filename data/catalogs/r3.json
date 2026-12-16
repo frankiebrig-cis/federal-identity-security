@@ -21,84 +21,96 @@
    "title": "Account Management",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Define the types of system accounts allowed and prohibited.\nb. Create, enable, modify, disable, and remove system accounts in accordance with policy, procedures, prerequisites, and criteria.\nc. Specify:\n  1. Authorized users of the system,\n  2. Group and role membership, and\n  3. Access authorizations (i.e., privileges) for each account.\nd. Authorize access to the system based on:\n  1. A valid access authorization and\n  2. Intended system usage.\ne. Monitor the use of system accounts.\nf. Disable system accounts when:\n  1. The accounts have expired,\n  2. The accounts have been inactive for [Assignment: organization-defined time period],\n  3. The accounts are no longer associated with a user or individual,\n  4. The accounts are in violation of organizational policy, or\n  5. Significant risks associated with individuals are discovered.\ng. Notify account managers and designated personnel or roles within:\n  1. [Assignment: organization-defined time period] when accounts are no longer required.\n  2. [Assignment: organization-defined time period] when users are terminated or transferred.\n  3. [Assignment: organization-defined time period] when system usage or the need-to-know changes for an individual.\nh. Require that users log out of the system after [Assignment: organization-defined time period] of expected inactivity or when [Assignment: organization-defined circumstances]."
+   "statement": "a. Define the types of system accounts allowed and prohibited.\nb. Create, enable, modify, disable, and remove system accounts in accordance with policy, procedures, prerequisites, and criteria.\nc. Specify:\n  1. Authorized users of the system,\n  2. Group and role membership, and\n  3. Access authorizations (i.e., privileges) for each account.\nd. Authorize access to the system based on:\n  1. A valid access authorization and\n  2. Intended system usage.\ne. Monitor the use of system accounts.\nf. Disable system accounts when:\n  1. The accounts have expired,\n  2. The accounts have been inactive for [Assignment: organization-defined time period],\n  3. The accounts are no longer associated with a user or individual,\n  4. The accounts are in violation of organizational policy, or\n  5. Significant risks associated with individuals are discovered.\ng. Notify account managers and designated personnel or roles within:\n  1. [Assignment: organization-defined time period] when accounts are no longer required.\n  2. [Assignment: organization-defined time period] when users are terminated or transferred.\n  3. [Assignment: organization-defined time period] when system usage or the need-to-know changes for an individual.\nh. Require that users log out of the system after [Assignment: organization-defined time period] of expected inactivity or when [Assignment: organization-defined circumstances].",
+   "identity": true
   },
   {
    "id": "03.01.02",
    "title": "Access Enforcement",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "Enforce approved authorizations for logical access to CUI and system resources in accordance with applicable access control policies."
+   "statement": "Enforce approved authorizations for logical access to CUI and system resources in accordance with applicable access control policies.",
+   "identity": true
   },
   {
    "id": "03.01.03",
    "title": "Information Flow Enforcement",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "Enforce approved authorizations for controlling the flow of CUI within the system and between connected systems."
+   "statement": "Enforce approved authorizations for controlling the flow of CUI within the system and between connected systems.",
+   "identity": true
   },
   {
    "id": "03.01.04",
    "title": "Separation of Duties",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Identify the duties of individuals requiring separation.\nb. Define system access authorizations to support separation of duties."
+   "statement": "a. Identify the duties of individuals requiring separation.\nb. Define system access authorizations to support separation of duties.",
+   "identity": true
   },
   {
    "id": "03.01.05",
    "title": "Least Privilege",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Allow only authorized system access for users (or processes acting on behalf of users) that is necessary to accomplish assigned organizational tasks.\nb. Authorize access to [Assignment: organization-defined security functions] and [Assignment: organization-defined security-relevant information].\nc. Review the privileges assigned to roles or classes of users [Assignment: organization-defined frequency] to validate the need for such privileges.\nd. Reassign or remove privileges, as necessary."
+   "statement": "a. Allow only authorized system access for users (or processes acting on behalf of users) that is necessary to accomplish assigned organizational tasks.\nb. Authorize access to [Assignment: organization-defined security functions] and [Assignment: organization-defined security-relevant information].\nc. Review the privileges assigned to roles or classes of users [Assignment: organization-defined frequency] to validate the need for such privileges.\nd. Reassign or remove privileges, as necessary.",
+   "identity": true
   },
   {
    "id": "03.01.06",
    "title": "Least Privilege – Privileged Accounts",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Restrict privileged accounts on the system to [Assignment: organization-defined personnel or roles]..\nb. Require that users (or roles) with privileged accounts use non-privileged accounts when accessing non-security functions or non-security information."
+   "statement": "a. Restrict privileged accounts on the system to [Assignment: organization-defined personnel or roles]..\nb. Require that users (or roles) with privileged accounts use non-privileged accounts when accessing non-security functions or non-security information.",
+   "identity": true
   },
   {
    "id": "03.01.07",
    "title": "Least Privilege – Privileged Functions",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Prevent non-privileged users from executing privileged functions.\nb. Log the execution of privileged functions."
+   "statement": "a. Prevent non-privileged users from executing privileged functions.\nb. Log the execution of privileged functions.",
+   "identity": true
   },
   {
    "id": "03.01.08",
    "title": "Unsuccessful Logon Attempts",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Enforce a limit of [Assignment: organization-defined number] consecutive invalid logon attempts by a user during a [Assignment: organization-defined time period].\nb. Automatically [Selection (one or more): lock the account or node for an [Assignment: organization-defined time period]; lock the account or node until released by an administrator; delay next logon prompt; notify system administrator; take other action] when the maximum number of unsuccessful attempts is exceeded."
+   "statement": "a. Enforce a limit of [Assignment: organization-defined number] consecutive invalid logon attempts by a user during a [Assignment: organization-defined time period].\nb. Automatically [Selection (one or more): lock the account or node for an [Assignment: organization-defined time period]; lock the account or node until released by an administrator; delay next logon prompt; notify system administrator; take other action] when the maximum number of unsuccessful attempts is exceeded.",
+   "identity": true
   },
   {
    "id": "03.01.09",
    "title": "System Use Notification",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "Display a system use notification message with privacy and security notices consistent with applicable CUI rules before granting access to the system."
+   "statement": "Display a system use notification message with privacy and security notices consistent with applicable CUI rules before granting access to the system.",
+   "identity": true
   },
   {
    "id": "03.01.10",
    "title": "Device Lock",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Prevent access to the system by [Selection (one or more): initiating a device lock after [Assignment: organization-defined time period] of inactivity; requiring the user to initiate a device lock before leaving the system unattended].\nb. Retain the device lock until the user reestablishes access using established identification and authentication procedures.\nc. Conceal, via the device lock, information previously visible on the display with a publicly viewable image."
+   "statement": "a. Prevent access to the system by [Selection (one or more): initiating a device lock after [Assignment: organization-defined time period] of inactivity; requiring the user to initiate a device lock before leaving the system unattended].\nb. Retain the device lock until the user reestablishes access using established identification and authentication procedures.\nc. Conceal, via the device lock, information previously visible on the display with a publicly viewable image.",
+   "identity": true
   },
   {
    "id": "03.01.11",
    "title": "Session Termination",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "Terminate a user session automatically after [Assignment: organization-defined conditions or trigger events]."
+   "statement": "Terminate a user session automatically after [Assignment: organization-defined conditions or trigger events].",
+   "identity": true
   },
   {
    "id": "03.01.12",
    "title": "Remote Access",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Establish usage restrictions, configuration requirements, and connection requirements for each type of allowable remote system access.\nb. Authorize each type of remote system access prior to establishing such connections.\nc. Route remote access to the system through authorized and managed access control points.\nd. Authorize the remote execution of privileged commands and remote access to security-relevant information."
+   "statement": "a. Establish usage restrictions, configuration requirements, and connection requirements for each type of allowable remote system access.\nb. Authorize each type of remote system access prior to establishing such connections.\nc. Route remote access to the system through authorized and managed access control points.\nd. Authorize the remote execution of privileged commands and remote access to security-relevant information.",
+   "identity": true
   },
   {
    "id": "03.01.13",
@@ -126,7 +138,8 @@
    "title": "Wireless Access",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Establish usage restrictions, configuration requirements, and connection requirements for each type of wireless access to the system.\nb. Authorize each type of wireless access to the system prior to establishing such connections.\nc. Disable, when not intended for use, wireless networking capabilities prior to issuance and deployment.\nd. Protect wireless access to the system using authentication and encryption."
+   "statement": "a. Establish usage restrictions, configuration requirements, and connection requirements for each type of wireless access to the system.\nb. Authorize each type of wireless access to the system prior to establishing such connections.\nc. Disable, when not intended for use, wireless networking capabilities prior to issuance and deployment.\nd. Protect wireless access to the system using authentication and encryption.",
+   "identity": true
   },
   {
    "id": "03.01.17",
@@ -140,7 +153,8 @@
    "title": "Access Control for Mobile Devices",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Establish usage restrictions, configuration requirements, and connection requirements for mobile devices.\nb. Authorize the connection of mobile devices to the system.\nc. Implement full-device or container-based encryption to protect the confidentiality of CUI on mobile devices."
+   "statement": "a. Establish usage restrictions, configuration requirements, and connection requirements for mobile devices.\nb. Authorize the connection of mobile devices to the system.\nc. Implement full-device or container-based encryption to protect the confidentiality of CUI on mobile devices.",
+   "identity": true
   },
   {
    "id": "03.01.19",
@@ -154,7 +168,8 @@
    "title": "Use of External Systems",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Prohibit the use of external systems unless the systems are specifically authorized.\nb. Establish the following security requirements to be satisfied on external systems prior to allowing use of or access to those systems by authorized individuals: [Assignment: organization-defined security requirements].\nc. Permit authorized individuals to use external systems to access the organizational system or to process, store, or transmit CUI only after:\n  1. Verifying that the security requirements on the external systems as specified in the organization’s system security plans have been satisfied and\n  2. Retaining approved system connection or processing agreements with the organizational entities hosting the external systems.\nd. Restrict the use of organization-controlled portable storage devices by authorized individuals on external systems."
+   "statement": "a. Prohibit the use of external systems unless the systems are specifically authorized.\nb. Establish the following security requirements to be satisfied on external systems prior to allowing use of or access to those systems by authorized individuals: [Assignment: organization-defined security requirements].\nc. Permit authorized individuals to use external systems to access the organizational system or to process, store, or transmit CUI only after:\n  1. Verifying that the security requirements on the external systems as specified in the organization’s system security plans have been satisfied and\n  2. Retaining approved system connection or processing agreements with the organizational entities hosting the external systems.\nd. Restrict the use of organization-controlled portable storage devices by authorized individuals on external systems.",
+   "identity": true
   },
   {
    "id": "03.01.21",
@@ -168,7 +183,8 @@
    "title": "Publicly Accessible Content",
    "level": "requirement",
    "parent": "03.01",
-   "statement": "a. Train authorized individuals to ensure that publicly accessible information does not contain CUI.\nb. Review the content on publicly accessible systems for CUI and remove such information, if discovered."
+   "statement": "a. Train authorized individuals to ensure that publicly accessible information does not contain CUI.\nb. Review the content on publicly accessible systems for CUI and remove such information, if discovered.",
+   "identity": true
   },
   {
    "id": "03.02",
@@ -206,7 +222,8 @@
    "title": "Event Logging",
    "level": "requirement",
    "parent": "03.03",
-   "statement": "a. Specify the following event types selected for logging within the system: [Assignment: organization-defined event types].\nb. Review and update the event types selected for logging [Assignment: organization-defined frequency]."
+   "statement": "a. Specify the following event types selected for logging within the system: [Assignment: organization-defined event types].\nb. Review and update the event types selected for logging [Assignment: organization-defined frequency].",
+   "identity": true
   },
   {
    "id": "03.03.02",
@@ -234,7 +251,8 @@
    "title": "Audit Record Review, Analysis, and Reporting",
    "level": "requirement",
    "parent": "03.03",
-   "statement": "a. Review and analyze system audit records [Assignment: organization-defined frequency] for indications and the potential impact of inappropriate or unusual activity.\nb. Report findings to organizational personnel or roles.\nc. Analyze and correlate audit records across different repositories to gain organization-wide situational awareness."
+   "statement": "a. Review and analyze system audit records [Assignment: organization-defined frequency] for indications and the potential impact of inappropriate or unusual activity.\nb. Report findings to organizational personnel or roles.\nc. Analyze and correlate audit records across different repositories to gain organization-wide situational awareness.",
+   "identity": true
   },
   {
    "id": "03.03.06",
@@ -274,7 +292,8 @@
    "title": "Baseline Configuration",
    "level": "requirement",
    "parent": "03.04",
-   "statement": "a. Develop and maintain under configuration control, a current baseline configuration of the system.\nb. Review and update the baseline configuration of the system [Assignment: organization-defined frequency] and when system components are installed or modified."
+   "statement": "a. Develop and maintain under configuration control, a current baseline configuration of the system.\nb. Review and update the baseline configuration of the system [Assignment: organization-defined frequency] and when system components are installed or modified.",
+   "identity": true
   },
   {
    "id": "03.04.02",
@@ -337,7 +356,8 @@
    "title": "System Component Inventory",
    "level": "requirement",
    "parent": "03.04",
-   "statement": "a. Develop and document an inventory of system components.\nb. Review and update the system component inventory [Assignment: organization-defined frequency].\nc. Update the system component inventory as part of installations, removals, and system updates."
+   "statement": "a. Develop and document an inventory of system components.\nb. Review and update the system component inventory [Assignment: organization-defined frequency].\nc. Update the system component inventory as part of installations, removals, and system updates.",
+   "identity": true
   },
   {
    "id": "03.04.11",
@@ -363,35 +383,40 @@
    "title": "User Identification and Authentication",
    "level": "requirement",
    "parent": "03.05",
-   "statement": "a. Uniquely identify and authenticate system users, and associate that unique identification with processes acting on behalf of those users.\nb. Re-authenticate users when [Assignment: organization-defined circumstances or situations]."
+   "statement": "a. Uniquely identify and authenticate system users, and associate that unique identification with processes acting on behalf of those users.\nb. Re-authenticate users when [Assignment: organization-defined circumstances or situations].",
+   "identity": true
   },
   {
    "id": "03.05.02",
    "title": "Device Identification and Authentication",
    "level": "requirement",
    "parent": "03.05",
-   "statement": "Uniquely identify and authenticate [Assignment: organization-defined devices or types of devices] before establishing a system connection."
+   "statement": "Uniquely identify and authenticate [Assignment: organization-defined devices or types of devices] before establishing a system connection.",
+   "identity": true
   },
   {
    "id": "03.05.03",
    "title": "Multi-Factor Authentication",
    "level": "requirement",
    "parent": "03.05",
-   "statement": "Implement multi-factor authentication for access to privileged and non-privileged accounts."
+   "statement": "Implement multi-factor authentication for access to privileged and non-privileged accounts.",
+   "identity": true
   },
   {
    "id": "03.05.04",
    "title": "Replay-Resistant Authentication",
    "level": "requirement",
    "parent": "03.05",
-   "statement": "Implement replay-resistant authentication mechanisms for access to privileged and non-privileged accounts."
+   "statement": "Implement replay-resistant authentication mechanisms for access to privileged and non-privileged accounts.",
+   "identity": true
   },
   {
    "id": "03.05.05",
    "title": "Identifier Management",
    "level": "requirement",
    "parent": "03.05",
-   "statement": "a. Receive authorization from organizational personnel or roles to assign an individual, group, role, service, or device identifier.\nb. Select and assign an identifier that identifies an individual, group, role, service, or device.\nc. Prevent the reuse of identifiers for [Assignment: organization-defined time period].\nd. Manage individual identifiers by uniquely identifying each individual as [Assignment: organization-defined characteristic]."
+   "statement": "a. Receive authorization from organizational personnel or roles to assign an individual, group, role, service, or device identifier.\nb. Select and assign an identifier that identifies an individual, group, role, service, or device.\nc. Prevent the reuse of identifiers for [Assignment: organization-defined time period].\nd. Manage individual identifiers by uniquely identifying each individual as [Assignment: organization-defined characteristic].",
+   "identity": true
   },
   {
    "id": "03.05.06",
@@ -405,7 +430,8 @@
    "title": "Password Management",
    "level": "requirement",
    "parent": "03.05",
-   "statement": "a. Maintain a list of commonly-used, expected, or compromised passwords, and update the list [Assignment: organization-defined frequency] and when organizational passwords are suspected to have been compromised.\nb. Verify that passwords are not found on the list of commonly used, expected, or compromised passwords when users create or update passwords.\nc. Transmit passwords only over cryptographically protected channels.\nd. Store passwords in a cryptographically protected form.\ne. Select a new password upon first use after account recovery.\nf. Enforce the following composition and complexity rules for passwords: [Assignment: organization-defined rules]."
+   "statement": "a. Maintain a list of commonly-used, expected, or compromised passwords, and update the list [Assignment: organization-defined frequency] and when organizational passwords are suspected to have been compromised.\nb. Verify that passwords are not found on the list of commonly used, expected, or compromised passwords when users create or update passwords.\nc. Transmit passwords only over cryptographically protected channels.\nd. Store passwords in a cryptographically protected form.\ne. Select a new password upon first use after account recovery.\nf. Enforce the following composition and complexity rules for passwords: [Assignment: organization-defined rules].",
+   "identity": true
   },
   {
    "id": "03.05.08",
@@ -433,14 +459,16 @@
    "title": "Authentication Feedback",
    "level": "requirement",
    "parent": "03.05",
-   "statement": "Obscure feedback of authentication information during the authentication process."
+   "statement": "Obscure feedback of authentication information during the authentication process.",
+   "identity": true
   },
   {
    "id": "03.05.12",
    "title": "Authenticator Management",
    "level": "requirement",
    "parent": "03.05",
-   "statement": "a. Verify the identity of the individual, group, role, service, or device receiving the authenticator as part of the initial authenticator distribution.\nb. Establish initial authenticator content for any authenticators issued by the organization.\nc. Establish and implement administrative procedures for initial authenticator distribution; for lost, compromised, or damaged authenticators; and for revoking authenticators.\nd. Change default authenticators at first use.\ne. Change or refresh authenticators [Assignment: organization-defined frequency] or when the following events occur: [Assignment: organization-defined events].\nf. Protect authenticator content from unauthorized disclosure and modification."
+   "statement": "a. Verify the identity of the individual, group, role, service, or device receiving the authenticator as part of the initial authenticator distribution.\nb. Establish initial authenticator content for any authenticators issued by the organization.\nc. Establish and implement administrative procedures for initial authenticator distribution; for lost, compromised, or damaged authenticators; and for revoking authenticators.\nd. Change default authenticators at first use.\ne. Change or refresh authenticators [Assignment: organization-defined frequency] or when the following events occur: [Assignment: organization-defined events].\nf. Protect authenticator content from unauthorized disclosure and modification.",
+   "identity": true
   },
   {
    "id": "03.06",
@@ -614,7 +642,8 @@
    "title": "Personnel Termination and Transfer",
    "level": "requirement",
    "parent": "03.09",
-   "statement": "a. When individual employment is terminated:\n  1. Disable system access within [Assignment: organization-defined time period],\n  2. Terminate or revoke authenticators and credentials associated with the individual, and\n  3. Retrieve security-related system property.\nb. When individuals are reassigned or transferred to other positions in the organization:\n  1. Review and confirm the ongoing operational need for current logical and physical access authorizations to the system and facility, and\n  2. Modify access authorization to correspond with any changes in operational need."
+   "statement": "a. When individual employment is terminated:\n  1. Disable system access within [Assignment: organization-defined time period],\n  2. Terminate or revoke authenticators and credentials associated with the individual, and\n  3. Retrieve security-related system property.\nb. When individuals are reassigned or transferred to other positions in the organization:\n  1. Review and confirm the ongoing operational need for current logical and physical access authorizations to the system and facility, and\n  2. Modify access authorization to correspond with any changes in operational need.",
+   "identity": true
   },
   {
    "id": "03.10",
@@ -830,7 +859,8 @@
    "title": "Cryptographic Protection",
    "level": "requirement",
    "parent": "03.13",
-   "statement": "Implement the following types of cryptography to protect the confidentiality of CUI: [Assignment: organization-defined types of cryptography]."
+   "statement": "Implement the following types of cryptography to protect the confidentiality of CUI: [Assignment: organization-defined types of cryptography].",
+   "identity": true
   },
   {
    "id": "03.13.12",

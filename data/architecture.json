@@ -1315,7 +1315,11 @@
     "IA-2(8)",
     "IA-8",
     "IA-11",
-    "IA-13"
+    "IA-13",
+    "AC-7",
+    "AC-8",
+    "IA-5(1)",
+    "IA-6"
    ],
    "csfSite": [],
    "ztmm": [
@@ -1389,6 +1393,16 @@
      "document": "sp1835",
      "type": "guide",
      "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Multi - Factor Authentication (MFA)"
+    },
+    {
+     "document": "sp171",
+     "type": "req",
+     "reason": "CUI systems must identify and authenticate users, limit failed logons, show the use notice and protect passwords (SP 800-171 Rev 3 03.01.08–09, 03.05)"
+    },
+    {
+     "document": "sp80063b",
+     "type": "guide",
+     "reason": "Authenticator assurance levels: authenticator types, rate limiting of failed attempts and password rules"
     }
    ]
   },
@@ -1807,7 +1821,8 @@
     "npe"
    ],
    "sp80053Site": [
-    "AC-6(7)"
+    "AC-6(7)",
+    "AC-22"
    ],
    "csfSite": [
     "PR.AA-01"
@@ -1889,6 +1904,11 @@
      "document": "sp1835",
      "type": "guide",
      "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Governance"
+    },
+    {
+     "document": "sp171",
+     "type": "req",
+     "reason": "CUI systems must manage accounts and limit who posts to public systems (SP 800-171 Rev 3 03.01.01, 03.01.22)"
     }
    ]
   },
@@ -2006,7 +2026,9 @@
     "inv",
     "mfa"
    ],
-   "sp80053Site": [],
+   "sp80053Site": [
+    "AC-11"
+   ],
    "csfSite": [],
    "ztmm": [
     {
@@ -2039,6 +2061,11 @@
      "document": "ztmm",
      "type": "meas",
      "reason": "Devices pillar: policy enforcement and compliance monitoring"
+    },
+    {
+     "document": "sp171",
+     "type": "req",
+     "reason": "CUI systems must lock idle devices and control mobile device connections (SP 800-171 Rev 3 03.01.10, 03.01.18)"
     }
    ]
   },

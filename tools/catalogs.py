@@ -177,8 +177,9 @@ def r3(identity_extra):
             rid = x["id"].replace("SP_800_171_", "")
             it = {"id": rid, "title": x["title"], "level": "requirement", "parent": fam}
             if withdrawn(x): it["withdrawn"] = True
-            elif oscal_statement(x, params): it["statement"] = oscal_statement(x, params)
-            elif fam in ("03.01", "03.05") or rid in identity_extra: it["identity"] = True
+            else:
+                if oscal_statement(x, params): it["statement"] = oscal_statement(x, params)
+                if fam in ("03.01", "03.05") or rid in identity_extra: it["identity"] = True
             items.append(it)
             for l in x.get("links", []):
                 t = bm.get(l["href"].lstrip("#"), "")

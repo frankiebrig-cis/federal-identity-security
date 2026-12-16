@@ -2979,8 +2979,28 @@
      ]
     }
    },
-   "citedBy": [],
-   "useCases": [],
+   "citedBy": [
+    {
+     "id": "idp",
+     "name": "Identity provider and authentication",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Authenticator assurance levels: authenticator types, rate limiting of failed attempts and password rules",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=idp"
+    }
+   ],
+   "useCases": [
+    {
+     "control": "AC-7",
+     "useCase": "Limit repeated failed sign-in attempts",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-7"
+    },
+    {
+     "control": "IA-5(1)",
+     "useCase": "Make passwords hard to guess and safe to store",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-5(1)"
+    }
+   ],
    "milestones": []
   },
   {
@@ -8938,6 +8958,30 @@
    },
    "citedBy": [
     {
+     "id": "idp",
+     "name": "Identity provider and authentication",
+     "plane": "Access runtime",
+     "citation": "Requires it",
+     "reason": "CUI systems must identify and authenticate users, limit failed logons, show the use notice and protect passwords (SP 800-171 Rev 3 03.01.08–09, 03.05)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=idp"
+    },
+    {
+     "id": "iga",
+     "name": "Identity governance",
+     "plane": "Governance",
+     "citation": "Requires it",
+     "reason": "CUI systems must manage accounts and limit who posts to public systems (SP 800-171 Rev 3 03.01.01, 03.01.22)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=iga"
+    },
+    {
+     "id": "uem",
+     "name": "Device management and compliance (UEM/MDM)",
+     "plane": "Execution",
+     "citation": "Requires it",
+     "reason": "CUI systems must lock idle devices and control mobile device connections (SP 800-171 Rev 3 03.01.10, 03.01.18)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=uem"
+    },
+    {
      "id": "dprot",
      "name": "Data access protection and encryption",
      "plane": "Data and protection",
@@ -8956,6 +9000,36 @@
      "control": "SC-28",
      "useCase": "Protect data at rest",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-28"
+    },
+    {
+     "control": "AC-7",
+     "useCase": "Limit repeated failed sign-in attempts",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-7"
+    },
+    {
+     "control": "AC-8",
+     "useCase": "Show the system use notice before sign-in",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-8"
+    },
+    {
+     "control": "AC-11",
+     "useCase": "Lock an unattended device and require sign-in to unlock",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-11"
+    },
+    {
+     "control": "AC-22",
+     "useCase": "Control who can post to public systems, and check what is posted",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-22"
+    },
+    {
+     "control": "IA-5(1)",
+     "useCase": "Make passwords hard to guess and safe to store",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-5(1)"
+    },
+    {
+     "control": "IA-6",
+     "useCase": "Hide authentication input as it is typed",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-6"
     }
    ],
    "milestones": []

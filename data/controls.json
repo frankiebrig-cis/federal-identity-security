@@ -778,6 +778,53 @@
      "M",
      "H"
     ]
+   },
+   "AC-7": {
+    "title": "Unsuccessful Logon Attempts",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-8": {
+    "title": "System Use Notification",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-11": {
+    "title": "Device Lock",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-22": {
+    "title": "Publicly Accessible Content",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-5(1)": {
+    "title": "Password-based Authentication",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-6": {
+    "title": "Authentication Feedback",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
    }
   }
  },

@@ -234,3 +234,16 @@ SI-10,1,vuln,Vulnerability and posture management,Observability,Tests that ident
 SI-7,1,pki,Public key infrastructure and trust stores,Access runtime,Signs what may run and verifies the signatures
 SI-7,2,edr,Endpoint detection and protection (EDR/EPP),Execution,Detects integrity violations on endpoints and alerts
 SI-8,1,ti,Threat intelligence,Observability,Supplies phishing and spam indicators so unsolicited messages are filtered at entry and exit
+AC-7,1,idp,Identity provider and authentication,Access runtime,Locks the account or delays the next attempt after the agency-defined number of consecutive failures
+AC-7,2,itdr,Identity threat detection and behavior analytics,Observability,Flags password spraying and guessing spread across many accounts
+AC-7,3,siem,SIEM and SOAR,Observability,Alerts operators and records the lockout
+AC-8,1,idp,Identity provider and authentication,Access runtime,Displays the approved privacy and security notice before sign-in and keeps it until the user acknowledges it
+AC-11,1,uem,Device management and compliance (UEM/MDM),Execution,Enforces the inactivity lock with a pattern-hiding display on every managed device
+AC-11,2,idp,Identity provider and authentication,Access runtime,Requires the user to authenticate again to unlock
+AC-22,1,iga,Identity governance,Governance,"Grants publishing rights only to designated, trained individuals"
+AC-22,2,dclass,Data discovery and classification,Governance,Scans public content before and after posting for CUI and other nonpublic information
+AC-22,3,iga,Identity governance,Governance,Removes publishing rights when the designation ends
+IA-5(1),1,idp,Identity provider and authentication,Access runtime,"Rejects passwords found on the list of common, expected or compromised passwords"
+IA-5(1),2,idp,Identity provider and authentication,Access runtime,"Stores passwords only salted and hashed, and sends them only over encrypted channels"
+IA-5(1),3,cred,Credential and authenticator management,Access runtime,Forces an immediate change from a temporary password at first use
+IA-6,1,idp,Identity provider and authentication,Access runtime,Masks authentication input on sign-in pages and devices

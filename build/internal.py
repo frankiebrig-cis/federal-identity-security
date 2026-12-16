@@ -41,6 +41,8 @@ def reference(r):
     fws = r["frameworks"]
     out["frameworkLabels"] = {x["document"]: x["itemLabel"] for f in fws for x in f["documents"]}
     out["frameworkKeys"] = {x["document"]: f["id"] for f in fws for x in f["documents"]}
+    out["frameworkOrder"] = [f["id"] for f in fws]
+    out["frameworkNames"] = {f["id"]: f["name"] for f in fws}
     out["frameworkSets"] = [[f["id"], f["name"], [x["document"] for x in f["documents"]], f["primaryDocument"], f["description"], f.get("themeNotes", {})] for f in fws]
     out["frameworkControls"] = {x["document"]: {th: [[i["id"], i["title"]] for i in items] for th, items in x["itemsByTheme"].items()}
                                 for f in fws for x in f["documents"] if x.get("itemsByTheme")}
@@ -104,7 +106,7 @@ def use_cases(u, r):
     return {"asOf": u["asOf"],
             "themeDescriptions": {t["id"]: t["useCaseSummary"] for t in r["themes"]},
             "identityResolution": {SCOPE[k]: [v["component"], v["description"]] for k, v in u["identityResolution"].items()},
-            "useCases": [{"control": x["control"], "t": x["summary"], "th": x["theme"], "csf": x["csf"],
+            "useCases": [{"control": x["control"], "t": x["summary"], "th": x["theme"], "fw": x["frameworks"], "csf": x["frameworks"].get("csf", []),
                           "sc": "".join(SCOPE[s] for s in x["appliesTo"]), "ac": x["actors"], "tr": x["trigger"],
                           "st": [[s["component"], s["action"]] for s in x["steps"]], "out": x["outcome"],
                           "ev": x["evidence"], "r": x["references"]} for x in u["useCases"]]}
@@ -113,10 +115,11 @@ def use_cases(u, r):
 def controls(c):
     s = c["sp80053"]
     cat = {i["id"]: i for i in json.loads((DATA / "catalogs" / "sp80053.json").read_text())["items"]}
+    ids = list(s["controls"]) + [k for k, i in cat.items() if i.get("identity") and not i.get("withdrawn") and k not in s["controls"]]
     return {"asOf": c["asOf"],
-            "sp80053": {"source": s["source"], "titles": {k: v["title"] for k, v in s["controls"].items()},
-                        "statements": {k: cat[k].get("statement", "") for k in s["controls"] if k in cat},
-                        "baselines": {k: "".join(v["baselines"]) for k, v in s["controls"].items()}},
+            "sp80053": {"source": s["source"], "titles": {k: s["controls"][k]["title"] if k in s["controls"] else cat[k]["title"] for k in ids},
+                        "statements": {k: cat[k].get("statement", "") for k in ids if k in cat},
+                        "baselines": {k: "".join(s["controls"][k]["baselines"] if k in s["controls"] else cat[k].get("baselines", [])) for k in ids}},
             "csf": c["csf"]}
 
 
