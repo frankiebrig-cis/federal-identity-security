@@ -143,7 +143,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 .cc .pl{font-size:11.5px;color:var(--mute)}
 .gh .n{font-size:12px;margin-top:6px}
 .sc-a{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))!important;color:var(--ink)!important}
-.ctlline{font-size:14px}.ctlline b{color:var(--acc);font-variant-numeric:tabular-nums}
+.ctlline{font-size:14px}.ctlno{color:var(--acc);font-variant-numeric:tabular-nums}.stmt{white-space:pre-line;font-size:13.5px;line-height:1.5;border-left:3px solid var(--line,#ccc);padding:4px 0 4px 10px;margin:8px 0}.sumline{font-size:14px}.cc .sum{display:block;font-size:12.5px;color:var(--mute);font-weight:400}.ctlline b{color:var(--acc);font-variant-numeric:tabular-nums}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0 0 4px}
 .meta dt{font-weight:600;color:var(--mute);font-size:12.5px;padding-top:2px}.meta dd{margin:0}
 .flow{margin:0;padding-left:22px;display:grid;gap:8px;font-size:14px}
@@ -208,7 +208,7 @@ const DS207=DATA.DS207;
 const PILL=DATA.PILL;
 const THN=DATA.THN;
 const C=DATA.C;
-const T53=DATA.T53;
+const T53=DATA.T53,S53=DATA.S53||{};
 /* SP 800-53B baselines for each control (L, M, H); empty = not in a security baseline. From NIST OSCAL content, SP 800-53 Release 5.2.0. */
 const B53=DATA.B53;
 const TCSF=DATA.TCSF;
@@ -282,7 +282,7 @@ function match(id){const u=UC[id];
   if(S.fic){const f=ficOf(u);if(S.fic==="out"?f.length:!f.some(x=>x[0]===S.fic))return false}
   if(S.q){const q=S.q.toLowerCase();const hay=[id,T53[id],u.t,u.ac,u.tr,u.out,u.ev,...u.csf,...u.csf.map(x=>TCSF[x]),...u.st.flatMap(s=>[BY[s[0]].n,s[1]]),...u.r.map(r=>RB[r].n),...ficOf(u).map(x=>"ficam "+x[1]),...pbOf(u).map(p=>FPB[p][0])].join(" ").toLowerCase();if(!hay.includes(q))return false}
   return true}
-function card(id){const u=UC[id];return `<button type="button" class="cc${S.sel===id?" sel":""}" data-uc="${e(id)}"><span class="cid"><b class="ctl">${e(id)}</b>${blTag(id)}</span><b>${e(u.t)}</b><span class="rs">${[...u.sc].map(k=>`<em class="r sc-${k}">${e(SCN[k])}</em>`).join("")}</span><span class="pl">${planesOf(u).map(p=>e(PLN[p])).join(" · ")}</span></button>`}
+function card(id){const u=UC[id];return `<button type="button" class="cc${S.sel===id?" sel":""}" data-uc="${e(id)}"><span class="cid"><b class="ctl">${e(id)}</b>${blTag(id)}</span><b>${e(T53[id])}</b><span class="sum">${e(u.t)}</span><span class="rs">${[...u.sc].map(k=>`<em class="r sc-${k}">${e(SCN[k])}</em>`).join("")}</span><span class="pl">${planesOf(u).map(p=>e(PLN[p])).join(" · ")}</span></button>`}
 function renderMap(){const list=ids.filter(match);
   $("status").innerHTML=`<b>${list.length}</b> of ${ids.length} use cases${S.theme?` · theme: ${e(THN[S.theme])}`:""}${S.plane?` · plane: ${e(PLN[S.plane])}`:""}${S.bl?` · baseline: ${e({L:"Low",M:"Moderate",H:"High",none:"No baseline",org:"Org-wide"}[S.bl])}`:""}${S.sc?` · applies to: ${e(SCN[S.sc])}`:""}${S.fic?` · FICAM: ${e(S.fic==="out"?"outside ICAM scope":FAN[S.fic])}`:""}${S.q?` · search: “${e(S.q)}”`:""}`;
   $("map").innerHTML=THORD.map(t=>{const its=list.filter(id=>UC[id].th===t);return its.length?`<section class="grp"><div class="gh"><h3>${e(THN[t])}</h3><p>${e(THD[t])}</p><p class="n">${its.length} use case${its.length>1?"s":""}</p></div><div class="gc">${its.map(card).join("")}</div></section>`:""}).join("")||`<p class="mute">No use case matches. <button type="button" class="btn" data-reset>Reset filters</button></p>`}
@@ -294,8 +294,10 @@ function renderDetail(){const d=$("det");if(!S.sel){d.innerHTML=`<p class="k">Ho
   const row=(h,pv,items)=>items.length?`<tr><th scope="row">${h}${pv?` ${pv}`:""}</th><td>${items.join("")}</td></tr>`:"";
   const ci=(k,t,extra)=>`<span class="ci"><b>${e(k)}</b> ${e(t||"")}${extra||""}</span>`;
   const base=(f,k)=>(UCM[f][k]||[]).some(x=>x[0]===id&&x[1]==="b")?' <span class="mute">(through the base control)</span>':"";
-  d.innerHTML=`<p class="k">${e(THN[u.th])}</p><h3>${e(u.t)}</h3>
-  <p class="ctlline"><b>${e(id)}</b> ${e(T53[id])} ${blTag(id)}</p>
+  d.innerHTML=`<p class="k">${e(THN[u.th])}</p><h3><span class="ctlno">${e(id)}</span> ${e(T53[id])}</h3>
+  <p class="ctlline">${blTag(id)} <span class="pv pv-src">SP 800-53 Rev. 5 control statement</span></p>
+  ${S53[id]?`<p class="stmt">${e(S53[id])}</p>`:""}
+  <p class="sumline"><b>In this architecture:</b> ${e(u.t)}</p>
   <dl class="meta"><dt>Applies to</dt><dd>${[...u.sc].map(k=>e(SCN[k])).join(", ")}</dd><dt>Actors</dt><dd>${e(u.ac)}</dd><dt>Trigger</dt><dd>${e(u.tr)}</dd></dl>
   <nav aria-label="Links for this use case"><ul class="trail">
    <li><a href="#lk-ref" data-jump="lk-ref"><i>1</i>Reference <span>${refs.length}</span></a></li>

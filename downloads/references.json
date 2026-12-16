@@ -2,7 +2,7 @@
  "$about": "Every reference document in the Federal Identity Security explorers, one joined record each: metadata, typed lineage (parents and children, each with its basis), identity themes, the control framework it sets, the architecture components that cite it, the use cases that rely on it and its dated milestones. Built from /data by build/build.py; do not edit by hand.",
  "site": "https://frankiebrig-cis.github.io/federal-identity-security/",
  "asOf": "2026-12-16",
- "count": 116,
+ "count": 117,
  "otherSources": [
   {
    "id": "sp171r3",
@@ -640,6 +640,11 @@
      "control": "IA-2(12)",
      "useCase": "Accept PIV credentials",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-2(12)"
+    },
+    {
+     "control": "PE-2",
+     "useCase": "Authorize physical access from the authoritative identity",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PE-2"
     }
    ],
    "milestones": []
@@ -1693,6 +1698,16 @@
      "control": "SC-7",
      "useCase": "Protect boundaries around each resource",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7"
+    },
+    {
+     "control": "AC-1",
+     "useCase": "Set the access control policy the policy engine enforces",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-1"
+    },
+    {
+     "control": "AC-20",
+     "useCase": "Govern access from systems the agency does not own or manage",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20"
     }
    ],
    "milestones": []
@@ -1897,6 +1912,16 @@
      "control": "SI-4",
      "useCase": "Monitor systems for attacks and misuse",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4"
+    },
+    {
+     "control": "AU-7",
+     "useCase": "Reduce audit records into reports investigators can use",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-7"
+    },
+    {
+     "control": "IR-5",
+     "useCase": "Track identity incidents from detection to closure",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IR-5"
     }
    ],
    "milestones": [
@@ -2790,6 +2815,11 @@
      "control": "IA-13(1)",
      "useCase": "Protect token-signing keys",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13(1)"
+    },
+    {
+     "control": "IA-1",
+     "useCase": "Set the identification and authentication policy",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1"
     }
    ],
    "milestones": []
@@ -3546,6 +3576,12 @@
      "name": "Careful Adoption of Agentic AI Services",
      "link": "Builds on",
      "basis": "Folds agents into zero trust and least privilege"
+    },
+    {
+     "id": "dodztra",
+     "name": "DoD Zero Trust Reference Architecture v2.0",
+     "link": "Builds on",
+     "basis": "Section 5.3.3 aligns the reference architecture with NIST SP 800-207; its policy engine and policy administrator capabilities use the SP 800-207 definitions"
     }
    ],
    "framework": {
@@ -3868,6 +3904,118 @@
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pepnet"
     },
     {
+     "id": "pepid",
+     "name": "Identity-tier enforcement point",
+     "plane": "Data and protection",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Policy Enforcement Point (PEP)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pepid"
+    },
+    {
+     "id": "idstore",
+     "name": "Authoritative identity store and lifecycle",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=idstore"
+    },
+    {
+     "id": "proof",
+     "name": "Identity proofing",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=proof"
+    },
+    {
+     "id": "nhi",
+     "name": "Non-human identity and agent registry",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=nhi"
+    },
+    {
+     "id": "wid",
+     "name": "Workload identity",
+     "plane": "Execution",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=wid"
+    },
+    {
+     "id": "cred",
+     "name": "Credential and authenticator management",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cred"
+    },
+    {
+     "id": "pki",
+     "name": "Public key infrastructure and trust stores",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management; General - Certificate Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pki"
+    },
+    {
+     "id": "kms",
+     "name": "Key management and HSM",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=kms"
+    },
+    {
+     "id": "idp",
+     "name": "Identity provider and authentication",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Multi - Factor Authentication (MFA)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=idp"
+    },
+    {
+     "id": "fed",
+     "name": "Federation and authentication broker",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Federated Identity",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=fed"
+    },
+    {
+     "id": "sts",
+     "name": "Token and authorization service",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=sts"
+    },
+    {
+     "id": "authz",
+     "name": "Authorization policy",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=authz"
+    },
+    {
+     "id": "pam",
+     "name": "Privileged access management",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pam"
+    },
+    {
+     "id": "iga",
+     "name": "Identity governance",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Governance",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=iga"
+    },
+    {
      "id": "uem",
      "name": "Device management and compliance (UEM/MDM)",
      "plane": "Execution",
@@ -3884,6 +4032,30 @@
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=edr"
     },
     {
+     "id": "vuln",
+     "name": "Vulnerability and posture management",
+     "plane": "Observability",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Vulnerability Scanning and Assessment; Security Analytics - Cloud Access Permission Manager",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=vuln"
+    },
+    {
+     "id": "siem",
+     "name": "SIEM and SOAR",
+     "plane": "Observability",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Security Information and Event Management (SIEM); Security Analytics - Security Orchestration, Automation, and Response (SOAR)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=siem"
+    },
+    {
+     "id": "itdr",
+     "name": "Identity threat detection and behavior analytics",
+     "plane": "Observability",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Identity Monitoring; Security Analytics - User Behavior Analytics",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=itdr"
+    },
+    {
      "id": "cae",
      "name": "Continuous access evaluation",
      "plane": "Access runtime",
@@ -3898,6 +4070,22 @@
      "citation": "Defines it",
      "reason": "Threat intelligence as a policy-engine input in the NCCoE builds",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=ti"
+    },
+    {
+     "id": "dclass",
+     "name": "Data discovery and classification",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Data Security - Data Discovery",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dclass"
+    },
+    {
+     "id": "dprot",
+     "name": "Data access protection and encryption",
+     "plane": "Data and protection",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Data Security - Data Access Protection; Data Security - Data Encryption",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dprot"
     },
     {
      "id": "sctlv",
@@ -4088,6 +4276,186 @@
      "control": "CM-2",
      "useCase": "Maintain baseline configurations",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-2"
+    },
+    {
+     "control": "AC-1",
+     "useCase": "Set the access control policy the policy engine enforces",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-1"
+    },
+    {
+     "control": "AC-18",
+     "useCase": "Allow wireless connections only for authenticated, authorized devices and users",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-18"
+    },
+    {
+     "control": "AC-20",
+     "useCase": "Govern access from systems the agency does not own or manage",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20"
+    },
+    {
+     "control": "AU-13",
+     "useCase": "Watch for agency information disclosed outside the agency",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13"
+    },
+    {
+     "control": "AU-7",
+     "useCase": "Reduce audit records into reports investigators can use",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-7"
+    },
+    {
+     "control": "CA-2",
+     "useCase": "Assess whether zero trust controls work as intended",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-2"
+    },
+    {
+     "control": "CM-10",
+     "useCase": "Restrict software to what the agency is licensed and permitted to use",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-10"
+    },
+    {
+     "control": "CM-11",
+     "useCase": "Control what users can install",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-11"
+    },
+    {
+     "control": "CM-14",
+     "useCase": "Run only software and firmware with a valid signature",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-14"
+    },
+    {
+     "control": "CM-4",
+     "useCase": "Analyze the security impact of a change before it is made",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-4"
+    },
+    {
+     "control": "CM-5",
+     "useCase": "Limit who can change systems, and record every change",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-5"
+    },
+    {
+     "control": "CM-7",
+     "useCase": "Run only the functions, ports and services each system needs",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-7"
+    },
+    {
+     "control": "CP-10",
+     "useCase": "Restore identity and security services after a disruption",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CP-10"
+    },
+    {
+     "control": "IA-1",
+     "useCase": "Set the identification and authentication policy",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1"
+    },
+    {
+     "control": "IA-3",
+     "useCase": "Identify and authenticate devices before they connect",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3"
+    },
+    {
+     "control": "IR-5",
+     "useCase": "Track identity incidents from detection to closure",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IR-5"
+    },
+    {
+     "control": "MP-2",
+     "useCase": "Limit access to removable media to authorized users",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-2"
+    },
+    {
+     "control": "MP-6",
+     "useCase": "Sanitize media before reuse or disposal",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-6"
+    },
+    {
+     "control": "MP-7",
+     "useCase": "Restrict which media types can be used",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-7"
+    },
+    {
+     "control": "PE-2",
+     "useCase": "Authorize physical access from the authoritative identity",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PE-2"
+    },
+    {
+     "control": "PL-9",
+     "useCase": "Manage security settings centrally across clouds",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PL-9"
+    },
+    {
+     "control": "RA-3",
+     "useCase": "Assess identity and access risk across the enterprise",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3"
+    },
+    {
+     "control": "SC-10",
+     "useCase": "End network connections at session end or after inactivity",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-10"
+    },
+    {
+     "control": "SC-11",
+     "useCase": "Give users a trusted path for authentication",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-11"
+    },
+    {
+     "control": "SC-15",
+     "useCase": "Control collaboration devices such as cameras and microphones",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-15"
+    },
+    {
+     "control": "SC-16",
+     "useCase": "Send identity attributes with integrity across systems",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-16"
+    },
+    {
+     "control": "SC-18",
+     "useCase": "Control mobile code",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-18"
+    },
+    {
+     "control": "SC-3",
+     "useCase": "Isolate security functions from everything else",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-3"
+    },
+    {
+     "control": "SC-32",
+     "useCase": "Partition systems by the access each part needs",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-32"
+    },
+    {
+     "control": "SC-39",
+     "useCase": "Keep each process in its own execution domain",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-39"
+    },
+    {
+     "control": "SC-4",
+     "useCase": "Prevent leftover data in shared resources",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-4"
+    },
+    {
+     "control": "SC-41",
+     "useCase": "Disable unneeded ports and I/O devices",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-41"
+    },
+    {
+     "control": "SC-43",
+     "useCase": "Set usage restrictions for components that could be misused",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-43"
+    },
+    {
+     "control": "SI-10",
+     "useCase": "Validate inputs to identity and access functions",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-10"
+    },
+    {
+     "control": "SI-7",
+     "useCase": "Detect unauthorized changes to software, firmware and identity data",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-7"
+    },
+    {
+     "control": "SI-8",
+     "useCase": "Block spam and phishing that targets credentials",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-8"
     }
    ],
    "milestones": []
@@ -4222,6 +4590,11 @@
      "control": "SC-8",
      "useCase": "Protect data in transit",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-8"
+    },
+    {
+     "control": "SC-32",
+     "useCase": "Partition systems by the access each part needs",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-32"
     }
    ],
    "milestones": []
@@ -5133,6 +5506,11 @@
      "control": "SC-12",
      "useCase": "Manage cryptographic keys through their life",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-12"
+    },
+    {
+     "control": "SC-16",
+     "useCase": "Send identity attributes with integrity across systems",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-16"
     }
    ],
    "milestones": []
@@ -5806,6 +6184,11 @@
      "control": "CM-6",
      "useCase": "Enforce secure configuration settings, identity systems included",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-6"
+    },
+    {
+     "control": "CM-5",
+     "useCase": "Limit who can change systems, and record every change",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-5"
     }
    ],
    "milestones": [
@@ -7057,6 +7440,12 @@
      "name": "DoW Zero Trust Strategy",
      "link": "Builds on",
      "basis": "The user pillar's capability 1.9, Integrated ICAM Platform, builds on the DoD ICAM Reference Design."
+    },
+    {
+     "id": "dodztra",
+     "name": "DoD Zero Trust Reference Architecture v2.0",
+     "link": "Builds on",
+     "basis": "Section 5.3.2 links the reference architecture to the DoD ICAM Reference Design for identity, credential and access management"
     }
    ],
    "framework": {
@@ -7444,6 +7833,53 @@
    ]
   },
   {
+   "id": "dodztra",
+   "name": "DoD Zero Trust Reference Architecture v2.0",
+   "tier": "Directives and guidance",
+   "issuer": "DoD CIO and DISA (Dept. of War)",
+   "date": "July 2022 · v2.0",
+   "issued": "2022-07",
+   "status": "Guidance",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Zero trust",
+    "Identity"
+   ],
+   "summary": "DoD's zero trust reference architecture: seven pillars, a capability taxonomy (CV-2) defined in its Appendix 9.6, use cases such as dynamic continuous authentication and conditional authorization, and linkages to the DoD ICAM Reference Design and NIST SP 800-207.",
+   "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
+   "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=dodztra",
+   "identityThemes": [
+    {
+     "theme": "Phishing-resistant MFA",
+     "note": "Capability 1 Continuous Authentication; 1.1 Continuous Multifactor Authentication"
+    },
+    {
+     "theme": "Least privilege and privileged access",
+     "note": "Capability 2 Conditional Authorization; 2.3 Just in Time Authorization; 2.4 Privileged Access Management"
+    }
+   ],
+   "parents": [
+    {
+     "id": "sp800207",
+     "name": "SP 800-207, Zero Trust Architecture",
+     "link": "Builds on",
+     "basis": "Section 5.3.3 aligns the reference architecture with NIST SP 800-207; its policy engine and policy administrator capabilities use the SP 800-207 definitions"
+    },
+    {
+     "id": "dodicamrd",
+     "name": "DoD ICAM Reference Design",
+     "link": "Builds on",
+     "basis": "Section 5.3.2 links the reference architecture to the DoD ICAM Reference Design for identity, credential and access management"
+    }
+   ],
+   "children": [],
+   "framework": null,
+   "citedBy": [],
+   "useCases": [],
+   "milestones": []
+  },
+  {
    "id": "ficam",
    "name": "FICAM Architecture Modernization + playbooks",
    "tier": "Directives and guidance",
@@ -7791,6 +8227,16 @@
      "control": "IA-5(2)",
      "useCase": "Validate public key authentication",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-5(2)"
+    },
+    {
+     "control": "IA-3",
+     "useCase": "Identify and authenticate devices before they connect",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3"
+    },
+    {
+     "control": "SI-7",
+     "useCase": "Detect unauthorized changes to software, firmware and identity data",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-7"
     }
    ],
    "milestones": [

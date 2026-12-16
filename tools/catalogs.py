@@ -36,13 +36,16 @@ SRC = {
     "ztmm": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf",
     "dowzt": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
     "dodfed": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
+    "cmmcag": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
+    "dodztra": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
 OFFLINE = "--offline" in sys.argv
 # Hosts that refuse automated downloads: save the official file to .cache/<key><suffix> by hand.
 MANUAL = {"ztmm": "cisa.gov refuses automated downloads", "dowzt": "dodcio.defense.gov refuses automated downloads",
-          "dodfed": "dodcio.defense.gov refuses automated downloads"}
+          "dodfed": "dodcio.defense.gov refuses automated downloads", "cmmcag": "dodcio.defense.gov refuses automated downloads",
+          "dodztra": "dodcio.defense.gov refuses automated downloads"}
 
 
 def fetch(key):
@@ -76,9 +79,41 @@ def norm53(s):  # "AC-02(03)" / "ac-2.3" / "AC-2(3)" -> "AC-2(3)"
     return f"{m[1]}-{m[2]}" + (f"({m[3]})" if m[3] else "") if m else None
 
 
+def oscal_statement(ctl, params):
+    """The control statement as SP 800-53 prints it: parameters as [Assignment: organization-defined ...] or [Selection: ...]."""
+    def prm(pid):
+        q = params.get(pid)
+        if not q: return "[Assignment: organization-defined value]"
+        if "select" in q:
+            how = q["select"].get("how-many")
+            ch = "; ".join(ins(x) for x in q["select"].get("choice", []))
+            return f"[Selection{' (one or more)' if how == 'one-or-more' else ''}: {ch}]"
+        lab = ins(q.get("label", "value"))
+        return f"[Assignment: {'' if lab.startswith('organization-defined') else 'organization-defined '}{lab}]"
+    def ins(t):
+        return re.sub(r"\{\{\s*insert:\s*param,\s*([\w.\-]+)\s*\}\}", lambda m: prm(m[1]), t)
+    def walk(part, depth):
+        lab = next((p["value"] for p in part.get("props", []) if p["name"] == "label"), "")
+        if lab.startswith("SR-"):  # SP 800-171 Rev 3 labels items SR-03.01.01.h.01; print them as h. / 1.
+            last = lab.rsplit(".", 1)[-1]
+            lab = (str(int(last)) if last.isdigit() else last) + "."
+        line = re.sub(r"\s+([;,.])", r"\1", " ".join(x for x in (lab, ins(part.get("prose", ""))) if x))
+        out = [("  " * depth + line)] if line else []
+        for sub in part.get("parts", []):
+            if sub["name"] == "item": out += walk(sub, depth + (1 if line else 0))
+        return out
+    st = next((p for p in ctl.get("parts", []) if p["name"] == "statement"), None)
+    return "\n".join(walk(st, 0)) if st else ""
+
+
 def sp80053(identity_extra):
     b, src = fetch("sp80053")
     c = json.loads(b)["catalog"]
+    params = {}
+    for g in c["groups"]:
+        for x in g.get("controls", []):
+            for y in [x] + x.get("controls", []):
+                for q in y.get("params", []): params[q["id"]] = q
     base = {}
     for k, lvl in (("sp80053-L", "L"), ("sp80053-M", "M"), ("sp80053-H", "H"), ("sp80053-P", "P")):
         pb, _ = fetch(k)
@@ -94,6 +129,7 @@ def sp80053(identity_extra):
                 it = {"id": cid, "title": y["title"], "group": g["title"]}
                 if y is not x: it["parent"] = oscal_label(x)
                 if withdrawn(y): it["withdrawn"] = True
+                elif oscal_statement(y, params): it["statement"] = oscal_statement(y, params)
                 if base.get(cid): it["baselines"] = base[cid]
                 if not withdrawn(y) and (cid[:2] in ("IA", "AC") or cid in identity_extra or cid.split("(")[0] in identity_extra):
                     it["identity"] = True
@@ -110,9 +146,10 @@ def csf(identity_extra):
     c = json.loads(b)["catalog"]
     items = []
     for g in c["groups"]:
-        items.append({"id": g["id"], "title": g["title"].title(), "level": "function"})
+        prose = lambda x, n: next((p.get("prose", "") for p in x.get("parts", []) if p["name"] == n), "")
+        items.append({"id": g["id"], "title": g["title"].title(), "level": "function"} | ({"statement": prose(g, "overview")} if prose(g, "overview") else {}))
         for cat in g.get("controls", []):
-            items.append({"id": cat["id"], "title": cat["title"], "level": "category", "parent": g["id"]})
+            items.append({"id": cat["id"], "title": cat["title"], "level": "category", "parent": g["id"]} | ({"statement": prose(cat, "statement")} if prose(cat, "statement") else {}))
             for s in cat.get("controls", []):
                 st = next((p.get("prose", "") for p in s.get("parts", []) if p["name"] == "statement"), s["title"])
                 it = {"id": s["id"], "title": st, "level": "subcategory", "parent": cat["id"]}
@@ -130,6 +167,7 @@ def r3(identity_extra):
     b, src = fetch("r3")
     c = json.loads(b)["catalog"]
     bm = {x["uuid"]: x["title"] for x in c.get("back-matter", {}).get("resources", [])}
+    params = {q["id"]: q for g in c["groups"] for x in g.get("controls", []) for q in x.get("params", [])}
     items, pairs = [], []
     for g in c["groups"]:
         fam = g["id"].replace("SP_800_171_", "")
@@ -138,6 +176,7 @@ def r3(identity_extra):
             rid = x["id"].replace("SP_800_171_", "")
             it = {"id": rid, "title": x["title"], "level": "requirement", "parent": fam}
             if withdrawn(x): it["withdrawn"] = True
+            elif oscal_statement(x, params): it["statement"] = oscal_statement(x, params)
             elif fam in ("03.01", "03.05") or rid in identity_extra: it["identity"] = True
             items.append(it)
             for l in x.get("links", []):
@@ -196,7 +235,7 @@ def sp1835():
         return PFX[g] + "-" + re.sub(r"[^a-z0-9]+", "-", rest.lower()).strip("-")
     ids = {n: cid(n) for n in names}
     grp = lambda n: "Core" if ids[n].startswith("core") else n.split(" - ")[0]
-    items = [{"id": ids[n], "title": n, "group": grp(n), "function": next(r["function"] for r in r53 + rcsf if r["component"] == n)}
+    items = [{"id": ids[n], "title": n, "group": grp(n), "statement": next(r["function"] for r in r53 + rcsf if r["component"] == n)}
              | ({"identity": True} if ids[n].startswith(("core", "icam")) or ids[n] == "sa-identity-monitoring" else {}) for n in names]
     cat = {"framework": "sp1835", "document": "sp1835", "release": "Final", "edition": "June 2025", "released": "2025-06",
            "source": s53 | {"name": "NIST SP 1800-35 Volume E mappings: general ZTA reference architecture logical components"},
@@ -233,6 +272,8 @@ def r2_and_cmmc(identity_extra):
         if fam not in fams:
             fams[fam] = fid; items.append({"id": fid, "title": fam, "level": "family"})
             cm.append({"id": CMMC_FAM[fam], "title": fam, "level": "domain"})
+        r[T] = re.sub(r"(\s*\[\d+\])+\.?$", "", r[T]).strip()  # spreadsheet keeps footnote markers, e.g. "...platforms.[23]"
+        if not r[T].endswith("."): r[T] += "."
         it = {"id": r[I], "title": r[T], "level": "requirement", "parent": fid}
         if fam in ("Access Control", "Identification and Authentication") or r[I] in identity_extra: it["identity"] = True
         items.append(it)
@@ -255,7 +296,37 @@ def r2_and_cmmc(identity_extra):
         for t in re.findall(r"03\.\d\d\.\d\d", r[b]):
             rr.append({"from": r[a], "to": t, "relationship": "withdrawn into" if r[w] else "transition"})
     xr = {"from": "r2", "to": "r3", "official": True, "source": src | {"name": "NIST SP 800-171 Rev 3: analysis of changes from Rev 2 (Change Analysis sheet)"}, "pairs": rr}
+    cmmc = cmmc_guide(cmmc, {i["id"]: i for i in items})
     return r2, cmmc, xw, xr
+
+
+def cmmc_guide(cmmc, r2items):
+    """Official practice short names and statements from the CMMC Assessment Guide Level 2 (32 CFR 170.14(c))."""
+    import subprocess, tempfile
+    b, src = fetch("cmmcag")
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        L = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, text=True, check=True).stdout.split("\n")
+    names = {m[1]: m[2].strip() for l in L if (m := re.match(r"^\s*([A-Z]{2}\.L2-3\.\d+\.\d+) – (.+?)\s*\.{4,}", l))}
+    stmts, cur = {}, None
+    for l in L:
+        m = re.match(r"^([A-Z]{2}\.L2-3\.\d+\.\d+) – [A-Z0-9 ,/()\-\[\]&']+$", l.strip())
+        if m and not l.startswith(" "): cur = m[1]; stmts[cur] = []; continue
+        if cur:
+            if l.strip().startswith("ASSESSMENT OBJECTIVES"): cur = None; continue
+            if l.strip(): stmts[cur].append(l.strip())
+    stmts = {k: re.sub(r"(\w)- (\w)", r"\1-\2", " ".join(v)) for k, v in stmts.items()}
+    prac = [i for i in cmmc["items"] if i["level"] == "practice"]
+    miss = [i["id"] for i in prac if i["id"] not in names or not stmts.get(i["id"])]
+    if miss: sys.exit(f"CMMC Assessment Guide: no name or statement for {miss[:5]}")
+    norm = lambda x: re.sub(r"\W", "", x).lower()
+    for i in prac:
+        if norm(stmts[i["id"]]) != norm(r2items[i["id"].split("-", 1)[1]]["title"]):
+            sys.exit(f"CMMC {i['id']}: guide statement differs from SP 800-171 Rev 2")
+        i["statement"] = stmts[i["id"]]; i["title"] = names[i["id"]]
+    cmmc["release"] = "Level 2 (32 CFR 170.14); Assessment Guide Version 2.13 (Sept 2024)"
+    cmmc["source"] = src | {"name": "CMMC Assessment Guide Level 2, Version 2.13: requirement numbers, short names and statements (32 CFR 170.14(c))"}
+    return cmmc
 
 
 # ---------- CSF 2.0 -> SP 800-53 Rev 5.2.0 (NIST informative references) ----------
@@ -288,21 +359,32 @@ def pdf_text(key):
 
 def sp800207():
     t, src = pdf_text("sp800207")
+    t = re.sub(r"\n\d+\n\s*\f\s*NIST SP 800-207\s*\n\s*ZERO TRUST ARCHITECTURE\s*\n\s*", " ", t)
+    t = re.sub(r"\s*This publication is available free of charge from: \S+", "\n\n", t)
     sec = t[t.index("basic tenets:"):]
     sec = sec[:sec.index("7. ") + 1200]
     tenets = re.findall(r"(?m)^\s*([1-7])\. (.+?)(?=\n\s*[1-7]\. |\n\n|\Z)", sec, re.S)
     items = []
     for n, body in tenets[:7]:
-        first = re.split(r"(?<=[a-z\)])\. ", re.sub(r"\s+", " ", body).strip(), 1)[0].rstrip(".")
-        items.append({"id": f"Tenet {n}", "title": first, "level": "tenet", "identity": True})
+        full = re.sub(r"\s+", " ", body).strip().split(" The above tenets")[0]
+        first = re.split(r"(?<=[a-z\)])\. ", full, 1)[0].rstrip(".")
+        items.append({"id": f"Tenet {n}", "title": first, "statement": full, "level": "tenet", "identity": True})
     if len(items) != 7: sys.exit(f"SP 800-207: found {len(items)} tenets")
     comps = [("PE", "Policy engine"), ("PA", "Policy administrator"), ("PEP", "Policy enforcement point"),
              ("DS-CDM", "Continuous diagnostics and mitigation (CDM) system"), ("DS-COMP", "Industry compliance system"),
              ("DS-TI", "Threat intelligence feed(s)"), ("DS-LOGS", "Network and system activity logs"), ("DS-DAP", "Data access policies"),
              ("DS-PKI", "Enterprise public key infrastructure (PKI)"), ("DS-IDM", "ID management system"), ("DS-SIEM", "Security information and event management (SIEM) system")]
+    # Page furniture out, so a paragraph that crosses a page reads on: page number + header, and the DOI line
+    clean = t
+
+    def desc(name):  # section 3 bullet "Name: text", up to the next bullet or blank line
+        m = re.search(re.escape(name.split(" (")[0]) + r"[^:\n]{0,40}: ", clean)
+        if not m: sys.exit(f"SP 800-207: no description for {name}")
+        body = re.split(r"\n\s*(?:•|\n)", clean[m.end():], 1)[0]
+        return re.sub(r"(\w)- (\w)", r"\1-\2", re.sub(r"\s+", " ", body)).strip()
     for cid, name in comps:
         if name.split(" (")[0].lower()[:20] not in t.lower(): sys.exit(f"SP 800-207: {name} not found")
-        items.append({"id": cid, "title": name, "level": "logical component" if not cid.startswith("DS") else "data source (section 3)",
+        items.append({"id": cid, "title": name, "statement": desc(name), "level": "logical component" if not cid.startswith("DS") else "data source (section 3)",
                       **({"identity": True} if cid in ("PE", "PA", "PEP", "DS-IDM", "DS-PKI", "DS-DAP") else {})})
     return {"framework": "sp800207", "document": "sp800207", "release": "Final (Aug 2020)", "edition": "800-207", "released": "2020-08",
             "source": src | {"name": "NIST SP 800-207: tenets (section 2.1) and logical components (section 3)"},
@@ -311,9 +393,10 @@ def sp800207():
 
 def sp800207a():
     t, src = pdf_text("sp800207a")
-    recs = dict(re.findall(r"(ID-SEG-REC-\d): ([^—\n]+?) —", t))
+    recs = {m[1]: (m[2].strip(), re.sub(r"\s+\d+$", "", re.sub(r"\s+", " ", m[3]).strip())) for m in
+            re.finditer(r"(ID-SEG-REC-\d): ([^—\n]+?) — (.+?)(?=\n\s*\n|\Z)", t, re.S)}
     if len(recs) != 5: sys.exit(f"SP 800-207A: found {len(recs)} recommendations")
-    items = [{"id": k, "title": v.strip(), "level": "identity-tier recommendation", "identity": True} for k, v in sorted(recs.items())]
+    items = [{"id": k, "title": v[0], "statement": v[1], "level": "identity-tier recommendation", "identity": True} for k, v in sorted(recs.items())]
     return {"framework": "sp800207a", "document": "sp800207a", "release": "Final (Sept 2023)", "edition": "800-207A", "released": "2023-09",
             "source": src | {"name": "NIST SP 800-207A: identity-tier policy recommendations (section 4)"},
             "identityRule": "All recommendations", "items": items}
@@ -348,7 +431,7 @@ def ficam():
         name = x["shortName"].strip()
         area, _, svc = name.partition(" - ")
         aid = re.sub(r"[^A-Za-z]", "", "".join(w[0] for w in area.split()))  # Identity Management -> IM
-        it = {"id": name, "title": re.sub(r"\s+", " ", x["description"]).strip(), "level": "service" if svc else "service area", "identity": True}
+        it = {"id": name, "title": svc or area, "statement": re.sub(r"\s+", " ", x["description"]).strip(), "level": "service" if svc else "service area", "identity": True}
         if svc: it["parent"] = area
         items.append(it)
     return {"framework": "ficam", "document": "ficam", "release": "FICAM Architecture (idmanagement.gov, current)", "edition": "FICAM Architecture",
@@ -526,6 +609,44 @@ def dodfed():
             "identityRule": "All items (the framework is wholly about identity federation)", "items": items}
 
 
+# ---------- DoD Zero Trust Reference Architecture v2.0: capability taxonomy (CV-2), Appendix 9.6 Capability Table ----------
+def dodztra():
+    import subprocess, tempfile
+    b, src = fetch("dodztra")
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        L = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, text=True, check=True).stdout.split("\n")
+    s = next(i for i, l in enumerate(L) if l.startswith("9.6 Capability Table"))
+    e = next(i for i, l in enumerate(L) if i > s and l.strip().startswith("10 REFERENCES"))
+    rows, cur = [], None
+    for l in L[s + 1:e]:
+        if not l.strip() or re.match(r"\s*\d+\s*$", l) or l.strip() == "July 2022" or "Operational Definition" in l or l.strip() == "Name": continue
+        m = re.match(r"^\s{1,4}(\d+(?:\.\d+)*)\s{2,}(\S.*?)\s{2,}(\S+(?: \S+)?)\s{2,}(\S.*)$", l) or \
+            re.match(r"^\s{1,4}(\d+(?:\.\d+)*)\s{2,}(\S.*?)\s{2,}()(\S.*)$", l)
+        if m:
+            cur = {"id": m[1], "name": m[2].strip(), "short": m[3].strip(), "def": m[4].strip(), "dcol": l.rindex(m[4])}
+            rows.append(cur); continue
+        if cur:
+            lead = len(l) - len(l.lstrip())
+            parts = re.split(r"\s{2,}", l.strip())
+            if lead >= cur["dcol"] - 3: cur["def"] += " " + l.strip()
+            else:
+                cur["name"] += " " + parts[0]
+                if len(parts) >= 2: cur["def"] += " " + parts[-1]
+    if len(rows) < 50: sys.exit(f"DoD ZT RA: only {len(rows)} capabilities")
+    items = []
+    for r in rows:
+        d = re.sub(r"(\w)- (\w)", r"\1-\2", re.sub(r"\s+", " ", r["def"])).replace("just -in", "just-in")
+        it = {"id": r["id"], "title": re.sub(r"\s+", " ", r["name"]), "statement": d, "level": "aggregate capability" if "." not in r["id"] else "capability"}
+        if "." in r["id"]: it["parent"] = r["id"].rsplit(".", 1)[0]
+        if r["short"] not in ("", "N/A"): it["note"] = "Short name: " + r["short"]
+        if r["id"].split(".")[0] in ("1", "2"): it["identity"] = True
+        items.append(it)
+    return {"framework": "dodztra", "document": "dodztra", "release": "Version 2.0 (July 2022; published Sept 2022)", "edition": "v2.0", "released": "2022-07",
+            "source": src | {"name": "DoD Zero Trust Reference Architecture v2.0, Appendix 9.6 Capability Table (capability taxonomy CV-2). The table has no 8.4.4."},
+            "identityRule": "Aggregate capabilities 1 Continuous Authentication and 2 Conditional Authorization and their sub-capabilities", "items": items}
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -575,7 +696,7 @@ def main():
     c, x = cyberai(json.loads((CAT / "csf.json").read_text())); save(CAT / "cyberai.json", c); save(XW / "cyberai--csf.json", x)
     c, x = cosis(); save(CAT / "cosis.json", c); save(XW / "cosis--sp80053.json", x)
     save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
-    save(CAT / "ztmm.json", ztmm()); save(CAT / "dowzt.json", dowzt()); save(CAT / "dodfed.json", dodfed())
+    save(CAT / "ztmm.json", ztmm()); save(CAT / "dowzt.json", dowzt()); save(CAT / "dodfed.json", dodfed()); save(CAT / "dodztra.json", dodztra())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
 

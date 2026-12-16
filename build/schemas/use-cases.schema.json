@@ -88,9 +88,10 @@
       "minLength": 1,
       "description": "SP 800-53 control id"
      },
-     "title": {
+     "summary": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Plain-language summary of the use case; the official control title and statement come from the SP 800-53 catalog"
      },
      "theme": {
       "type": "string",
@@ -165,7 +166,7 @@
     },
     "required": [
      "control",
-     "title",
+     "summary",
      "theme",
      "appliesTo",
      "csf",

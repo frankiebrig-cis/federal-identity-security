@@ -104,7 +104,7 @@ def use_cases(u, r):
     return {"asOf": u["asOf"],
             "themeDescriptions": {t["id"]: t["useCaseSummary"] for t in r["themes"]},
             "identityResolution": {SCOPE[k]: [v["component"], v["description"]] for k, v in u["identityResolution"].items()},
-            "useCases": [{"control": x["control"], "t": x["title"], "th": x["theme"], "csf": x["csf"],
+            "useCases": [{"control": x["control"], "t": x["summary"], "th": x["theme"], "csf": x["csf"],
                           "sc": "".join(SCOPE[s] for s in x["appliesTo"]), "ac": x["actors"], "tr": x["trigger"],
                           "st": [[s["component"], s["action"]] for s in x["steps"]], "out": x["outcome"],
                           "ev": x["evidence"], "r": x["references"]} for x in u["useCases"]]}
@@ -112,8 +112,10 @@ def use_cases(u, r):
 
 def controls(c):
     s = c["sp80053"]
+    cat = {i["id"]: i for i in json.loads((DATA / "catalogs" / "sp80053.json").read_text())["items"]}
     return {"asOf": c["asOf"],
             "sp80053": {"source": s["source"], "titles": {k: v["title"] for k, v in s["controls"].items()},
+                        "statements": {k: cat[k].get("statement", "") for k in s["controls"] if k in cat},
                         "baselines": {k: "".join(v["baselines"]) for k, v in s["controls"].items()}},
             "csf": c["csf"]}
 

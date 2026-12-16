@@ -811,6 +811,7 @@
    "PR.AA-03": "Users, services and hardware are authenticated",
    "PR.AA-04": "Identity assertions are protected, conveyed and verified",
    "PR.AA-05": "Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
+   "PR.AA-06": "Physical access to assets is managed, monitored, and enforced commensurate with risk",
    "PR.DS-01": "Data at rest is protected",
    "PR.DS-02": "Data in transit is protected",
    "PR.DS-10": "The confidentiality, integrity, and availability of data-in-use are protected",

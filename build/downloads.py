@@ -62,12 +62,12 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
     for u in uc["useCases"]:
         cs = list(dict.fromkeys(s[0] for s in u["st"]))
         fs = list(dict.fromkeys(f"{fic[a]}: {s}" for c in cs for a, s in comps[c].get("ficam", [])))
-        urow.append([u["control"], t53[u["control"]], bl(u["control"]), u["t"], themes[u["th"]], "; ".join(scope[k] for k in u["sc"]),
+        urow.append([u["control"], t53[u["control"]], ctl["sp80053"]["statements"].get(u["control"], ""), bl(u["control"]), u["t"], themes[u["th"]], "; ".join(scope[k] for k in u["sc"]),
                      u["ac"], u["tr"], " ".join(f"{i}. {comps[c]['n']}: {a}." for i, (c, a) in enumerate(u["st"], 1)),
                      "; ".join(comps[c]["n"] for c in cs), "; ".join(dict.fromkeys(planes[comps[c]["plane"]] for c in cs)),
                      u["out"], u["ev"], "; ".join(u["csf"]), "; ".join(fs) or "Outside ICAM scope", "; ".join(docs[r]["n"] for r in u["r"])])
         srow += [[u["control"], i, c, comps[c]["n"], planes[comps[c]["plane"]], a] for i, (c, a) in enumerate(u["st"], 1)]
-    T["Use cases"] = (["Control", "Control title", "SP 800-53B baseline", "Use case", "Identity theme", "Applies to", "Actors", "Trigger", "Steps",
+    T["Use cases"] = (["Control", "Control title", "Control statement (SP 800-53 Rev. 5)", "SP 800-53B baseline", "Use case summary", "Identity theme", "Applies to", "Actors", "Trigger", "Steps",
                        "Components", "Planes", "Outcome", "Evidence", "CSF 2.0", "FICAM services", "Driving references"], urow)
     T["Use case steps"] = (["Control", "Step", "Component ID", "Component", "Plane", "Action"], srow)
     if A is None or M is None:
