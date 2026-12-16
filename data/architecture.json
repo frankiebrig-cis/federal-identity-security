@@ -266,9 +266,11 @@
     "DoW ZT capability 6.1"
    ],
    "themes": [
-    "pam",
-    "mfa",
-    "npe"
+    "decide",
+    "harden",
+    "authn",
+    "npe",
+    "detect"
    ],
    "sp80053Site": [],
    "csfSite": [],
@@ -350,8 +352,8 @@
     "DoW ZT capability 6.1"
    ],
    "themes": [
-    "mfa",
-    "fed"
+    "session",
+    "decide"
    ],
    "sp80053Site": [
     "AC-12",
@@ -418,7 +420,8 @@
     "SP 1800-35 PEP and application connector"
    ],
    "themes": [
-    "mfa"
+    "decide",
+    "crypto"
    ],
    "sp80053Site": [
     "SC-8(1)"
@@ -488,8 +491,11 @@
     "SP 800-207A identity-tier policies (API gateway, sidecar, service mesh)"
    ],
    "themes": [
+    "decide",
     "npe",
-    "fed"
+    "fed",
+    "session",
+    "crypto"
    ],
    "sp80053Site": [
     "IA-9",
@@ -572,8 +578,10 @@
     "DoW ZT capability 1.1"
    ],
    "themes": [
-    "lc",
-    "inv"
+    "govern",
+    "prove",
+    "detect",
+    "session"
    ],
    "sp80053Site": [
     "AC-2(1)",
@@ -685,7 +693,8 @@
     "SP 800-63A-4"
    ],
    "themes": [
-    "lc"
+    "prove",
+    "rights"
    ],
    "sp80053Site": [
     "IA-12",
@@ -771,9 +780,10 @@
     "FICAM Digital Worker Identity playbook"
    ],
    "themes": [
+    "govern",
+    "prove",
     "npe",
-    "lc",
-    "inv"
+    "assets"
    ],
    "sp80053Site": [
     "AC-2(9)",
@@ -893,8 +903,9 @@
     "NCCoE agent identity concept paper (OAuth 2.0, SPIFFE/SPIRE, MCP)"
    ],
    "themes": [
+    "authn",
     "npe",
-    "pqc"
+    "crypto"
    ],
    "sp80053Site": [
     "IA-9",
@@ -993,9 +1004,10 @@
     "SP 800-157r1"
    ],
    "themes": [
-    "mfa",
-    "lc",
-    "pqc"
+    "authn",
+    "govern",
+    "prove",
+    "decide"
    ],
    "sp80053Site": [
     "IA-2(12)"
@@ -1099,9 +1111,11 @@
     "Federal PKI Common Policy"
    ],
    "themes": [
-    "pqc",
+    "authn",
     "fed",
-    "mfa"
+    "crypto",
+    "decide",
+    "harden"
    ],
    "sp80053Site": [
     "SC-17",
@@ -1202,9 +1216,9 @@
     "CNSA 2.0 for national security systems"
    ],
    "themes": [
-    "pqc",
-    "fed",
-    "inv"
+    "crypto",
+    "detect",
+    "data"
    ],
    "sp80053Site": [
     "SC-12",
@@ -1314,8 +1328,12 @@
     "SP 800-63B-4"
    ],
    "themes": [
-    "mfa",
-    "fed"
+    "authn",
+    "session",
+    "fed",
+    "rights",
+    "decide",
+    "detect"
    ],
    "sp80053Site": [
     "IA-2(1)",
@@ -1438,7 +1456,8 @@
     "SP 800-63C-4"
    ],
    "themes": [
-    "fed"
+    "fed",
+    "rights"
    ],
    "sp80053Site": [
     "IA-8(1)",
@@ -1549,9 +1568,11 @@
     "NCCoE agent identity concept paper (OAuth 2.0)"
    ],
    "themes": [
+    "session",
     "fed",
+    "detect",
     "npe",
-    "pqc"
+    "crypto"
    ],
    "sp80053Site": [
     "IA-13",
@@ -1641,8 +1662,10 @@
     "DoW ZT capabilities 1.2 and 1.7"
    ],
    "themes": [
-    "pam",
-    "npe"
+    "decide",
+    "prove",
+    "govern",
+    "authn"
    ],
    "sp80053Site": [
     "AC-16",
@@ -1744,7 +1767,10 @@
     "BOD 25-01 SCuBA privileged-role policies"
    ],
    "themes": [
-    "pam"
+    "priv",
+    "authn",
+    "detect",
+    "harden"
    ],
    "sp80053Site": [
     "AC-2(7)",
@@ -1834,9 +1860,8 @@
     "SP 1800-35 ICAM: identity governance"
    ],
    "themes": [
-    "lc",
-    "pam",
-    "npe"
+    "govern",
+    "fed"
    ],
    "sp80053Site": [
     "AC-6(7)",
@@ -1955,7 +1980,8 @@
     "DoW ZT capability 2.1"
    ],
    "themes": [
-    "inv"
+    "assets",
+    "detect"
    ],
    "sp80053Site": [
     "CM-8",
@@ -2041,8 +2067,11 @@
     "DoW ZT capabilities 2.2 and 2.6"
    ],
    "themes": [
-    "inv",
-    "mfa"
+    "harden",
+    "decide",
+    "priv",
+    "assets",
+    "session"
    ],
    "sp80053Site": [
     "AC-11"
@@ -2110,7 +2139,11 @@
     "DoW ZT capability 2.7"
    ],
    "themes": [
-    "log"
+    "harden",
+    "detect",
+    "assets",
+    "session",
+    "authn"
    ],
    "sp80053Site": [],
    "csfSite": [],
@@ -2167,8 +2200,8 @@
     "DoW ZT capability 2.5"
    ],
    "themes": [
-    "inv",
-    "pam"
+    "assets",
+    "harden"
    ],
    "sp80053Site": [
     "SI-2",
@@ -2265,7 +2298,9 @@
     "DoW ZT capability 7.1"
    ],
    "themes": [
-    "log"
+    "detect",
+    "govern",
+    "priv"
    ],
    "sp80053Site": [
     "AU-2",
@@ -2342,7 +2377,9 @@
     "DoW ZT capabilities 6.5, 6.7 and 7.2"
    ],
    "themes": [
-    "log"
+    "detect",
+    "assets",
+    "authn"
    ],
    "sp80053Site": [
     "AU-6(3)",
@@ -2422,9 +2459,9 @@
     "DoW ZT capabilities 1.6 and 7.4"
    ],
    "themes": [
-    "log",
-    "fed",
-    "npe"
+    "detect",
+    "authn",
+    "session"
    ],
    "sp80053Site": [
     "SI-4",
@@ -2505,9 +2542,8 @@
     "ZTMM 2.0 Optimal: continuous validation"
    ],
    "themes": [
-    "log",
-    "mfa",
-    "lc"
+    "session",
+    "detect"
    ],
    "sp80053Site": [
     "AC-12",
@@ -2589,7 +2625,7 @@
     "DoW ZT capability 7.5"
    ],
    "themes": [
-    "log"
+    "detect"
    ],
    "sp80053Site": [
     "PM-16",
@@ -2647,7 +2683,9 @@
     "DoW ZT capabilities 4.1 and 4.3"
    ],
    "themes": [
-    "inv"
+    "data",
+    "decide",
+    "govern"
    ],
    "sp80053Site": [
     "RA-2",
@@ -2720,7 +2758,9 @@
     "DoW ZT capabilities 4.5, 4.6 and 4.7"
    ],
    "themes": [
-    "pqc"
+    "data",
+    "decide",
+    "crypto"
    ],
    "sp80053Site": [
     "AC-3",
