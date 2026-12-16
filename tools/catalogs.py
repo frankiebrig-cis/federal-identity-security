@@ -38,6 +38,7 @@ SRC = {
     "dodfed": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
     "cmmcag": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
     "dodztra": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
+    "dodicamrd": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
@@ -45,7 +46,7 @@ OFFLINE = "--offline" in sys.argv
 # Hosts that refuse automated downloads: save the official file to .cache/<key><suffix> by hand.
 MANUAL = {"ztmm": "cisa.gov refuses automated downloads", "dowzt": "dodcio.defense.gov refuses automated downloads",
           "dodfed": "dodcio.defense.gov refuses automated downloads", "cmmcag": "dodcio.defense.gov refuses automated downloads",
-          "dodztra": "dodcio.defense.gov refuses automated downloads"}
+          "dodztra": "dodcio.defense.gov refuses automated downloads", "dodicamrd": "dodcio.defense.gov refuses automated downloads"}
 
 
 def fetch(key):
@@ -647,6 +648,70 @@ def dodztra():
             "identityRule": "Aggregate capabilities 1 Continuous Authentication and 2 Conditional Authorization and their sub-capabilities", "items": items}
 
 
+# ---------- DoD Enterprise ICAM Reference Design v1.0 (June 2020): capability taxonomy (Figure 3, CV-2) ----------
+ICAMRD = [("C0", "ICAM Capabilities", None), ("C1", "Core ICAM Capabilities", "C0"), ("C1.1", "Identity Management", "C1"),
+          ("C1.1.1", "Person Entity", "C1.1"), ("C1.1.2", "Non-Person Entity", "C1.1"), ("C1.1.3", "Federated Entity", "C1.1"),
+          ("C1.2", "Credential Management", "C1"), ("C1.2.1", "Internal Credential Management", "C1.2"), ("C1.2.2", "External Credential Registration", "C1.2"),
+          ("C1.3", "Access Management", "C1"), ("C1.3.1", "Resource Access Management", "C1.3"), ("C1.3.2", "Provisioning", "C1.3"),
+          ("C1.3.3", "Authentication", "C1.3"), ("C1.3.4", "Authorization", "C1.3"),
+          ("C2", "Access Accountability Capabilities", "C0"), ("C2.1", "Log Collection and Consolidation", "C2"), ("C2.2", "Access Review", "C2"),
+          ("C2.3", "Identity Resolution", "C2"), ("C3", "Contact Data Capabilities", "C0"), ("C3.1", "Contact Data Collection", "C3"), ("C3.2", "Contact Data Lookup", "C3")]
+# RD Table 6 (Attachment A): FICAM Architecture service -> ICAM capability. Left: the service as the RD names it, the current
+# idmanagement.gov FICAM service id it corresponds to (renamed services noted), right: capabilities.
+ICAMRD_FICAM = [("Identity Management", "Identity Management", ["C1.1"]), ("Identity Proofing", "Identity Management - Identity Proofing", ["C1.2.1"]),
+    ("Creation", "Identity Management - Creation", ["C1.1.1", "C1.1.2"]), ("Maintenance", "Identity Management - Maintenance", ["C1.1.1", "C1.1.2"]),
+    ("Identity Resolution", "Identity Management - Identity Aggregation", ["C2.3"]), ("Deactivation", "Identity Management - Deactivation", ["C1.1.1", "C1.1.2"]),
+    ("Credential Management", "Credential Management", ["C1.2"]), ("Sponsorship", "Credential Management - Sponsorship", ["C1.2.1"]),
+    ("Registration", "Credential Management - Registration", ["C1.1.1", "C1.1.2"]), ("Issuance", "Credential Management - Generation & Issuance", ["C1.2.1"]),
+    ("Maintenance", "Credential Management - Maintenance", ["C1.2.1"]), ("Revocation", "Credential Management - Revocation", ["C1.2.1"]),
+    ("Access Management", "Access Management", ["C1.3"]), ("Policy Administration", "Access Management - Digital Policy Administration", ["C1.3.1"]),
+    ("Entitlement Management", "Identity Management - Provisioning", ["C1.3.2"]), ("Provisioning", "Identity Management - Provisioning", ["C1.3.2"]),
+    ("Authentication", "Access Management - Authentication", ["C1.3.3"]), ("Authorization", "Access Management - Authorization", ["C1.3.4"]),
+    ("Federation", "Federation", ["C1.1.3", "C1.2.2", "C1.3"]), ("Attribute Exchange", "Federation - Attribute Exchange", ["C1.1.3"]),
+    ("Policy Alignment", "Federation - Policy Alignment", ["C1.1.3", "C1.2.2"])]
+
+
+def dodicamrd(ficamcat):
+    import subprocess, tempfile
+    b, src = fetch("dodicamrd")
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        L = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, text=True, check=True).stdout.split("\n")
+    fig = next(i for i, l in enumerate(L) if "Figure 3 – ICAM Capability Taxonomy (CV-2)" in l and "...." not in l)
+    figtxt = re.sub(r"\s+", " ", " ".join(L[fig - 40:fig]))
+    def para(name):  # first paragraph after the section heading for this capability in section 2.2
+        alt = {"Non-Person Entity": r"Non-Person Entities \(NPE\)"}.get(name, re.escape(name))
+        for i in range(fig, len(L)):
+            if re.match(r"^\s*(?:2\.2\.[\d.]+)?\s*" + alt + r"\s*$", L[i]):
+                out, j = [], i + 1
+                while j < len(L) and not L[j].strip(): j += 1
+                while j < len(L) and L[j].strip() and "UNCLASSIFIED" not in L[j]:
+                    out.append(L[j].strip()); j += 1
+                return re.sub(r"(\w)- (\w)", r"\1-\2", " ".join(out))
+            if L[i].startswith("3.") and "ICAM Data Flows" in L[i]: break
+        return ""
+    items = []
+    for cid, name, parent in ICAMRD:
+        if f"{cid}. {name}" not in figtxt: sys.exit(f"DoD ICAM RD: {cid} {name} not in Figure 3")
+        it = {"id": cid, "title": name, "level": "capability" if parent else "taxonomy root", "identity": True}
+        if parent: it["parent"] = parent
+        st = para(name) if cid != "C0" else ""
+        if st: it["statement"] = st
+        items.append(it)
+    tbl = "\n".join(L)
+    fic = {i["id"] for i in ficamcat["items"]}
+    pairs = []
+    for rdname, fid, caps in ICAMRD_FICAM:
+        if not all(w in tbl for w in rdname.split()) or fid not in fic: sys.exit(f"DoD ICAM RD Table 6: {rdname} / {fid} not found")
+        pairs += [{"from": c, "to": fid, "relationship": "maps to (RD Table 6)"} | ({"explanation": f"The RD names the FICAM service {rdname}"} if fid.split(" - ")[-1] != rdname else {}) for c in caps]
+    cat = {"framework": "dodicam", "document": "dodicamrd", "release": "Version 1.0 (June 2020)", "edition": "v1.0", "released": "2020-06",
+           "source": src | {"name": "DoD Enterprise ICAM Reference Design v1.0, Figure 3 ICAM Capability Taxonomy (CV-2) and section 2.2 descriptions"},
+           "identityRule": "All capabilities (the design is wholly about ICAM)", "items": items}
+    xw = {"from": "dodicam", "to": "ficam", "official": True, "source": src | {"name": "DoD Enterprise ICAM Reference Design v1.0, Attachment A Table 6: ICAM capabilities to FICAM Architecture services (matched to today's FICAM service names; credential bridging and translation have no current FICAM service and are left out)"},
+          "pairs": pairs}
+    return cat, xw
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -697,6 +762,7 @@ def main():
     c, x = cosis(); save(CAT / "cosis.json", c); save(XW / "cosis--sp80053.json", x)
     save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
     save(CAT / "ztmm.json", ztmm()); save(CAT / "dowzt.json", dowzt()); save(CAT / "dodfed.json", dodfed()); save(CAT / "dodztra.json", dodztra())
+    c, x = dodicamrd(json.loads((CAT / "ficam.json").read_text())); save(CAT / "dodicam.json", c); save(XW / "dodicam--ficam.json", x)
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
 

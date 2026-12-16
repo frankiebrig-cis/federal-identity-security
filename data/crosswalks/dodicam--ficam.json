@@ -1,0 +1,156 @@
+{
+ "from": "dodicam",
+ "to": "ficam",
+ "official": true,
+ "source": {
+  "url": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
+  "sha256": "dcb03101a9593a4da247f9e0a777b47011f21d1314f59cfc50d538bea9fcd6fa",
+  "name": "DoD Enterprise ICAM Reference Design v1.0, Attachment A Table 6: ICAM capabilities to FICAM Architecture services (matched to today's FICAM service names; credential bridging and translation have no current FICAM service and are left out)"
+ },
+ "pairs": [
+  {
+   "from": "C1.1",
+   "to": "Identity Management",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.2.1",
+   "to": "Identity Management - Identity Proofing",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.1",
+   "to": "Identity Management - Creation",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.2",
+   "to": "Identity Management - Creation",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.1",
+   "to": "Identity Management - Maintenance",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.2",
+   "to": "Identity Management - Maintenance",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C2.3",
+   "to": "Identity Management - Identity Aggregation",
+   "relationship": "maps to (RD Table 6)",
+   "explanation": "The RD names the FICAM service Identity Resolution"
+  },
+  {
+   "from": "C1.1.1",
+   "to": "Identity Management - Deactivation",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.2",
+   "to": "Identity Management - Deactivation",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.2",
+   "to": "Credential Management",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.2.1",
+   "to": "Credential Management - Sponsorship",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.1",
+   "to": "Credential Management - Registration",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.2",
+   "to": "Credential Management - Registration",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.2.1",
+   "to": "Credential Management - Generation & Issuance",
+   "relationship": "maps to (RD Table 6)",
+   "explanation": "The RD names the FICAM service Issuance"
+  },
+  {
+   "from": "C1.2.1",
+   "to": "Credential Management - Maintenance",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.2.1",
+   "to": "Credential Management - Revocation",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.3",
+   "to": "Access Management",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.3.1",
+   "to": "Access Management - Digital Policy Administration",
+   "relationship": "maps to (RD Table 6)",
+   "explanation": "The RD names the FICAM service Policy Administration"
+  },
+  {
+   "from": "C1.3.2",
+   "to": "Identity Management - Provisioning",
+   "relationship": "maps to (RD Table 6)",
+   "explanation": "The RD names the FICAM service Entitlement Management"
+  },
+  {
+   "from": "C1.3.2",
+   "to": "Identity Management - Provisioning",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.3.3",
+   "to": "Access Management - Authentication",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.3.4",
+   "to": "Access Management - Authorization",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.3",
+   "to": "Federation",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.2.2",
+   "to": "Federation",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.3",
+   "to": "Federation",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.3",
+   "to": "Federation - Attribute Exchange",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.1.3",
+   "to": "Federation - Policy Alignment",
+   "relationship": "maps to (RD Table 6)"
+  },
+  {
+   "from": "C1.2.2",
+   "to": "Federation - Policy Alignment",
+   "relationship": "maps to (RD Table 6)"
+  }
+ ]
+}
