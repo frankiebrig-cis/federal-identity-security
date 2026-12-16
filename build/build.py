@@ -108,13 +108,15 @@ def catalogs(ref):
 def uc_map(ref, uc, CATS):
     """Framework item -> the use cases that exercise it, mapped directly in data/use-cases.json
     (useCases[].frameworks). Indexed: every identity-flagged item of every catalog, plus any item a
-    use case lists. No crosswalk is used: an item with no use case listing it is a gap."""
+    use case lists. Headings (items other items sit under) are left out, except SP 800-53 base controls.
+    No crosswalk is used: an item with no use case listing it is a gap."""
     order = sorted((u["control"] for u in uc["useCases"]), key=lambda k: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", k)])
     U = {u["control"]: u for u in uc["useCases"]}
     M = {}
     for key, _, items in CATS:
         linked = {x for u in U.values() for x in u["fw"].get(key, [])}
-        ids = [i for i, it in items.items() if (it.get("identity") and not it.get("withdrawn")) or i in linked]
+        parents = {it.get("parent") for it in items.values()} if key != "sp80053" else set()  # headings group other items
+        ids = [i for i, it in items.items() if (it.get("identity") and not it.get("withdrawn") and i not in parents) or i in linked]
         M[key] = {i: [[k, "d"] for k in order if i in U[k]["fw"].get(key, [])] for i in ids}
     return M
 

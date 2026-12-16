@@ -29,10 +29,6 @@
     "sp80053": [
      "AC-2"
     ],
-    "csf": [
-     "PR.AA-01",
-     "PR.AA-05"
-    ],
     "r3": [
      "03.01.01"
     ],
@@ -41,6 +37,34 @@
     ],
     "cmmc": [
      "AC.L2-3.1.1"
+    ],
+    "csf": [
+     "PR.AA-01",
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Identity Stores"
+    ],
+    "dowzt": [
+     "1.1"
+    ],
+    "sp800207": [
+     "DS-IDM"
+    ],
+    "sp1835": [
+     "icam-identity-management"
+    ],
+    "ficam": [
+     "Identity Management - Creation"
+    ],
+    "dodicam": [
+     "C1.1.1"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "dodfed": [
+     "6.2.a"
     ]
    },
    "actors": "Account manager, supervisor, identity governance team",
@@ -85,6 +109,22 @@
     ],
     "csf": [
      "PR.AA-01"
+    ],
+    "ztmm": [
+     "id|Identity Stores",
+     "id|Automation & Orchestration"
+    ],
+    "dowzt": [
+     "1.9"
+    ],
+    "ficam": [
+     "Identity Management - Provisioning"
+    ],
+    "dodicam": [
+     "C1.3.2"
+    ],
+    "cyberai": [
+     "PR.AA-01"
     ]
    },
    "actors": "HR system, identity store, application owners",
@@ -124,14 +164,23 @@
     "sp80053": [
      "AC-2(3)"
     ],
-    "csf": [
-     "PR.AA-01"
-    ],
     "r2": [
      "3.5.6"
     ],
     "cmmc": [
      "IA.L2-3.5.6"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "ztmm": [
+     "id|Automation & Orchestration"
+    ],
+    "ficam": [
+     "Identity Management - Deactivation"
+    ],
+    "cyberai": [
+     "PR.AA-01"
     ]
    },
    "actors": "Identity store, identity governance",
@@ -171,9 +220,6 @@
     "sp80053": [
      "IA-4"
     ],
-    "csf": [
-     "PR.AA-01"
-    ],
     "r3": [
      "03.05.05"
     ],
@@ -184,6 +230,35 @@
     "cmmc": [
      "IA.L2-3.5.5",
      "IA.L2-3.5.6"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "ztmm": [
+     "id|Identity Stores"
+    ],
+    "dowzt": [
+     "1.1"
+    ],
+    "sp800207": [
+     "DS-IDM"
+    ],
+    "sp1835": [
+     "icam-identity-management"
+    ],
+    "ficam": [
+     "Identity Management - Creation",
+     "Identity Management - Identity Aggregation"
+    ],
+    "dodicam": [
+     "C1.1.1",
+     "C2.3"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "dodfed": [
+     "5.4"
     ]
    },
    "actors": "Identity store, agent registry",
@@ -221,6 +296,13 @@
     "sp80053": [
      "IA-4(4)"
     ],
+    "ficam": [
+     "Identity Management - Maintenance"
+    ],
+    "dodicam": [
+     "C3.1",
+     "C3.2"
+    ],
     "csf": [
      "PR.AA-01"
     ]
@@ -255,9 +337,6 @@
     "sp80053": [
      "PS-4"
     ],
-    "csf": [
-     "PR.AA-01"
-    ],
     "r3": [
      "03.09.02"
     ],
@@ -266,6 +345,16 @@
     ],
     "cmmc": [
      "PS.L2-3.9.2"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "ficam": [
+     "Identity Management - Deactivation",
+     "Credential Management - Revocation"
+    ],
+    "cyberai": [
+     "PR.AA-01"
     ]
    },
    "actors": "HR, supervisor, identity store",
@@ -303,9 +392,6 @@
     "sp80053": [
      "PS-5"
     ],
-    "csf": [
-     "PR.AA-05"
-    ],
     "r3": [
      "03.09.02"
     ],
@@ -314,6 +400,15 @@
     ],
     "cmmc": [
      "PS.L2-3.9.2"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ficam": [
+     "Identity Management - Maintenance"
+    ],
+    "cyberai": [
+     "PR.AA-05"
     ]
    },
    "actors": "HR, gaining and losing supervisors",
@@ -347,6 +442,14 @@
      "IA-12"
     ],
     "csf": [
+     "PR.AA-02"
+    ],
+    "ficam": [
+     "Identity Management - Identity Proofing",
+     "Credential Management - Sponsorship",
+     "Credential Management - Registration"
+    ],
+    "cyberai": [
      "PR.AA-02"
     ]
    },
@@ -383,6 +486,12 @@
     ],
     "csf": [
      "PR.AA-02"
+    ],
+    "ficam": [
+     "Identity Management - Identity Proofing"
+    ],
+    "cyberai": [
+     "PR.AA-02"
     ]
    },
    "actors": "Applicant, proofing service",
@@ -417,6 +526,12 @@
     ],
     "csf": [
      "PR.AA-02"
+    ],
+    "ficam": [
+     "Identity Management - Identity Proofing"
+    ],
+    "cyberai": [
+     "PR.AA-02"
     ]
    },
    "actors": "Proofing service, issuing sources",
@@ -449,9 +564,6 @@
     "sp80053": [
      "IA-2"
     ],
-    "csf": [
-     "PR.AA-03"
-    ],
     "r3": [
      "03.05.01"
     ],
@@ -462,6 +574,30 @@
     "cmmc": [
      "IA.L2-3.5.1",
      "IA.L2-3.5.2"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "sp800207": [
+     "Tenet 6"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-4"
+    ],
+    "ficam": [
+     "Access Management - Authentication"
+    ],
+    "dodicam": [
+     "C1.3.3"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "5.1.a"
     ]
    },
    "actors": "Employee or contractor, identity provider",
@@ -494,9 +630,6 @@
     "sp80053": [
      "IA-2(1)"
     ],
-    "csf": [
-     "PR.AA-03"
-    ],
     "r3": [
      "03.05.03"
     ],
@@ -505,6 +638,30 @@
     ],
     "cmmc": [
      "IA.L2-3.5.3"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.3"
+    ],
+    "dodztra": [
+     "1.1"
+    ],
+    "sp1835": [
+     "icam-multi-factor-authentication"
+    ],
+    "ficam": [
+     "Access Management - Authentication"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "5.1.b"
     ]
    },
    "actors": "Administrator, identity provider",
@@ -538,9 +695,6 @@
     "sp80053": [
      "IA-2(2)"
     ],
-    "csf": [
-     "PR.AA-03"
-    ],
     "r3": [
      "03.05.03"
     ],
@@ -549,6 +703,27 @@
     ],
     "cmmc": [
      "IA.L2-3.5.3"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.3"
+    ],
+    "dodztra": [
+     "1.1"
+    ],
+    "sp1835": [
+     "icam-multi-factor-authentication"
+    ],
+    "ficam": [
+     "Access Management - Authentication"
+    ],
+    "cyberai": [
+     "PR.AA-03"
     ]
    },
    "actors": "All users, identity provider",
@@ -582,9 +757,6 @@
     "sp80053": [
      "IA-2(8)"
     ],
-    "csf": [
-     "PR.AA-03"
-    ],
     "r3": [
      "03.05.04"
     ],
@@ -593,6 +765,18 @@
     ],
     "cmmc": [
      "IA.L2-3.5.4"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.3"
+    ],
+    "cyberai": [
+     "PR.AA-03"
     ]
    },
    "actors": "User, identity provider",
@@ -626,6 +810,19 @@
      "IA-2(12)"
     ],
     "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.3",
+     "1.5"
+    ],
+    "ficam": [
+     "Credential Management - Generation & Issuance"
+    ],
+    "cyberai": [
      "PR.AA-03"
     ]
    },
@@ -666,11 +863,28 @@
     "sp80053": [
      "IA-5"
     ],
+    "r3": [
+     "03.05.12"
+    ],
     "csf": [
      "PR.AA-01"
     ],
-    "r3": [
-     "03.05.12"
+    "dowzt": [
+     "1.5"
+    ],
+    "sp1835": [
+     "icam-access-credential-management"
+    ],
+    "ficam": [
+     "Credential Management - Generation & Issuance",
+     "Credential Management - Maintenance",
+     "Credential Management - Revocation"
+    ],
+    "dodicam": [
+     "C1.2.1"
+    ],
+    "cyberai": [
+     "PR.AA-01"
     ]
    },
    "actors": "Credential service, user, workload identity service",
@@ -704,11 +918,29 @@
     "sp80053": [
      "IA-11"
     ],
+    "r3": [
+     "03.05.01"
+    ],
     "csf": [
      "PR.AA-03"
     ],
-    "r3": [
-     "03.05.01"
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.8"
+    ],
+    "dodztra": [
+     "1.1"
+    ],
+    "sp800207": [
+     "Tenet 6"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "5.3"
     ]
    },
    "actors": "User, identity provider, continuous access evaluation",
@@ -741,9 +973,6 @@
     "sp80053": [
      "AC-17"
     ],
-    "csf": [
-     "PR.IR-01"
-    ],
     "r3": [
      "03.01.12"
     ],
@@ -758,6 +987,15 @@
      "AC.L2-3.1.13",
      "AC.L2-3.1.14",
      "AC.L2-3.1.15"
+    ],
+    "csf": [
+     "PR.IR-01"
+    ],
+    "sp800207": [
+     "PEP"
+    ],
+    "sp1835": [
+     "core-pep"
     ]
    },
    "actors": "Remote user, network enforcement point",
@@ -794,9 +1032,6 @@
     "sp80053": [
      "AC-19"
     ],
-    "csf": [
-     "PR.PS-01"
-    ],
     "r3": [
      "03.01.18"
     ],
@@ -807,6 +1042,15 @@
     "cmmc": [
      "AC.L2-3.1.18",
      "AC.L2-3.1.19"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ],
+    "dodztra": [
+     "2.2.2"
+    ],
+    "sp800207": [
+     "Tenet 4"
     ]
    },
    "actors": "User, device management",
@@ -841,9 +1085,6 @@
     "sp80053": [
      "AC-3"
     ],
-    "csf": [
-     "PR.AA-05"
-    ],
     "r3": [
      "03.01.02"
     ],
@@ -854,6 +1095,47 @@
     "cmmc": [
      "AC.L2-3.1.1",
      "AC.L2-3.1.2"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.2"
+    ],
+    "dodztra": [
+     "2.1"
+    ],
+    "sp800207": [
+     "Tenet 4",
+     "Tenet 6",
+     "PE",
+     "PEP"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-3",
+     "ID-SEG-REC-5"
+    ],
+    "sp1835": [
+     "core-pdp",
+     "core-pep"
+    ],
+    "ficam": [
+     "Access Management - Authorization"
+    ],
+    "dodicam": [
+     "C1.3.4"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "cosis": [
+     "AC-3"
+    ],
+    "dodfed": [
+     "6.2.c"
     ]
    },
    "actors": "Policy engine, enforcement points",
@@ -896,9 +1178,6 @@
     "sp80053": [
      "AC-5"
     ],
-    "csf": [
-     "PR.AA-05"
-    ],
     "r3": [
      "03.01.04"
     ],
@@ -907,6 +1186,18 @@
     ],
     "cmmc": [
      "AC.L2-3.1.4"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "sp1835": [
+     "icam-identity-governance"
+    ],
+    "ficam": [
+     "Governance - Identity Governance"
+    ],
+    "cyberai": [
+     "PR.AA-05"
     ]
    },
    "actors": "Identity governance, process owners",
@@ -941,9 +1232,6 @@
     "sp80053": [
      "AC-6"
     ],
-    "csf": [
-     "PR.AA-05"
-    ],
     "r3": [
      "03.01.05"
     ],
@@ -952,6 +1240,27 @@
     ],
     "cmmc": [
      "AC.L2-3.1.5"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.7"
+    ],
+    "sp800207": [
+     "DS-DAP"
+    ],
+    "sp1835": [
+     "icam-access-credential-management"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "airmf": [
+     "MAP 4.2"
     ]
    },
    "actors": "Authorization policy, identity governance, agent owners",
@@ -989,9 +1298,6 @@
     "sp80053": [
      "AC-6(2)"
     ],
-    "csf": [
-     "PR.AA-05"
-    ],
     "r3": [
      "03.01.06"
     ],
@@ -1000,6 +1306,15 @@
     ],
     "cmmc": [
      "AC.L2-3.1.6"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "dowzt": [
+     "1.4"
+    ],
+    "cyberai": [
+     "PR.AA-05"
     ]
    },
    "actors": "Administrator, privileged access management",
@@ -1032,9 +1347,6 @@
     "sp80053": [
      "AC-6(5)"
     ],
-    "csf": [
-     "PR.AA-05"
-    ],
     "r3": [
      "03.01.06",
      "03.01.07"
@@ -1048,6 +1360,25 @@
      "AC.L2-3.1.5",
      "AC.L2-3.1.7",
      "AC.L2-3.1.15"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.4"
+    ],
+    "dodztra": [
+     "2.3",
+     "2.4"
+    ],
+    "ficam": [
+     "Access Management - Privileged Access Management"
+    ],
+    "cyberai": [
+     "PR.AA-05"
     ]
    },
    "actors": "Privileged access management, system owners",
@@ -1083,11 +1414,29 @@
     "sp80053": [
      "AC-6(7)"
     ],
+    "r3": [
+     "03.01.05"
+    ],
     "csf": [
      "PR.AA-05"
     ],
-    "r3": [
-     "03.01.05"
+    "ztmm": [
+     "id|Governance"
+    ],
+    "dowzt": [
+     "1.7"
+    ],
+    "sp1835": [
+     "icam-identity-governance"
+    ],
+    "ficam": [
+     "Governance - Identity Governance"
+    ],
+    "dodicam": [
+     "C2.2"
+    ],
+    "cyberai": [
+     "PR.AA-05"
     ]
    },
    "actors": "Identity governance, supervisors, agent owners",
@@ -1120,9 +1469,6 @@
     "sp80053": [
      "AC-6(9)"
     ],
-    "csf": [
-     "PR.PS-04"
-    ],
     "r3": [
      "03.01.07"
     ],
@@ -1131,6 +1477,15 @@
     ],
     "cmmc": [
      "AC.L2-3.1.7"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ],
+    "dowzt": [
+     "1.4"
+    ],
+    "dodztra": [
+     "2.4"
     ]
    },
    "actors": "Privileged access management, logging pipeline",
@@ -1164,6 +1519,18 @@
      "AC-2(7)"
     ],
     "csf": [
+     "PR.AA-05"
+    ],
+    "dowzt": [
+     "1.4"
+    ],
+    "dodztra": [
+     "2.4"
+    ],
+    "ficam": [
+     "Access Management - Privileged Access Management"
+    ],
+    "cyberai": [
      "PR.AA-05"
     ]
    },
@@ -1201,8 +1568,34 @@
      "AC-16"
     ],
     "csf": [
-     "PR.AA-05",
-     "ID.AM-07"
+     "ID.AM-07",
+     "PR.AA-05"
+    ],
+    "dowzt": [
+     "1.2"
+    ],
+    "dodztra": [
+     "2.1"
+    ],
+    "sp800207": [
+     "Tenet 4",
+     "DS-DAP"
+    ],
+    "ficam": [
+     "Access Management - Digital Policy Administration"
+    ],
+    "dodicam": [
+     "C1.3.1"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "dodfed": [
+     "4.2.d",
+     "4.3.g",
+     "4.4.g-2",
+     "4.6.e",
+     "6.2.c"
     ]
    },
    "actors": "Authorization policy, data classification",
@@ -1238,6 +1631,15 @@
     ],
     "csf": [
      "PR.AA-01"
+    ],
+    "dowzt": [
+     "1.1"
+    ],
+    "dodicam": [
+     "C1.1.2"
+    ],
+    "cyberai": [
+     "PR.AA-01"
     ]
    },
    "actors": "Agent registry, application owners",
@@ -1271,9 +1673,6 @@
     "sp80053": [
      "IA-9"
     ],
-    "csf": [
-     "PR.AA-03"
-    ],
     "r2": [
      "3.5.1",
      "3.5.2"
@@ -1281,6 +1680,18 @@
     "cmmc": [
      "IA.L2-3.5.1",
      "IA.L2-3.5.2"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-2"
+    ],
+    "dodicam": [
+     "C1.1.2"
+    ],
+    "cyberai": [
+     "PR.AA-03"
     ]
    },
    "actors": "Workload identity service, identity-tier enforcement point",
@@ -1315,6 +1726,12 @@
      "IA-13(3)"
     ],
     "csf": [
+     "PR.AA-04"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-5"
+    ],
+    "cyberai": [
      "PR.AA-04"
     ]
    },
@@ -1356,6 +1773,30 @@
     ],
     "csf": [
      "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.2"
+    ],
+    "sp800207": [
+     "PE"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-3"
+    ],
+    "sp1835": [
+     "core-pdp"
+    ],
+    "ficam": [
+     "Access Management - Authorization"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "airmf": [
+     "MAP 4.2"
     ]
    },
    "actors": "Policy engine, agent, identity-tier enforcement point",
@@ -1390,6 +1831,25 @@
     ],
     "csf": [
      "PR.AA-03"
+    ],
+    "dowzt": [
+     "1.5"
+    ],
+    "sp1835": [
+     "icam-federated-identity"
+    ],
+    "ficam": [
+     "Federation - Authentication Broker"
+    ],
+    "dodicam": [
+     "C1.1.3"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "4.2.a",
+     "5.1.a"
     ]
    },
    "actors": "Public user or partner, federation broker",
@@ -1424,6 +1884,18 @@
     ],
     "csf": [
      "PR.AA-03"
+    ],
+    "dowzt": [
+     "1.5"
+    ],
+    "dodicam": [
+     "C1.2.2"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "3.e"
     ]
    },
    "actors": "Visiting federal employee, relying application",
@@ -1458,6 +1930,15 @@
     ],
     "csf": [
      "PR.AA-03"
+    ],
+    "dodicam": [
+     "C1.2.2"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "5.1.b"
     ]
    },
    "actors": "Public user, federation broker",
@@ -1488,6 +1969,21 @@
     ],
     "csf": [
      "PR.AA-04"
+    ],
+    "dowzt": [
+     "1.5"
+    ],
+    "sp1835": [
+     "icam-federated-identity"
+    ],
+    "ficam": [
+     "Federation - Policy Alignment"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "dodfed": [
+     "5.1.f"
     ]
    },
    "actors": "Federation broker, relying parties",
@@ -1520,6 +2016,23 @@
     ],
     "csf": [
      "PR.AA-04"
+    ],
+    "dowzt": [
+     "1.9"
+    ],
+    "ficam": [
+     "Federation - Authentication Broker"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "dodfed": [
+     "4.1.d",
+     "4.2.a",
+     "4.3.j",
+     "4.6.b",
+     "4.6.i",
+     "5.1.d"
     ]
    },
    "actors": "Identity provider, token service, their operators",
@@ -1600,6 +2113,12 @@
     ],
     "csf": [
      "PR.AA-04"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "dodfed": [
+     "4.4.i"
     ]
    },
    "actors": "Identity-tier enforcement point, relying application",
@@ -1635,6 +2154,16 @@
      "SC-23"
     ],
     "csf": [
+     "PR.AA-04"
+    ],
+    "sp800207": [
+     "Tenet 3",
+     "PA"
+    ],
+    "sp1835": [
+     "core-pdp"
+    ],
+    "cyberai": [
      "PR.AA-04"
     ]
    },
@@ -1674,9 +2203,6 @@
     "sp80053": [
      "AC-12"
     ],
-    "csf": [
-     "PR.AA-05"
-    ],
     "r3": [
      "03.01.11"
     ],
@@ -1685,6 +2211,25 @@
     ],
     "cmmc": [
      "AC.L2-3.1.11"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.8"
+    ],
+    "sp800207": [
+     "Tenet 3",
+     "PA"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "dodfed": [
+     "5.3"
     ]
    },
    "actors": "Policy administrator, continuous access evaluation",
@@ -1723,9 +2268,6 @@
     "sp80053": [
      "AU-2"
     ],
-    "csf": [
-     "PR.PS-04"
-    ],
     "r3": [
      "03.03.01"
     ],
@@ -1734,6 +2276,12 @@
     ],
     "cmmc": [
      "AU.L2-3.3.1"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ],
+    "dodfed": [
+     "5.5.1"
     ]
    },
    "actors": "Logging pipeline, system owners",
@@ -1796,14 +2344,20 @@
     "sp80053": [
      "AU-12"
     ],
-    "csf": [
-     "PR.PS-04"
-    ],
     "r2": [
      "3.3.1"
     ],
     "cmmc": [
      "AU.L2-3.3.1"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ],
+    "sp800207": [
+     "Tenet 7"
+    ],
+    "dodicam": [
+     "C2.1"
     ]
    },
    "actors": "All components, logging pipeline",
@@ -1846,14 +2400,14 @@
     "sp80053": [
      "AU-11"
     ],
-    "csf": [
-     "PR.PS-04"
-    ],
     "r2": [
      "3.3.1"
     ],
     "cmmc": [
      "AU.L2-3.3.1"
+    ],
+    "csf": [
+     "PR.PS-04"
     ]
    },
    "actors": "Logging pipeline",
@@ -1916,11 +2470,20 @@
     "sp80053": [
      "AU-6"
     ],
+    "r3": [
+     "03.03.05"
+    ],
     "csf": [
      "DE.AE-02"
     ],
-    "r3": [
-     "03.03.05"
+    "ztmm": [
+     "id|Visibility & Analytics"
+    ],
+    "sp800207": [
+     "Tenet 7"
+    ],
+    "dodfed": [
+     "5.5.2"
     ]
    },
    "actors": "Security operations",
@@ -1955,14 +2518,20 @@
     "sp80053": [
      "AU-6(3)"
     ],
-    "csf": [
-     "DE.AE-03"
-    ],
     "r2": [
      "3.3.5"
     ],
     "cmmc": [
      "AU.L2-3.3.5"
+    ],
+    "csf": [
+     "DE.AE-03"
+    ],
+    "dodicam": [
+     "C2.1"
+    ],
+    "dodfed": [
+     "4.2.e"
     ]
    },
    "actors": "Security operations",
@@ -1995,6 +2564,25 @@
     ],
     "csf": [
      "DE.CM-03"
+    ],
+    "ztmm": [
+     "id|Risk Assessments",
+     "id|Visibility & Analytics"
+    ],
+    "dowzt": [
+     "1.6"
+    ],
+    "dodztra": [
+     "1.2"
+    ],
+    "sp1835": [
+     "sa-identity-monitoring"
+    ],
+    "ficam": [
+     "Governance - Analytics"
+    ],
+    "dodfed": [
+     "5.5.2"
     ]
    },
    "actors": "Identity threat detection",
@@ -2032,6 +2620,13 @@
     "csf": [
      "DE.CM-03",
      "RS.MI-01"
+    ],
+    "ztmm": [
+     "id|Risk Assessments",
+     "id|Automation & Orchestration"
+    ],
+    "ficam": [
+     "Governance - Mitigation"
     ]
    },
    "actors": "Identity threat detection, security operations",
@@ -2071,8 +2666,17 @@
      "SI-4"
     ],
     "csf": [
+     "DE.AE-02",
+     "DE.CM-01",
      "DE.CM-03",
      "DE.CM-09"
+    ],
+    "ztmm": [
+     "id|Visibility & Analytics"
+    ],
+    "airmf": [
+     "MANAGE 4.1",
+     "MEASURE 2.4"
     ]
    },
    "actors": "Security operations",
@@ -2116,7 +2720,14 @@
      "IR-4"
     ],
     "csf": [
-     "RS.MI-01"
+     "DE.AE-04",
+     "RS.AN-03",
+     "RS.MA-01",
+     "RS.MI-01",
+     "RS.MI-02"
+    ],
+    "airmf": [
+     "MANAGE 4.3"
     ]
    },
    "actors": "Incident responders",
@@ -2230,7 +2841,8 @@
      "PM-16"
     ],
     "csf": [
-     "ID.RA-02"
+     "ID.RA-02",
+     "ID.RA-03"
     ]
    },
    "actors": "Agency security program",
@@ -2306,10 +2918,6 @@
     "sp80053": [
      "SC-13"
     ],
-    "csf": [
-     "PR.DS-01",
-     "PR.DS-02"
-    ],
     "r3": [
      "03.13.11"
     ],
@@ -2318,6 +2926,10 @@
     ],
     "cmmc": [
      "SC.L2-3.13.11"
+    ],
+    "csf": [
+     "PR.DS-01",
+     "PR.DS-02"
     ]
    },
    "actors": "Key management, system owners",
@@ -2352,6 +2964,9 @@
    "frameworks": {
     "sp80053": [
      "SC-17"
+    ],
+    "sp800207": [
+     "DS-PKI"
     ],
     "csf": [
      "PR.AA-03"
@@ -2388,6 +3003,9 @@
    "frameworks": {
     "sp80053": [
      "IA-5(2)"
+    ],
+    "sp800207": [
+     "DS-PKI"
     ],
     "csf": [
      "PR.AA-03"
@@ -2427,6 +3045,9 @@
     ],
     "csf": [
      "PR.DS-02"
+    ],
+    "sp800207": [
+     "Tenet 2"
     ]
    },
    "actors": "Enforcement points, data protection",
@@ -2461,14 +3082,25 @@
     "sp80053": [
      "SC-8(1)"
     ],
-    "csf": [
-     "PR.DS-02"
-    ],
     "r2": [
      "3.1.13"
     ],
     "cmmc": [
      "AC.L2-3.1.13"
+    ],
+    "csf": [
+     "PR.DS-02"
+    ],
+    "sp800207": [
+     "Tenet 2"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-1"
+    ],
+    "dodfed": [
+     "4.3.j",
+     "4.6.i",
+     "6.2.d"
     ]
    },
    "actors": "Network enforcement points",
@@ -2535,14 +3167,17 @@
     "sp80053": [
      "SC-28(1)"
     ],
-    "csf": [
-     "PR.DS-01"
-    ],
     "r2": [
      "3.1.19"
     ],
     "cmmc": [
      "AC.L2-3.1.19"
+    ],
+    "csf": [
+     "PR.DS-01"
+    ],
+    "dodfed": [
+     "6.2.d"
     ]
    },
    "actors": "Data protection, key management",
@@ -2577,10 +3212,6 @@
     "sp80053": [
      "CM-8"
     ],
-    "csf": [
-     "ID.AM-01",
-     "ID.AM-02"
-    ],
     "r3": [
      "03.04.10"
     ],
@@ -2589,6 +3220,20 @@
     ],
     "cmmc": [
      "CM.L2-3.4.1"
+    ],
+    "csf": [
+     "ID.AM-01",
+     "ID.AM-02",
+     "ID.AM-08"
+    ],
+    "dodztra": [
+     "2.2.1"
+    ],
+    "sp800207": [
+     "Tenet 1"
+    ],
+    "airmf": [
+     "GOVERN 1.6"
     ]
    },
    "actors": "Asset management, agent registry",
@@ -2658,6 +3303,18 @@
     ],
     "csf": [
      "DE.CM-09"
+    ],
+    "sp800207": [
+     "Tenet 5"
+    ],
+    "dodfed": [
+     "3.b",
+     "4.2.b"
+    ],
+    "airmf": [
+     "GOVERN 1.5",
+     "MANAGE 3.1",
+     "MANAGE 4.1"
     ]
    },
    "actors": "CDM, system owners, authorizing official",
@@ -2694,9 +3351,6 @@
     "sp80053": [
      "CM-2"
     ],
-    "csf": [
-     "PR.PS-01"
-    ],
     "r3": [
      "03.04.01"
     ],
@@ -2705,6 +3359,9 @@
     ],
     "cmmc": [
      "CM.L2-3.4.1"
+    ],
+    "csf": [
+     "PR.PS-01"
     ]
    },
    "actors": "Device management",
@@ -2741,6 +3398,12 @@
     ],
     "csf": [
      "PR.PS-01"
+    ],
+    "dodztra": [
+     "2.2.3"
+    ],
+    "sp800207": [
+     "Tenet 5"
     ]
    },
    "actors": "Device management, posture management",
@@ -2777,6 +3440,12 @@
     ],
     "csf": [
      "ID.RA-01"
+    ],
+    "dodztra": [
+     "2.2.2"
+    ],
+    "airmf": [
+     "MEASURE 2.7"
     ]
    },
    "actors": "Vulnerability management",
@@ -2814,6 +3483,9 @@
     "csf": [
      "ID.RA-01",
      "PR.PS-02"
+    ],
+    "dodztra": [
+     "2.2.3"
     ]
    },
    "actors": "System owners, vulnerability management",
@@ -2849,6 +3521,7 @@
      "SI-2(7)"
     ],
     "csf": [
+     "ID.IM-03",
      "ID.RA-01"
     ]
    },
@@ -2984,10 +3657,6 @@
     "sp80053": [
      "AC-4"
     ],
-    "csf": [
-     "PR.IR-01",
-     "PR.DS-02"
-    ],
     "r3": [
      "03.01.03"
     ],
@@ -2996,6 +3665,11 @@
     ],
     "cmmc": [
      "AC.L2-3.1.3"
+    ],
+    "csf": [
+     "ID.AM-03",
+     "PR.DS-02",
+     "PR.IR-01"
     ]
    },
    "actors": "Network enforcement points, data protection",
@@ -3062,7 +3736,16 @@
     "sp80053": [
      "AC-1"
     ],
+    "ztmm": [
+     "id|Governance"
+    ],
+    "ficam": [
+     "Access Management - Digital Policy Administration"
+    ],
     "csf": [
+     "GV.OC-03",
+     "GV.PO",
+     "GV.RR-02",
      "PR.AA-05"
     ]
    },
@@ -3097,9 +3780,6 @@
     "sp80053": [
      "AC-18"
     ],
-    "csf": [
-     "PR.AA-05"
-    ],
     "r3": [
      "03.01.16"
     ],
@@ -3110,6 +3790,10 @@
     "cmmc": [
      "AC.L2-3.1.16",
      "AC.L2-3.1.17"
+    ],
+    "csf": [
+     "PR.AA-05",
+     "PR.IR-01"
     ]
    },
    "actors": "Network team, endpoint team",
@@ -3145,9 +3829,6 @@
     "sp80053": [
      "AC-20"
     ],
-    "csf": [
-     "ID.AM-02"
-    ],
     "r3": [
      "03.01.20"
     ],
@@ -3158,6 +3839,15 @@
     "cmmc": [
      "AC.L2-3.1.20",
      "AC.L2-3.1.21"
+    ],
+    "csf": [
+     "GV.SC-02",
+     "ID.AM-02",
+     "PR.IR-01"
+    ],
+    "airmf": [
+     "GOVERN 6.1",
+     "MANAGE 3.1"
     ]
    },
    "actors": "System owner, policy administrator, external partners",
@@ -3273,6 +3963,18 @@
     ],
     "csf": [
      "ID.IM-02"
+    ],
+    "dodfed": [
+     "3.b",
+     "4.3.e",
+     "4.4.f",
+     "4.4.k",
+     "4.6.c"
+    ],
+    "airmf": [
+     "GOVERN 4.3",
+     "MEASURE 2.6",
+     "MEASURE 2.7"
     ]
    },
    "actors": "Control assessors, ISSO",
@@ -3306,7 +4008,8 @@
      "CM-10"
     ],
     "csf": [
-     "PR.PS-01"
+     "PR.PS-01",
+     "PR.PS-02"
     ]
    },
    "actors": "Endpoint team, software asset manager",
@@ -3368,7 +4071,11 @@
      "CM-14"
     ],
     "csf": [
+     "ID.RA-09",
      "PR.PS-02"
+    ],
+    "airmf": [
+     "MANAGE 3.2"
     ]
    },
    "actors": "Endpoint team, PKI team",
@@ -3400,6 +4107,10 @@
     ],
     "csf": [
      "PR.PS-01"
+    ],
+    "dodfed": [
+     "4.3.h",
+     "4.6.f"
     ]
    },
    "actors": "Change board, system owner, ICAM team",
@@ -3506,6 +4217,12 @@
     ],
     "csf": [
      "RS.MA-01"
+    ],
+    "dodfed": [
+     "4.3.k"
+    ],
+    "airmf": [
+     "GOVERN 6.2"
     ]
    },
    "actors": "Incident response, ICAM operations",
@@ -3539,7 +4256,11 @@
     "sp80053": [
      "IA-1"
     ],
+    "ztmm": [
+     "id|Governance"
+    ],
     "csf": [
+     "GV.PO",
      "PR.AA-01"
     ]
    },
@@ -3577,9 +4298,6 @@
     "sp80053": [
      "IA-3"
     ],
-    "csf": [
-     "PR.AA-03"
-    ],
     "r3": [
      "03.05.02"
     ],
@@ -3590,6 +4308,15 @@
     "cmmc": [
      "IA.L2-3.5.1",
      "IA.L2-3.5.2"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "dodicam": [
+     "C1.1.2"
+    ],
+    "cyberai": [
+     "PR.AA-03"
     ]
    },
    "actors": "Endpoint and network teams, PKI team",
@@ -3629,7 +4356,8 @@
      "IR-5"
     ],
     "csf": [
-     "RS.MA-01"
+     "RS.MA-01",
+     "RS.MA-03"
     ]
    },
    "actors": "SOC, incident response team",
@@ -3724,14 +4452,14 @@
     "sp80053": [
      "MP-7"
     ],
-    "csf": [
-     "PR.DS-01"
-    ],
     "r2": [
      "3.1.21"
     ],
     "cmmc": [
      "AC.L2-3.1.21"
+    ],
+    "csf": [
+     "PR.DS-01"
     ]
    },
    "actors": "Endpoint team",
@@ -3764,6 +4492,9 @@
      "PE-2"
     ],
     "csf": [
+     "PR.AA-06"
+    ],
+    "cyberai": [
      "PR.AA-06"
     ]
    },
@@ -3828,8 +4559,18 @@
     "sp80053": [
      "RA-3"
     ],
+    "ztmm": [
+     "id|Risk Assessments"
+    ],
     "csf": [
+     "GV.RM-03",
      "ID.RA-01"
+    ],
+    "airmf": [
+     "MAP 1.6",
+     "MAP 4.1",
+     "MAP 5.1",
+     "MEASURE 2.10"
     ]
    },
    "actors": "Risk officer, ISSO, SOC",
@@ -3964,7 +4705,27 @@
      "SC-16"
     ],
     "csf": [
+     "PR.AA-04",
      "PR.DS-02"
+    ],
+    "ficam": [
+     "Federation - Attribute Exchange"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "dodfed": [
+     "4.2.c",
+     "4.2.d",
+     "4.3.f",
+     "4.3.g",
+     "4.4.g-2",
+     "4.6.d",
+     "4.6.e",
+     "5.1.c",
+     "5.1.e",
+     "5.2",
+     "6.2.b"
     ]
    },
    "actors": "Federation and PKI teams",
@@ -4098,6 +4859,7 @@
      "SC-39"
     ],
     "csf": [
+     "PR.DS-10",
      "PR.IR-01"
     ]
    },
@@ -4129,7 +4891,8 @@
      "SC-4"
     ],
     "csf": [
-     "PR.DS-01"
+     "PR.DS-01",
+     "PR.DS-10"
     ]
    },
    "actors": "Platform and data teams",
@@ -4257,7 +5020,12 @@
      "SI-7"
     ],
     "csf": [
-     "PR.DS-01"
+     "ID.RA-09",
+     "PR.DS-01",
+     "DE.CM-09"
+    ],
+    "airmf": [
+     "MANAGE 3.2"
     ]
    },
    "actors": "Endpoint and PKI teams",
@@ -4328,6 +5096,12 @@
     ],
     "cmmc": [
      "AC.L2-3.1.8"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "cyberai": [
+     "PR.AA-03"
     ]
    },
    "actors": "Identity provider, security operations",
@@ -4407,6 +5181,9 @@
     ],
     "cmmc": [
      "AC.L2-3.1.10"
+    ],
+    "csf": [
+     "PR.PS-01"
     ]
    },
    "actors": "User, device management",
@@ -4446,6 +5223,15 @@
     ],
     "cmmc": [
      "AC.L2-3.1.22"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "cosis": [
+     "AC-22"
     ]
    },
    "actors": "Designated posters, content owners, data protection team",
@@ -4495,6 +5281,12 @@
      "IA.L2-3.5.8",
      "IA.L2-3.5.9",
      "IA.L2-3.5.10"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "cyberai": [
+     "PR.AA-01"
     ]
    },
    "actors": "User, identity provider",
@@ -4539,6 +5331,12 @@
     ],
     "cmmc": [
      "IA.L2-3.5.11"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "cyberai": [
+     "PR.AA-03"
     ]
    },
    "actors": "User, identity provider",
@@ -4553,6 +5351,81 @@
    "evidence": "Sign-in page and device settings",
    "references": [
     "sp171"
+   ]
+  },
+  {
+   "control": "CA-3",
+   "summary": "Approve and record every federation trust agreement",
+   "theme": "fed",
+   "appliesTo": [
+    "people",
+    "nonHuman"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "CA-3"
+    ],
+    "dodfed": [
+     "3.a",
+     "3.c",
+     "3.d",
+     "3.e",
+     "4.1.a",
+     "4.1.b",
+     "4.1.c",
+     "4.1.d",
+     "4.1.e",
+     "4.1.f",
+     "4.2.f",
+     "4.3.a",
+     "4.3.b",
+     "4.3.c",
+     "4.3.d",
+     "4.3.h",
+     "4.3.i",
+     "4.4.a",
+     "4.4.b",
+     "4.4.c",
+     "4.4.d",
+     "4.4.e",
+     "4.4.g",
+     "4.4.h",
+     "4.4.j",
+     "4.4.l",
+     "4.5.a",
+     "4.5.b",
+     "4.5.c",
+     "4.6.a",
+     "4.6.f",
+     "4.6.g",
+     "4.6.h",
+     "5.1.g",
+     "6.1",
+     "6.2.e",
+     "6.2.f"
+    ]
+   },
+   "actors": "Federation authority, identity provider and relying party owners, partner organizations",
+   "trigger": "A partner, identity provider or relying party asks to join, change or leave a federation",
+   "steps": [
+    {
+     "component": "fed",
+     "action": "Records the trust agreement: parties, assurance levels, attributes exchanged, security requirements and notice periods"
+    },
+    {
+     "component": "iga",
+     "action": "Routes the agreement for approval by the federation authority and schedules its periodic review"
+    },
+    {
+     "component": "fed",
+     "action": "Admits the partner's metadata only after approval, and removes it when the agreement ends or a required audit is missed"
+    }
+   ],
+   "outcome": "Every federated identity provider and relying party runs under an approved, current agreement",
+   "evidence": "Approved agreements and practice statements; review and audit records; metadata registry matched to agreements",
+   "references": [
+    "dodicamff",
+    "sp80063"
    ]
   }
  ]

@@ -825,6 +825,14 @@
      "M",
      "H"
     ]
+   },
+   "CA-3": {
+    "title": "Information Exchange",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
    }
   }
  },

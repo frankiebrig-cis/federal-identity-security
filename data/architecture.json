@@ -1434,7 +1434,8 @@
     "IA-8(1)",
     "IA-8(2)",
     "IA-8(4)",
-    "IA-13"
+    "IA-13",
+    "CA-3"
    ],
    "csfSite": [
     "PR.AA-04"
@@ -1510,6 +1511,11 @@
      "document": "sp1835",
      "type": "guide",
      "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Federated Identity"
+    },
+    {
+     "document": "dodicamff",
+     "type": "guide",
+     "reason": "How DoD ICAM service providers federate: trust agreements, minimum identity attributes, assertion content, reauthentication and federation monitoring"
     }
    ]
   },
