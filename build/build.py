@@ -257,12 +257,13 @@ def schema_errors():
 def check_sets(ref):
     """Catalogs match the edition their reference document cites; crosswalk ids exist in both catalogs."""
     errs, docs = [], {d["id"]: d for d in ref["documents"]}
+    fwn = {f[0]: f[1] for f in ref["frameworkSets"]}
     cats = {f.stem: json.loads(f.read_text()) for f in sorted((DATA / "catalogs").glob("*.json"))}
     for k, c in cats.items():
         if c["framework"] != k: errs.append(f"catalogs/{k}.json: framework is {c['framework']}")
         d = docs.get(c["document"])
         if not d: errs.append(f"catalogs/{k}.json: unknown document {c['document']}")
-        elif c["edition"] not in d["n"] + " " + d["d"]:
+        elif c["edition"] not in d["n"] + " " + d["d"] + " " + fwn.get(k, ""):
             errs.append(f"catalogs/{k}.json: edition '{c['edition']}' is not the one {c['document']} cites ({d['n']}, {d['d']})")
         ids = [i["id"] for i in c["items"]]
         for x in sorted({i for i in ids if ids.count(i) > 1}): errs.append(f"catalogs/{k}.json: duplicate id {x}")
@@ -272,9 +273,12 @@ def check_sets(ref):
         for side in ("from", "to"):
             c = cats.get(x[side])
             if not c: errs.append(f"crosswalks/{f.name}: no catalog {x[side]}"); continue
-            live = {i["id"] for i in c["items"] if not i.get("withdrawn")}
-            bad = sorted({p[side] for p in x["pairs"]} - live)
-            if bad: errs.append(f"crosswalks/{f.name}: {side} ids not in {x[side]} (or withdrawn): {', '.join(bad[:8])}")
+            allids = {i["id"] for i in c["items"]}
+            gone = {i["id"] for i in c["items"] if i.get("withdrawn")}
+            used = {p[side] for p in x["pairs"]}
+            bad = sorted(used - allids)
+            if bad: errs.append(f"crosswalks/{f.name}: {side} ids not in {x[side]}: {', '.join(bad[:8])}")
+            if used & gone: print(f"info: crosswalks/{f.name}: {side} names withdrawn {x[side]} items {', '.join(sorted(used & gone)[:8])}")
     return errs
 
 

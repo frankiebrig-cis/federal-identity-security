@@ -24,6 +24,9 @@ SRC = {
     "sp80063a": "https://pages.nist.gov/800-63-4/sp800-63a.html",
     "sp80063b": "https://pages.nist.gov/800-63-4/sp800-63b.html",
     "sp80063c": "https://pages.nist.gov/800-63-4/sp800-63c.html",
+    "r2": "https://csrc.nist.gov/files/pubs/sp/800/171/r2/upd1/final/docs/sp800-171r2-security-reqs.xlsx",
+    "r2r3": "https://csrc.nist.gov/files/pubs/sp/800/171/r3/final/docs/sp800-171r2-to-r3-analysis.xlsx",
+    "csf-refs": "https://csrc.nist.gov/extensions/nudp/services/json/csf/download?olirids=all",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
@@ -31,7 +34,7 @@ OFFLINE = "--offline" in sys.argv
 
 
 def fetch(key):
-    p = CACHE / (key + Path(SRC[key]).suffix)
+    p = CACHE / (key + (Path(SRC[key].split("?")[0]).suffix or ".xlsx"))
     if not p.exists():
         if OFFLINE: sys.exit(f"missing cached {p}")
         CACHE.mkdir(exist_ok=True)
@@ -193,6 +196,74 @@ def sp1835():
         mk(rcsf, "csf", scsf, "NIST SP 1800-35 Volume E: CSF 2.0 subcategory mappings, general reference architecture")
 
 
+# ---------- SP 800-171 Rev 2, CMMC Level 2, Rev 2 -> Rev 3 ----------
+CMMC_FAM = {"Access Control": "AC", "Awareness and Training": "AT", "Audit and Accountability": "AU", "Configuration Management": "CM",
+            "Identification and Authentication": "IA", "Incident Response": "IR", "Maintenance": "MA", "Media Protection": "MP",
+            "Personnel Security": "PS", "Physical Protection": "PE", "Risk Assessment": "RA", "Security Assessment": "CA",
+            "System and Communications Protection": "SC", "System and Information Integrity": "SI"}
+
+
+def xlsx_rows(key, sheet):
+    import io, openpyxl, warnings
+    warnings.filterwarnings("ignore")
+    b, src = fetch(key)
+    wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True)
+    return [[(str(v).strip() if v is not None else "") for v in r] for r in wb[sheet].iter_rows(values_only=True)], src
+
+
+def r2_and_cmmc(identity_extra):
+    rows, src = xlsx_rows("r2", "SP 800-171")
+    hdr = rows[0]; F, I, T = hdr.index("Family"), hdr.index("Identifier"), next(i for i, h in enumerate(hdr) if h.strip() == "Security Requirement")
+    items, cm, pairs, fams = [], [], [], {}
+    for r in rows[1:]:
+        if not r[I]: continue
+        fam = r[F].title().replace(" And ", " and "); fid = "3." + r[I].split(".")[1]
+        if fam not in fams:
+            fams[fam] = fid; items.append({"id": fid, "title": fam, "level": "family"})
+            cm.append({"id": CMMC_FAM[fam], "title": fam, "level": "domain"})
+        it = {"id": r[I], "title": r[T], "level": "requirement", "parent": fid}
+        if fam in ("Access Control", "Identification and Authentication") or r[I] in identity_extra: it["identity"] = True
+        items.append(it)
+        pid = f"{CMMC_FAM[fam]}.L2-{r[I]}"
+        cm.append({"id": pid, "title": r[T], "level": "practice", "parent": CMMC_FAM[fam]} | ({"identity": True} if it.get("identity") else {}))
+        pairs.append({"from": pid, "to": r[I], "relationship": "equivalent"})
+    r2 = {"framework": "r2", "document": "dfars", "release": "Rev 2 (Feb 2020, upd 1 Jan 2021)", "edition": "Rev 2", "released": "2021-01-28",
+          "source": src | {"name": "NIST SP 800-171 Rev 2 security requirements spreadsheet"},
+          "identityRule": "Families 3.1 Access Control and 3.5 Identification and Authentication, plus requirements the site maps", "items": items}
+    cmmc = {"framework": "cmmc", "document": "cmmc", "release": "Level 2 (32 CFR 170.14)", "edition": "Level 2", "released": "2024-12-16",
+            "source": src | {"name": "CMMC Level 2 practices: the 110 SP 800-171 Rev 2 requirements (32 CFR 170.14(c)(3)), ids in the CMMC model's DOMAIN.L2-requirement form"},
+            "identityRule": "AC and IA domains, plus practices the site maps", "items": cm}
+    xw = {"from": "cmmc", "to": "r2", "official": True, "source": {"name": "32 CFR 170.14(c)(3): CMMC Level 2 is the 110 security requirements of NIST SP 800-171 Rev 2", "url": "https://dodcio.defense.gov/CMMC/About/"}, "pairs": pairs}
+    rows, src = xlsx_rows("r2r3", "Change Analysis 800-171 R2-R3")
+    hdr = rows[0]; a, b, w = hdr.index("SP 800-171 R2 Identifier"), hdr.index("SP 800-171 R3 Identifier"), [i for i, h in enumerate(hdr) if "Withdrawn" in h][0]
+    rr = []
+    for r in rows[1:]:
+        if not (r[a] and r[b]): continue
+        if r[a] == "3.11.4" and r[0] == "Security Assessment": r[a] = "3.12.4"  # source typo: Rev 2 3.12.4 listed as 3.11.4
+        for t in re.findall(r"03\.\d\d\.\d\d", r[b]):
+            rr.append({"from": r[a], "to": t, "relationship": "withdrawn into" if r[w] else "transition"})
+    xr = {"from": "r2", "to": "r3", "official": True, "source": src | {"name": "NIST SP 800-171 Rev 3: analysis of changes from Rev 2 (Change Analysis sheet)"}, "pairs": rr}
+    return r2, cmmc, xw, xr
+
+
+# ---------- CSF 2.0 -> SP 800-53 Rev 5.2.0 (NIST informative references) ----------
+def csf_to_53():
+    rows, src = xlsx_rows("csf-refs", "CSF 2.0")
+    pairs = []
+    for r in rows[2:]:
+        sub = next((m[1] for v in r[:3] for m in [re.match(r"^([A-Z]{2}\.[A-Z]{2}-\d\d)\b", v)] if m), None)
+        if not sub: continue
+        for v in r:
+            for line in v.split("\n"):
+                m = re.match(r"^SP 800-53 Rev 5\.2\.0:\s*(.+)$", line.strip())
+                if m:
+                    for c in re.split(r",\s*", m[1]):
+                        n = norm53(c)
+                        if n: pairs.append({"from": sub, "to": n, "relationship": "informative reference"})
+    pairs = [dict(t) for t in dict.fromkeys(tuple(p.items()) for p in pairs)]
+    return {"from": "csf", "to": "sp80053", "official": True, "source": src | {"name": "NIST CSF 2.0 Reference Tool: informative references to SP 800-53 Rev 5.2.0"}, "pairs": pairs}
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -235,6 +306,9 @@ def main():
     save(CAT / "r3.json", c); save(XW / "r3--sp80053.json", x)
     c, x53, xcsf = sp1835()
     save(CAT / "sp1835.json", c); save(XW / "sp1835--sp80053.json", x53); save(XW / "sp1835--csf.json", xcsf)
+    r2, cm, xcm, xr = r2_and_cmmc(set(xw171["r2toR3"]))
+    save(CAT / "r2.json", r2); save(CAT / "cmmc.json", cm); save(XW / "cmmc--r2.json", xcm); save(XW / "r2--r3.json", xr)
+    save(XW / "csf--sp80053.json", csf_to_53())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
 
