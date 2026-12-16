@@ -264,6 +264,7 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
 .fl-hd{margin:0 0 12px}.fl-hd h3{margin:2px 0 6px}.fl-steps{margin:8px 0 10px}
 .fl-pick section{margin:0 0 10px}.fl-pick h4{margin:0 0 6px;font-size:13px}.fl-pick h4 .n{color:var(--mute);font-weight:400}
 .fl-ucs{display:flex;flex-wrap:wrap;gap:6px}.fl-ucs .dchip.sel{border-color:var(--acc);background:var(--accs)}
+.pbl li details{margin-top:4px}.pbl li details summary{cursor:pointer;font-size:.85em}.pbx{margin:0 0 12px;padding:8px 12px;border:1px solid var(--line,#ddd);border-radius:8px}.pbx summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
@@ -326,7 +327,10 @@ C.forEach(c=>c.refs.forEach(r=>(C_OF_D[r]=C_OF_D[r]||[]).push(c.id)));
 const planesOf=u=>[...new Set(comps(u).map(c=>PLANE_OF[c]))].sort((a,b)=>PLANES.findIndex(p=>p[0]===a)-PLANES.findIndex(p=>p[0]===b));
 const ztmmOf=u=>{const s=new Map();comps(u).forEach(c=>BY[c].ztmm.forEach(([p,f])=>s.set(p+"|"+f,[p,f])));return [...s.values()]};
 const ficOf=u=>{const m=new Map();comps(u).forEach(c=>(FIC_OF[c]||[]).forEach(([k,s])=>m.set(k+"|"+s,[k,s])));return [...m.values()].sort((x,y)=>FICAM.findIndex(f=>f[0]===x[0])-FICAM.findIndex(f=>f[0]===y[0]))};
-const pbOf=u=>[...new Set(comps(u).flatMap(c=>FPB_OF[c]||[]))];
+const PB_UC={};Object.keys(UC).forEach(id=>(UC[id].pb||[]).forEach(([p])=>{(PB_UC[p]=PB_UC[p]||[]);if(!PB_UC[p].includes(id))PB_UC[p].push(id)}));
+const PBFMT={webpage:"Web page",pdf:"PDF"};
+const pbA=(p,sec,t)=>FPB[p]?`<a href="${e(FPB[p][1]+(sec?"#"+sec:""))}" target="_blank" rel="noopener">${e(t||FPB[p][0])} ↗</a>`:e(p);
+function pbBlock(only){const pf=PF();const ks=Object.keys(FPB).filter(p=>!only||only.includes(p));return `<ul class="refl pbl">${ks.map(p=>{const [n,u,d,f,x]=FPB[p];const us=(PB_UC[p]||[]).filter(id=>!pf||pf.ucs.has(id));const cs=Object.keys(FPB_OF).filter(c=>FPB_OF[c].includes(p));return `<li>${pbA(p)}<span class="why">${e(x)}</span><span>${e(PBFMT[f]||f)} · latest update ${e(d)}${cs.length?" · components: ":""}</span>${cs.map(oComp).join(", ")}${us.length?`<details><summary>${us.length} use case${us.length===1?"":"s"} it goes deeper on</summary>${us.map(oUC).join("")}</details>`:`<span class="mute">No use case points to a section of it yet${(PB_UC[p]||[]).length?" in this profile":""}.</span>`}</li>`}).join("")}</ul>`}
 const dowOf=u=>[...new Set(comps(u).flatMap(c=>BY[c].dow))].sort(nat);
 const blOf=x=>x.startsWith("PM-")?"org":(B53[x]||"none");
 function blTag(x){if(!(x in B53)&&!x.startsWith("PM-"))return "";const b=blOf(x);if(b==="org")return ` <span class="bl" title="Program management: applies organization-wide, outside system baselines">Org-wide</span>`;if(b==="none")return ` <span class="bl bl-none" title="Not in any SP 800-53B baseline: add by tailoring">No baseline</span>`;return ` <span class="bl" title="SP 800-53B baselines">${[...b].join(" ")}</span>`}
@@ -467,7 +471,7 @@ function renderFlow(){const pf=PF(),list=UIDS.filter(mUC),sel=S.sel.startsWith("
 function renderItems(){
  if(!S.fw&&!ql()&&!S.gap){const F=itemRows();L.innerHTML=`<p class="vhint">Each framework's identity items (the <i>what</i>) map directly to the use cases that implement them (the <i>how</i>). Pick a framework to see its items, or search across all of them.</p><div class="gc flat">${F.map(({k,n,rows})=>{const cov=rows.filter(r=>r.all.length).length,ucs=new Set(rows.flatMap(r=>r.us)).size;return `<button type="button" class="cc" data-fw="${e(k)}"><b>${e(n)}</b><span class="sum">${rows.length} identity item${rows.length===1?"":"s"}${S.th?" for this theme":""}</span><span class="nuc">${ucs} use case${ucs===1?"":"s"} · ${cov===rows.length?"all covered":(rows.length-cov)+" with no use case"}</span></button>`}).join("")}</div>`;return}
  const F=itemRows();
- L.innerHTML=`<p class="vhint">Each framework's identity items (the <i>what</i>), with the use cases that implement each one (the <i>how</i>), mapped directly with no crosswalk in between. Pick a framework, or open an item for its official text.</p>`+(F.map(({k,n,rows})=>`<section class="ix"><h3>${e(n)} <span class="n">${rows.length}</span></h3><div class="scroll"><table><thead><tr><th>Item</th><th>Use cases</th></tr></thead><tbody>${rows.map(r=>`<tr class="${S.sel===`i:${k}|${r.id}`?"sel":""}"><th scope="row"><button type="button" class="olink" data-open="i:${e(k)}|${e(r.id)}">${e(r.id)}</button>${k==="sp80053"?blTag(r.id):""}${r.t?`<span>${e(r.t)}</span>`:""}</th><td>${r.us.length?r.us.map(u=>`<button type="button" class="dchip" data-open="u:${e(u)}"><b>${e(u)}</b> ${e(UC[u].t)}</button>`).join(""):`<span class="gapn">${r.all.length?"None for this theme":"No use case yet"}</span>`}</td></tr>`).join("")}</tbody></table></div></section>`).join("")||empty("framework items"))}
+ L.innerHTML=`<p class="vhint">Each framework's identity items (the <i>what</i>), with the use cases that implement each one (the <i>how</i>), mapped directly with no crosswalk in between. Pick a framework, or open an item for its official text.</p>`+(S.fw==="ficam"?`<details class="pbx"><summary>FICAM playbooks (${Object.keys(FPB).length}): GSA's how-to guides that go deeper on these use cases</summary>${pbBlock()}</details>`:"")+(F.map(({k,n,rows})=>`<section class="ix"><h3>${e(n)} <span class="n">${rows.length}</span></h3><div class="scroll"><table><thead><tr><th>Item</th><th>Use cases</th></tr></thead><tbody>${rows.map(r=>`<tr class="${S.sel===`i:${k}|${r.id}`?"sel":""}"><th scope="row"><button type="button" class="olink" data-open="i:${e(k)}|${e(r.id)}">${e(r.id)}</button>${k==="sp80053"?blTag(r.id):""}${r.t?`<span>${e(r.t)}</span>`:""}</th><td>${r.us.length?r.us.map(u=>`<button type="button" class="dchip" data-open="u:${e(u)}"><b>${e(u)}</b> ${e(UC[u].t)}</button>`).join(""):`<span class="gapn">${r.all.length?"None for this theme":"No use case yet"}</span>`}</td></tr>`).join("")}</tbody></table></div></section>`).join("")||empty("framework items"))}
 /* milestones */
 const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 function renderMS(){const Ls=DL.filter(mMS),dated=Ls.filter(r=>r.d),und=Ls.filter(r=>!r.d),next=dated.find(r=>r.d>=todayISO&&!r.watch);
@@ -495,6 +499,7 @@ function detDoc(id){const o=by[id];const cs=C_OF_D[id]||[],us=UC_OF_D[id]||[],ms
  return `<p class="k">Document · ${e(TL[o.t])}</p><h3>${e(o.n)}</h3><p class="who">${e(o.w)} · ${e(o.d)}</p><span class="pill ${o.s}">${e(SL[o.s])}</span>${o.k?'<span class="pill">★ Identity-critical</span>':""}${o.tp.map(t=>`<span class="pill">${e(t)}</span>`).join("")}
  <h5>What it does</h5><p>${e(o.x)}</p>
  ${TH[o.id]?`<h5>Identity themes</h5><ul class="ul">${Object.entries(TH[o.id]).map(([k,v])=>`<li><button type="button" class="olink" data-th="${k}">${e(THN[k])}</button>: ${e(v)}</li>`).join("")}</ul>`:""}
+ ${id==="ficam"?`<h5>FICAM playbooks (${Object.keys(FPB).length}) <span class="pv pv-src">idmanagement.gov</span></h5>${pbBlock()}`:""}
  ${cat?`<h5>Framework items</h5><p><button type="button" class="olink" data-fw="${e(cat)}">${e(CATN[cat])}: ${Object.keys(UCM[cat]||{}).length} identity items →</button></p>`:""}
  <h5>Links up: where it comes from</h5>${lk(id,"up")}<h5>Links down: what comes from it</h5>${lk(id,"down")}
  <h5>Components that cite it (${cs.length})</h5>${cs.length?`<ul class="refl">${cs.map(c=>`<li>${oComp(c)}<span class="why">${e(CT[CIT[c][id][0]])}: ${e(CIT[c][id][1])}</span></li>`).join("")}</ul>`:'<p class="mute">No component cites it. Laws, strategies and oversight often set requirements without naming an architecture function.</p>'}
@@ -523,9 +528,10 @@ function detUC(id){const u=UC[id],cs=comps(u);const refs=u.r.filter(r=>by[r]);co
  <dl class="meta"><dt>Applies to</dt><dd>${[...u.sc].map(k=>e(SCN[k])).join(", ")}</dd><dt>Actors</dt><dd>${e(u.ac)}</dd><dt>Trigger</dt><dd>${e(u.tr)}</dd></dl>
  <h5>Flow through the architecture <span class="pv pv-map">Illustration</span></h5><ol class="flow">${u.st.map(([c,a])=>`<li><span class="fc">${oComp(c)}<em class="pt">${e(PLN[PLANE_OF[c]])}</em></span><span>${e(a)}</span></li>`).join("")}</ol>
  <h5>Outcome</h5><p>${e(u.out)}</p><h5>Evidence</h5><p>${e(u.ev)}</p>
+ ${(u.pb||[]).length?`<h5>Go deeper: FICAM playbooks <span class="pv pv-map">Mapped directly</span></h5><ul class="ul">${u.pb.map(([p,sec,t])=>`<li>${pbA(p,sec,t)}${sec?` <span class="mute">in ${e(FPB[p]?FPB[p][0]:p)}</span>`:""}</li>`).join("")}</ul>`:""}
  <h5>Framework items it implements <span class="pv pv-map">Mapped directly</span></h5><div class="ctab"><table><tbody>${CATS.filter(([k])=>(u.fw[k]||[]).length).map(([k,n])=>row(e(n),"",u.fw[k].map(x=>`<span class="ci"><button type="button" class="olink" data-open="i:${e(k)}|${e(x)}">${e(x)}</button> ${e(itemTitle(k,x))}${k==="sp80053"?blTag(x):""}</span>`))).join("")}</tbody></table></div>
  <h5>Architecture alignment</h5><div class="ctab"><table><tbody>
-  <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${fic.length?FICAM.filter(([k])=>fic.some(x=>x[0]===k)).map(([k,n])=>ci(n,fic.filter(x=>x[0]===k).map(x=>x[1]).join(", "))).join(""):`<span class="ci mute">Outside ICAM scope</span>`}${pbOf(u).length?`<span class="ci">Playbooks: ${pbOf(u).map(p=>`<a href="${e(FPB[p][1])}" target="_blank" rel="noopener">${e(FPB[p][0])}</a>`).join(", ")}</span>`:""}</td></tr>
+  <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${fic.length?FICAM.filter(([k])=>fic.some(x=>x[0]===k)).map(([k,n])=>ci(n,fic.filter(x=>x[0]===k).map(x=>x[1]).join(", "))).join(""):`<span class="ci mute">Outside ICAM scope</span>`}</td></tr>
   ${row("ZTMM 2.0",'<span class="pv pv-src">from components</span>',zt.map(([p,f])=>ci(PILL[p],f)))}
   ${row("DoW ZT capability",'<span class="pv pv-src">from components</span>',dow.map(x=>ci(x,TDOW[x])))}
  </tbody></table></div>
@@ -536,6 +542,7 @@ function detItem(key){const [k,id]=key.split(/\|(.*)/s);const it=ITM[k]&&ITM[k][
  ${it[1]?`<h5>Official text <span class="pv pv-src">From source</span></h5><p class="stmt">${e(it[1])}</p>`:""}
  ${doc&&by[doc]?`<p class="who">From ${oDoc(doc)}</p>`:""}
  <h5>Use cases that implement it (${us.length}) <span class="pv pv-map">Mapped directly</span></h5>${us.map(oUC).join("")||'<p class="gapn">No use case implements this item yet.</p>'}
+ ${k==="ficam"?(()=>{const ps=[...new Set(us.flatMap(u=>(UC[u].pb||[]).map(x=>x[0])))];return ps.length?`<h5>FICAM playbooks for these use cases</h5>${pbBlock(ps)}`:""})():""}
  ${cs.length?`<h5>Components those use cases flow through (${cs.length})</h5><ul class="ul">${cs.map(c=>`<li>${oComp(c)} <span class="mute">· ${e(PLN[PLANE_OF[c]])}</span></li>`).join("")}</ul>`:""}
  <p><button type="button" class="olink" data-fw="${e(k)}">All ${e(CATN[k])} identity items →</button></p>`}
 function renderDet(){const s=S.sel,t=s[0],id=s.slice(2);let h="";

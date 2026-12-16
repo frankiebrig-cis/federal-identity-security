@@ -67,7 +67,7 @@ def architecture(a):
            "planes": [[p["id"], p["name"], p["description"], p["sp800207"]] for p in a["planes"]],
            "citationTypes": a["citationTypes"], "ficamVersion": a["ficamVersion"],
            "ficamServices": [[s["id"], s["name"], s["services"]] for s in a["ficamServices"]],
-           "ficamPlaybooks": {k: [v["name"], v["url"]] for k, v in a["ficamPlaybooks"].items()},
+           "ficamPlaybooks": {k: [v["name"], v["url"], v["updated"], v["format"], v["summary"]] for k, v in a["ficamPlaybooks"].items()},
            "dowCapabilities": a["dowCapabilities"]}
     comps = []
     for c in a["components"]:
@@ -100,7 +100,8 @@ def use_cases(u, r):
             "useCases": [{"control": x["control"], "t": x["summary"], "th": x["theme"], "fw": x["frameworks"], "csf": x["frameworks"].get("csf", []),
                           "sc": "".join(SCOPE[s] for s in x["appliesTo"]), "ac": x["actors"], "tr": x["trigger"],
                           "st": [[s["component"], s["action"]] for s in x["steps"]], "out": x["outcome"],
-                          "ev": x["evidence"], "r": x["references"]} for x in u["useCases"]]}
+                          "ev": x["evidence"], "r": x["references"],
+                          "pb": [[p["playbook"], p.get("section", ""), p.get("sectionTitle", "")] for p in x.get("playbooks", [])]} for x in u["useCases"]]}
 
 
 def controls(c):

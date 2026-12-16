@@ -176,37 +176,75 @@
   }
  ],
  "ficamPlaybooks": {
-  "ilm": {
-   "name": "Identity Lifecycle Management Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/ilm/"
+  "cloud": {
+   "name": "Cloud Identity Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/cloud/",
+   "updated": "2026-03",
+   "format": "webpage",
+   "summary": "Four steps to start or expand workforce ICAM services delivered in the cloud."
+  },
+  "dds": {
+   "name": "Delegated Digital Signature Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/dds/",
+   "updated": "2026-03",
+   "format": "webpage",
+   "summary": "How an agency sets up a delegated digital signature for Federal Register documents."
   },
   "dw": {
    "name": "Digital Worker Identity Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/dw/"
+   "url": "https://www.idmanagement.gov/playbooks/dw/",
+   "updated": "2025-04",
+   "format": "webpage",
+   "summary": "Four steps to manage the identities of bots, service accounts and AI agents."
   },
-  "pam": {
-   "name": "Privileged Identity Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/pam/"
-  },
-  "altauthn": {
-   "name": "Phishing-Resistant Authenticator Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/altauthn/"
-  },
-  "cloud": {
-   "name": "Cloud Identity Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/cloud/"
+  "signword": {
+   "name": "Digitally Sign a Microsoft Word Document for Submission to OFR",
+   "url": "https://www.idmanagement.gov/playbooks/signword/",
+   "updated": "2005-06",
+   "format": "webpage",
+   "summary": "Signing a Word document with a PIV, delegated or other PKI signature certificate for the Office of the Federal Register."
   },
   "sso": {
    "name": "Enterprise Single Sign-On Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/"
-  },
-  "dira": {
-   "name": "Digital Identity Risk Assessment Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/"
+   "url": "https://www.idmanagement.gov/playbooks/sso/",
+   "updated": "2025-05",
+   "format": "webpage",
+   "summary": "Five steps to plan an SSO or identity federation service."
   },
   "govfw": {
-   "name": "ICAM Governance Framework",
-   "url": "https://www.idmanagement.gov/playbooks/"
+   "name": "ICAM Governance Framework Version 2.1",
+   "url": "https://www.idmanagement.gov/docs/playbook-identity-governance-framework.pdf",
+   "updated": "2026-03",
+   "format": "pdf",
+   "summary": "Helps agencies build and improve ICAM governance structures, processes and policies."
+  },
+  "idfraud": {
+   "name": "Identity Fraud Detection Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/idfraud/",
+   "updated": "2026-03",
+   "format": "webpage",
+   "summary": "Identity fraud techniques and how to detect, mitigate, recover from and report them."
+  },
+  "ilm": {
+   "name": "Identity Lifecycle Management Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/ilm/",
+   "updated": "2024-06",
+   "format": "webpage",
+   "summary": "Shifting from managing credential lifecycles to managing identity lifecycles (M-19-17 section III)."
+  },
+  "altauthn": {
+   "name": "Phishing-Resistant Authenticator Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/altauthn/",
+   "updated": "2024-02",
+   "format": "webpage",
+   "summary": "Identifying phishing-resistant alternative authenticators and designing a pilot."
+  },
+  "pam": {
+   "name": "Privileged Identity Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/pam/",
+   "updated": "2022-12",
+   "format": "webpage",
+   "summary": "Best practices for managing the privileged user population."
   }
  },
  "dowCapabilities": {
@@ -721,7 +759,7 @@
     }
    ],
    "playbooks": [
-    "dira"
+    "idfraud"
    ],
    "citations": [
     {
@@ -1192,6 +1230,10 @@
      "type": "guide",
      "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management; General - Certificate Management"
     }
+   ],
+   "playbooks": [
+    "dds",
+    "signword"
    ]
   },
   {
@@ -2521,6 +2563,9 @@
      "type": "guide",
      "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Identity Monitoring; Security Analytics - User Behavior Analytics"
     }
+   ],
+   "playbooks": [
+    "idfraud"
    ]
   },
   {

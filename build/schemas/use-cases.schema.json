@@ -171,6 +171,39 @@
        },
        "uniqueItems": true
       }
+     },
+     "playbooks": {
+      "type": "array",
+      "description": "FICAM playbooks (architecture.json ficamPlaybooks) that amplify how to carry out this use case, with the section that does, when there is one",
+      "items": {
+       "type": "object",
+       "properties": {
+        "playbook": {
+         "type": "string",
+         "minLength": 1
+        },
+        "section": {
+         "type": "string",
+         "minLength": 1,
+         "description": "Heading anchor on the playbook page"
+        },
+        "sectionTitle": {
+         "type": "string",
+         "minLength": 1,
+         "description": "The heading's official text"
+        }
+       },
+       "required": [
+        "playbook"
+       ],
+       "dependentRequired": {
+        "section": [
+         "sectionTitle"
+        ]
+       },
+       "additionalProperties": false
+      },
+      "minItems": 1
      }
     },
     "required": [
