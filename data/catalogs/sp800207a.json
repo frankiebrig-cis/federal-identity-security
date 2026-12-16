@@ -1,0 +1,45 @@
+{
+ "framework": "sp800207a",
+ "document": "sp800207a",
+ "release": "Final (Sept 2023)",
+ "edition": "800-207A",
+ "released": "2023-09",
+ "source": {
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf",
+  "sha256": "bb1af3bab70d8589e71e9fce4a99d3e714a82dd7b2bc7a931c7458a6ab60bb52",
+  "name": "NIST SP 800-207A: identity-tier policy recommendations (section 4)"
+ },
+ "identityRule": "All recommendations",
+ "items": [
+  {
+   "id": "ID-SEG-REC-1",
+   "title": "Encrypted connection between service endpoints",
+   "level": "identity-tier recommendation",
+   "identity": true
+  },
+  {
+   "id": "ID-SEG-REC-2",
+   "title": "Service authentication",
+   "level": "identity-tier recommendation",
+   "identity": true
+  },
+  {
+   "id": "ID-SEG-REC-3",
+   "title": "Service to service authorization",
+   "level": "identity-tier recommendation",
+   "identity": true
+  },
+  {
+   "id": "ID-SEG-REC-4",
+   "title": "End user authentication",
+   "level": "identity-tier recommendation",
+   "identity": true
+  },
+  {
+   "id": "ID-SEG-REC-5",
+   "title": "End user to resource authorization",
+   "level": "identity-tier recommendation",
+   "identity": true
+  }
+ ]
+}

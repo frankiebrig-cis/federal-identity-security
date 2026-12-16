@@ -27,6 +27,8 @@ SRC = {
     "r2": "https://csrc.nist.gov/files/pubs/sp/800/171/r2/upd1/final/docs/sp800-171r2-security-reqs.xlsx",
     "r2r3": "https://csrc.nist.gov/files/pubs/sp/800/171/r3/final/docs/sp800-171r2-to-r3-analysis.xlsx",
     "csf-refs": "https://csrc.nist.gov/extensions/nudp/services/json/csf/download?olirids=all",
+    "sp800207": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+    "sp800207a": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
@@ -264,6 +266,49 @@ def csf_to_53():
     return {"from": "csf", "to": "sp80053", "official": True, "source": src | {"name": "NIST CSF 2.0 Reference Tool: informative references to SP 800-53 Rev 5.2.0"}, "pairs": pairs}
 
 
+# ---------- SP 800-207 and SP 800-207A (PDF text) ----------
+def pdf_text(key):
+    import subprocess, tempfile
+    b, src = fetch(key)
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        txt = subprocess.run(["pdftotext", t.name, "-"], capture_output=True, text=True, check=True).stdout
+    return re.sub(r"[ \t]+", " ", txt), src
+
+
+def sp800207():
+    t, src = pdf_text("sp800207")
+    sec = t[t.index("basic tenets:"):]
+    sec = sec[:sec.index("7. ") + 1200]
+    tenets = re.findall(r"(?m)^\s*([1-7])\. (.+?)(?=\n\s*[1-7]\. |\n\n|\Z)", sec, re.S)
+    items = []
+    for n, body in tenets[:7]:
+        first = re.split(r"(?<=[a-z\)])\. ", re.sub(r"\s+", " ", body).strip(), 1)[0].rstrip(".")
+        items.append({"id": f"Tenet {n}", "title": first, "level": "tenet", "identity": True})
+    if len(items) != 7: sys.exit(f"SP 800-207: found {len(items)} tenets")
+    comps = [("PE", "Policy engine"), ("PA", "Policy administrator"), ("PEP", "Policy enforcement point"),
+             ("DS-CDM", "Continuous diagnostics and mitigation (CDM) system"), ("DS-COMP", "Industry compliance system"),
+             ("DS-TI", "Threat intelligence feed(s)"), ("DS-LOGS", "Network and system activity logs"), ("DS-DAP", "Data access policies"),
+             ("DS-PKI", "Enterprise public key infrastructure (PKI)"), ("DS-IDM", "ID management system"), ("DS-SIEM", "Security information and event management (SIEM) system")]
+    for cid, name in comps:
+        if name.split(" (")[0].lower()[:20] not in t.lower(): sys.exit(f"SP 800-207: {name} not found")
+        items.append({"id": cid, "title": name, "level": "logical component" if not cid.startswith("DS") else "data source (section 3)",
+                      **({"identity": True} if cid in ("PE", "PA", "PEP", "DS-IDM", "DS-PKI", "DS-DAP") else {})})
+    return {"framework": "sp800207", "document": "sp800207", "release": "Final (Aug 2020)", "edition": "800-207", "released": "2020-08",
+            "source": src | {"name": "NIST SP 800-207: tenets (section 2.1) and logical components (section 3)"},
+            "identityRule": "All tenets; PE, PA, PEP and the identity, PKI and data access policy sources", "items": items}
+
+
+def sp800207a():
+    t, src = pdf_text("sp800207a")
+    recs = dict(re.findall(r"(ID-SEG-REC-\d): ([^—\n]+?) —", t))
+    if len(recs) != 5: sys.exit(f"SP 800-207A: found {len(recs)} recommendations")
+    items = [{"id": k, "title": v.strip(), "level": "identity-tier recommendation", "identity": True} for k, v in sorted(recs.items())]
+    return {"framework": "sp800207a", "document": "sp800207a", "release": "Final (Sept 2023)", "edition": "800-207A", "released": "2023-09",
+            "source": src | {"name": "NIST SP 800-207A: identity-tier policy recommendations (section 4)"},
+            "identityRule": "All recommendations", "items": items}
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -309,6 +354,7 @@ def main():
     r2, cm, xcm, xr = r2_and_cmmc(set(xw171["r2toR3"]))
     save(CAT / "r2.json", r2); save(CAT / "cmmc.json", cm); save(XW / "cmmc--r2.json", xcm); save(XW / "r2--r3.json", xr)
     save(XW / "csf--sp80053.json", csf_to_53())
+    save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
 
