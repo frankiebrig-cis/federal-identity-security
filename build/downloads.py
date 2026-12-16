@@ -19,7 +19,7 @@ def oscal_id(ctl):  # "IA-2(1)" -> "ia-2.1"
     return f"{fam.lower()}-{int(num)}" + (f".{int(enh.rstrip(')'))}" if enh else "")
 
 
-def tables(ref, arch, ctl, uc, A=None, M=None):
+def tables(ref, arch, ctl, uc, CATS=None, M=None):
     docs = {d["id"]: d for d in ref["documents"]}
     tiers = {t[0]: t[1] for t in ref["tiers"]}
     themes = {t[0]: t[1] for t in ref["themes"]}
@@ -71,32 +71,25 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
     T["Use cases"] = (["Control", "Control title", "Control statement (SP 800-53 Rev. 5)", "SP 800-53B baseline", "Use case summary", "Identity theme", "Applies to", "Actors", "Trigger", "Steps",
                        "Components", "Planes", "Outcome", "Evidence", "CSF 2.0", "FICAM services", "Driving references"], urow)
     T["Use case steps"] = (["Control", "Step", "Component ID", "Component", "Plane", "Action"], srow)
-    if A is None or M is None:
+    if CATS is None or M is None:
         return T
-    # framework requirement -> architecture component (what the Reference Explorer's framework panel shows)
-    fs = {f[0]: f for f in ref["frameworkSets"]}
-    src_key = {"sp80053": "sp80053", "csf": "csf", "ztmm": "ztmm", "r3": "sp171", "r2": "dfars", "sp80063": "sp80063levels", "ficam": "ficam", "dowzt": "dodzt", "sp800207": "sp800207", "sp1835": "sp1835"}
-    title = {}
-    for k, sk in src_key.items():
-        for v in ref["frameworkControls"][sk].values():
-            for r in v:
-                title[(k, r[0] if k not in ("ztmm", "ficam") else f"{r[0]}|{r[1]}")] = r[1]
-    rows = []
-    for k, reqs in A.items():
-        for req, v in reqs.items():
-            shown = req.replace("|", ": ") if k in ("ztmm", "ficam") else req
-            via = "; ".join(v["via"]) if k in ("r3", "r2") else ""
-            for cid, how in v["c"] or [["", ""]]:
-                rows.append(["SP 800-63-4 (IAL, AAL, FAL)" if k == "sp80063" else fs[k][1], shown, title.get((k, req), "") if k not in ("ztmm", "ficam") else "", cid, comps[cid]["n"] if cid else "No component yet",
-                             {"d": "Direct", "b": "Base control only", "": ""}[how], via])
-    T["Framework requirements"] = (["Framework", "Requirement", "Title", "Component ID", "Component", "Match", "Via SP 800-53"], rows)
-    # every identity item of every framework catalog -> the use cases that list it (mapped directly)
-    cats = {f.stem: json.loads(f.read_text()) for f in sorted((ROOT_DATA / "catalogs").glob("*.json"))}
-    fname = {f[0]: f[1] for f in ref["frameworkSets"]}
+    fname = {k: n for k, n, _ in CATS}
+    ctitle = {k: {i: items[i].get("title", "") for i in items} for k, _, items in CATS}
     ucs = {u["control"]: u for u in uc["useCases"]}
+    # framework item -> use case -> the components its steps run through (mapped directly, no crosswalk)
     rows = []
     for k, items in M.items():
-        titles = {i["id"]: i.get("title", "") for i in cats[k]["items"]}
+        for key, us in items.items():
+            if not us:
+                rows.append([fname.get(k, k), key, ctitle.get(k, {}).get(key, ""), "", "", "", "No use case yet"]); continue
+            for u, _ in us:
+                for cid in dict.fromkeys(s_[0] for s_ in ucs[u]["st"]):
+                    rows.append([fname.get(k, k), key, ctitle.get(k, {}).get(key, ""), u, ucs[u]["t"], cid, comps[cid]["n"]])
+    T["Framework requirements"] = (["Framework", "Item", "Title", "Use case", "Use case summary", "Component ID", "Component"], rows)
+    # every identity item of every framework catalog -> the use cases that list it (mapped directly)
+    rows = []
+    for k, items in M.items():
+        titles = ctitle.get(k, {})
         for key, us in items.items():
             for ctl_, _ in us or [["", ""]]:
                 rows.append([fname.get(k, k), key, titles.get(key, ""), ctl_, ucs[ctl_]["t"] if ctl_ else "No use case yet"])
@@ -110,7 +103,7 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
     return T
 
 
-def references(ref, arch, uc, A=None):
+def references(ref, arch, uc, CATS=None, M=None):
     """One joined record per reference document: metadata, lineage, identity themes,
     the control frameworks it sets, the components that cite it, the use cases that
     rely on it and its dated milestones. Written as references.json and as the
@@ -119,6 +112,9 @@ def references(ref, arch, uc, A=None):
     tiers = {t[0]: t[1] for t in ref["tiers"]}
     themes = {t[0]: t[1] for t in ref["themes"]}
     lt, sl, ct = ref["linkTypes"], ref["statusLabels"], arch["citationTypes"]
+    M = M or {}
+    fname = {k: n for k, n, _ in (CATS or [])}
+    fkey = ref["frameworkKeys"]
     planes = {p[0]: p[1] for p in arch["planes"]}
     src = ref["milestoneSources"]
     up, down = {}, {}
@@ -128,11 +124,11 @@ def references(ref, arch, uc, A=None):
     for c in arch["components"]:
         for rid, t, why in c["cites"]:
             cited.setdefault(rid, []).append({"id": c["id"], "name": c["n"], "plane": planes[c["plane"]],
-                "citation": ct[t], "reason": why, "url": f"{SITE}architecture/#c={c['id']}"})
+                "citation": ct[t], "reason": why, "url": f"{SITE}explore/#sel=c:{c['id']}"})
     used = {}
     for u in uc["useCases"]:
         for rid in u["r"]:
-            used.setdefault(rid, []).append({"control": u["control"], "useCase": u["t"], "url": f"{SITE}use-cases/#uc={u['control']}"})
+            used.setdefault(rid, []).append({"control": u["control"], "useCase": u["t"], "url": f"{SITE}explore/#v=uc&sel=u:{u['control']}"})
     ms = {}
     for m in ref["milestones"]:
         if m.get("doc") in docs:
@@ -142,14 +138,15 @@ def references(ref, arch, uc, A=None):
     for d in ref["documents"]:
         i = d["id"]
         fw = None
-        if i in ref["frameworkControls"]:
-            fw = {"label": ref["frameworkLabels"].get(i, ""), "byTheme": {themes.get(k, k): [{"id": c[0], "title": c[1]} for c in v]
-                  for k, v in ref["frameworkControls"][i].items()}}
+        cat = fkey.get(i) if fkey.get(i) in M else (i if i in M else None)
+        if cat:
+            fw = {"catalog": fname[cat], "identityItems": len(M[cat]), "withUseCase": sum(1 for v in M[cat].values() if v),
+                  "explorerUrl": f"{SITE}explore/#v=items&fw={cat}"}
         out.append({
             "id": i, "name": d["n"], "tier": tiers[d["t"]], "issuer": d["w"], "date": d["d"], "issued": d.get("iso"),
             "status": sl.get(d["s"], d["s"]), "identityCritical": bool(d.get("k")), "rechecked": d.get("v") or None,
             "topics": d.get("tp", []), "summary": d.get("x", ""), "sourceUrl": d.get("u") or None,
-            "explorerUrl": f"{SITE}reference/#doc={i}",
+            "explorerUrl": f"{SITE}explore/#v=docs&sel=d:{i}",
             "identityThemes": [{"theme": themes.get(k, k), "note": v} for k, v in d.get("themeNotes", {}).items()],
             "parents": [{"id": l["parent"], "name": docs[l["parent"]]["n"], "link": lt[l["type"]], "basis": l["basis"]} for l in up.get(i, [])],
             "children": [{"id": l["child"], "name": docs[l["child"]]["n"], "link": lt[l["type"]], "basis": l["basis"]} for l in down.get(i, [])],
@@ -170,13 +167,13 @@ def other_sources(root, arch):
 
 def references_table(R):
     head = ["ID", "Name", "Tier", "Issuer", "Date", "Issued (ISO)", "Status", "Identity-critical", "Rechecked", "Source URL", "Explorer URL",
-            "Identity themes", "Parents", "Children", "Framework", "Framework items", "Cited by components", "Use cases", "Milestones"]
+            "Identity themes", "Parents", "Children", "Framework catalog", "Identity items", "Cited by components", "Use cases", "Milestones"]
     j = "; ".join
     rows = [[r["id"], r["name"], r["tier"], r["issuer"], r["date"], r["issued"] or "", r["status"], "Yes" if r["identityCritical"] else "", r["rechecked"] or "",
              r["sourceUrl"] or "", r["explorerUrl"], j(t["theme"] for t in r["identityThemes"]),
              j(f"{p['id']} ({p['link']})" for p in r["parents"]), j(f"{c['id']} ({c['link']})" for c in r["children"]),
-             r["framework"]["label"] if r["framework"] else "",
-             len({c["id"] for v in r["framework"]["byTheme"].values() for c in v}) if r["framework"] else "",
+             r["framework"]["catalog"] if r["framework"] else "",
+             r["framework"]["identityItems"] if r["framework"] else "",
              j(f"{c['id']} ({c['citation']})" for c in r["citedBy"]), j(u["control"] for u in r["useCases"]),
              j(f"{m['date']} {m['milestone']}" for m in r["milestones"])] for r in R]
     return head, rows
@@ -266,7 +263,7 @@ def oscal(root, ref, arch, ctl, uc):
             desc = (" ".join(a.rstrip(".") + "." for a in steps) if steps else f"Supports: {u['t']}.") if u else "Carries this control."
             if u: desc += f" Use case: {u['t']}. Evidence: {u['ev']}."
             reqs.append({"uuid": uid("req", c["id"], x), "control-id": oscal_id(x), "description": desc,
-                         "links": [{"href": f"{SITE}use-cases/#uc={x}", "rel": "reference", "text": f"Use case for {x}"}]})
+                         "links": [{"href": f"{SITE}explore/#v=uc&sel=u:{x}", "rel": "reference", "text": f"Use case for {x}"}]})
         props = [{"name": "plane", "ns": NS, "value": planes[c["plane"]]}]
         props += [{"name": "sp800-207-role", "ns": NS, "value": r} for r in c["r"]]
         props += [{"name": "ficam-service", "ns": NS, "value": f"{fic[a]}: {s}"} for a, s in c.get("ficam", [])]
@@ -275,7 +272,7 @@ def oscal(root, ref, arch, ctl, uc):
         props += [{"name": "csf-2.0", "ns": NS, "value": x} for x in c["csf"]]
         props += [{"name": "ztmm-2.0", "ns": NS, "value": f"{arch['ztmmPillars'][p]}: {f}"} for p, f in c["ztmm"]]
         links = [{"href": docs[r]["u"], "rel": "reference", "text": f"{arch['citationTypes'][t]}: {docs[r]['n']}. {b}"} for r, t, b in c["cites"] if docs[r].get("u")]
-        links.insert(0, {"href": f"{SITE}architecture/#c={c['id']}", "rel": "reference", "text": "Architecture Explorer"})
+        links.insert(0, {"href": f"{SITE}explore/#sel=c:{c['id']}", "rel": "reference", "text": "Explorer"})
         comps.append({"uuid": uid("component", c["id"]), "type": "service", "title": c["n"], "description": c["x"],
                       "purpose": "Defined in: " + "; ".join(c["def"]), "props": props, "links": links,
                       "control-implementations": [{"uuid": uid("ci", c["id"]), "source": CATALOG,
@@ -298,10 +295,10 @@ def oscal(root, ref, arch, ctl, uc):
     return doc
 
 
-def write_all(root, ref, arch, ctl, uc, A=None, M=None):
+def write_all(root, ref, arch, ctl, uc, CATS=None, M=None):
     out = root / "downloads"; out.mkdir(exist_ok=True)
-    R = references(ref, arch, uc)
-    T = {"References": references_table(R)} | tables(ref, arch, ctl, uc, A, M)
+    R = references(ref, arch, uc, CATS, M)
+    T = {"References": references_table(R)} | tables(ref, arch, ctl, uc, CATS, M)
     write_csv(out, T)
     (out / "references.json").write_text(json.dumps({
         "$about": "Every reference document in the Federal Identity Security explorers, one joined record each: metadata, "

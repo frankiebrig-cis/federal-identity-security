@@ -3,6 +3,11 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "area": "data",
+   "change": "Retired the old SP 800-53 crosswalk model everywhere. The home page's Follow a requirement through builder and search now start from any identity item of any framework catalog and go straight to the use cases that implement it. The framework-requirements download lists framework item, use case and the components its steps run through, with no Via SP 800-53 column. references.json and the References sheet name each document's framework catalog and its identity-item count. Explorer links in the downloads and the OSCAL export now point to /explore/. The hand-kept itemsByTheme lists were removed from data/reference.json; the official catalogs replace them."
+  },
+  {
+   "date": "2026-12-16",
    "area": "site",
    "change": "Your profile now carries into the Explorer: the profile page has Open in the Explorer, and every Explorer view then shows only what applies (the profile's frameworks and levels, the use cases and components that meet them, the documents that drive them and the milestones for that scope), with a profile bar to edit it or show everything. The home page leads with one action, Build your profile (Federal civilian agency or DoD contractor), then search, then the Explorer's five views; the four-step guide is folded into the Explorer, and the chain builder is collapsed under Follow a requirement through."
   },

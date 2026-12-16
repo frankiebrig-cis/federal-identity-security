@@ -32,67 +32,6 @@ def base53(c):
     return c.split("(")[0]
 
 
-def fw_arch(ref, arch, xw):
-    """For each framework in the Reference Explorer's dropdown: requirement -> architecture components.
-
-    SP 800-53, CSF 2.0 and ZTMM match the components' own mappings. SP 800-171 Rev 3 goes through
-    NIST's source controls, Rev 2 / CMMC through the matching Rev 3 requirements, SP 800-63-4 through
-    the component each assurance level governs; FICAM, DoW zero trust and SP 800-207 roles through the
-    components' own FICAM services, DoW capabilities and 800-207 roles. A component that carries only the base control of a
-    requested enhancement counts as a base match ("b")."""
-    C = arch["components"]
-    pk = {v: k for k, v in arch["ztmmPillars"].items()}
-    fc = ref["frameworkControls"]
-
-    def via53(ctrls):
-        out = {}
-        for x in ctrls:
-            for c in C:
-                if x in c["s53"]:
-                    out[c["id"]] = "d"
-                elif base53(x) != x and base53(x) in c["s53"] and out.get(c["id"]) != "d":
-                    out[c["id"]] = "b"
-        return out
-
-    def reqs(key):
-        seen = {}
-        for v in fc.get(key, {}).values():
-            for r in v:
-                seen.setdefault(r[0] if key not in ("ztmm", "ficam") else f"{r[0]}|{r[1]}", r)
-        return seen
-
-    def pack(m, via=None):
-        order = [c["id"] for c in C]
-        return {"via": via or [], "c": sorted(([k, v] for k, v in m.items()), key=lambda kv: (kv[1] != "d", order.index(kv[0])))}
-
-    A = {}
-    A["sp80053"] = {k: pack(via53([k]), [k]) for k in reqs("sp80053")}
-    A["csf"] = {k: pack({c["id"]: "d" for c in C if k in c["csf"]}) for k in reqs("csf")}
-    A["ztmm"] = {}
-    for k, r in reqs("ztmm").items():
-        key = (pk.get(r[0], r[0]), r[1])
-        A["ztmm"][k] = pack({c["id"]: "d" for c in C if [*key] in [list(z) for z in c["ztmm"]]})
-    A["r3"] = {k: pack(via53(xw["sp171r3"][k]), xw["sp171r3"][k]) for k in reqs("sp171")}
-    A["r2"] = {}
-    for k in reqs("dfars"):
-        ctr = [x for r3 in xw["r2toR3"][k] for x in xw["sp171r3"][r3]]
-        A["r2"][k] = pack(via53(ctr), ctr) | {"r3": xw["r2toR3"][k]}
-    A["sp80063"] = {k: pack({c: "d" for c in xw["sp80063"][k]}) for k in reqs("sp80063levels")}
-    fa = {s[1]: s[0] for s in arch["ficamServices"]}  # FICAM area name -> id
-    A["ficam"] = {}
-    for k, r in reqs("ficam").items():
-        A["ficam"][k] = pack({c["id"]: "d" for c in C if [fa.get(r[0], r[0]), r[1]] in [list(f) for f in c.get("ficam") or []]})
-    A["dowzt"] = {k: pack({c["id"]: "d" for c in C if k in c["dow"]}) for k in reqs("dodzt")}
-    A["sp800207"] = {k: pack({c["id"]: "d" for c in C if k.lower() in c["r"]}) for k in reqs("sp800207") if not k.startswith("Tenet")}
-
-    def n35(k, c):  # "Group: component" item -> components whose SP 1800-35 component is in that group and names it
-        g, n = k.split(": ", 1)
-        cg, cn = c["n35"].split(": ", 1)
-        return g == cg and n.lower() in cn.lower()
-    A["sp1835"] = {k: pack({c["id"]: "d" for c in C if n35(k, c)}) for k in reqs("sp1835")}
-    return A
-
-
 def catalogs(ref):
     """Every framework catalog in data/catalogs, in the order of reference.json frameworks:
     [key, label, items by id]. Catalogs without a framework entry follow, labeled by their document."""
@@ -134,18 +73,6 @@ def check_uc_frameworks(uc, CATS):
             gone = [i for i in ids if i in cats[k] and cats[k][i].get("withdrawn")]
             if gone: errs.append(f"use case {u['control']}: {k} withdrawn items: {', '.join(gone)}")
     return errs
-
-
-def fw_arch_by_comp(A):
-    """Reverse map for the Architecture page: framework -> component -> requirement ids."""
-    out = {}
-    for f in ("r3", "r2", "sp80063"):
-        m = {}
-        for req, v in A[f].items():
-            for cid, how in v["c"]:
-                m.setdefault(cid, []).append(req + ("*" if how == "b" else ""))
-        out[f] = m
-    return out
 
 
 OWN_FW = {"sp80053": "s53", "csf": "csf", "ztmm": "ztmm", "dowzt": "dow", "ficam": "ficam"}  # mapped on the components themselves
@@ -383,8 +310,6 @@ def reference_data(ref):
     return {
         "TIERS": ref["tiers"], "TOP": ref["topics"], "D": D, "THEMES": ref["themes"],
         "TH": {d["id"]: d["themeNotes"] for d in docs if "themeNotes" in d},
-        "FW": ref["frameworkLabels"], "CTRL": ref["frameworkControls"], "FWS": ref["frameworkSets"],
-        "FWKEY": ref["frameworkKeys"],
         "LT": {f"{l['child']}|{l['parent']}": [l["type"], l["basis"]] for l in links},
         "LTN": ref["linkTypes"], "LDASH": ref["linkDash"], "SL": ref["statusLabels"],
         "DL": ref["milestones"], "SRC": ref["milestoneSources"],
@@ -423,13 +348,9 @@ def uc_data(ref, arch, ctl, uc):
 
 def explore_data(ref, arch, ctl, uc, CATS, M):
     d = reference_data(ref)
-    for k in ("FW", "CTRL", "FWS"):
-        d.pop(k, None)
     u = uc_data(ref, arch, ctl, uc)
     u.pop("REFS")
     d |= u | arch_frameworks(CATS, uc)
-    for k in ("FWKEY",):
-        d.pop(k, None)
     keys = {k for k, _, _ in CATS}
     fk = ref["frameworkKeys"]
     doc2cat = {doc: (fk.get(doc) if fk.get(doc) in keys else doc) for doc in [x["id"] for x in ref["documents"]] if fk.get(doc) in keys or doc in keys}
@@ -498,7 +419,7 @@ def first_sentence(s, n=220):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
-def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
+def home_data(ref, arch, ctl, uc, changelog, CATS, M):
     docs = {d["id"]: d for d in ref["documents"]}
     tiers = {t[0]: t[1] for t in ref["tiers"]}
     themes = {t[0]: t[1] for t in ref["themes"]}
@@ -532,21 +453,13 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
         when = f"{dd:%b} {dd.day}, {dd.year}" if dd else "No date published (watch)"
         idx.append({"k": "m", "key": "", "t": m["t"], "m": f"{when} · {m.get('app', '')}", "x": src.get(m.get("src"), [""])[0],
                     "b": docs[m["doc"]]["n"] if m.get("doc") in docs else "", "h": f"explore/#v=docs&sel=d:{m['doc']}" if m.get("doc") else "explore/#v=ms"})
-    for x, t in tcsf.items():
-        n = sum(1 for u in uc["useCases"] if x in u["csf"])
-        idx.append({"k": "f", "key": x, "t": t, "m": f"CSF 2.0 subcategory · {n} use case{'s' if n != 1 else ''}", "x": "CSF 2.0", "b": "", "h": f"explore/#v=items&fw=csf&q={x}"})
-    fsn = {f[0]: f[1] for f in ref["frameworkSets"]}
-    for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels")):
-        seen = {}
-        for v in ref["frameworkControls"][sk].values():
-            for r in v:
-                seen.setdefault(r[0], r[1])
-        for k, t in seen.items():
-            nc = len((A or {}).get(f, {}).get(k, {}).get("c", []))
-            nu = len((M or {}).get(f, {}).get(k, []))
-            ucs = f" · {nu} use case{'s' if nu != 1 else ''}" if f in (M or {}) else ""
-            idx.append({"k": "f", "key": k, "t": t, "m": f"{fsn[f]} · {nc} component{'s' if nc != 1 else ''}{ucs}",
-                        "x": fsn[f], "b": "", "h": f"explore/#v=items&fw={f}&q={k}"})
+    # every identity item of every framework catalog, mapped directly to its use cases
+    for k, label, items in CATS:
+        if k == "sp80053": continue  # SP 800-53 controls are the use case entries above
+        for i, us in M.get(k, {}).items():
+            n = len(us)
+            idx.append({"k": "f", "key": i, "t": (items[i].get("title", "") if i in items else "") or i, "m": f"{label} · {n} use case{'s' if n != 1 else ''}",
+                        "x": label, "b": "", "h": f"explore/#v=items&fw={k}&sel=i:{k}|{i}"})
     for area, name, svcs in arch["ficamServices"]:
         for s in svcs:
             idx.append({"k": "f", "key": "", "t": f"{name}: {s}", "m": "FICAM Architecture v3.3 service", "x": "FICAM", "b": "ficam", "h": f"explore/#v=uc&fic={area}"})
@@ -563,12 +476,9 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
          "C": {c["id"]: [c["n"], planes[c["plane"]], [[r, t, b] for r, t, b in c["cites"]], c["s53"]] for c in arch["components"]},
          "U": {u["control"]: [u["t"], t53[u["control"]], bl(u["control"]), u["ev"], list(dict.fromkeys(s for s, a in u["st"])), u["r"], u["sc"]] for u in uc["useCases"]},
          "CT": ctn, "X": {}}
-    xt = {"r3": "SP 800-171 Rev 3", "r2": "SP 800-171 Rev 2 / CMMC L2", "sp80063": "SP 800-63-4", "csf": "CSF 2.0"}
-    for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels")):
-        tt = {r[0]: r[1] for v in ref["frameworkControls"][sk].values() for r in v}
-        G["X"][f] = {k: [xt[f], tt.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get(f, {}).items() if v}
-    G["X"]["csf"] = {k: [xt["csf"], tcsf.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get("csf", {}).items() if v}
-    n_ctl = len({x for c in arch["components"] for x in c["s53"]})
+    for k, label, items in CATS:
+        if k == "sp80053": continue
+        G["X"][k] = {i: [label, (items[i].get("title", "") if i in items else ""), [x[0] for x in v]] for i, v in M.get(k, {}).items() if v}
     n_items = sum(len(v) for v in (M or {}).values())
     cards = [
         {"n": "Documents", "h": "explore/#v=docs", "p": "Laws, orders, OMB memos, NIST standards and guidance, with their lineage", "nums": [[len(ref["documents"]), "documents"]]},
@@ -622,15 +532,6 @@ def main():
     for f in sorted([*TPL.rglob("*.html"), *TPL.rglob("*.js"), *TPL.rglob("*.css"), *DATA.glob("*.json")]):
         if re.search(r"^(<{7}|>{7})( |$)|^={7}$", f.read_text(), re.M):
             errs.append(f"{f.relative_to(ROOT)}: unresolved merge conflict markers")
-    try:
-        A = fw_arch(ref, arch, xw)
-    except KeyError as k:
-        errs.append(f"crosswalks: no mapping for requirement {k}")
-        A = {}
-    for f, reqs in A.items():
-        gaps = [k for k, v in reqs.items() if not v["c"]]
-        if gaps:
-            print(f"info: {f}: no architecture component carries {', '.join(gaps)}")
     CATS = catalogs(ref)
     errs += check_uc_frameworks(uc, CATS)
     M = uc_map(ref, uc, CATS)
@@ -653,7 +554,7 @@ def main():
         "architecture/index.html": REDIRECT % '"architecture"',
         "use-cases/index.html": REDIRECT % '"use-cases"',
         "profile/index.html": render("profile.html", profile_data(ref, arch, uc, CATS, M), mobile=True),
-        "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog, A, M)),
+        "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog, CATS, M)),
     }
     for path, html in pages.items():
         (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
@@ -664,7 +565,7 @@ def main():
     except ImportError:
         sys.path.insert(0, str(pathlib.Path(__file__).parent))
         import downloads
-    downloads.write_all(ROOT, ref, arch, ctl, uc, A, M)
+    downloads.write_all(ROOT, ref, arch, ctl, uc, CATS, M)
 
 
 if __name__ == "__main__":

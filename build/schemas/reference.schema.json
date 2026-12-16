@@ -310,31 +310,6 @@
         "itemLabel": {
          "type": "string",
          "minLength": 1
-        },
-        "itemsByTheme": {
-         "type": "object",
-         "additionalProperties": {
-          "type": "array",
-          "items": {
-           "type": "object",
-           "properties": {
-            "id": {
-             "type": "string",
-             "minLength": 1
-            },
-            "title": {
-             "type": "string",
-             "minLength": 1
-            }
-           },
-           "required": [
-            "id",
-            "title"
-           ],
-           "additionalProperties": false
-          }
-         },
-         "description": "Theme id to the framework items for that theme"
         }
        },
        "required": [
