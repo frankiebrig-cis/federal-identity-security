@@ -280,7 +280,7 @@ def reference_data(ref):
 def arch_data(ref, arch, ctl):
     C = []
     for c in arch["components"]:
-        C.append({k: c[k] for k in ("id", "g", "n", "x", "r", "ds", "def", "ztmm", "dow", "s53", "csf", "th") if k in c} | {"refs": [x[0] for x in c["cites"]]})
+        C.append({k: c[k] for k in ("id", "g", "n35", "ph", "n", "x", "r", "ds", "def", "ztmm", "dow", "s53", "csf", "th") if k in c} | {"refs": [x[0] for x in c["cites"]]})
     return {
         "REFS": [{k: d.get(k, "") for k in ("id", "t", "n", "w", "d", "s", "u")} for d in ref["documents"]],
         "GROUPS": arch["groups"], "R207": arch["roles207"], "DS207": arch["dataSources207"], "PILL": arch["ztmmPillars"],

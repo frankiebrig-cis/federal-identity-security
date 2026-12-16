@@ -26,6 +26,11 @@
    "id": "dat",
    "name": "Data security",
    "description": "SP 1800-35 data security: discover, classify, protect and control access to the resource itself"
+  },
+  {
+   "id": "res",
+   "name": "Resource protection",
+   "description": "SP 1800-35 resource protection: connectors and posture controls that sit with the applications and cloud workloads being protected"
   }
  ],
  "planes": [
@@ -2589,6 +2594,629 @@
      "document": "cmmc",
      "type": "meas",
      "reason": "Assessment of contractor CUI protection"
+    }
+   ]
+  },
+  {
+   "id": "sctlv",
+   "name": "Security controls validation",
+   "summary": "Tests that deployed controls work as intended, for example through breach and attack simulation.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: security controls validation",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "comp"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: security controls validation"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "xc",
+     "function": "Governance"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Assurance of security controls",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "netdisc",
+   "name": "Network discovery",
+   "summary": "Finds the assets and connections on enterprise networks so the inventory stays complete.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: network discovery",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: network discovery"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Asset & Supply Chain Risk Management"
+    },
+    {
+     "pillar": "xc",
+     "function": "Visibility & Analytics"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Asset discovery",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "secmon",
+   "name": "Security monitoring",
+   "summary": "Monitors the enterprise for security events outside the identity systems.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: security monitoring",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "logs"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: security monitoring"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "xc",
+     "function": "Visibility & Analytics"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Enterprise detection",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "apr",
+   "name": "Application protection and response",
+   "summary": "Detects and responds to attacks on running applications.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: application protection and response",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "logs"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: application protection and response"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Application Threat Protections"
+    },
+    {
+     "pillar": "app",
+     "function": "Application Security Testing"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Application security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "netmon",
+   "name": "Network monitoring",
+   "summary": "Watches network traffic and flows for anomalies.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: network monitoring",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "logs"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: network monitoring"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "net",
+     "function": "Network Traffic Management"
+    },
+    {
+     "pillar": "xc",
+     "function": "Visibility & Analytics"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Network security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "tinsp",
+   "name": "Traffic inspection",
+   "summary": "Inspects traffic content, including decrypted sessions, for threats and policy violations.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: traffic inspection",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "logs"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: traffic inspection"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "net",
+     "function": "Network Traffic Management"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Network security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "epmon",
+   "name": "Endpoint monitoring",
+   "summary": "Collects endpoint telemetry for analytics, beyond what EDR acts on locally.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: endpoint monitoring",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: endpoint monitoring"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Policy Enforcement & Compliance Monitoring"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Endpoint security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "fwa",
+   "name": "Firmware assurance",
+   "summary": "Verifies device firmware integrity as an input to device trust.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: firmware assurance",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: firmware assurance"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Device Threat Protection"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Device integrity",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "cmgmt",
+   "name": "Centralized management",
+   "summary": "Manages the configuration of the security tools themselves from one place.",
+   "placeholder": true,
+   "layer": "ana",
+   "nistComponent": "Security analytics: centralized management",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "definedIn": [
+    "SP 1800-35 security analytics: centralized management"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "xc",
+     "function": "Automation & Orchestration"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Security tool management",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "dinteg",
+   "name": "Data integrity",
+   "summary": "Detects and prevents unauthorized change to data.",
+   "placeholder": true,
+   "layer": "dat",
+   "nistComponent": "Data security: data integrity",
+   "plane": "dat",
+   "sp800207Roles": [
+    "pep"
+   ],
+   "definedIn": [
+    "SP 1800-35 data security: data integrity"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "data",
+     "function": "Data Access"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Data protection",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "davail",
+   "name": "Data availability",
+   "summary": "Keeps data available through backup, replication and recovery.",
+   "placeholder": true,
+   "layer": "dat",
+   "nistComponent": "Data security: data availability",
+   "plane": "dat",
+   "sp800207Roles": [
+    "pep"
+   ],
+   "definedIn": [
+    "SP 1800-35 data security: data availability"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "data",
+     "function": "Data Availability"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Resilience",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "daudit",
+   "name": "Data auditing and compliance",
+   "summary": "Audits data access and checks it against compliance requirements.",
+   "placeholder": true,
+   "layer": "dat",
+   "nistComponent": "Data security: auditing and compliance",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "comp"
+   ],
+   "definedIn": [
+    "SP 1800-35 data security: auditing and compliance"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "xc",
+     "function": "Governance"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Compliance",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "appcon",
+   "name": "Application connector",
+   "summary": "Connects private applications to the enforcement point without exposing them to the network.",
+   "placeholder": true,
+   "layer": "res",
+   "nistComponent": "Resource protection: application connector",
+   "plane": "dat",
+   "sp800207Roles": [
+    "pep"
+   ],
+   "definedIn": [
+    "SP 1800-35 resource protection: application connector"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Accessible Applications"
+    },
+    {
+     "pillar": "app",
+     "function": "Application Access"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Network access path",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "cwp",
+   "name": "Cloud workload protection",
+   "summary": "Protects cloud workloads at runtime and reports their state.",
+   "placeholder": true,
+   "layer": "res",
+   "nistComponent": "Resource protection: cloud workload protection",
+   "plane": "exe",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "cdm"
+   ],
+   "definedIn": [
+    "SP 1800-35 resource protection: cloud workload protection"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "app",
+     "function": "Application Threat Protections"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Workload security",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
+    }
+   ]
+  },
+  {
+   "id": "cspm",
+   "name": "Cloud security posture management",
+   "summary": "Finds misconfiguration in cloud accounts and services.",
+   "placeholder": true,
+   "layer": "res",
+   "nistComponent": "Resource protection: cloud security posture management",
+   "plane": "obs",
+   "sp800207Roles": [
+    "ds"
+   ],
+   "sp800207DataSources": [
+    "comp"
+   ],
+   "definedIn": [
+    "SP 1800-35 resource protection: cloud security posture management"
+   ],
+   "themes": [],
+   "sp80053": [],
+   "csf": [],
+   "ztmm": [
+    {
+     "pillar": "dev",
+     "function": "Policy Enforcement & Compliance Monitoring"
+    },
+    {
+     "pillar": "xc",
+     "function": "Governance"
+    }
+   ],
+   "dowCapabilities": [],
+   "ficamOutside": "Cloud configuration",
+   "citations": [
+    {
+     "document": "sp1835",
+     "type": "def",
+     "reason": "Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+    },
+    {
+     "document": "ztmm",
+     "type": "meas",
+     "reason": "ZTMM 2.0 function(s) this component would carry"
     }
    ]
   }

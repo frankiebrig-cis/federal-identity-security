@@ -3,7 +3,7 @@
   "uuid": "dade8820-8b16-5c42-a0ae-baf422bf3122",
   "metadata": {
    "title": "Federal Identity Security: zero trust identity architecture components",
-   "last-modified": "2026-12-16T16:58:00+00:00",
+   "last-modified": "2026-12-16T17:49:19+00:00",
    "version": "2026-12-16",
    "oscal-version": "1.1.3",
    "remarks": "Vendor-neutral logical components from NIST SP 1800-35 and the FICAM Architecture, placed in their SP 800-207 roles. Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case Explorer, not statements about any product or system. Review before use in an authorization package."
@@ -3801,6 +3801,841 @@
         ]
        }
       ]
+     }
+    ]
+   },
+   {
+    "uuid": "0099eed0-780a-5b77-80d6-5b7a78d4d597",
+    "type": "service",
+    "title": "Security controls validation",
+    "description": "Tests that deployed controls work as intended, for example through breach and attack simulation.",
+    "purpose": "Defined in: SP 1800-35 security analytics: security controls validation",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Governance"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=sctlv",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "a264ef77-def2-5262-ab7b-17da1d392154",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "238e2eca-b0ac-5476-bb5a-5ddf150bda7c",
+    "type": "service",
+    "title": "Network discovery",
+    "description": "Finds the assets and connections on enterprise networks so the inventory stays complete.",
+    "purpose": "Defined in: SP 1800-35 security analytics: network discovery",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Asset & Supply Chain Risk Management"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Visibility & Analytics"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=netdisc",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "c0b0f1ca-aac7-5eaf-bfc1-a5421bce2ae0",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "b939c992-41f3-5a33-a0c8-13617f3767fa",
+    "type": "service",
+    "title": "Security monitoring",
+    "description": "Monitors the enterprise for security events outside the identity systems.",
+    "purpose": "Defined in: SP 1800-35 security analytics: security monitoring",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Visibility & Analytics"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=secmon",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "e0531929-f11a-5838-a88d-3fc4b33b54de",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "53daefb9-7271-5594-bdb0-be0ad884d3ab",
+    "type": "service",
+    "title": "Application protection and response",
+    "description": "Detects and responds to attacks on running applications.",
+    "purpose": "Defined in: SP 1800-35 security analytics: application protection and response",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Threat Protections"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Security Testing"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=apr",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "f5f3c108-be08-5dee-b970-9007d65137d0",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "56a60261-611d-525f-934c-0c63cc9f3a5e",
+    "type": "service",
+    "title": "Network monitoring",
+    "description": "Watches network traffic and flows for anomalies.",
+    "purpose": "Defined in: SP 1800-35 security analytics: network monitoring",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Networks: Network Traffic Management"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Visibility & Analytics"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=netmon",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "c40c4990-e325-571b-af5b-4d031b7fa112",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "dc4ecc12-1334-5e67-92a7-d1930f353389",
+    "type": "service",
+    "title": "Traffic inspection",
+    "description": "Inspects traffic content, including decrypted sessions, for threats and policy violations.",
+    "purpose": "Defined in: SP 1800-35 security analytics: traffic inspection",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Networks: Network Traffic Management"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=tinsp",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "9d85c17f-9c37-55e4-be9a-1e146f3541c7",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "6a3664b1-dec6-53ea-87bd-ca49c50d5846",
+    "type": "service",
+    "title": "Endpoint monitoring",
+    "description": "Collects endpoint telemetry for analytics, beyond what EDR acts on locally.",
+    "purpose": "Defined in: SP 1800-35 security analytics: endpoint monitoring",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Policy Enforcement & Compliance Monitoring"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epmon",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "c7f6466b-bb14-5b00-b752-d6b779b2b50d",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "308ccf74-e4a2-5af3-b28e-faf8350d1025",
+    "type": "service",
+    "title": "Firmware assurance",
+    "description": "Verifies device firmware integrity as an input to device trust.",
+    "purpose": "Defined in: SP 1800-35 security analytics: firmware assurance",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Device Threat Protection"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=fwa",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "02e0b97c-219f-593f-93c3-9fe25b44f0b0",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "a947936c-cac1-54fe-bbbd-773c8945500b",
+    "type": "service",
+    "title": "Centralized management",
+    "description": "Manages the configuration of the security tools themselves from one place.",
+    "purpose": "Defined in: SP 1800-35 security analytics: centralized management",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Automation & Orchestration"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cmgmt",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "035ae90e-c4d4-50c4-9643-58bf7856b410",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "f1a90542-96d2-5a88-b3c5-91748e8afc6e",
+    "type": "service",
+    "title": "Data integrity",
+    "description": "Detects and prevents unauthorized change to data.",
+    "purpose": "Defined in: SP 1800-35 data security: data integrity",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data and protection"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pep"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data: Data Access"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dinteg",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "769e1cf7-32e2-5e3f-93ff-93c9e0d1aa81",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "2c18c1e8-3c69-531c-b7bd-2e577619a90c",
+    "type": "service",
+    "title": "Data availability",
+    "description": "Keeps data available through backup, replication and recovery.",
+    "purpose": "Defined in: SP 1800-35 data security: data availability",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data and protection"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pep"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data: Data Availability"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=davail",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "5b2f250f-56a9-5efc-ba69-e48c8ea3fb8b",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "abd385b7-a587-59f7-bbc7-8d6b4e08273f",
+    "type": "service",
+    "title": "Data auditing and compliance",
+    "description": "Audits data access and checks it against compliance requirements.",
+    "purpose": "Defined in: SP 1800-35 data security: auditing and compliance",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Governance"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=daudit",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "59c971f8-2c76-5b5f-b630-4d5c38ea6705",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "1336f07e-0689-55d4-9e8a-4ae66fd7e07f",
+    "type": "service",
+    "title": "Application connector",
+    "description": "Connects private applications to the enforcement point without exposing them to the network.",
+    "purpose": "Defined in: SP 1800-35 resource protection: application connector",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Data and protection"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "pep"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Accessible Applications"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Access"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=appcon",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "37310670-7fd4-556e-aedf-efc8b1282014",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "ffb547ae-a427-5b31-b69b-f243c065a5b7",
+    "type": "service",
+    "title": "Cloud workload protection",
+    "description": "Protects cloud workloads at runtime and reports their state.",
+    "purpose": "Defined in: SP 1800-35 resource protection: cloud workload protection",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Execution"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Applications & Workloads: Application Threat Protections"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cwp",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "9224b955-b8a5-586b-a726-11881306b1f4",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
+     }
+    ]
+   },
+   {
+    "uuid": "d52a01cd-e590-53aa-9d72-7ffc892fc4d8",
+    "type": "service",
+    "title": "Cloud security posture management",
+    "description": "Finds misconfiguration in cloud accounts and services.",
+    "purpose": "Defined in: SP 1800-35 resource protection: cloud security posture management",
+    "props": [
+     {
+      "name": "plane",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Observability"
+     },
+     {
+      "name": "sp800-207-role",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ds"
+     },
+     {
+      "name": "ficam-scope",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "outside"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Devices: Policy Enforcement & Compliance Monitoring"
+     },
+     {
+      "name": "ztmm-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "Cross-cutting: Governance"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cspm",
+      "rel": "reference",
+      "text": "Architecture Explorer"
+     },
+     {
+      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
+      "rel": "reference",
+      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
+     },
+     {
+      "href": "https://www.cisa.gov/zero-trust-maturity-model",
+      "rel": "reference",
+      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
+     }
+    ],
+    "control-implementations": [
+     {
+      "uuid": "b37299af-b807-5ebb-b61b-69a6e34b0c75",
+      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
+      "implemented-requirements": []
      }
     ]
    }

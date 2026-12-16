@@ -175,6 +175,11 @@
       "type": "string",
       "minLength": 1
      },
+     "placeholder": {
+      "type": "boolean",
+      "const": true,
+      "description": "Set on a component that a framework names but the architecture has not mapped yet (no controls, themes or use cases). Leave out otherwise."
+     },
      "layer": {
       "type": "string",
       "minLength": 1,

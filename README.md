@@ -6,7 +6,7 @@ Vendor-neutral explorers for federal identity security, published with GitHub Pa
 | --- | --- | --- |
 | `/` | Landing page linking the explorers | Live |
 | `/reference/` | **Reference Explorer:** policy map from law and national strategy down to oversight, with lineage, identity-theme and control-framework drill-downs, and a dated-milestones view (`/reference/#milestones`); `/reference/#doc=ID` opens one document | Live |
-| `/architecture/` | **Architecture Explorer:** 28 components from NIST SP 1800-35 and the FICAM Architecture, each in its SP 800-207 role, tied to its reference documents and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities; control and reference indexes | Live |
+| `/architecture/` | **Architecture Explorer:** 43 components (28 mapped, 15 placeholders) from NIST SP 1800-35 and the FICAM Architecture, each in its SP 800-207 role, tied to its reference documents and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities; control and reference indexes | Live |
 | `/use-cases/` | **Use Case Explorer:** one use case per SP 800-53 control in the architecture (76), grouped by identity theme, with CSF 2.0 subcategories, components and planes, evidence and driving references; SP 800-53 and CSF 2.0 indexes; `/use-cases/#uc=AC-2` opens one use case | Live |
 | `/downloads/` | Excel workbook, CSV tables and an OSCAL component definition, built from `/data` | Live |
 | `/data/` | Source data for every page and download | Live |
@@ -18,7 +18,7 @@ All content lives in `/data` as JSON. Edit the data there, never in the pages:
 | File | Holds |
 | --- | --- |
 | `data/reference.json` | Reference documents, typed links (child, parent, type, basis), identity-theme notes, framework controls, dated milestones |
-| `data/architecture.json` | The 28 components, layered by the NIST SP 1800-35 reference architecture (core, ICAM, endpoint security, security analytics, data security), with the SP 1800-35 component each implements, plane, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
+| `data/architecture.json` | The 43 components (15 are placeholders, marked `placeholder: true`, for components a framework names that are not mapped yet), layered by the NIST SP 1800-35 reference architecture (core, ICAM, endpoint security, security analytics, data security, resource protection), with the SP 1800-35 component each implements, plane, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
 | `data/controls.json` | SP 800-53 titles and SP 800-53B baselines (Release 5.2.0), CSF 2.0 titles |
 | `data/use-cases.json` | One use case per SP 800-53 control |
 | `data/changelog.json` | The change log on the landing page, newest first |
