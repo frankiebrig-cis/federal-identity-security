@@ -3175,7 +3175,7 @@
      "Non-person identities": [
       {
        "id": "PR.AA-01",
-       "title": "Identities and credentials for services and hardware are managed"
+       "title": "Identities and credentials for authorized users, services and hardware are managed"
       },
       {
        "id": "PR.AA-03",
@@ -4099,7 +4099,55 @@
      "basis": "Draft successor to AI RMF 1.0 (backward-compatible; same four functions and 72 subcategories)"
     }
    ],
-   "framework": null,
+   "framework": {
+    "label": "AI RMF subcategory",
+    "byTheme": {
+     "Account and identity lifecycle": [
+      {
+       "id": "GOVERN 1.6",
+       "title": "Mechanisms are in place to inventory AI systems"
+      },
+      {
+       "id": "GOVERN 1.7",
+       "title": "Processes are in place to decommission and phase out AI systems safely"
+      }
+     ],
+     "Non-person identities": [
+      {
+       "id": "GOVERN 1.6",
+       "title": "Mechanisms are in place to inventory AI systems"
+      },
+      {
+       "id": "GOVERN 3.2",
+       "title": "Roles and responsibilities for human-AI configurations and oversight are defined"
+      },
+      {
+       "id": "MANAGE 2.4",
+       "title": "Mechanisms exist to supersede, disengage or deactivate AI systems that act outside intended use"
+      }
+     ],
+     "Identity logging and detection": [
+      {
+       "id": "MEASURE 2.4",
+       "title": "AI system functionality and behavior are monitored in production"
+      },
+      {
+       "id": "MANAGE 4.1",
+       "title": "Post-deployment monitoring plans are implemented"
+      }
+     ],
+     "Asset and software inventory": [
+      {
+       "id": "GOVERN 1.6",
+       "title": "Mechanisms are in place to inventory AI systems"
+      },
+      {
+       "id": "GOVERN 6.1",
+       "title": "Policies address AI risks from third-party entities"
+      }
+     ]
+    }
+   },
    "citedBy": [
     {
      "id": "nhi",
@@ -4122,7 +4170,7 @@
    "issued": "2026-12-09",
    "status": "Draft, pending or verify",
    "identityCritical": true,
-   "rechecked": "2026-12-14",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
@@ -4132,11 +4180,11 @@
    "identityThemes": [
     {
      "theme": "Non-person identities",
-     "note": "Adds a focus on agentic SI architectures; the announcement sets no agent identity requirement, so pair it with SP 800-53 and the agent identity guidance"
+     "note": "Agentic SI appears only in narrative (scope constraints, traceable logging, permission controls); no agent identity subcategory, so pair it with SP 800-53 and the agent identity guidance"
     },
     {
      "theme": "Account and identity lifecycle",
-     "note": "Backward-compatible with AI RMF 1.0's inventory and decommissioning outcomes (GOVERN 1.6, 1.7); confirm numbering in the draft"
+     "note": "Keeps AI RMF 1.0's numbering: GOVERN 1.6 SI inventory and GOVERN 1.7 decommissioning"
     }
    ],
    "parents": [
@@ -4160,7 +4208,55 @@
     }
    ],
    "children": [],
-   "framework": null,
+   "framework": {
+    "label": "SI RMF subcategory (draft)",
+    "byTheme": {
+     "Account and identity lifecycle": [
+      {
+       "id": "GOVERN 1.6",
+       "title": "An inventory of SI systems is maintained, resourced by risk priority"
+      },
+      {
+       "id": "GOVERN 1.7",
+       "title": "Processes exist to retire or take SI systems offline within risk tolerance"
+      }
+     ],
+     "Non-person identities": [
+      {
+       "id": "GOVERN 1.6",
+       "title": "An inventory of SI systems is maintained, resourced by risk priority"
+      },
+      {
+       "id": "GOVERN 3.2",
+       "title": "Roles and responsibilities for human-SI configurations and oversight are defined"
+      },
+      {
+       "id": "MANAGE 2.4",
+       "title": "Mechanisms exist to supersede, disengage or deactivate SI systems that exceed risk tolerance or act outside intended use"
+      }
+     ],
+     "Identity logging and detection": [
+      {
+       "id": "MEASURE 2.4",
+       "title": "SI system functionality and behavior are monitored in production"
+      },
+      {
+       "id": "MANAGE 4.1",
+       "title": "Post-deployment monitoring plans cover override, decommissioning, incident response and change management"
+      }
+     ],
+     "Asset and software inventory": [
+      {
+       "id": "GOVERN 1.6",
+       "title": "An inventory of SI systems is maintained, resourced by risk priority"
+      },
+      {
+       "id": "GOVERN 6.1",
+       "title": "Third-party SI components are tested and their risks managed"
+      }
+     ]
+    }
+   },
    "citedBy": [
     {
      "id": "nhi",
@@ -4632,7 +4728,79 @@
     }
    ],
    "children": [],
-   "framework": null,
+   "framework": {
+    "label": "Cyber AI Profile outcome (draft)",
+    "byTheme": {
+     "Account and identity lifecycle": [
+      {
+       "id": "PR.AA-01",
+       "title": "Identities and credentials for authorized users, services and hardware are managed (applied to AI systems)"
+      },
+      {
+       "id": "PR.AA-02",
+       "title": "Identities are proofed and bound to credentials based on the context of interactions (applied to AI systems)"
+      }
+     ],
+     "Phishing-resistant MFA": [
+      {
+       "id": "PR.AA-03",
+       "title": "Users, services and hardware are authenticated (applied to AI systems)"
+      }
+     ],
+     "Least privilege and privileged access": [
+      {
+       "id": "PR.AA-05",
+       "title": "Access permissions, entitlements and authorizations follow least privilege and separation of duties (applied to AI systems)"
+      }
+     ],
+     "Non-person identities": [
+      {
+       "id": "PR.AA-01",
+       "title": "Identities and credentials for authorized users, services and hardware are managed (applied to AI systems)"
+      },
+      {
+       "id": "PR.AA-03",
+       "title": "Users, services and hardware are authenticated (applied to AI systems)"
+      }
+     ],
+     "Federation, tokens and IdP keys": [
+      {
+       "id": "PR.AA-04",
+       "title": "Identity assertions are protected, conveyed and verified (applied to AI systems)"
+      }
+     ],
+     "Identity logging and detection": [
+      {
+       "id": "DE.CM-03",
+       "title": "Personnel activity and technology usage are monitored (applied to AI systems)"
+      },
+      {
+       "id": "DE.CM-09",
+       "title": "Computing hardware, software and runtime environments are monitored (applied to AI systems)"
+      }
+     ],
+     "Cryptography, PKI and PQC": [
+      {
+       "id": "PR.DS-01",
+       "title": "Data-at-rest is protected (applied to AI systems)"
+      },
+      {
+       "id": "PR.DS-02",
+       "title": "Data-in-transit is protected (applied to AI systems)"
+      }
+     ],
+     "Asset and software inventory": [
+      {
+       "id": "ID.AM-01",
+       "title": "Inventories of hardware are maintained (applied to AI systems)"
+      },
+      {
+       "id": "ID.AM-02",
+       "title": "Inventories of software, services and systems are maintained (applied to AI systems)"
+      }
+     ]
+    }
+   },
    "citedBy": [
     {
      "id": "nhi",
@@ -4691,7 +4859,29 @@
      "basis": "Applies the IR 8605 methodology to predictive SI systems"
     }
    ],
-   "framework": null,
+   "framework": {
+    "label": "Interim SP 800-53 control",
+    "byTheme": {
+     "Non-person identities": [
+      {
+       "id": "AC-2",
+       "title": "Account Management (interim, until the agentic SI volume publishes)"
+      },
+      {
+       "id": "AC-6",
+       "title": "Least Privilege (interim)"
+      },
+      {
+       "id": "IA-9",
+       "title": "Service Identification and Authentication (interim)"
+      },
+      {
+       "id": "IA-13",
+       "title": "Identity Providers and Authorization Servers (interim)"
+      }
+     ]
+    }
+   },
    "citedBy": [
     {
      "id": "nhi",
@@ -7085,6 +7275,10 @@
      ],
      "Non-person identities": [
       {
+       "id": "03.05.01",
+       "title": "User Identification, Authentication, and Re-authentication"
+      },
+      {
        "id": "03.05.02",
        "title": "Device Identification and Authentication"
       }
@@ -7359,6 +7553,10 @@
       }
      ],
      "Non-person identities": [
+      {
+       "id": "03.05.01",
+       "title": "User Identification, Authentication, and Re-authentication"
+      },
       {
        "id": "03.05.02",
        "title": "Device Identification and Authentication"
@@ -7783,6 +7981,38 @@
       {
        "id": "3.1.7",
        "title": "Prevent non-privileged users from executing privileged functions"
+      }
+     ],
+     "Non-person identities": [
+      {
+       "id": "3.5.1",
+       "title": "Identify users, processes and devices"
+      },
+      {
+       "id": "3.5.2",
+       "title": "Authenticate users, processes and devices"
+      }
+     ],
+     "Identity logging and detection": [
+      {
+       "id": "3.3.1",
+       "title": "Create and retain audit logs"
+      },
+      {
+       "id": "3.3.5",
+       "title": "Correlate audit review, analysis and reporting"
+      }
+     ],
+     "Cryptography, PKI and PQC": [
+      {
+       "id": "3.13.11",
+       "title": "Use FIPS-validated cryptography for CUI"
+      }
+     ],
+     "Asset and software inventory": [
+      {
+       "id": "3.4.1",
+       "title": "Establish baseline configurations and inventories"
       }
      ]
     }

@@ -4,6 +4,11 @@
   {
    "date": "2026-12-16",
    "area": "reference",
+   "change": "Frameworks validated. AI RMF 1.0 and the SI RMF 2.0 draft are now separate frameworks; SI RMF 2.0 lists its own subcategories (same numbering as 1.0, checked against the draft). The AI RMF, Cyber AI Profile and COSIS items moved from the page template into data/reference.json, so the downloads now include them. CMMC Level 2 lists the same Rev 2 requirements as DFARS 7012 (it had only 8 of 14), and CSF PR.AA-01 uses one title throughout. SP 800-171 Rev 3 now lists 03.05.01 (user identification, authentication and re-authentication), the Rev 3 home of Rev 2's 3.5.1 and 3.5.2."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "reference",
    "change": "Milestones validated against their source documents. Corrected: M-25-21 high-impact AI practices due Apr 3, 2026 (365 days), not Apr 15; FBCA G5 Phase 1 is publication, and relying parties update trust stores in Phase 2 (Aug 28 – Sept 4, 2026); NSPM-12 split into its 60-day incident reporting and inventory actions (Aug 11) and its 120-day cloud baseline request (Oct 10); NSPM-11's 90-day item is an AI governance policy for NSS; the M-26-14 logging plan goes to OMB and CISA (no CyberScope in the memo); the HHS commitment is an enterprise-wide zero trust plan. Dates worked out from a signing or publication date (M-26-14 maturity levels, BOD 26-04) are now labeled Computed. FY27 Q1 FISMA CIO metrics due Jan 29, 2027 confirmed in the FY26–FY27 CIO metrics v1.1."
   },
   {

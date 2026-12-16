@@ -174,6 +174,8 @@ SP 800-171 Rev 3,03.01.05,Least Privilege,AC-6(7),Review user privileges on a sc
 SP 800-171 Rev 3,03.01.06,Least Privilege – Privileged Accounts,AC-6(2),Use separate accounts for administration,Via SP 800-53 source controls
 SP 800-171 Rev 3,03.01.06,Least Privilege – Privileged Accounts,AC-6(5),Limit privileged accounts to defined roles,Via SP 800-53 source controls
 SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,AC-6(9),Log every use of privileged functions,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.05.01,"User Identification, Authentication, and Re-authentication",IA-2,Authenticate every user before access,Via SP 800-53 source controls
+SP 800-171 Rev 3,03.05.01,"User Identification, Authentication, and Re-authentication",IA-11,Re-authenticate when risk or context changes,Via SP 800-53 source controls
 SP 800-171 Rev 3,03.05.02,Device Identification and Authentication,,No use case yet,
 SP 800-171 Rev 3,03.03.01,Event Logging,AU-2,Decide which identity events to log,Via SP 800-53 source controls
 SP 800-171 Rev 3,03.03.05,"Audit Record Review, Analysis, and Reporting",AU-6,Review and analyze identity activity,Via SP 800-53 source controls

@@ -71,11 +71,11 @@ SP 800-53 Rel. 5.2.0,IA-5(2),Public Key-based Authentication,cred,Credential and
 SP 800-53 Rel. 5.2.0,CM-8,System Component Inventory,nhi,Non-human identity and agent registry,Direct,
 SP 800-53 Rel. 5.2.0,CM-8,System Component Inventory,cdm,Asset inventory and CDM,Direct,
 SP 800-53 Rel. 5.2.0,PM-5,System Inventory,cdm,Asset inventory and CDM,Direct,
-CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,idstore,Authoritative identity store and lifecycle,Direct,
-CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,nhi,Non-human identity and agent registry,Direct,
-CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,wid,Workload identity,Direct,
-CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,cred,Credential and authenticator management,Direct,
-CSF 2.0,PR.AA-01,Identities and credentials for services and hardware are managed,iga,Identity governance,Direct,
+CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services and hardware are managed",idstore,Authoritative identity store and lifecycle,Direct,
+CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services and hardware are managed",nhi,Non-human identity and agent registry,Direct,
+CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services and hardware are managed",wid,Workload identity,Direct,
+CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services and hardware are managed",cred,Credential and authenticator management,Direct,
+CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services and hardware are managed",iga,Identity governance,Direct,
 CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,proof,Identity proofing,Direct,
 CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials based on the context of interactions,cred,Credential and authenticator management,Direct,
 CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",pepid,Identity-tier enforcement point,Direct,
@@ -159,6 +159,8 @@ SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,pam,Privilege
 SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,nhi,Non-human identity and agent registry,Base control only,AC-6(9); AC-6(10)
 SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,authz,Authorization policy,Base control only,AC-6(9); AC-6(10)
 SP 800-171 Rev 3,03.01.07,Least Privilege – Privileged Functions,iga,Identity governance,Base control only,AC-6(9); AC-6(10)
+SP 800-171 Rev 3,03.05.01,"User Identification, Authentication, and Re-authentication",idp,Identity provider and authentication,Direct,IA-2; IA-11
+SP 800-171 Rev 3,03.05.01,"User Identification, Authentication, and Re-authentication",cae,Continuous access evaluation,Direct,IA-2; IA-11
 SP 800-171 Rev 3,03.05.02,Device Identification and Authentication,,No component yet,,IA-3
 SP 800-171 Rev 3,03.03.01,Event Logging,logs,Logging pipeline,Direct,AU-2
 SP 800-171 Rev 3,03.03.05,"Audit Record Review, Analysis, and Reporting",siem,SIEM and SOAR,Direct,AU-6; AU-6(3)
