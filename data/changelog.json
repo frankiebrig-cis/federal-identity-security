@@ -210,6 +210,16 @@
    "date": "2026-12-16",
    "area": "reference",
    "change": "Rechecked the NIST, NIST AI, White House, OMB, CISA, NSA, DoD and GAO references against official sources. Added NSPM-19 (Dec 11, 2026), Strengthening American Cybersecurity in the Era of Super Intelligence. IR 8480 now carries its initial public draft date (Oct 7, 2024), and the M-25-21 entry notes M-26-04's two-year sunset. No other reference was superseded, withdrawn or finalized."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "crosswalks",
+   "change": "Replaced the 11-pair SP 800-207 to SP 1800-35 crosswalk with a full SP 1800-35 to SP 800-207 crosswalk: 37 pairs covering 34 of the 36 SP 1800-35 Vol E components. Core components map to the PE, PA and PEP; supporting components map to the SP 800-207 data source they feed. Secure admin workstation and virtual desktop are subject systems with no SP 800-207 logical component."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "architecture",
+   "change": "Components are now layered by the NIST SP 800-207 logical components: the policy decision point (PE and PA), the policy enforcement point, and the data sources that feed the policy engine (ID management, PKI, data access policies, CDM, activity logs, SIEM, threat intelligence, industry compliance). SP 1800-35 is a mapped framework: every SP 1800-35 component except the secure admin workstation and virtual desktop now maps to a site component in its SP 800-207 slot, which keeps the official SP 1800-35 Vol E control baseline. The 21 placeholder components were removed; the 13 use-case steps that ran through them now run through the component that carries the control."
   }
  ]
 }

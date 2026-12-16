@@ -170,14 +170,14 @@ AC-18,1,uem,Device management and compliance (UEM/MDM),Execution,Pushes the appr
 AC-18,2,pepnet,Network-tier enforcement point,Data and protection,Admits the connection only after the device and user authenticate
 AC-18,3,pe,Policy engine,Access runtime,Decides access for the session from device posture and identity
 AC-20,1,pe,Policy engine,Access runtime,Treats the external system as untrusted and weighs its posture in the decision
-AC-20,2,remcon,Remote connectivity,Data and protection,Brokers the session without extending the network to the external system
+AC-20,2,pepnet,Network-tier enforcement point,Data and protection,Brokers the session without extending the network to the external system
 AC-20,3,pa,Policy administrator,Access runtime,Limits the session to the resources the terms of use allow
-AU-13,1,netmon,Network monitoring,Observability,Watches traffic for information leaving through unauthorized paths
-AU-13,2,netdisc,Network discovery,Observability,Finds exposed services and stores that should not be public
-AU-13,3,cwp,Cloud workload protection,Execution,Flags cloud workloads exposing data or secrets
+AU-13,1,logs,Logging pipeline,Observability,Collects traffic and access records that show information leaving through unauthorized paths
+AU-13,2,cdm,Asset inventory and CDM,Observability,Finds exposed services and stores that should not be public
+AU-13,3,edr,Endpoint detection and protection (EDR/EPP),Execution,Flags cloud workloads exposing data or secrets
 AU-7,1,logs,Logging pipeline,Observability,"Supplies the full identity and access records, unchanged"
 AU-7,2,siem,SIEM and SOAR,Observability,"Filters, correlates and reports on them without altering the originals"
-CA-2,1,sctlv,Security controls validation,Observability,"Tests the controls the architecture relies on, including access enforcement paths"
+CA-2,1,vuln,Vulnerability and posture management,Observability,"Assesses the controls the architecture relies on, including access enforcement paths"
 CA-2,2,siem,SIEM and SOAR,Observability,Supplies the logs that show the controls operating
 CM-10,1,uem,Device management and compliance (UEM/MDM),Execution,"Tracks installed software against licenses and the approved list, and removes the rest"
 CM-11,1,uem,Device management and compliance (UEM/MDM),Execution,Enforces the install policy and blocks unapproved installs
@@ -188,8 +188,8 @@ CM-4,2,pe,Policy engine,Access runtime,Is checked for how the change alters acce
 CM-5,1,pam,Privileged access management,Access runtime,"Grants change rights only to approved administrators, just in time"
 CM-5,2,uem,Device management and compliance (UEM/MDM),Execution,Accepts configuration changes only through the managed channel and logs them
 CM-7,1,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks unauthorized programs and services on endpoints
-CM-7,2,cwp,Cloud workload protection,Execution,Removes unneeded functions from cloud workloads
-CM-7,3,saw,Secure admin workstation,Execution,Gives administrators a locked-down workstation that runs only admin tools
+CM-7,2,uem,Device management and compliance (UEM/MDM),Execution,Removes unneeded functions from managed endpoints and workloads
+CM-7,3,pam,Privileged access management,Access runtime,Requires administration from a locked-down workstation that runs only admin tools
 CP-10,1,siem,SIEM and SOAR,Observability,Confirms the restored systems are reporting and clean before access reopens
 CP-10,2,idstore,Authoritative identity store and lifecycle,Governance,Restores identity records from known-good backups
 IA-1,1,cred,Credential and authenticator management,Access runtime,Applies the authenticator rules the policy sets
@@ -207,8 +207,8 @@ MP-7,1,uem,Device management and compliance (UEM/MDM),Execution,Applies the medi
 MP-7,2,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks prohibited media and records the attempt
 PE-2,1,idstore,Authoritative identity store and lifecycle,Governance,Supplies the authoritative identity and status that physical access is granted against
 PE-2,2,proof,Identity proofing,Governance,Supplies the proofing record behind the credential used at the door
-PL-9,1,cspm,Cloud security posture management,Observability,Applies and checks one central baseline across cloud accounts
-RA-3,1,netdisc,Network discovery,Observability,Finds the assets and services in scope
+PL-9,1,vuln,Vulnerability and posture management,Observability,Checks one central configuration baseline across cloud accounts
+RA-3,1,cdm,Asset inventory and CDM,Observability,Finds the assets and services in scope
 RA-3,2,uem,Device management and compliance (UEM/MDM),Execution,Reports device posture
 RA-3,3,siem,SIEM and SOAR,Observability,Supplies observed threats and incidents
 RA-3,4,edr,Endpoint detection and protection (EDR/EPP),Execution,Supplies endpoint threat findings
@@ -221,16 +221,16 @@ SC-16,2,sts,Token and authorization service,Access runtime,Binds attributes into
 SC-18,1,uem,Device management and compliance (UEM/MDM),Execution,Applies the allowed mobile code policy
 SC-18,2,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks unauthorized mobile code
 SC-3,1,uem,Device management and compliance (UEM/MDM),Execution,Configures hardware-backed isolation for security functions on devices
-SC-3,2,cwp,Cloud workload protection,Execution,Isolates security agents from the workloads they protect
+SC-3,2,edr,Endpoint detection and protection (EDR/EPP),Execution,Isolates security agents from the workloads they protect
 SC-32,1,pepnet,Network-tier enforcement point,Data and protection,Separates network zones so each enforces its own access
 SC-32,2,pepid,Identity-tier enforcement point,Data and protection,Separates service identities so each partition authorizes its own calls
-SC-39,1,cwp,Cloud workload protection,Execution,Enforces process and container isolation
+SC-39,1,edr,Endpoint detection and protection (EDR/EPP),Execution,Enforces process and container isolation on endpoints and workloads
 SC-4,1,dprot,Data access protection and encryption,Data and protection,Clears or encrypts shared resources so prior contents cannot be read
 SC-41,1,pepnet,Network-tier enforcement point,Data and protection,Disables or blocks unused network ports
 SC-41,2,pepid,Identity-tier enforcement point,Data and protection,Blocks service interfaces that have no authorized use
 SC-43,1,pepnet,Network-tier enforcement point,Data and protection,Enforces the usage rules at the network tier
 SC-43,2,pepid,Identity-tier enforcement point,Data and protection,Enforces the usage rules at the identity tier
-SI-10,1,sctlv,Security controls validation,Observability,Tests that identity functions reject malformed or malicious input
+SI-10,1,vuln,Vulnerability and posture management,Observability,Tests that identity functions reject malformed or malicious input
 SI-7,1,pki,Public key infrastructure and trust stores,Access runtime,Signs what may run and verifies the signatures
 SI-7,2,edr,Endpoint detection and protection (EDR/EPP),Execution,Detects integrity violations on endpoints and alerts
-SI-8,1,apr,Application protection and response,Observability,Filters unsolicited and phishing messages at entry and exit
+SI-8,1,ti,Threat intelligence,Observability,Supplies phishing and spam indicators so unsolicited messages are filtered at entry and exit
