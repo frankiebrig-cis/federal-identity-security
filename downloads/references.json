@@ -3868,6 +3868,118 @@
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pepnet"
     },
     {
+     "id": "pepid",
+     "name": "Identity-tier enforcement point",
+     "plane": "Data and protection",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Policy Enforcement Point (PEP)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pepid"
+    },
+    {
+     "id": "idstore",
+     "name": "Authoritative identity store and lifecycle",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=idstore"
+    },
+    {
+     "id": "proof",
+     "name": "Identity proofing",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=proof"
+    },
+    {
+     "id": "nhi",
+     "name": "Non-human identity and agent registry",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=nhi"
+    },
+    {
+     "id": "wid",
+     "name": "Workload identity",
+     "plane": "Execution",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=wid"
+    },
+    {
+     "id": "cred",
+     "name": "Credential and authenticator management",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cred"
+    },
+    {
+     "id": "pki",
+     "name": "Public key infrastructure and trust stores",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management; General - Certificate Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pki"
+    },
+    {
+     "id": "kms",
+     "name": "Key management and HSM",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=kms"
+    },
+    {
+     "id": "idp",
+     "name": "Identity provider and authentication",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Multi - Factor Authentication (MFA)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=idp"
+    },
+    {
+     "id": "fed",
+     "name": "Federation and authentication broker",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Federated Identity",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=fed"
+    },
+    {
+     "id": "sts",
+     "name": "Token and authorization service",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=sts"
+    },
+    {
+     "id": "authz",
+     "name": "Authorization policy",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=authz"
+    },
+    {
+     "id": "pam",
+     "name": "Privileged access management",
+     "plane": "Access runtime",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=pam"
+    },
+    {
+     "id": "iga",
+     "name": "Identity governance",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Governance",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=iga"
+    },
+    {
      "id": "uem",
      "name": "Device management and compliance (UEM/MDM)",
      "plane": "Execution",
@@ -3884,6 +3996,30 @@
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=edr"
     },
     {
+     "id": "vuln",
+     "name": "Vulnerability and posture management",
+     "plane": "Observability",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Vulnerability Scanning and Assessment; Security Analytics - Cloud Access Permission Manager",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=vuln"
+    },
+    {
+     "id": "siem",
+     "name": "SIEM and SOAR",
+     "plane": "Observability",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Security Information and Event Management (SIEM); Security Analytics - Security Orchestration, Automation, and Response (SOAR)",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=siem"
+    },
+    {
+     "id": "itdr",
+     "name": "Identity threat detection and behavior analytics",
+     "plane": "Observability",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Identity Monitoring; Security Analytics - User Behavior Analytics",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=itdr"
+    },
+    {
      "id": "cae",
      "name": "Continuous access evaluation",
      "plane": "Access runtime",
@@ -3898,6 +4034,22 @@
      "citation": "Defines it",
      "reason": "Threat intelligence as a policy-engine input in the NCCoE builds",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=ti"
+    },
+    {
+     "id": "dclass",
+     "name": "Data discovery and classification",
+     "plane": "Governance",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Data Security - Data Discovery",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dclass"
+    },
+    {
+     "id": "dprot",
+     "name": "Data access protection and encryption",
+     "plane": "Data and protection",
+     "citation": "Guides it",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Data Security - Data Access Protection; Data Security - Data Encryption",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dprot"
     },
     {
      "id": "sctlv",

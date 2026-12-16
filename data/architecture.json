@@ -519,6 +519,11 @@
      "document": "ir8613",
      "type": "guide",
      "reason": "Enforcement across multiple clouds with different identity systems"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Policy Enforcement Point (PEP)"
     }
    ]
   },
@@ -628,6 +633,11 @@
      "document": "csf",
      "type": "meas",
      "reason": "PR.AA-01: identities and credentials managed for authorized users, services and hardware"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management"
     }
    ]
   },
@@ -703,6 +713,11 @@
      "document": "ficam",
      "type": "guide",
      "reason": "FICAM identity proofing service and playbooks"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management"
     }
    ]
   },
@@ -823,6 +838,11 @@
      "document": "ir8596",
      "type": "guide",
      "reason": "Cyber AI Profile: identity and access outcomes for AI systems"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management"
     }
    ]
   },
@@ -917,6 +937,11 @@
      "document": "ir8613",
      "type": "guide",
      "reason": "Workload identity across multiple clouds"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Management"
     }
    ]
   },
@@ -1017,6 +1042,11 @@
      "document": "ficam",
      "type": "guide",
      "reason": "FICAM credential management services"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management"
     }
    ]
   },
@@ -1116,6 +1146,11 @@
      "document": "gaopqc",
      "type": "meas",
      "reason": "GAO assessment of agency post-quantum readiness"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management; General - Certificate Management"
     }
    ]
   },
@@ -1223,6 +1258,11 @@
      "document": "ir8547",
      "type": "guide",
      "reason": "Transition schedule for quantum-vulnerable algorithms"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management"
     }
    ]
   },
@@ -1326,6 +1366,11 @@
      "document": "csf",
      "type": "meas",
      "reason": "PR.AA-03: users, services and hardware authenticated"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Multi - Factor Authentication (MFA)"
     }
    ]
   },
@@ -1428,6 +1473,11 @@
      "document": "ir8613",
      "type": "guide",
      "reason": "Federation across multiple clouds"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Federated Identity"
     }
    ]
   },
@@ -1512,6 +1562,11 @@
      "document": "agentic",
      "type": "guide",
      "reason": "Scoped, short-lived credentials for agents"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management"
     }
    ]
   },
@@ -1609,6 +1664,11 @@
      "document": "csf",
      "type": "meas",
      "reason": "PR.AA-05: least privilege and separation of duties"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management"
     }
    ]
   },
@@ -1694,6 +1754,11 @@
      "document": "oigbod",
      "type": "meas",
      "reason": "DHS OIG audit of BOD 25-01 compliance"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Access & Credential Management"
     }
    ]
   },
@@ -1801,6 +1866,11 @@
      "document": "csf",
      "type": "meas",
      "reason": "GV.RR and PR.AA: roles, permissions and reviews"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Governance"
     }
    ]
   },
@@ -2092,6 +2162,11 @@
      "document": "sp161",
      "type": "guide",
      "reason": "Supply chain risk in software and hardware"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Vulnerability Scanning and Assessment; Security Analytics - Cloud Access Permission Manager"
     }
    ]
   },
@@ -2242,6 +2317,11 @@
      "document": "cpg",
      "type": "meas",
      "reason": "Goals for log collection and detection"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Security Information and Event Management (SIEM); Security Analytics - Security Orchestration, Automation, and Response (SOAR)"
     }
    ]
   },
@@ -2323,6 +2403,11 @@
      "document": "agentic",
      "type": "guide",
      "reason": "Monitoring agent behavior for misuse"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Security Analytics - Identity Monitoring; Security Analytics - User Behavior Analytics"
     }
    ]
   },
@@ -2531,6 +2616,11 @@
      "document": "fips199",
      "type": "guide",
      "reason": "Categorizes information types by impact, which drives protection"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Data Security - Data Discovery"
     }
    ]
   },
@@ -2617,6 +2707,11 @@
      "document": "cmmc",
      "type": "meas",
      "reason": "Assessment of contractor CUI protection"
+    },
+    {
+     "document": "sp1835",
+     "type": "guide",
+     "reason": "Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for Data Security - Data Access Protection; Data Security - Data Encryption"
     }
    ]
   },

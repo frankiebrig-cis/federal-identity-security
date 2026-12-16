@@ -14,13 +14,15 @@
   {
    "id": "GV",
    "title": "Govern",
-   "level": "function"
+   "level": "function",
+   "statement": "The organization's cybersecurity risk management strategy, expectations, and policy are established, communicated, and monitored"
   },
   {
    "id": "GV.OC",
    "title": "Organizational Context",
    "level": "category",
-   "parent": "GV"
+   "parent": "GV",
+   "statement": "The circumstances - mission, stakeholder expectations, dependencies, and legal, regulatory, and contractual requirements - surrounding the organization's cybersecurity risk management decisions are understood"
   },
   {
    "id": "GV.OC-01",
@@ -56,7 +58,8 @@
    "id": "GV.OV",
    "title": "Oversight",
    "level": "category",
-   "parent": "GV"
+   "parent": "GV",
+   "statement": "Results of organization-wide cybersecurity risk management activities and performance are used to inform, improve, and adjust the risk management strategy"
   },
   {
    "id": "GV.OV-01",
@@ -80,7 +83,8 @@
    "id": "GV.PO",
    "title": "Policy",
    "level": "category",
-   "parent": "GV"
+   "parent": "GV",
+   "statement": "Organizational cybersecurity policy is established, communicated, and enforced"
   },
   {
    "id": "GV.PO-01",
@@ -98,7 +102,8 @@
    "id": "GV.RM",
    "title": "Risk Management Strategy",
    "level": "category",
-   "parent": "GV"
+   "parent": "GV",
+   "statement": "The organization's priorities, constraints, risk tolerance and appetite statements, and assumptions are established, communicated, and used to support operational risk decisions"
   },
   {
    "id": "GV.RM-01",
@@ -146,7 +151,8 @@
    "id": "GV.RR",
    "title": "Roles, Responsibilities, and Authorities",
    "level": "category",
-   "parent": "GV"
+   "parent": "GV",
+   "statement": "Cybersecurity roles, responsibilities, and authorities to foster accountability, performance assessment, and continuous improvement are established and communicated"
   },
   {
    "id": "GV.RR-01",
@@ -176,7 +182,8 @@
    "id": "GV.SC",
    "title": "Cybersecurity Supply Chain Risk Management",
    "level": "category",
-   "parent": "GV"
+   "parent": "GV",
+   "statement": "Cyber supply chain risk management processes are identified, established, managed, monitored, and improved by organizational stakeholders"
   },
   {
    "id": "GV.SC-01",
@@ -241,13 +248,15 @@
   {
    "id": "ID",
    "title": "Identify",
-   "level": "function"
+   "level": "function",
+   "statement": "The organization's current cybersecurity risks are understood"
   },
   {
    "id": "ID.AM",
    "title": "Asset Management",
    "level": "category",
-   "parent": "ID"
+   "parent": "ID",
+   "statement": "Assets (e.g., data, hardware, software, systems, facilities, services, people) that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization's risk strategy"
   },
   {
    "id": "ID.AM-01",
@@ -380,7 +389,8 @@
    "id": "ID.IM",
    "title": "Improvement",
    "level": "category",
-   "parent": "ID"
+   "parent": "ID",
+   "statement": "Improvements to organizational cybersecurity risk management processes, procedures and activities are identified across all CSF Functions"
   },
   {
    "id": "ID.IM-01",
@@ -410,7 +420,8 @@
    "id": "ID.RA",
    "title": "Risk Assessment",
    "level": "category",
-   "parent": "ID"
+   "parent": "ID",
+   "statement": "The cybersecurity risk to the organization, assets, and individuals is understood by the organization"
   },
   {
    "id": "ID.RA-01",
@@ -545,13 +556,15 @@
   {
    "id": "PR",
    "title": "Protect",
-   "level": "function"
+   "level": "function",
+   "statement": "Safeguards to manage the organization's cybersecurity risks are used"
   },
   {
    "id": "PR.AA",
    "title": "Identity Management, Authentication, and Access Control",
    "level": "category",
-   "parent": "PR"
+   "parent": "PR",
+   "statement": "Access to physical and logical assets is limited to authorized users, services, and hardware and managed commensurate with the assessed risk of unauthorized access"
   },
   {
    "id": "PR.AA-01",
@@ -654,7 +667,8 @@
    "id": "PR.AT",
    "title": "Awareness and Training",
    "level": "category",
-   "parent": "PR"
+   "parent": "PR",
+   "statement": "The organization's personnel are provided with cybersecurity awareness and training so that they can perform their cybersecurity-related tasks"
   },
   {
    "id": "PR.AT-01",
@@ -693,7 +707,8 @@
    "id": "PR.DS",
    "title": "Data Security",
    "level": "category",
-   "parent": "PR"
+   "parent": "PR",
+   "statement": "Data are managed consistent with the organization's risk strategy to protect the confidentiality, integrity, and availability of information"
   },
   {
    "id": "PR.DS-01",
@@ -857,7 +872,8 @@
    "id": "PR.IR",
    "title": "Technology Infrastructure Resilience",
    "level": "category",
-   "parent": "PR"
+   "parent": "PR",
+   "statement": "Security architectures are managed with the organization's risk strategy to protect asset confidentiality, integrity, and availability, and organizational resilience"
   },
   {
    "id": "PR.IR-01",
@@ -908,7 +924,8 @@
    "id": "PR.PS",
    "title": "Platform Security",
    "level": "category",
-   "parent": "PR"
+   "parent": "PR",
+   "statement": "The hardware, software (e.g., firmware, operating systems, applications), and services of physical and virtual platforms are managed consistent with the organization's risk strategy to protect their confidentiality, integrity, and availability"
   },
   {
    "id": "PR.PS-01",
@@ -993,13 +1010,15 @@
   {
    "id": "DE",
    "title": "Detect",
-   "level": "function"
+   "level": "function",
+   "statement": "Possible cybersecurity attacks and compromises are found and analyzed"
   },
   {
    "id": "DE.AE",
    "title": "Adverse Event Analysis",
    "level": "category",
-   "parent": "DE"
+   "parent": "DE",
+   "statement": "Anomalies, indicators of compromise, and other potentially adverse events are analyzed to characterize the events and detect cybersecurity incidents"
   },
   {
    "id": "DE.AE-01",
@@ -1057,7 +1076,8 @@
    "id": "DE.CM",
    "title": "Continuous Monitoring",
    "level": "category",
-   "parent": "DE"
+   "parent": "DE",
+   "statement": "Assets are monitored to find anomalies, indicators of compromise, and other potentially adverse events"
   },
   {
    "id": "DE.CM-01",
@@ -1163,13 +1183,15 @@
   {
    "id": "RS",
    "title": "Respond",
-   "level": "function"
+   "level": "function",
+   "statement": "Actions regarding a detected cybersecurity incident are taken"
   },
   {
    "id": "RS.AN",
    "title": "Incident Analysis",
    "level": "category",
-   "parent": "RS"
+   "parent": "RS",
+   "statement": "Investigations are conducted to ensure effective response and support forensics and recovery activities"
   },
   {
    "id": "RS.AN-01",
@@ -1227,7 +1249,8 @@
    "id": "RS.CO",
    "title": "Incident Response Reporting and Communication",
    "level": "category",
-   "parent": "RS"
+   "parent": "RS",
+   "statement": "Response activities are coordinated with internal and external stakeholders as required by laws, regulations, or policies"
   },
   {
    "id": "RS.CO-01",
@@ -1286,7 +1309,8 @@
    "id": "RS.MA",
    "title": "Incident Management",
    "level": "category",
-   "parent": "RS"
+   "parent": "RS",
+   "statement": "Responses to detected cybersecurity incidents are managed"
   },
   {
    "id": "RS.MA-01",
@@ -1322,7 +1346,8 @@
    "id": "RS.MI",
    "title": "Incident Mitigation",
    "level": "category",
-   "parent": "RS"
+   "parent": "RS",
+   "statement": "Activities are performed to prevent expansion of an event and mitigate its effects"
   },
   {
    "id": "RS.MI-01",
@@ -1360,13 +1385,15 @@
   {
    "id": "RC",
    "title": "Recover",
-   "level": "function"
+   "level": "function",
+   "statement": "Assets and operations affected by a cybersecurity incident are restored"
   },
   {
    "id": "RC.CO",
    "title": "Incident Recovery Communication",
    "level": "category",
-   "parent": "RC"
+   "parent": "RC",
+   "statement": "Restoration activities are coordinated with internal and external parties"
   },
   {
    "id": "RC.CO-01",
@@ -1418,7 +1445,8 @@
    "id": "RC.RP",
    "title": "Incident Recovery Plan Execution",
    "level": "category",
-   "parent": "RC"
+   "parent": "RC",
+   "statement": "Restoration activities are performed to ensure operational availability of systems and services affected by cybersecurity incidents"
   },
   {
    "id": "RC.RP-01",

@@ -14,104 +14,122 @@
   {
    "id": "Tenet 1",
    "title": "All data sources and computing services are considered resources",
+   "statement": "All data sources and computing services are considered resources. A network may be composed of multiple classes of devices. A network may also have small footprint devices that send data to aggregators/storage, software as a service (SaaS), systems sending instructions to actuators, and other functions. Also, an enterprise may decide to classify personally owned devices as resources if they can access enterprise-owned resources.",
    "level": "tenet",
    "identity": true
   },
   {
    "id": "Tenet 2",
    "title": "All communication is secured regardless of network location",
+   "statement": "All communication is secured regardless of network location. Network location alone does not imply trust. Access requests from assets located on enterprise-owned network infrastructure (e.g., inside a legacy network perimeter) must meet the same security requirements as access requests and communication from any other nonenterprise-owned network. In other words, trust should not be automatically granted based on the device being on enterprise network infrastructure. All communication should be done in the most secure manner available, protect confidentiality and integrity, and provide source authentication.",
    "level": "tenet",
    "identity": true
   },
   {
    "id": "Tenet 3",
    "title": "Access to individual enterprise resources is granted on a per-session basis",
+   "statement": "Access to individual enterprise resources is granted on a per-session basis. Trust in the requester is evaluated before the access is granted. Access should also be granted with the least privileges needed to complete the task. This could mean only “sometime recently” for this particular transaction and may not occur directly before initiating a session or performing a transaction with a resource. However, authentication and authorization to one resource will not automatically grant access to a different resource.",
    "level": "tenet",
    "identity": true
   },
   {
    "id": "Tenet 4",
    "title": "Access to resources is determined by dynamic policy—including the observable state of client identity, application/service, and the requesting asset—and may include other behavioral and environmental attributes",
+   "statement": "Access to resources is determined by dynamic policy—including the observable state of client identity, application/service, and the requesting asset—and may include other behavioral and environmental attributes. An organization protects resources by defining what resources it has, who its members are (or ability to authenticate users from a federated community), and what access to resources those members need. For zero trust, client identity can include the user account (or service identity) and any associated attributes assigned by the enterprise to that account or artifacts to authenticate automated tasks. Requesting asset state can include device characteristics such as software versions installed, network location, time/date of request, previously observed behavior, and installed credentials. Behavioral attributes include, but not limited to, automated subject analytics, device analytics, and measured deviations from observed usage patterns. Policy is the set of access rules based on attributes that an organization assigns to a subject, data asset, or application. Environmental attributes may include such factors as requestor network location, time, reported active attacks, etc. These rules and attributes are based on the needs of the business process and acceptable level of risk. Resource access and action permission policies can vary based on the sensitivity of the resource/data. Least privilege principles are applied to restrict both visibility and accessibility.",
    "level": "tenet",
    "identity": true
   },
   {
    "id": "Tenet 5",
    "title": "The enterprise monitors and measures the integrity and security posture of all owned and associated assets",
+   "statement": "The enterprise monitors and measures the integrity and security posture of all owned and associated assets. No asset is inherently trusted. The enterprise evaluates the security posture of the asset when evaluating a resource request. An enterprise implementing a ZTA should establish a continuous diagnostics and mitigation (CDM) or similar system to monitor the state of devices and applications and should apply patches/fixes as needed. Assets that are discovered to be subverted, have known vulnerabilities, and/or are not managed by the enterprise may be treated differently (including denial of all connections to enterprise resources) than devices owned by or associated with the enterprise that are deemed to be in their most secure state. This may also apply to associated devices (e.g., personally owned devices) that may be allowed to access some resources but not others. This, too, requires a robust monitoring and reporting system in place to provide actionable data about the current state of enterprise resources.",
    "level": "tenet",
    "identity": true
   },
   {
    "id": "Tenet 6",
    "title": "All resource authentication and authorization are dynamic and strictly enforced before access is allowed",
+   "statement": "All resource authentication and authorization are dynamic and strictly enforced before access is allowed. This is a constant cycle of obtaining access, scanning and assessing threats, adapting, and continually reevaluating trust in ongoing communication. An enterprise implementing a ZTA would be expected to have Identity, Credential, and Access Management (ICAM) and asset management systems in place. This includes the use of multifactor authentication (MFA) for access to some or all enterprise resources. Continual monitoring with possible reauthentication and reauthorization occurs throughout user transactions, as defined and enforced by policy (e.g., time-based, new resource requested, resource modification, anomalous subject activity detected) that strives to achieve a balance of security, availability, usability, and cost-efficiency.",
    "level": "tenet",
    "identity": true
   },
   {
    "id": "Tenet 7",
    "title": "The enterprise collects as much information as possible about the current state of assets, network infrastructure and communications and uses it to improve its security posture",
+   "statement": "The enterprise collects as much information as possible about the current state of assets, network infrastructure and communications and uses it to improve its security posture. An enterprise should collect data about asset security posture, network traffic and access requests, process that data, and use any insight gained to improve policy creation and enforcement. This data can also be used to provide context for access requests from subjects (see Section 3.3.1).",
    "level": "tenet",
    "identity": true
   },
   {
    "id": "PE",
    "title": "Policy engine",
+   "statement": "This component is responsible for the ultimate decision to grant access to a resource for a given subject. The PE uses enterprise policy as well as input from external sources (e.g., CDM systems, threat intelligence services described below) as input to a trust algorithm (see Section 3.3 for more details) to grant, deny, or revoke access to the resource. The PE is paired with the policy administrator component. The policy engine makes and logs the decision (as approved, or denied), and the policy administrator executes the decision.",
    "level": "logical component",
    "identity": true
   },
   {
    "id": "PA",
    "title": "Policy administrator",
+   "statement": "This component is responsible for establishing and/or shutting down the communication path between a subject and a resource (via commands to relevant PEPs). It would generate any session-specific authentication and authentication token or credential used by a client to access an enterprise resource. It is closely tied to the PE and relies on its decision to ultimately allow or deny a session. If the session is authorized and the request authenticated, the PA configures the PEP to allow the session to start. If the session is denied (or a previous approval is countermanded), the PA signals to the PEP to shut down the connection. Some implementations may treat the PE and PA as a single service; here, it is divided into its two logical components. The PA communicates with the PEP when creating the communication path. This communication is done via the control plane.",
    "level": "logical component",
    "identity": true
   },
   {
    "id": "PEP",
    "title": "Policy enforcement point",
+   "statement": "This system is responsible for enabling, monitoring, and eventually terminating connections between a subject and an enterprise resource. The PEP communicates with the PA to forward requests and/or receive policy updates from the PA. This is a single logical component in ZTA but may be broken into two different components: the client (e.g., agent on a laptop) and resource side (e.g., gateway component in front of resource that controls access) or a single portal component that acts as a gatekeeper for communication paths. Beyond the PEP is the trust zone (see Section 2) hosting the enterprise resource.",
    "level": "logical component",
    "identity": true
   },
   {
    "id": "DS-CDM",
    "title": "Continuous diagnostics and mitigation (CDM) system",
+   "statement": "This gathers information about the enterprise asset’s current state and applies updates to configuration and software components. An enterprise CDM system provides the policy engine with the information about the asset making an access request, such as whether it is running the appropriate patched operating system (OS), the integrity of enterprise-approved software components or presence of non-approved components and whether the asset has any known vulnerabilities. CDM systems are also responsible for identifying and potentially enforcing a subset of polices on nonenterprise devices active on enterprise infrastructure.",
    "level": "data source (section 3)"
   },
   {
    "id": "DS-COMP",
    "title": "Industry compliance system",
+   "statement": "This ensures that the enterprise remains compliant with any regulatory regime that it may fall under (e.g., FISMA, healthcare or financial industry information security requirements). This includes all the policy rules that an enterprise develops to ensure compliance.",
    "level": "data source (section 3)"
   },
   {
    "id": "DS-TI",
    "title": "Threat intelligence feed(s)",
+   "statement": "This provides information from internal or external sources that help the policy engine make access decisions. These could be multiple services that take data from internal and/or multiple external sources and provide information about newly discovered attacks or vulnerabilities. This also includes newly discovered flaws in software, newly identified malware, and reported attacks to other assets that the policy engine will want to deny access to from enterprise assets.",
    "level": "data source (section 3)"
   },
   {
    "id": "DS-LOGS",
    "title": "Network and system activity logs",
+   "statement": "This enterprise system aggregates asset logs, network traffic, resource access actions, and other events that provide real-time (or nearreal-time) feedback on the security posture of enterprise information systems.",
    "level": "data source (section 3)"
   },
   {
    "id": "DS-DAP",
    "title": "Data access policies",
+   "statement": "These are the attributes, rules, and policies about access to enterprise resources. This set of rules could be encoded in (via management interface) or dynamically generated by the policy engine. These policies are the starting point for authorizing access to a resource as they provide the basic access privileges for accounts and applications/services in the enterprise. These policies should be based on the defined mission roles and needs of the organization.",
    "level": "data source (section 3)",
    "identity": true
   },
   {
    "id": "DS-PKI",
    "title": "Enterprise public key infrastructure (PKI)",
+   "statement": "This system is responsible for generating and logging certificates issued by the enterprise to resources, subjects, services and applications. This also includes the global certificate authority ecosystem and the Federal PKI, 4 which may or may not be integrated with the enterprise PKI. This could also be a PKI that is not built upon X.509 certificates.",
    "level": "data source (section 3)",
    "identity": true
   },
   {
    "id": "DS-IDM",
    "title": "ID management system",
+   "statement": "This is responsible for creating, storing, and managing enterprise user accounts and identity records (e.g., lightweight directory access protocol (LDAP) server). This system contains the necessary subject information (e.g., name, email address, certificates) and other enterprise characteristics such as role, access attributes, and assigned assets. This system often utilizes other systems (such as a PKI) for artifacts associated with user accounts. This system may be part of a larger federated community and may include nonenterprise employees or links to nonenterprise assets for collaboration.",
    "level": "data source (section 3)",
    "identity": true
   },
   {
    "id": "DS-SIEM",
    "title": "Security information and event management (SIEM) system",
+   "statement": "This collects securitycentric information for later analysis. This data is then used to refine policies and warn of possible attacks against enterprise assets.",
    "level": "data source (section 3)"
   }
  ]
