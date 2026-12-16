@@ -18,7 +18,7 @@ All content lives in `/data` as JSON. Edit the data there, never in the pages:
 | File | Holds |
 | --- | --- |
 | `data/reference.json` | Reference documents, typed links (child, parent, type, basis), identity-theme notes, framework controls, dated milestones |
-| `data/architecture.json` | The 28 components, layered by the NIST SP 800-207 logical components (policy decision point, policy enforcement point, and the eight data sources), with the SP 1800-35 component each maps to and its SP 1800-35 Vol E ids (`sp1835`; see `data/crosswalks/sp1835--sp800207.json`), plane, SP 800-53 and CSF 2.0 site refinements (`sp80053Site`, `csfSite`) on top of the official SP 1800-35 base controls, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
+| `data/architecture.json` | The 28 components, layered by the NIST SP 800-207 logical components (policy decision point, policy enforcement point, and the eight data sources, with ID management split into Identity and ICAM layers along the FICAM services), with the SP 1800-35 component each maps to and its SP 1800-35 Vol E ids (`sp1835`; see `data/crosswalks/sp1835--sp800207.json`), plane, SP 800-53 and CSF 2.0 site refinements (`sp80053Site`, `csfSite`) on top of the official SP 1800-35 base controls, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
 | `data/controls.json` | SP 800-53 titles and SP 800-53B baselines (Release 5.2.0), CSF 2.0 titles |
 | `data/use-cases.json` | The use cases; each lists, under `frameworks`, the identity items of every framework catalog it implements (`{catalogKey: [item ids]}`), mapped directly |
 | `data/changelog.json` | The change log on the landing page, newest first |
