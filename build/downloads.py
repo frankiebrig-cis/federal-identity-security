@@ -122,7 +122,79 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
     return T
 
 
-FILES = {"Documents": "reference-documents", "Links": "reference-links", "Milestones": "milestones", "Components": "components",
+def references(ref, arch, uc, A=None):
+    """One joined record per reference document: metadata, lineage, identity themes,
+    the control frameworks it sets, the components that cite it, the use cases that
+    rely on it and its dated milestones. Written as references.json and as the
+    References sheet / references.csv."""
+    docs = {d["id"]: d for d in ref["documents"]}
+    tiers = {t[0]: t[1] for t in ref["tiers"]}
+    themes = {t[0]: t[1] for t in ref["themes"]}
+    lt, sl, ct = ref["linkTypes"], ref["statusLabels"], arch["citationTypes"]
+    planes = {p[0]: p[1] for p in arch["planes"]}
+    src = ref["milestoneSources"]
+    up, down = {}, {}
+    for l in ref["links"]:
+        up.setdefault(l["child"], []).append(l); down.setdefault(l["parent"], []).append(l)
+    cited = {}
+    for c in arch["components"]:
+        for rid, t, why in c["cites"]:
+            cited.setdefault(rid, []).append({"id": c["id"], "name": c["n"], "plane": planes[c["plane"]],
+                "citation": ct[t], "reason": why, "url": f"{SITE}architecture/#c={c['id']}"})
+    used = {}
+    for u in uc["useCases"]:
+        for rid in u["r"]:
+            used.setdefault(rid, []).append({"control": u["control"], "useCase": u["t"], "url": f"{SITE}use-cases/#uc={u['control']}"})
+    ms = {}
+    for m in ref["milestones"]:
+        if m.get("doc") in docs:
+            ms.setdefault(m["doc"], []).append({"date": m["d"], "milestone": m["t"], "appliesTo": m.get("app", ""),
+                "themes": [themes.get(t, t) for t in m.get("th", [])], "dateSource": src.get(m.get("src"), [m.get("src", "")])[0]})
+    out = []
+    for d in ref["documents"]:
+        i = d["id"]
+        fw = None
+        if i in ref["frameworkControls"]:
+            fw = {"label": ref["frameworkLabels"].get(i, ""), "byTheme": {themes.get(k, k): [{"id": c[0], "title": c[1]} for c in v]
+                  for k, v in ref["frameworkControls"][i].items()}}
+        out.append({
+            "id": i, "name": d["n"], "tier": tiers[d["t"]], "issuer": d["w"], "date": d["d"],
+            "status": sl.get(d["s"], d["s"]), "identityCritical": bool(d.get("k")), "rechecked": d.get("v") or None,
+            "topics": d.get("tp", []), "summary": d.get("x", ""), "sourceUrl": d.get("u") or None,
+            "explorerUrl": f"{SITE}reference/#doc={i}",
+            "identityThemes": [{"theme": themes.get(k, k), "note": v} for k, v in d.get("themeNotes", {}).items()],
+            "parents": [{"id": l["parent"], "name": docs[l["parent"]]["n"], "link": lt[l["type"]], "basis": l["basis"]} for l in up.get(i, [])],
+            "children": [{"id": l["child"], "name": docs[l["child"]]["n"], "link": lt[l["type"]], "basis": l["basis"]} for l in down.get(i, [])],
+            "framework": fw,
+            "citedBy": cited.get(i, []), "useCases": used.get(i, []), "milestones": ms.get(i, []),
+        })
+    return out
+
+
+def other_sources(root, arch):
+    """Sources the explorers use that are not on the policy map: crosswalk data and FICAM playbooks."""
+    xw = json.loads((root / "data" / "crosswalks.json").read_text())
+    out = [{"id": k, "kind": "Crosswalk source", "name": n, "url": u} for k, (n, u) in xw["sources"].items()]
+    out += [{"id": k, "kind": "FICAM playbook", "name": n, "url": u} for k, (n, u) in arch["ficamPlaybooks"].items()]
+    out.append({"id": "sp80053-oscal", "kind": "Control catalog", "name": "NIST SP 800-53 Rev. 5 OSCAL catalog (control titles for the OSCAL export)", "url": CATALOG})
+    return out
+
+
+def references_table(R):
+    head = ["ID", "Name", "Tier", "Issuer", "Date", "Status", "Identity-critical", "Rechecked", "Source URL", "Explorer URL",
+            "Identity themes", "Parents", "Children", "Framework", "Framework items", "Cited by components", "Use cases", "Milestones"]
+    j = "; ".join
+    rows = [[r["id"], r["name"], r["tier"], r["issuer"], r["date"], r["status"], "Yes" if r["identityCritical"] else "", r["rechecked"] or "",
+             r["sourceUrl"] or "", r["explorerUrl"], j(t["theme"] for t in r["identityThemes"]),
+             j(f"{p['id']} ({p['link']})" for p in r["parents"]), j(f"{c['id']} ({c['link']})" for c in r["children"]),
+             r["framework"]["label"] if r["framework"] else "",
+             len({c["id"] for v in r["framework"]["byTheme"].values() for c in v}) if r["framework"] else "",
+             j(f"{c['id']} ({c['citation']})" for c in r["citedBy"]), j(u["control"] for u in r["useCases"]),
+             j(f"{m['date']} {m['milestone']}" for m in r["milestones"])] for r in R]
+    return head, rows
+
+
+FILES = {"References": "references", "Documents": "reference-documents", "Links": "reference-links", "Milestones": "milestones", "Components": "components",
          "Citations": "component-citations", "Component controls": "component-controls", "Use cases": "use-cases", "Use case steps": "use-case-steps",
          "Framework requirements": "framework-requirements", "Control use cases": "control-use-cases"}
 
@@ -144,6 +216,7 @@ def write_xlsx(out, T, counts):
         ("Vendor-neutral data behind the Reference, Architecture and Use Case Explorers.", False),
         (SITE, False), ("", False),
         ("Sheets", True),
+        ("References: every reference document, joined: lineage, identity themes, framework, citing components, use cases and milestones (also references.json).", False),
         ("Documents: the policy map, from statutes to oversight.", False),
         ("Links: typed lineage between documents (implements, authority, required by, amends, builds on, oversees), each with its basis.", False),
         ("Milestones: dated requirements; Date source says whether a date is verified, secondary or computed.", False),
@@ -239,8 +312,17 @@ def oscal(root, ref, arch, ctl, uc):
 
 def write_all(root, ref, arch, ctl, uc, A=None, M=None):
     out = root / "downloads"; out.mkdir(exist_ok=True)
-    T = tables(ref, arch, ctl, uc, A, M)
+    R = references(ref, arch, uc)
+    T = {"References": references_table(R)} | tables(ref, arch, ctl, uc, A, M)
     write_csv(out, T)
+    (out / "references.json").write_text(json.dumps({
+        "$about": "Every reference document in the Federal Identity Security explorers, one joined record each: metadata, "
+                  "typed lineage (parents and children, each with its basis), identity themes, the control framework it sets, "
+                  "the architecture components that cite it, the use cases that rely on it and its dated milestones. "
+                  "Built from /data by build/build.py; do not edit by hand.",
+        "site": SITE, "asOf": ref.get("asOf", ""), "count": len(R),
+        "otherSources": other_sources(root, arch),
+        "references": R}, ensure_ascii=False, indent=1) + "\n")
     write_xlsx(out, T, {k: len(v[1]) for k, v in T.items()})
     doc = oscal(root, ref, arch, ctl, uc)
     (out / "federal-identity-architecture.oscal-component-definition.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
