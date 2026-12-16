@@ -29,6 +29,7 @@ SRC = {
     "csf-refs": "https://csrc.nist.gov/extensions/nudp/services/json/csf/download?olirids=all",
     "sp800207": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
     "sp800207a": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf",
+    "airmf": "https://airc.nist.gov/docs/playbook.json",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
@@ -309,6 +310,26 @@ def sp800207a():
             "identityRule": "All recommendations", "items": items}
 
 
+# ---------- NIST AI RMF 1.0 core (AI 100-1, Tables 1-4) ----------
+def airmf():
+    b, src = fetch("airmf")
+    items = []
+    for x in json.loads(b):
+        fn, cat = x["type"].upper(), x["category"].replace("-", " ")
+        if fn not in {i["id"] for i in items}: items.append({"id": fn, "title": x["type"], "level": "function"})
+        if cat not in {i["id"] for i in items}: items.append({"id": cat, "title": f"{x['type']} category {cat.split()[-1]}", "level": "category", "parent": fn})
+        items.append({"id": x["title"], "title": x["description"].strip().rstrip("."), "level": "subcategory", "parent": cat})
+    n = sum(1 for i in items if i["level"] == "subcategory")
+    if n != 72: sys.exit(f"AI RMF: found {n} subcategories, expected 72")
+    for i in items:
+        if re.search(r"secur|resilien|access|privacy|third-party|supply|inventory|incident|monitor", i["title"], re.I) and i["level"] == "subcategory":
+            i["identity"] = True
+    return {"framework": "airmf", "document": "airmf", "release": "1.0 (AI 100-1, Jan 2023)", "edition": "AI RMF 1.0", "released": "2023-01",
+            "source": src | {"name": "NIST AI RMF 1.0 core subcategories, from the NIST AIRC AI RMF Playbook (machine-readable)"},
+            "identityRule": "Subcategories on security, resilience, access, privacy, third parties, inventory, incidents or monitoring (the ones identity work touches)",
+            "items": items}
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -354,6 +375,7 @@ def main():
     r2, cm, xcm, xr = r2_and_cmmc(set(xw171["r2toR3"]))
     save(CAT / "r2.json", r2); save(CAT / "cmmc.json", cm); save(XW / "cmmc--r2.json", xcm); save(XW / "r2--r3.json", xr)
     save(XW / "csf--sp80053.json", csf_to_53())
+    save(CAT / "airmf.json", airmf())
     save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
