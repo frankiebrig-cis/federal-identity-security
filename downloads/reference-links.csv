@@ -95,7 +95,7 @@ sp171,SP 800-171 Rev 3 + 800-171A Rev 3,Required by,dfars,"DFARS 252.204-7012 + 
 sp171,SP 800-171 Rev 3 + 800-171A Rev 3,Required by,farcui,FAR CUI proposed rule (FAR 52.240-6/-7),Would require all contractors handling CUI to meet Rev. 3
 sp171,SP 800-171 Rev 3 + 800-171A Rev 3,Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Requirements derived from the SP 800-53 moderate baseline
 sp172,SP 800-172 Rev 3 + 800-172A Rev 3,Builds on,sp171,SP 800-171 Rev 3 + 800-171A Rev 3,"Enhanced requirements for CUI in critical programs, on top of SP 800-171"
-sp172,SP 800-172 Rev 3 + 800-172A Rev 3,Required by,dfars,"DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",CMMC Level 3 (32 CFR 170) draws its requirements from SP 800-172
+sp172v1,SP 800-172 (Feb 2021),Required by,dfars,"DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",CMMC Level 3 (32 CFR 170) draws its requirements from SP 800-172
 sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Implements,eo14028,"EO 14028, Improving the Nation's Cybersecurity",Rev. 1 was updated to address EO 14028 §4
 sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Implements,fascsa,FASCSA (SECURE Technology Act),Appendix E gives agencies FASCSA implementation guidance
 sp161,"SP 800-161 Rev 1 (upd 1), C-SCRM Practices",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Tailors SP 800-53 controls for supply chain risk
@@ -141,3 +141,5 @@ dodztra,DoD Zero Trust Reference Architecture v2.0,Builds on,sp800207,"SP 800-20
 dodztra,DoD Zero Trust Reference Architecture v2.0,Builds on,dodicamrd,DoD ICAM Reference Design,"Section 5.3.2 links the reference architecture to the DoD ICAM Reference Design for identity, credential and access management"
 nspm19,"NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",Builds on,eo14409,"EO 14409, Advanced AI Innovation and Security",Extends EO 14409's defense of federal systems against AI-accelerated threats
 nspm19,"NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",Builds on,eo14434,"EO 14434, Era of Super Intelligence",Uses the Super Intelligence terminology EO 14434 set
+dfars,"DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",Builds on,far204,FAR 52.204-21 Basic Safeguarding of Covered Contractor Information Systems,CMMC Level 1 (32 CFR 170.15) assesses the 15 FAR 52.204-21(b)(1) requirements
+sp172,SP 800-172 Rev 3 + 800-172A Rev 3,Amends or supersedes,sp172v1,SP 800-172 (Feb 2021),Rev 3 supersedes the Feb 2021 edition; CMMC Level 3 has not moved to it

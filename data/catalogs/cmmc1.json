@@ -1,0 +1,156 @@
+{
+ "framework": "cmmc1",
+ "document": "far204",
+ "release": "Level 1 (32 CFR 170.15): FAR 52.204-21 (Nov 2021); Assessment Guide Version 2.13 (Sept 2024)",
+ "edition": "Level 1",
+ "released": "2024-12-16",
+ "source": {
+  "url": "https://raw.githubusercontent.com/GSA/GSA-Acquisition-FAR/master/dita/52.204-21.dita",
+  "sha256": "5d9ff06ba3d5119fc8ac703902daca44ccec271865de1f7d697118bcc5fc832f",
+  "name": "FAR 52.204-21(b)(1)(i)-(xv) clause text (GSA FAR source, Nov 2021); short names from the CMMC Assessment Guide Level 1, Version 2.13"
+ },
+ "identityRule": "FAR (b)(1)(i)-(vi): access control, identification and authentication",
+ "items": [
+  {
+   "id": "AC",
+   "title": "Access Control",
+   "level": "domain"
+  },
+  {
+   "id": "IA",
+   "title": "Identification and Authentication",
+   "level": "domain"
+  },
+  {
+   "id": "MP",
+   "title": "Media Protection",
+   "level": "domain"
+  },
+  {
+   "id": "PE",
+   "title": "Physical Protection",
+   "level": "domain"
+  },
+  {
+   "id": "SC",
+   "title": "System and Communications Protection",
+   "level": "domain"
+  },
+  {
+   "id": "SI",
+   "title": "System and Information Integrity",
+   "level": "domain"
+  },
+  {
+   "id": "AC.L1-b.1.i",
+   "title": "Authorized Access Control",
+   "level": "practice",
+   "parent": "AC",
+   "statement": "Limit information system access to authorized users, processes acting on behalf of authorized users, or devices (including other information systems).",
+   "identity": true
+  },
+  {
+   "id": "AC.L1-b.1.ii",
+   "title": "Transaction & Function Control",
+   "level": "practice",
+   "parent": "AC",
+   "statement": "Limit information system access to the types of transactions and functions that authorized users are permitted to execute.",
+   "identity": true
+  },
+  {
+   "id": "AC.L1-b.1.iii",
+   "title": "External Connections",
+   "level": "practice",
+   "parent": "AC",
+   "statement": "Verify and control/limit connections to and use of external information systems.",
+   "identity": true
+  },
+  {
+   "id": "AC.L1-b.1.iv",
+   "title": "Control Public Information",
+   "level": "practice",
+   "parent": "AC",
+   "statement": "Control information posted or processed on publicly accessible information systems.",
+   "identity": true
+  },
+  {
+   "id": "IA.L1-b.1.v",
+   "title": "Identification",
+   "level": "practice",
+   "parent": "IA",
+   "statement": "Identify information system users, processes acting on behalf of users, or devices.",
+   "identity": true
+  },
+  {
+   "id": "IA.L1-b.1.vi",
+   "title": "Authentication",
+   "level": "practice",
+   "parent": "IA",
+   "statement": "Authenticate (or verify) the identities of those users, processes, or devices, as a prerequisite to allowing access to organizational information systems.",
+   "identity": true
+  },
+  {
+   "id": "MP.L1-b.1.vii",
+   "title": "Media Disposal",
+   "level": "practice",
+   "parent": "MP",
+   "statement": "Sanitize or destroy information system media containing Federal Contract Information before disposal or release for reuse."
+  },
+  {
+   "id": "PE.L1-b.1.viii",
+   "title": "Limit Physical Access",
+   "level": "practice",
+   "parent": "PE",
+   "statement": "Limit physical access to organizational information systems, equipment, and the respective operating environments to authorized individuals."
+  },
+  {
+   "id": "PE.L1-b.1.ix",
+   "title": "Manage Visitors & Physical Access",
+   "level": "practice",
+   "parent": "PE",
+   "statement": "Escort visitors and monitor visitor activity; maintain audit logs of physical access; and control and manage physical access devices."
+  },
+  {
+   "id": "SC.L1-b.1.x",
+   "title": "Boundary Protection",
+   "level": "practice",
+   "parent": "SC",
+   "statement": "Monitor, control, and protect organizational communications (i.e., information transmitted or received by organizational information systems) at the external boundaries and key internal boundaries of the information systems."
+  },
+  {
+   "id": "SC.L1-b.1.xi",
+   "title": "Public-Access System Separation",
+   "level": "practice",
+   "parent": "SC",
+   "statement": "Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks."
+  },
+  {
+   "id": "SI.L1-b.1.xii",
+   "title": "Flaw Remediation",
+   "level": "practice",
+   "parent": "SI",
+   "statement": "Identify, report, and correct information and information system flaws in a timely manner."
+  },
+  {
+   "id": "SI.L1-b.1.xiii",
+   "title": "Malicious Code Protection",
+   "level": "practice",
+   "parent": "SI",
+   "statement": "Provide protection from malicious code at appropriate locations within organizational information systems."
+  },
+  {
+   "id": "SI.L1-b.1.xiv",
+   "title": "Update Malicious Code Protection",
+   "level": "practice",
+   "parent": "SI",
+   "statement": "Update malicious code protection mechanisms when new releases are available."
+  },
+  {
+   "id": "SI.L1-b.1.xv",
+   "title": "System & File Scanning",
+   "level": "practice",
+   "parent": "SI",
+   "statement": "Perform periodic scans of the information system and real-time scans of files from external sources as files are downloaded, opened, or executed."
+  }
+ ]
+}

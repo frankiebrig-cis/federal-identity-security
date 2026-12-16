@@ -4,6 +4,11 @@
   {
    "date": "2026-12-16",
    "area": "data",
+   "change": "Added the CMMC Level 1 and Level 3 catalogs and two profiles. CMMC Level 1 (cmmc1) is the 15 FAR 52.204-21(b)(1) requirements with the clause's own text and the Level 1 Assessment Guide's short names; (i) to (vi) are identity items, with an official crosswalk to SP 800-171 Rev 2. CMMC Level 3 (cmmc3) is the 24 SP 800-172 (Feb 2021) requirements 32 CFR 170.14(c)(4) selects, with SP 800-172's statements; 3.1.2e, 3.5.1e, 3.5.3e and 3.9.2e are identity items. New documents: FAR 52.204-21 and SP 800-172 (Feb 2021). The DoD contractor profile now picks CMMC Level 1, 2 or 3 (Level 3 keeps Level 2). New DoD component profile: SP 800-53 with every identity control (CNSSI 1253 baselines are not modeled), DoD ZT Strategy and Reference Architecture, DoD ICAM Reference Design, DoD ICAM Federation Framework and SP 800-207. SP 800-53 controls in no Low, Moderate or High baseline now apply at every impact level (Frankie)."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "data",
    "change": "Retired the old SP 800-53 crosswalk model everywhere. The home page's Follow a requirement through builder and search now start from any identity item of any framework catalog and go straight to the use cases that implement it. The framework-requirements download lists framework item, use case and the components its steps run through, with no Via SP 800-53 column. references.json and the References sheet name each document's framework catalog and its identity-item count. Explorer links in the downloads and the OSCAL export now point to /explore/. The hand-kept itemsByTheme lists were removed from data/reference.json; the official catalogs replace them."
   },
   {

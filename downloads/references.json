@@ -2,7 +2,7 @@
  "$about": "Every reference document in the Federal Identity Security explorers, one joined record each: metadata, typed lineage (parents and children, each with its basis), identity themes, the control framework it sets, the architecture components that cite it, the use cases that rely on it and its dated milestones. Built from /data by build/build.py; do not edit by hand.",
  "site": "https://frankiebrig-cis.github.io/federal-identity-security/",
  "asOf": "2026-12-16",
- "count": 118,
+ "count": 120,
  "otherSources": [
   {
    "id": "sp171r3",
@@ -7456,7 +7456,14 @@
      "note": "Rev 2 3.4.1 baseline inventory"
     }
    ],
-   "parents": [],
+   "parents": [
+    {
+     "id": "far204",
+     "name": "FAR 52.204-21 Basic Safeguarding of Covered Contractor Information Systems",
+     "link": "Builds on",
+     "basis": "CMMC Level 1 (32 CFR 170.15) assesses the 15 FAR 52.204-21(b)(1) requirements"
+    }
+   ],
    "children": [
     {
      "id": "sp171",
@@ -7465,8 +7472,8 @@
      "basis": "DFARS 252.204-7012 requires defense contractors to implement SP 800-171"
     },
     {
-     "id": "sp172",
-     "name": "SP 800-172 Rev 3 + 800-172A Rev 3",
+     "id": "sp172v1",
+     "name": "SP 800-172 (Feb 2021)",
      "link": "Required by",
      "basis": "CMMC Level 3 (32 CFR 170) draws its requirements from SP 800-172"
     },
@@ -7493,6 +7500,56 @@
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/explore/#sel=c:dprot"
     }
    ],
+   "useCases": [],
+   "milestones": []
+  },
+  {
+   "id": "far204",
+   "name": "FAR 52.204-21 Basic Safeguarding of Covered Contractor Information Systems",
+   "tier": "Regulations",
+   "issuer": "FAR Council",
+   "date": "Nov 2021",
+   "issued": "2021-11",
+   "status": "Binding",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity",
+    "Supply chain"
+   ],
+   "summary": "Fifteen basic safeguarding requirements for any contractor system that holds Federal Contract Information. CMMC Level 1 (32 CFR 170.15) assesses exactly these; (b)(1)(i) to (vi) cover access control, identification and authentication.",
+   "sourceUrl": "https://www.acquisition.gov/far/52.204-21",
+   "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/explore/#v=docs&sel=d:far204",
+   "identityThemes": [
+    {
+     "theme": "Govern accounts and access over time",
+     "note": "(b)(1)(i) limits access to authorized users, processes and devices"
+    },
+    {
+     "theme": "Authenticate with phishing-resistant credentials",
+     "note": "(b)(1)(vi) authenticates users, processes and devices before access"
+    },
+    {
+     "theme": "Decide and enforce every request",
+     "note": "(b)(1)(ii) limits access to permitted transactions and functions"
+    }
+   ],
+   "parents": [],
+   "children": [
+    {
+     "id": "dfars",
+     "name": "DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",
+     "link": "Builds on",
+     "basis": "CMMC Level 1 (32 CFR 170.15) assesses the 15 FAR 52.204-21(b)(1) requirements"
+    }
+   ],
+   "framework": {
+    "catalog": "CMMC Level 1",
+    "identityItems": 6,
+    "withUseCase": 6,
+    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/explore/#v=items&fw=cmmc1"
+   },
+   "citedBy": [],
    "useCases": [],
    "milestones": []
   },
@@ -7856,6 +7913,64 @@
    "milestones": []
   },
   {
+   "id": "sp172v1",
+   "name": "SP 800-172 (Feb 2021)",
+   "tier": "NIST standards",
+   "issuer": "NIST",
+   "date": "Feb 2, 2021",
+   "issued": "2021-02-02",
+   "status": "Superseded or amended",
+   "identityCritical": false,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "CUI",
+    "Identity",
+    "Supply chain"
+   ],
+   "summary": "The original enhanced security requirements for CUI in critical programs and high value assets. Rev 3 (May 2026) supersedes it, but 32 CFR 170.14(c)(4) still selects 24 of its requirements, with DoD-set parameters, for CMMC Level 3.",
+   "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/172/final",
+   "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/explore/#v=docs&sel=d:sp172v1",
+   "identityThemes": [
+    {
+     "theme": "Authenticate with phishing-resistant credentials",
+     "note": "3.5.1e bidirectional, cryptographically based, replay-resistant authentication of systems and components"
+    },
+    {
+     "theme": "Decide and enforce every request",
+     "note": "3.5.3e blocks components that are not known, authenticated and properly configured"
+    },
+    {
+     "theme": "Govern accounts and access over time",
+     "note": "3.9.2e protects systems when adverse information arises about people with access"
+    }
+   ],
+   "parents": [
+    {
+     "id": "dfars",
+     "name": "DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",
+     "link": "Required by",
+     "basis": "CMMC Level 3 (32 CFR 170) draws its requirements from SP 800-172"
+    }
+   ],
+   "children": [
+    {
+     "id": "sp172",
+     "name": "SP 800-172 Rev 3 + 800-172A Rev 3",
+     "link": "Amends or supersedes",
+     "basis": "Rev 3 supersedes the Feb 2021 edition; CMMC Level 3 has not moved to it"
+    }
+   ],
+   "framework": {
+    "catalog": "CMMC Level 3",
+    "identityItems": 4,
+    "withUseCase": 4,
+    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/explore/#v=items&fw=cmmc3"
+   },
+   "citedBy": [],
+   "useCases": [],
+   "milestones": []
+  },
+  {
    "id": "sp172",
    "name": "SP 800-172 Rev 3 + 800-172A Rev 3",
    "tier": "NIST standards",
@@ -7895,10 +8010,10 @@
      "basis": "Enhanced requirements for CUI in critical programs, on top of SP 800-171"
     },
     {
-     "id": "dfars",
-     "name": "DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",
-     "link": "Required by",
-     "basis": "CMMC Level 3 (32 CFR 170) draws its requirements from SP 800-172"
+     "id": "sp172v1",
+     "name": "SP 800-172 (Feb 2021)",
+     "link": "Amends or supersedes",
+     "basis": "Rev 3 supersedes the Feb 2021 edition; CMMC Level 3 has not moved to it"
     }
    ],
    "children": [],

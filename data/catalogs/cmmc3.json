@@ -1,0 +1,237 @@
+{
+ "framework": "cmmc3",
+ "document": "sp172v1",
+ "release": "Level 3 (32 CFR 170.14(c)(4)): SP 800-172 (Feb 2021) with DoD-defined parameters; Assessment Guide Version 2.13 (Sept 2024)",
+ "edition": "Level 3",
+ "released": "2024-12-16",
+ "source": {
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-172.pdf",
+  "sha256": "3847d851bdd52eb8824fbf57c4d2294099fa68e4b9a505401ba3f0f48fec721b",
+  "name": "NIST SP 800-172 (Feb 2021) requirement statements, as selected by 32 CFR 170.14(c)(4) Table 1; short names from the CMMC Assessment Guide Level 3, Version 2.13. Table 1 sets the DoD values for each [Assignment] parameter."
+ },
+ "identityRule": "Access limited to organization-owned assets, bidirectional and device authentication, adverse information about people with access",
+ "items": [
+  {
+   "id": "AC",
+   "title": "Access Control",
+   "level": "domain"
+  },
+  {
+   "id": "AT",
+   "title": "Awareness and Training",
+   "level": "domain"
+  },
+  {
+   "id": "CM",
+   "title": "Configuration Management",
+   "level": "domain"
+  },
+  {
+   "id": "IA",
+   "title": "Identification and Authentication",
+   "level": "domain"
+  },
+  {
+   "id": "IR",
+   "title": "Incident Response",
+   "level": "domain"
+  },
+  {
+   "id": "PS",
+   "title": "Personnel Security",
+   "level": "domain"
+  },
+  {
+   "id": "RA",
+   "title": "Risk Assessment",
+   "level": "domain"
+  },
+  {
+   "id": "CA",
+   "title": "Security Assessment",
+   "level": "domain"
+  },
+  {
+   "id": "SC",
+   "title": "System and Communications Protection",
+   "level": "domain"
+  },
+  {
+   "id": "SI",
+   "title": "System and Information Integrity",
+   "level": "domain"
+  },
+  {
+   "id": "AC.L3-3.1.2e",
+   "title": "Organizationally Controlled Assets",
+   "level": "practice",
+   "parent": "AC",
+   "statement": "Restrict access to systems and system components to only those information resources that are owned, provisioned, or issued by the organization.",
+   "identity": true
+  },
+  {
+   "id": "AC.L3-3.1.3e",
+   "title": "Secured Information Transfer",
+   "level": "practice",
+   "parent": "AC",
+   "statement": "Employ [Assignment: organization-defined secure information transfer solutions] to control information flows between security domains on connected systems."
+  },
+  {
+   "id": "AT.L3-3.2.1e",
+   "title": "Advanced Threat Awareness",
+   "level": "practice",
+   "parent": "AT",
+   "statement": "Provide awareness training [Assignment: organization-defined frequency] focused on recognizing and responding to threats from social engineering, advanced persistent threat actors, breaches, and suspicious behaviors; update the training [Assignment: organization-defined frequency] or when there are significant changes to the threat."
+  },
+  {
+   "id": "AT.L3-3.2.2e",
+   "title": "Practical Training Exercises",
+   "level": "practice",
+   "parent": "AT",
+   "statement": "Include practical exercises in awareness training for [Assignment: organization-defined roles] that are aligned with current threat scenarios and provide feedback to individuals involved in the training and their supervisors."
+  },
+  {
+   "id": "CM.L3-3.4.1e",
+   "title": "Authoritative Repository",
+   "level": "practice",
+   "parent": "CM",
+   "statement": "Establish and maintain an authoritative source and repository to provide a trusted source and accountability for approved and implemented system components."
+  },
+  {
+   "id": "CM.L3-3.4.2e",
+   "title": "Automated Detection & Remediation",
+   "level": "practice",
+   "parent": "CM",
+   "statement": "Employ automated mechanisms to detect misconfigured or unauthorized system components; after detection, [Selection (one or more): remove the components; place the components in a quarantine or remediation network] to facilitate patching, re-configuration, or other mitigations."
+  },
+  {
+   "id": "CM.L3-3.4.3e",
+   "title": "Automated Inventory",
+   "level": "practice",
+   "parent": "CM",
+   "statement": "Employ automated discovery and management tools to maintain an up-to-date, complete, accurate, and readily available inventory of system components."
+  },
+  {
+   "id": "IA.L3-3.5.1e",
+   "title": "Bidirectional Authentication",
+   "level": "practice",
+   "parent": "IA",
+   "statement": "Identify and authenticate [Assignment: organization-defined systems and system components] before establishing a network connection using bidirectional authentication that is cryptographically based and replay resistant.",
+   "identity": true
+  },
+  {
+   "id": "IA.L3-3.5.3e",
+   "title": "Block Untrusted Assets",
+   "level": "practice",
+   "parent": "IA",
+   "statement": "Employ automated or manual/procedural mechanisms to prohibit system components from connecting to organizational systems unless the components are known, authenticated, in a properly configured state, or in a trust profile.",
+   "identity": true
+  },
+  {
+   "id": "IR.L3-3.6.1e",
+   "title": "Security Operations Center",
+   "level": "practice",
+   "parent": "IR",
+   "statement": "Establish and maintain a security operations center capability that operates [Assignment: organization-defined time period]."
+  },
+  {
+   "id": "IR.L3-3.6.2e",
+   "title": "Cyber Incident Response Team",
+   "level": "practice",
+   "parent": "IR",
+   "statement": "Establish and maintain a cyber incident response team that can be deployed by the organization within [Assignment: organization-defined time period]."
+  },
+  {
+   "id": "PS.L3-3.9.2e",
+   "title": "Adverse Information",
+   "level": "practice",
+   "parent": "PS",
+   "statement": "Ensure that organizational systems are protected if adverse information develops or is obtained about individuals with access to CUI.",
+   "identity": true
+  },
+  {
+   "id": "RA.L3-3.11.1e",
+   "title": "Threat-Informed Risk Assessment",
+   "level": "practice",
+   "parent": "RA",
+   "statement": "Employ [Assignment: organization-defined sources of threat intelligence] as part of a risk assessment to guide and inform the development of organizational systems, security architectures, selection of security solutions, monitoring, threat hunting, and response and recovery activities."
+  },
+  {
+   "id": "RA.L3-3.11.2e",
+   "title": "Threat Hunting",
+   "level": "practice",
+   "parent": "RA",
+   "statement": "Conduct cyber threat hunting activities [Selection (one or more): [Assignment: organization-defined frequency]; [Assignment: organization-defined event]] to search for indicators of compromise in [Assignment: organization-defined systems] and detect, track, and disrupt threats that evade existing controls."
+  },
+  {
+   "id": "RA.L3-3.11.3e",
+   "title": "Advanced Risk Identification",
+   "level": "practice",
+   "parent": "RA",
+   "statement": "Employ advanced automation and analytics capabilities in support of analysts to predict and identify risks to organizations, systems, and system components."
+  },
+  {
+   "id": "RA.L3-3.11.4e",
+   "title": "Security Solution Rationale",
+   "level": "practice",
+   "parent": "RA",
+   "statement": "Document or reference in the system security plan the security solution selected, the rationale for the security solution, and the risk determination."
+  },
+  {
+   "id": "RA.L3-3.11.5e",
+   "title": "Security Solution Effectiveness",
+   "level": "practice",
+   "parent": "RA",
+   "statement": "Assess the effectiveness of security solutions [Assignment: organization-defined frequency] to address anticipated risk to organizational systems and the organization based on current and accumulated threat intelligence."
+  },
+  {
+   "id": "RA.L3-3.11.6e",
+   "title": "Supply Chain Risk Response",
+   "level": "practice",
+   "parent": "RA",
+   "statement": "Assess, respond to, and monitor supply chain risks associated with organizational systems and system components."
+  },
+  {
+   "id": "RA.L3-3.11.7e",
+   "title": "Supply Chain Risk Plan",
+   "level": "practice",
+   "parent": "RA",
+   "statement": "Develop a plan for managing supply chain risks associated with organizational systems and system components; update the plan [Assignment: organization-defined frequency]."
+  },
+  {
+   "id": "CA.L3-3.12.1e",
+   "title": "Penetration Testing",
+   "level": "practice",
+   "parent": "CA",
+   "statement": "Conduct penetration testing [Assignment: organization-defined frequency], leveraging automated scanning tools and ad hoc tests using subject matter experts."
+  },
+  {
+   "id": "SC.L3-3.13.4e",
+   "title": "Isolation",
+   "level": "practice",
+   "parent": "SC",
+   "statement": "Employ [Selection: (one or more): [Assignment: organization-defined physical isolation techniques]; [Assignment: organization-defined logical isolation techniques]] in organizational systems and system components."
+  },
+  {
+   "id": "SI.L3-3.14.1e",
+   "title": "Integrity Verification",
+   "level": "practice",
+   "parent": "SI",
+   "statement": "Verify the integrity of [Assignment: organization-defined security critical or essential software] using root of trust mechanisms or cryptographic signatures."
+  },
+  {
+   "id": "SI.L3-3.14.3e",
+   "title": "Specialized Asset Security",
+   "level": "practice",
+   "parent": "SI",
+   "statement": "Ensure that [Assignment: organization-defined systems and system components] are included in the scope of the specified enhanced security requirements or are segregated in purpose-specific networks."
+  },
+  {
+   "id": "SI.L3-3.14.6e",
+   "title": "Threat-Guided Intrusion Detection",
+   "level": "practice",
+   "parent": "SI",
+   "statement": "Use threat indicator information and effective mitigations obtained from [Assignment: organization-defined external organizations] to guide and inform intrusion detection and threat hunting."
+  }
+ ]
+}

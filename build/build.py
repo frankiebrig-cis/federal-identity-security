@@ -105,9 +105,20 @@ PROFILES = [  # first profiles (Frankie, Dec 16, 2026): the frameworks each star
      "level": "impact", "defaults": ["sp80053", "csf", "ztmm", "sp80063", "sp80063a", "sp80063b", "sp80063c", "ficam", "sp800207", "sp800207a"],
      "optional": ["sp1835", "airmf", "cyberai", "cosis"],
      "milestones": ["FCEB", "All federal", "All federal (voluntary framework)", "All federal (voluntary)", "CFO Act agencies", "FCEB and contractors", "Relying parties"]},
-    {"id": "dod", "name": "DoD contractor handling CUI", "who": "A contractor system that processes CUI under DFARS 252.204-7012 and CMMC Level 2",
-     "level": "cmmc", "defaults": ["r2", "cmmc"], "optional": ["r3", "csf", "sp80063b"],
+    {"id": "dod", "name": "DoD contractor", "who": "A contractor system under FAR 52.204-21 and DFARS 252.204-7012, assessed at a CMMC level",
+     "level": "cmmc", "defaults": ["r2", "cmmc"],
+     "levels": {"1": {"name": "Level 1 (FCI only)", "defaults": ["cmmc1"],
+                      "note": "CMMC Level 1 assesses the 15 FAR 52.204-21 basic safeguarding requirements for Federal Contract Information (32 CFR 170.15)."},
+                "2": {"name": "Level 2 (CUI)", "defaults": ["r2", "cmmc"],
+                      "note": "CMMC Level 2 assesses the 110 SP 800-171 Rev 2 requirements that DFARS 252.204-7012 requires (32 CFR 170.14(c)(3))."},
+                "3": {"name": "Level 3 (CUI in critical programs)", "defaults": ["r2", "cmmc", "cmmc3"],
+                      "note": "CMMC Level 3 adds 24 SP 800-172 (Feb 2021) requirements on top of a final Level 2 (32 CFR 170.14(c)(4)), so Level 2 stays in."}},
+     "optional": ["cmmc1", "r2", "cmmc", "cmmc3", "r3", "csf", "sp80063b"],
      "milestones": ["Contractors", "FCEB and contractors"]},
+    {"id": "dodc", "name": "DoD component", "who": "A DoD (DoW) component system: SP 800-53 under the DoD RMF, DoD zero trust and DoD ICAM",
+     "level": "dod", "defaults": ["sp80053", "dowzt", "dodztra", "dodicam", "dodfed", "sp800207"],
+     "optional": ["sp80063", "sp80063a", "sp80063b", "sp80063c", "ztmm", "sp800207a", "sp1835", "ficam", "csf"],
+     "milestones": ["DoW", "NSS", "All federal", "All federal (voluntary framework)", "All federal (voluntary)"]},
 ]
 # SP 800-63-4 sections written for one assurance level; every other normative section applies at every level
 XAL = {"sp80063a": {"IAL1": 1, "IAL2": 2, "IAL3": 3, "4.0": 1, "4.1": 2, "4.2": 3},
@@ -116,7 +127,7 @@ XAL = {"sp80063a": {"IAL1": 1, "IAL2": 2, "IAL3": 3, "4.0": 1, "4.1": 2, "4.2": 
 
 
 def profile_data(ref, arch, uc, CATS, M):
-    keys = list(dict.fromkeys(k for p in PROFILES for k in p["defaults"] + p["optional"]))
+    keys = list(dict.fromkeys(k for p in PROFILES for k in p["defaults"] + p["optional"] + [x for v in p.get("levels", {}).values() for x in v["defaults"]]))
     cat = {k: (n, items) for k, n, items in CATS}
     def lvl(key, i):
         for pre, n in XAL.get(key, {}).items():

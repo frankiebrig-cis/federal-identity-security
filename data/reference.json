@@ -1950,6 +1950,28 @@
    }
   },
   {
+   "id": "far204",
+   "name": "FAR 52.204-21 Basic Safeguarding of Covered Contractor Information Systems",
+   "tier": "reg",
+   "issuer": "FAR Council",
+   "date": "Nov 2021",
+   "issued": "2021-11",
+   "status": "binding",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity",
+    "Supply chain"
+   ],
+   "summary": "Fifteen basic safeguarding requirements for any contractor system that holds Federal Contract Information. CMMC Level 1 (32 CFR 170.15) assesses exactly these; (b)(1)(i) to (vi) cover access control, identification and authentication.",
+   "sourceUrl": "https://www.acquisition.gov/far/52.204-21",
+   "themeNotes": {
+    "govern": "(b)(1)(i) limits access to authorized users, processes and devices",
+    "authn": "(b)(1)(vi) authenticates users, processes and devices before access",
+    "decide": "(b)(1)(ii) limits access to permitted transactions and functions"
+   }
+  },
+  {
    "id": "farcui",
    "name": "FAR CUI proposed rule (FAR 52.240-6/-7)",
    "tier": "reg",
@@ -2050,6 +2072,29 @@
     "crypto": "03.13.11",
     "detect": "03.03.01, 03.03.05",
     "assets": "03.04.10"
+   }
+  },
+  {
+   "id": "sp172v1",
+   "name": "SP 800-172 (Feb 2021)",
+   "tier": "std",
+   "issuer": "NIST",
+   "date": "Feb 2, 2021",
+   "issued": "2021-02-02",
+   "status": "super",
+   "identityCritical": false,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "CUI",
+    "Identity",
+    "Supply chain"
+   ],
+   "summary": "The original enhanced security requirements for CUI in critical programs and high value assets. Rev 3 (May 2026) supersedes it, but 32 CFR 170.14(c)(4) still selects 24 of its requirements, with DoD-set parameters, for CMMC Level 3.",
+   "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/172/final",
+   "themeNotes": {
+    "authn": "3.5.1e bidirectional, cryptographically based, replay-resistant authentication of systems and components",
+    "decide": "3.5.3e blocks components that are not known, authenticated and properly configured",
+    "govern": "3.9.2e protects systems when adverse information arises about people with access"
    }
   },
   {
@@ -3099,7 +3144,7 @@
    "basis": "Enhanced requirements for CUI in critical programs, on top of SP 800-171"
   },
   {
-   "child": "sp172",
+   "child": "sp172v1",
    "parent": "dfars",
    "type": "req",
    "basis": "CMMC Level 3 (32 CFR 170) draws its requirements from SP 800-172"
@@ -3373,6 +3418,18 @@
    "parent": "eo14434",
    "type": "build",
    "basis": "Uses the Super Intelligence terminology EO 14434 set"
+  },
+  {
+   "child": "dfars",
+   "parent": "far204",
+   "type": "build",
+   "basis": "CMMC Level 1 (32 CFR 170.15) assesses the 15 FAR 52.204-21(b)(1) requirements"
+  },
+  {
+   "child": "sp172",
+   "parent": "sp172v1",
+   "type": "amend",
+   "basis": "Rev 3 supersedes the Feb 2021 edition; CMMC Level 3 has not moved to it"
   }
  ],
  "frameworks": [
@@ -3446,6 +3503,21 @@
    }
   },
   {
+   "id": "cmmc1",
+   "name": "CMMC Level 1",
+   "description": "CMMC Level 1 assesses the 15 FAR 52.204-21 basic safeguarding requirements for Federal Contract Information (32 CFR 170.15). Annual self-assessment; no CUI.",
+   "primaryDocument": "far204",
+   "documents": [
+    {
+     "document": "far204",
+     "itemLabel": "CMMC Level 1 (FAR 52.204-21)"
+    }
+   ],
+   "themeNotes": {
+    "fed": "Use IR 8587 and SP 800-63C-4 for contractor IdPs."
+   }
+  },
+  {
    "id": "cmmc",
    "name": "CMMC Level 2",
    "description": "CMMC Level 2 assesses the 110 SP 800-171 Rev 2 requirements. Phase 1 self-assessments are in effect; Phase 2 third-party assessments were suspended July 13, 2026.",
@@ -3454,6 +3526,21 @@
     {
      "document": "cmmc",
      "itemLabel": "CMMC Level 2 (SP 800-171 Rev 2)"
+    }
+   ],
+   "themeNotes": {
+    "fed": "Use IR 8587 and SP 800-63C-4 for contractor IdPs."
+   }
+  },
+  {
+   "id": "cmmc3",
+   "name": "CMMC Level 3",
+   "description": "CMMC Level 3 adds 24 SP 800-172 (Feb 2021) enhanced requirements, with DoD-set parameters, to a final Level 2 certification (32 CFR 170.14(c)(4)). DIBCAC assesses it; Phase 2 and later CMMC phases were suspended July 13, 2026.",
+   "primaryDocument": "sp172v1",
+   "documents": [
+    {
+     "document": "sp172v1",
+     "itemLabel": "CMMC Level 3 (SP 800-172 Feb 2021)"
     }
    ],
    "themeNotes": {
