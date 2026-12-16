@@ -28,7 +28,7 @@ Then run `python3 build/build.py`. It checks the data (unknown ids, links with n
 - `federal-identity-security.xlsx` and one CSV per table
 - `federal-identity-architecture.oscal-component-definition.json`: an OSCAL 1.1.3 component definition, validated against NIST's schema, with one component per architecture component and its SP 800-53 controls; implementation descriptions come from the use cases
 
-`python3 build/build.py --check` checks the data without writing anything. The pages stay single self-contained HTML files, so they also work outside GitHub Pages.
+`python3 build/build.py --check` checks the data without writing anything. The build also validates each data file against its JSON Schema in `build/schemas/` (field names, types, required fields, allowed values) when the `jsonschema` package is installed; CI always runs it. Point your editor at those schemas to get the same checks while you edit. The pages stay single self-contained HTML files, so they also work outside GitHub Pages.
 
 ## Content rules
 

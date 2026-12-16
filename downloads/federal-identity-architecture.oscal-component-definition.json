@@ -3,7 +3,7 @@
   "uuid": "dade8820-8b16-5c42-a0ae-baf422bf3122",
   "metadata": {
    "title": "Federal Identity Security: zero trust identity architecture components",
-   "last-modified": "2026-12-16T16:45:56+00:00",
+   "last-modified": "2026-12-16T16:58:00+00:00",
    "version": "2026-12-16",
    "oscal-version": "1.1.3",
    "remarks": "Vendor-neutral logical components from NIST SP 1800-35 and the FICAM Architecture, placed in their SP 800-207 roles. Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case Explorer, not statements about any product or system. Review before use in an authorization package."
@@ -415,7 +415,7 @@
       "text": "Guides it: NCCoE Software and AI Agent Identity and Authorization. Applies identity-tier enforcement to agent and tool calls"
      },
      {
-      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/",
       "rel": "reference",
       "text": "Guides it: Careful Adoption of Agentic AI Services. Least privilege and per-call authorization for agentic AI services"
      },
@@ -870,7 +870,7 @@
       "text": "Defines it: NCCoE Software and AI Agent Identity and Authorization. Agent identity design tenets: each agent a distinct identity with an accountable owner"
      },
      {
-      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/",
       "rel": "reference",
       "text": "Defines it: Careful Adoption of Agentic AI Services. Five Eyes guidance: register agents, assign owners and limit their scope"
      },
@@ -1062,7 +1062,7 @@
       "text": "Guides it: NCCoE Software and AI Agent Identity and Authorization. OAuth 2.0 and SPIFFE/SPIRE for agent runtimes"
      },
      {
-      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/",
       "rel": "reference",
       "text": "Guides it: Careful Adoption of Agentic AI Services. Strong, short-lived identities for agentic services"
      },
@@ -1951,7 +1951,7 @@
       "text": "Guides it: NCCoE Software and AI Agent Identity and Authorization. Delegated tokens for agents acting for a person (OAuth 2.0)"
      },
      {
-      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/",
       "rel": "reference",
       "text": "Guides it: Careful Adoption of Agentic AI Services. Scoped, short-lived credentials for agents"
      }
@@ -2832,7 +2832,7 @@
       "text": "Guides it: Detecting and Mitigating AD Compromises (rev.). Directory misconfigurations that enable compromise"
      },
      {
-      "href": "https://www.cyber.gov.au/publication/2026-minimum-elements-for-a-software-bill-of-materials-sbom",
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4558391/nsa-collaborates-with-cisa-to-co-author-the-updated-software-bill-of-materials/",
       "rel": "reference",
       "text": "Guides it: 2026 Minimum Elements for an SBOM. SBOM elements for finding vulnerable components"
      },
@@ -2955,7 +2955,7 @@
       "text": "Requires it: EO 14028, Improving the Nation's Cybersecurity. Section 8 requires agencies to collect and retain logs"
      },
      {
-      "href": "https://executivegov.com/articles/cisa-logging-reference-architecture",
+      "href": "https://www.cisa.gov/resources-tools/resources/logging-reference-architecture",
       "rel": "reference",
       "text": "Guides it: Logging Reference Architecture. CISA reference architecture for the logging pipeline"
      },
@@ -3105,7 +3105,7 @@
       "text": "Requires it: M-26-14, Logging and Network Visibility. Requires centralized visibility and access to logs for detection"
      },
      {
-      "href": "https://executivegov.com/articles/cisa-logging-reference-architecture",
+      "href": "https://www.cisa.gov/resources-tools/resources/logging-reference-architecture",
       "rel": "reference",
       "text": "Guides it: Logging Reference Architecture. Where analytics sit in the logging reference architecture"
      },
@@ -3248,7 +3248,7 @@
       "text": "Guides it: Zero Trust Implementation Guidelines. DoW capabilities 1.6 and 7.4 activities for behavior analytics"
      },
      {
-      "href": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+      "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/",
       "rel": "reference",
       "text": "Guides it: Careful Adoption of Agentic AI Services. Monitoring agent behavior for misuse"
      }

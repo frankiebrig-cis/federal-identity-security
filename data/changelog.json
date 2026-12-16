@@ -3,6 +3,11 @@
  "entries": [
   [
    "2026-12-16",
+   "data",
+   "Review findings fixed: the six documents never rechecked are now rechecked (exact dates for the AI Action Plan, M-19-17, CSF 2.0 and the NSA User Pillar CSI; DoW Zero Trust Strategy 2.0 still not on a DoW site). Official sources replace news and mailing-list links for the Logging Reference Architecture (cisa.gov), Careful Adoption of Agentic AI Services and the 2026 SBOM minimum elements (nsa.gov) and ANCHOR-CI (Federal Register notice); ANCHOR-CI now builds on EO 14239, which its notice cites. JSON Schemas for reference, architecture and use-cases data, checked by the build and CI."
+  ],
+  [
+   "2026-12-16",
    "reference",
    "Data rechecked against sources. CISA 2015 extended to Mar 19, 2027 (CR signed Dec 12); FBCA G4 retirement dates corrected to the GSA schedule (cross-certificates revoked Oct 5, 2026–Jan 11, 2027, final revocation tentatively Feb 24, 2027); EO 14412 FAR milestones are proposed rules and their dates are computed from the order; M-26-15 Phase 1 wording matches the memo. New milestones: M-26-18 NIST DIRM resource (Dec 29, 2026) and agency DIRM (Apr 28, 2027), SP 2400-801 comments (Feb 22, 2027). Official links replace secondary ones for CIRCIA, NSM-22 and the FAR CUI proposed rule; exact links for SP 2400-801, IR 8320E and the PIV PQC drafts. CIRCIA (still at OIRA) and FIPS 206 (no draft yet) confirmed unchanged."
   ],

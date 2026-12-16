@@ -251,9 +251,9 @@
    "t": "strat",
    "n": "America's AI Action Plan",
    "w": "White House / OSTP",
-   "d": "July 2025",
+   "d": "July 23, 2025",
    "s": "strategy",
-   "v": 0,
+   "v": "2026-12-16",
    "tp": [
     "AI and agents"
    ],
@@ -491,10 +491,10 @@
    "t": "omb",
    "n": "M-19-17, ICAM Policy",
    "w": "OMB",
-   "d": "May 2019",
+   "d": "May 21, 2019",
    "s": "binding",
    "k": 1,
-   "v": 0,
+   "v": "2026-12-16",
    "tp": [
     "Identity"
    ],
@@ -759,14 +759,14 @@
    "t": "std",
    "n": "Cybersecurity Framework 2.0",
    "w": "NIST",
-   "d": "Feb 2024",
+   "d": "Feb 26, 2024",
    "s": "std",
-   "v": 0,
+   "v": "2026-12-16",
    "tp": [
     "Identity",
     "Risk management"
    ],
-   "x": "Framework the FISMA metrics, CISA CPG 2.0 and the Cyber AI Profile (IR 8596) map to.",
+   "x": "Framework the FISMA metrics, CISA CPG 2.0 and the Cyber AI Profile (IR 8596) map to. Still version 2.0 as of Dec 2026; NIST adds quick start guides rather than revising it.",
    "u": "https://www.nist.gov/cyberframework",
    "themeNotes": {
     "lc": "PR.AA-01, PR.AA-02",
@@ -786,7 +786,7 @@
    "w": "NIST",
    "d": "Aug 2020",
    "s": "std",
-   "v": 0,
+   "v": "2026-12-16",
    "tp": [
     "Zero trust",
     "Identity"
@@ -1278,13 +1278,13 @@
    "w": "CISA",
    "d": "Aug 20, 2026",
    "s": "guidance",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Logging",
     "Identity"
    ],
    "x": "Implementation guidance for M-26-14 and aligned to M-22-09 and ZTMM 2.0. Starts the clock: Agency Logging Plan via CyberScope by Nov 18, 2026; Level 1 maturity by Dec 18, 2026. Make IdP, PAM and token events first-class sources.",
-   "u": "https://executivegov.com/articles/cisa-logging-reference-architecture",
+   "u": "https://www.cisa.gov/resources-tools/resources/logging-reference-architecture",
    "themeNotes": {
     "log": "Reference architecture that sets M-26-14 maturity dates"
    }
@@ -1294,16 +1294,16 @@
    "t": "ops",
    "n": "Careful Adoption of Agentic AI Services",
    "w": "CISA + NSA, Five Eyes",
-   "d": "May 1, 2026",
+   "d": "Apr 30, 2026",
    "s": "guidance",
    "k": 1,
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "AI and agents",
     "Identity"
    ],
    "x": "Six-agency Five Eyes guidance (CISA, NSA, ASD ACSC, CCCS, NCSC-NZ, NCSC-UK). Five risk categories led by privilege; each agent gets a distinct, cryptographically secured identity, short-lived credentials and least privilege.",
-   "u": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff",
+   "u": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/",
    "themeNotes": {
     "npe": "Distinct, cryptographically secured identity per agent with short-lived credentials",
     "pam": "Least privilege for agents"
@@ -1381,10 +1381,10 @@
    "t": "ops",
    "n": "User Pillar CSI",
    "w": "NSA",
-   "d": "Mar 2023",
+   "d": "Mar 14, 2023",
    "s": "guidance",
    "k": 1,
-   "v": 0,
+   "v": "2026-12-16",
    "tp": [
     "Identity",
     "Zero trust"
@@ -1422,12 +1422,12 @@
    "w": "DoD CIO (Dept. of War)",
    "d": "Nov 2022",
    "s": "binding",
-   "v": 0,
+   "v": "2026-12-16",
    "tp": [
     "Zero trust",
     "Identity"
    ],
-   "x": "Target-level zero trust (91 activities) across DoW by end of FY2027; the NSA ZIGs are its implementation playbooks. Strategy 2.0 (adds OT and weapon systems) is reported as published in early 2026 by secondary sources; not confirmed on a DoW site.",
+   "x": "Target-level zero trust (91 activities) across DoW by end of FY2027; the NSA ZIGs are its implementation playbooks. Strategy 2.0 (adds OT and weapon systems) was expected in early 2026 but is not on a DoW site as of Dec 16, 2026.",
    "u": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
    "themeNotes": {
     "lc": "User pillar 1.1 user inventory, 1.9 integrated ICAM platform",
@@ -1788,12 +1788,12 @@
    "w": "CISA + NSA, FBI, 15 partners",
    "d": "July 29, 2026",
    "s": "guidance",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Supply chain"
    ],
    "x": "Replaces the 2021 NTIA baseline; adds ten required fields including SBOM author signature and component hash. Agencies decide whether to require SBOMs under M-26-05; AI SBOM guidance from the G7 (May 2026) is a supplement.",
-   "u": "https://www.cyber.gov.au/publication/2026-minimum-elements-for-a-software-bill-of-materials-sbom"
+   "u": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4558391/nsa-collaborates-with-cisa-to-co-author-the-updated-software-bill-of-materials/"
   },
   {
    "id": "fasco",
@@ -1873,12 +1873,12 @@
    "w": "DHS / CISA",
    "d": "July 1, 2026",
    "s": "guidance",
-   "v": "2026-12-09",
+   "v": "2026-12-16",
    "tp": [
     "Critical infrastructure"
    ],
-   "x": "New council framework under Homeland Security Act sec. 871 replacing CIPAC (disbanded March 2025): sector, cross-sector, industry and regional councils, with CISA Director approval of members.",
-   "u": "https://www.everycrsreport.com/reports/IN12758.html"
+   "x": "Advisory council framework DHS established under Homeland Security Act sec. 871 (notice published July 1, 2026), replacing CIPAC (disbanded March 2025): sector, cross-sector, industry and regional councils, with CISA Director approval of members. Ends after two years unless extended.",
+   "u": "https://www.federalregister.gov/documents/2026/07/01/2026-13268/establishment-of-the-alliance-of-national-councils-for-homeland-operational-resiliencecritical"
   },
   {
    "id": "gaowater",
@@ -2927,6 +2927,12 @@
    "parent": "sp80053",
    "type": "build",
    "basis": "Proposes a starting set of SP 800-53 controls for predictive SI systems"
+  },
+  {
+   "child": "anchor",
+   "parent": "eo14239",
+   "type": "build",
+   "basis": "The establishment notice cites EO 14239 as the basis for its state and local Regional Coordinating Councils"
   }
  ],
  "frameworkLabels": {
