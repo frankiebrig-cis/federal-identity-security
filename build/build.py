@@ -93,40 +93,47 @@ def fw_arch(ref, arch, xw):
     return A
 
 
-def uc_map(ref, arch, uc, xw, A):
-    """Every item the Architecture Explorer indexes -> the use cases that exercise it.
+def catalogs(ref):
+    """Every framework catalog in data/catalogs, in the order of reference.json frameworks:
+    [key, label, items by id]. Catalogs without a framework entry follow, labeled by their document."""
+    docs = {d["id"]: d["n"] for d in ref["documents"]}
+    out = {}
+    for f in sorted((DATA / "catalogs").glob("*.json")):
+        c = json.loads(f.read_text())
+        out[f.stem] = c
+    order = [k for k in ref["frameworkOrder"] if k in out] + sorted(k for k in out if k not in ref["frameworkOrder"])
+    return [[k, ref["frameworkNames"].get(k) or docs.get(out[k]["document"], k), {i["id"]: i for i in out[k]["items"]}] for k in order]
 
-    SP 800-53: the use case for that control. CSF 2.0: the use cases that list it. SP 800-171 Rev 3 and
-    Rev 2 / CMMC: the use cases for the requirement's SP 800-53 source controls (the base control's use
-    case if no enhancement has one). SP 800-63-4: the use cases for the controls that apply each level.
-    ZTMM, DoW and FICAM: the use cases whose flow runs through a component that carries the item."""
+
+def uc_map(ref, uc, CATS):
+    """Framework item -> the use cases that exercise it, mapped directly in data/use-cases.json
+    (useCases[].frameworks). Indexed: every identity-flagged item of every catalog, plus any item a
+    use case lists. Headings (items other items sit under) are left out, except SP 800-53 base controls.
+    No crosswalk is used: an item with no use case listing it is a gap."""
+    order = sorted((u["control"] for u in uc["useCases"]), key=lambda k: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", k)])
     U = {u["control"]: u for u in uc["useCases"]}
-    C = {c["id"]: c for c in arch["components"]}
-    flow = {k: {s[0] for s in u["st"]} for k, u in U.items()}
-    order = sorted(U, key=lambda k: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", k)])
-
-    def by_ctrls(ctrls):
-        hit = [k for k in order if k in ctrls]
-        if not hit:
-            hit = [k for k in order if k in {base53(c) for c in ctrls}]
-            return [[k, "b"] for k in hit]
-        return [[k, "d"] for k in hit]
-
-    def by_comp(test):
-        return [[k, "d"] for k in order if any(test(C[c]) for c in flow[k])]
-
     M = {}
-    M["s53"] = {k: by_ctrls([k]) for k in sorted({x for c in C.values() for x in c["s53"]})}
-    M["csf"] = {k: [[u, "d"] for u in order if k in U[u]["csf"]] for k in sorted({x for c in C.values() for x in c["csf"]})}
-    M["r3"] = {k: by_ctrls(v["via"]) for k, v in A["r3"].items()}
-    M["r2"] = {k: by_ctrls(v["via"]) for k, v in A["r2"].items()}
-    M["sp80063"] = {k: by_ctrls(xw["sp80063Controls"][k]) for k in A["sp80063"]}
-    M["ztmm"] = {f"{p}|{f}": by_comp(lambda c, p=p, f=f: [p, f] in [list(z) for z in c["ztmm"]])
-                 for p, f in sorted({tuple(z) for c in C.values() for z in c["ztmm"]})}
-    M["dow"] = {k: by_comp(lambda c, k=k: k in c["dow"]) for k in sorted({x for c in C.values() for x in c["dow"]}, key=lambda s: [int(x) for x in s.split(".")])}
-    M["ficam"] = {f"{a}|{s}": by_comp(lambda c, a=a, s=s: [a, s] in [list(x) for x in c.get("ficam", [])])
-                  for a, s in sorted({tuple(x) for c in C.values() for x in c.get("ficam", [])})}
+    for key, _, items in CATS:
+        linked = {x for u in U.values() for x in u["fw"].get(key, [])}
+        parents = {it.get("parent") for it in items.values()} if key != "sp80053" else set()  # headings group other items
+        ids = [i for i, it in items.items() if (it.get("identity") and not it.get("withdrawn") and i not in parents) or i in linked]
+        M[key] = {i: [[k, "d"] for k in order if i in U[k]["fw"].get(key, [])] for i in ids}
     return M
+
+
+def check_uc_frameworks(uc, CATS):
+    errs = []
+    cats = {k: items for k, _, items in CATS}
+    for u in uc["useCases"]:
+        if u["control"] not in u["fw"].get("sp80053", []):
+            errs.append(f"use case {u['control']}: frameworks.sp80053 must list its own control")
+        for k, ids in u["fw"].items():
+            if k not in cats: errs.append(f"use case {u['control']}: unknown framework catalog {k}"); continue
+            bad = [i for i in ids if i not in cats[k]]
+            if bad: errs.append(f"use case {u['control']}: {k} ids not in the catalog: {', '.join(bad)}")
+            gone = [i for i in ids if i in cats[k] and cats[k][i].get("withdrawn")]
+            if gone: errs.append(f"use case {u['control']}: {k} withdrawn items: {', '.join(gone)}")
+    return errs
 
 
 def fw_arch_by_comp(A):
@@ -364,11 +371,11 @@ CHAINS = [  # label, document, component, control: one per identity theme; each 
 ]
 ROLES = [
     ("Policy lead", "What does this policy require, what does it build on, and what implements it?", "Reference Explorer", "reference/"),
-    ("Assessor or ISSO", "Which controls apply, in which baseline, and what evidence shows them working?", "Control index", "use-cases/#view=ix&fw=s53"),
+    ("Assessor or ISSO", "Which controls apply, in which baseline, and what evidence shows them working?", "Control index", "use-cases/#view=ix&fw=sp80053"),
     ("Enterprise architect", "Where does each identity function sit in zero trust, and what defines it?", "Architecture planes", "architecture/"),
     ("ICAM program manager", "Which FICAM services and playbooks does each use case rely on?", "Control index: FICAM", "use-cases/#view=ix&fw=ficam"),
-    ("CUI contractor or CMMC lead", "Which SP 800-171 and CMMC Level 2 requirements does the architecture carry, and with which use cases?", "Control index: SP 800-171 Rev 2", "use-cases/#view=ix&fw=r2"),
-    ("Authentication lead", "Which components and use cases deliver each SP 800-63-4 assurance level?", "Control index: SP 800-63-4", "use-cases/#view=ix&fw=sp80063"),
+    ("CUI contractor or CMMC lead", "Which SP 800-171 and CMMC Level 2 requirements does the architecture carry, and with which use cases?", "Control index: CMMC Level 2", "use-cases/#view=ix&fw=cmmc"),
+    ("Authentication lead", "Which components and use cases deliver each SP 800-63-4 assurance level?", "Control index: SP 800-63B-4", "use-cases/#view=ix&fw=sp80063b"),
     ("AI agent program owner", "How does an agent get its own identity, an owner, scoped tokens and a kill switch?", "Use cases for AI agents", "use-cases/#sc=a"),
     ("Planner", "What is due when, and how sure are the dates?", "Dated milestones", "reference/#milestones"),
     ("GRC or tooling engineer", "Can I load this into my own tools?", "Downloads and OSCAL", "#downloads"),
@@ -428,7 +435,8 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
         for k, t in seen.items():
             nc = len((A or {}).get(f, {}).get(k, {}).get("c", []))
             nu = len((M or {}).get(f, {}).get(k, []))
-            idx.append({"k": "f", "key": k, "t": t, "m": f"{fsn[f]} · {nc} component{'s' if nc != 1 else ''} · {nu} use case{'s' if nu != 1 else ''}",
+            ucs = f" · {nu} use case{'s' if nu != 1 else ''}" if f in (M or {}) else ""
+            idx.append({"k": "f", "key": k, "t": t, "m": f"{fsn[f]} · {nc} component{'s' if nc != 1 else ''}{ucs}",
                         "x": fsn[f], "b": "", "h": f"use-cases/#view=ix&fw={f}&cq={k}"})
     for area, name, svcs in arch["ficamServices"]:
         for s in svcs:
@@ -460,7 +468,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
          "p": "A zero trust identity architecture on the SP 800-207 logical components, refined by FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
          "nums": [[len(arch["components"]), "components"], [n_ctl, "SP 800-53 controls"], [len(M or {}) or 8, "frameworks indexed"]]},
         {"n": "Use Case Explorer", "h": "use-cases/", "asOf": uc.get("asOf", ""),
-         "p": "One use case for every SP 800-53 control in the architecture, each with four links: its references, its components, its controls in every framework and how each identity resolves.",
+         "p": "How the architecture implements each framework's identity controls and requirements, mapped item by item with no crosswalk in between. Each use case links its references, its components, the framework items it implements and how each identity resolves.",
          "nums": [[len(uc["useCases"]), "use cases"], [sum(len(v) for v in (M or {}).values()), "indexed items"], [sum(1 for v in (M or {}).values() for x in v.values() if x), "with a use case"]]},
     ]
     asof = max(x for x in (ref.get("asOf"), arch.get("asOf"), uc.get("asOf"), ctl.get("asOf")) if x)
@@ -517,11 +525,13 @@ def main():
         gaps = [k for k, v in reqs.items() if not v["c"]]
         if gaps:
             print(f"info: {f}: no architecture component carries {', '.join(gaps)}")
-    M = uc_map(ref, arch, uc, xw, A) if A else {}
+    CATS = catalogs(ref)
+    errs += check_uc_frameworks(uc, CATS)
+    M = uc_map(ref, uc, CATS)
     for f, items in M.items():
         gaps = [k for k, v in items.items() if not v]
         if gaps:
-            print(f"info: use cases: {f}: no use case for {', '.join(gaps)}")
+            print(f"info: use cases: {f}: {len(gaps)} of {len(items)} identity items have no use case")
     errs += check_home(ref, arch, uc)
     for w in warns: print("warning:", w)
     if errs:
@@ -534,7 +544,8 @@ def main():
     pages = {
         "reference/index.html": render("reference.html", reference_data(ref) | {"AMAP": A | {"fcui": A["r3"], "cmmc": A["r2"], "sp80063a": A["sp80063"], "sp80063b": A["sp80063"], "sp80063c": A["sp80063"]}, "COMPN": {c["id"]: c["n"] for c in arch["components"]}, "ACITE": {d: [c["id"] for c in arch["components"] if any(x[0] == d for x in c["cites"])] for d in ("airmf", "ir8596", "ir8605")}}, mobile=True),
         "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {"FWC": fw_arch_by_comp(A), "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels"))}}, mobile=True),
-        "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc) | {"UCM": M, "IR": uc["identityResolution"], "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels"))}}, mobile=True),
+        "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc) | {"UCM": M, "IR": uc["identityResolution"], "CATS": [[k, n] for k, n, _ in CATS],
+            "CT": {k: {i: items[i].get("title", "") for i in M[k]} for k, _, items in CATS if k not in ("sp80053", "csf")}}, mobile=True),
         "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog, A, M)),
     }
     for path, html in pages.items():

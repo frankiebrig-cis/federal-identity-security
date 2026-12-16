@@ -2152,7 +2152,8 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CA-3(1)",
@@ -2197,14 +2198,16 @@
    "statement": "Verify that individuals or systems transferring data between interconnecting systems have the requisite authorizations (i.e., write permissions or privileges) prior to accepting such data.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CA-3(7)",
    "title": "Transitive Information Exchanges",
    "group": "Assessment, Authorization, and Monitoring",
    "parent": "CA-3",
-   "statement": "(a) Identify transitive (downstream) information exchanges with other systems through the systems identified in [CA-3a](#ca-3_smt.a); and\n(b) Take measures to ensure that transitive (downstream) information exchanges cease when the controls on identified transitive (downstream) systems cannot be verified or validated."
+   "statement": "(a) Identify transitive (downstream) information exchanges with other systems through the systems identified in [CA-3a](#ca-3_smt.a); and\n(b) Take measures to ensure that transitive (downstream) information exchanges cease when the controls on identified transitive (downstream) systems cannot be verified or validated.",
+   "identity": true
   },
   {
    "id": "CA-4",

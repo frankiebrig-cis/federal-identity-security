@@ -90,6 +90,8 @@ idp,Identity provider and authentication,Measures it,fismam,FY 2026–2027 CIO F
 idp,Identity provider and authentication,Measures it,cpg,Cross-Sector Cybersecurity Performance Goals 2.0,Goal: phishing-resistant MFA
 idp,Identity provider and authentication,Measures it,csf,Cybersecurity Framework 2.0,"PR.AA-03: users, services and hardware authenticated"
 idp,Identity provider and authentication,Guides it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Multi - Factor Authentication (MFA)
+idp,Identity provider and authentication,Requires it,sp171,SP 800-171 Rev 3 + 800-171A Rev 3,"CUI systems must identify and authenticate users, limit failed logons, show the use notice and protect passwords (SP 800-171 Rev 3 03.01.08–09, 03.05)"
+idp,Identity provider and authentication,Guides it,sp80063b,"SP 800-63B-4, Authentication and Authenticator Management","Authenticator assurance levels: authenticator types, rate limiting of failed attempts and password rules"
 fed,Federation and authentication broker,Defines it,sp80063,"SP 800-63-4, Digital Identity Guidelines","SP 800-63C-4 defines federation, assertions and federation assurance levels"
 fed,Federation and authentication broker,Requires it,m1917,"M-19-17, ICAM Policy",Requires agencies to accept federated credentials and use shared services
 fed,Federation and authentication broker,Requires it,m2618,"M-26-18, Login.gov Universal Sign-on",Directs Login.gov as universal sign-on for public users
@@ -98,6 +100,7 @@ fed,Federation and authentication broker,Guides it,sp157,"SP 800-157r1 / SP 800-
 fed,Federation and authentication broker,Guides it,ir8480,"IR 8480, Attribute Validation Services",Attribute validation services for exchanging trusted attributes
 fed,Federation and authentication broker,Guides it,ir8613,"IR 8613, Multi-Cloud Architecture Challenges",Federation across multiple clouds
 fed,Federation and authentication broker,Guides it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Federated Identity
+fed,Federation and authentication broker,Guides it,dodicamff,DoD ICAM Federation Framework,"How DoD ICAM service providers federate: trust agreements, minimum identity attributes, assertion content, reauthentication and federation monitoring"
 sts,Token and authorization service,Defines it,ir8587,"IR 8587, Protecting Tokens and Assertions","Requirements for issuing, scoping and verifying tokens and assertions"
 sts,Token and authorization service,Guides it,sp80063,"SP 800-63-4, Digital Identity Guidelines",SP 800-63C-4 assertion protection and audience restriction
 sts,Token and authorization service,Guides it,sp800207a,"SP 800-207A, ZTA Access Control for Cloud-Native Apps",Service-to-service tokens in cloud-native applications
@@ -127,6 +130,7 @@ iga,Identity governance,Guides it,zig,Zero Trust Implementation Guidelines,Activ
 iga,Identity governance,Measures it,fismam,FY 2026–2027 CIO FISMA Metrics,CIO metrics on privileged and user account management
 iga,Identity governance,Measures it,csf,Cybersecurity Framework 2.0,"GV.RR and PR.AA: roles, permissions and reviews"
 iga,Identity governance,Guides it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Governance
+iga,Identity governance,Requires it,sp171,SP 800-171 Rev 3 + 800-171A Rev 3,"CUI systems must manage accounts and limit who posts to public systems (SP 800-171 Rev 3 03.01.01, 03.01.22)"
 cdm,Asset inventory and CDM,Defines it,sp80137,"SP 800-137, Information Security Continuous Monitoring",CDM is the government-wide program for SP 800-137 continuous monitoring
 cdm,Asset inventory and CDM,Requires it,m2209,"M-22-09, Federal Zero Trust Strategy",Requires a complete inventory of devices authorized for government use
 cdm,Asset inventory and CDM,Requires it,bod2501,"BOD 25-01, SCuBA",Requires agencies to inventory in-scope cloud tenants and report them to CISA
@@ -138,6 +142,7 @@ cdm,Asset inventory and CDM,Measures it,csf,Cybersecurity Framework 2.0,ID.AM: a
 uem,Device management and compliance (UEM/MDM),Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",UEM/MDM in the NCCoE builds as a device-posture source
 uem,Device management and compliance (UEM/MDM),Requires it,m2209,"M-22-09, Federal Zero Trust Strategy",Requires device posture as an input to access decisions
 uem,Device management and compliance (UEM/MDM),Measures it,ztmm,Zero Trust Maturity Model v2.0,Devices pillar: policy enforcement and compliance monitoring
+uem,Device management and compliance (UEM/MDM),Requires it,sp171,SP 800-171 Rev 3 + 800-171A Rev 3,"CUI systems must lock idle devices and control mobile device connections (SP 800-171 Rev 3 03.01.10, 03.01.18)"
 edr,Endpoint detection and protection (EDR/EPP),Defines it,sp1835,"SP 1800-35, Implementing a Zero Trust Architecture",EDR/EPP in the NCCoE builds as an endpoint-risk source
 edr,Endpoint detection and protection (EDR/EPP),Requires it,eo14028,"EO 14028, Improving the Nation's Cybersecurity",Section 7 requires endpoint detection and response across agencies
 edr,Endpoint detection and protection (EDR/EPP),Requires it,m2209,"M-22-09, Federal Zero Trust Strategy",Requires EDR tools meeting CISA's technical requirements

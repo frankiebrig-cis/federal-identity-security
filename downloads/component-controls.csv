@@ -116,6 +116,9 @@ proof,Identity proofing,SP 800-53,PE-2,Physical Access Authorizations,L M H,SP 1
 proof,Identity proofing,SP 800-53,IA-12,Identity Proofing,M H,Site refinement
 proof,Identity proofing,SP 800-53,IA-12(2),Identity Evidence,M H,Site refinement
 proof,Identity proofing,SP 800-53,IA-12(3),Identity Evidence Validation and Verification,M H,Site refinement
+proof,Identity proofing,SP 800-53,IA-12(4),In-person Validation and Verification,H,Site refinement
+proof,Identity proofing,SP 800-53,IA-12(5),Address Confirmation,M H,Site refinement
+proof,Identity proofing,SP 800-53,PM-26,Complaint Management,Org-wide (program management),Site refinement
 proof,Identity proofing,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
 proof,Identity proofing,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",,SP 1800-35 base (official)
 proof,Identity proofing,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
@@ -254,6 +257,12 @@ idp,Identity provider and authentication,SP 800-53,IA-2(8),Access to Accounts â€
 idp,Identity provider and authentication,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-11,Re-authentication,L M H,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-13,Identity Providers and Authorization Servers,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-7,Unsuccessful Logon Attempts,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-8,System Use Notification,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-5(1),Password-based Authentication,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-6,Authentication Feedback,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-9,Previous Logon Notification,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-10,Concurrent Session Control,H,Site refinement
 idp,Identity provider and authentication,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 idp,Identity provider and authentication,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
 idp,Identity provider and authentication,FICAM v3.3,Access Management: Authentication,,,Site mapping
@@ -264,6 +273,8 @@ fed,Federation and authentication broker,SP 800-53,IA-8(1),Acceptance of PIV Cre
 fed,Federation and authentication broker,SP 800-53,IA-8(2),Acceptance of External Authenticators,L M H,Site refinement
 fed,Federation and authentication broker,SP 800-53,IA-8(4),Use of Defined Profiles,L M H,Site refinement
 fed,Federation and authentication broker,SP 800-53,IA-13,Identity Providers and Authorization Servers,No baseline,Site refinement
+fed,Federation and authentication broker,SP 800-53,CA-3,Information Exchange,L M H,Site refinement
+fed,Federation and authentication broker,SP 800-53,PT-3,Personally Identifiable Information Processing Purposes,P,Site refinement
 fed,Federation and authentication broker,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
 fed,Federation and authentication broker,CSF 2.0,GV.SC-02,"Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",,SP 1800-35 base (official)
 fed,Federation and authentication broker,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,Site refinement
@@ -310,6 +321,7 @@ authz,Authorization policy,SP 800-53,IA-8,Identification and Authentication (Non
 authz,Authorization policy,SP 800-53,IA-9,Service Identification and Authentication,No baseline,SP 1800-35 base (official)
 authz,Authorization policy,SP 800-53,IR-4,Incident Handling,L M H,SP 1800-35 base (official)
 authz,Authorization policy,SP 800-53,AC-16,Security and Privacy Attributes,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-14,Permitted Actions Without Identification or Authentication,L M H,Site refinement
 authz,Authorization policy,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,,SP 1800-35 base (official)
 authz,Authorization policy,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 authz,Authorization policy,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
@@ -353,6 +365,7 @@ iga,Identity governance,SP 800-53,AC-24,Access Control Decisions,No baseline,SP 
 iga,Identity governance,SP 800-53,AU-2,Event Logging,L M H,SP 1800-35 base (official)
 iga,Identity governance,SP 800-53,AU-12,Audit Record Generation,L M H,SP 1800-35 base (official)
 iga,Identity governance,SP 800-53,AC-6(7),Review of User Privileges,M H,Site refinement
+iga,Identity governance,SP 800-53,AC-22,Publicly Accessible Content,L M H,Site refinement
 iga,Identity governance,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
 iga,Identity governance,CSF 2.0,GV.PO,Policy,,SP 1800-35 base (official)
 iga,Identity governance,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
@@ -412,6 +425,7 @@ uem,Device management and compliance (UEM/MDM),SP 800-53,SC-28,Protection of Inf
 uem,Device management and compliance (UEM/MDM),SP 800-53,SI-2,Flaw Remediation,L M H,SP 1800-35 base (official)
 uem,Device management and compliance (UEM/MDM),SP 800-53,SI-3,Malicious Code Protection,L M H,SP 1800-35 base (official)
 uem,Device management and compliance (UEM/MDM),SP 800-53,SI-4,System Monitoring,L M H,SP 1800-35 base (official)
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-11,Device Lock,M H,Site refinement
 uem,Device management and compliance (UEM/MDM),CSF 2.0,ID.AM-01,Hardware inventories are maintained,,SP 1800-35 base (official)
 uem,Device management and compliance (UEM/MDM),CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",,SP 1800-35 base (official)
 uem,Device management and compliance (UEM/MDM),CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,,SP 1800-35 base (official)

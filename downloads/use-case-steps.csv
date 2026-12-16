@@ -234,3 +234,34 @@ SI-10,1,vuln,Vulnerability and posture management,Observability,Tests that ident
 SI-7,1,pki,Public key infrastructure and trust stores,Access runtime,Signs what may run and verifies the signatures
 SI-7,2,edr,Endpoint detection and protection (EDR/EPP),Execution,Detects integrity violations on endpoints and alerts
 SI-8,1,ti,Threat intelligence,Observability,Supplies phishing and spam indicators so unsolicited messages are filtered at entry and exit
+AC-7,1,idp,Identity provider and authentication,Access runtime,Locks the account or delays the next attempt after the agency-defined number of consecutive failures
+AC-7,2,itdr,Identity threat detection and behavior analytics,Observability,Flags password spraying and guessing spread across many accounts
+AC-7,3,siem,SIEM and SOAR,Observability,Alerts operators and records the lockout
+AC-8,1,idp,Identity provider and authentication,Access runtime,Displays the approved privacy and security notice before sign-in and keeps it until the user acknowledges it
+AC-11,1,uem,Device management and compliance (UEM/MDM),Execution,Enforces the inactivity lock with a pattern-hiding display on every managed device
+AC-11,2,idp,Identity provider and authentication,Access runtime,Requires the user to authenticate again to unlock
+AC-22,1,iga,Identity governance,Governance,"Grants publishing rights only to designated, trained individuals"
+AC-22,2,dclass,Data discovery and classification,Governance,Scans public content before and after posting for CUI and other nonpublic information
+AC-22,3,iga,Identity governance,Governance,Removes publishing rights when the designation ends
+IA-5(1),1,idp,Identity provider and authentication,Access runtime,"Rejects passwords found on the list of common, expected or compromised passwords"
+IA-5(1),2,idp,Identity provider and authentication,Access runtime,"Stores passwords only salted and hashed, and sends them only over encrypted channels"
+IA-5(1),3,cred,Credential and authenticator management,Access runtime,Forces an immediate change from a temporary password at first use
+IA-6,1,idp,Identity provider and authentication,Access runtime,Masks authentication input on sign-in pages and devices
+CA-3,1,fed,Federation and authentication broker,Access runtime,"Records the trust agreement: parties, assurance levels, attributes exchanged, security requirements and notice periods"
+CA-3,2,iga,Identity governance,Governance,Routes the agreement for approval by the federation authority and schedules its periodic review
+CA-3,3,fed,Federation and authentication broker,Access runtime,"Admits the partner's metadata only after approval, and removes it when the agreement ends or a required audit is missed"
+IA-12(4),1,proof,Identity proofing,Governance,"Inspects physical evidence and compares the applicant to it in person, or through a supervised remote station or kiosk"
+IA-12(4),2,proof,Identity proofing,Governance,"Records the agent, location and evidence checked for the proofing record"
+IA-12(5),1,proof,Identity proofing,Governance,Sends a confirmation code to a validated address of record and accepts enrollment only when it comes back in time
+IA-12(5),2,proof,Identity proofing,Governance,"Notifies the person at the address of record that proofing took place, so an impostor's enrollment is caught"
+PM-26,1,proof,Identity proofing,Governance,Publishes how to seek redress and offers alternatives such as a trusted referee or in-person proofing
+PM-26,2,idp,Identity provider and authentication,Access runtime,Takes reports of authentication and recovery problems and resolves them within set times
+PM-26,3,fed,Federation and authentication broker,Access runtime,Routes disputes about shared attributes to the party that holds them and records the outcome
+PT-3,1,proof,Identity proofing,Governance,"Collects only the attributes and evidence the assurance level requires, and keeps them only as long as the stated purpose needs"
+PT-3,2,idp,Identity provider and authentication,Access runtime,"Keeps authentication data out of uses other than authentication, fraud prevention and security"
+PT-3,3,fed,Federation and authentication broker,Access runtime,"Releases only the attributes each relying party's trust agreement allows, with pairwise identifiers where linking isn't needed and subscriber consent where required"
+AC-9,1,idp,Identity provider and authentication,Access runtime,"Shows the date and time of the last sign-in, and failed attempts since, so the user can spot use they didn't make"
+AC-10,1,idp,Identity provider and authentication,Access runtime,Enforces the agency-set limit on concurrent sessions per account and account type
+AC-10,2,sts,Token and authorization service,Access runtime,Refuses or ends extra sessions and records the event
+AC-14,1,authz,Authorization policy,Governance,Lists the specific actions allowed without sign-in and the reason for each
+AC-14,2,pe,Policy engine,Access runtime,Requires authentication for everything not on that list

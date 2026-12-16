@@ -9,7 +9,7 @@
   "sha256": "c2308cb571f8d07ee28c6fd1ddcb78959c581e0f9ea745550820e80341fb1aa1",
   "name": "NIST SP 800-63B-4 official HTML edition, numbered sections"
  },
- "identityRule": "All sections (digital identity guidelines)",
+ "identityRule": "The assurance levels and every section the volume marks normative; informative sections are listed but not flagged",
  "items": [
   {
    "id": "AAL1",
@@ -34,14 +34,14 @@
    "title": "Introduction",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#introduction",
-   "identity": true
+   "normative": false
   },
   {
    "id": "1.1",
    "title": "Notations",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#notations",
-   "identity": true,
+   "normative": false,
    "parent": "1"
   },
   {
@@ -49,7 +49,7 @@
    "title": "Document Structure",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#document-structure",
-   "identity": true,
+   "normative": false,
    "parent": "1"
   },
   {
@@ -57,6 +57,7 @@
    "title": "Authentication Assurance Levels",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#AAL_SEC4",
+   "normative": true,
    "identity": true
   },
   {
@@ -64,6 +65,7 @@
    "title": "Authentication Assurance Level 1",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#authentication-assurance-level-1",
+   "normative": true,
    "identity": true,
    "parent": "2"
   },
@@ -72,6 +74,7 @@
    "title": "Permitted Authenticator Types",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#permitted-authenticator-types",
+   "normative": true,
    "identity": true,
    "parent": "2.1"
   },
@@ -80,6 +83,7 @@
    "title": "Authenticator and Verifier Requirements",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal1req",
+   "normative": true,
    "identity": true,
    "parent": "2.1"
   },
@@ -88,6 +92,7 @@
    "title": "Reauthentication",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal1reauth",
+   "normative": true,
    "identity": true,
    "parent": "2.1"
   },
@@ -96,30 +101,25 @@
    "title": "Authentication Assurance Level 2",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#authentication-assurance-level-2",
+   "normative": true,
    "identity": true,
    "parent": "2"
   },
   {
    "id": "2.2.1",
-   "title": "Permitted Authenticator Types",
+   "title": "Authenticator and Verifier Requirements",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal2types",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal2req",
+   "normative": true,
    "identity": true,
    "parent": "2.2"
   },
   {
    "id": "2.2.2",
-   "title": "Authenticator and Verifier Requirements",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal2req",
-   "identity": true,
-   "parent": "2.2"
-  },
-  {
-   "id": "2.2.3",
    "title": "Reauthentication",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal2reauth",
+   "normative": true,
    "identity": true,
    "parent": "2.2"
   },
@@ -128,6 +128,7 @@
    "title": "Authentication Assurance Level 3",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal3",
+   "normative": true,
    "identity": true,
    "parent": "2"
   },
@@ -136,6 +137,7 @@
    "title": "Permitted Authenticator Types",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal3types",
+   "normative": true,
    "identity": true,
    "parent": "2.3"
   },
@@ -144,6 +146,7 @@
    "title": "Authenticator and Verifier Requirements",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal3req",
+   "normative": true,
    "identity": true,
    "parent": "2.3"
   },
@@ -152,6 +155,7 @@
    "title": "Reauthentication",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal3reauth",
+   "normative": true,
    "identity": true,
    "parent": "2.3"
   },
@@ -160,38 +164,34 @@
    "title": "General Requirements",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#general-requirements",
+   "normative": true,
    "identity": true,
    "parent": "2"
   },
   {
    "id": "2.4.1",
-   "title": "Security Controls",
+   "title": "Records Retention Policy",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#security-controls",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#records-retention-policy",
+   "normative": true,
    "identity": true,
    "parent": "2.4"
   },
   {
    "id": "2.4.2",
-   "title": "Records Retention Policy",
+   "title": "Privacy Requirements",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#records-retention-policy",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal_privacy",
+   "normative": true,
    "identity": true,
    "parent": "2.4"
   },
   {
    "id": "2.4.3",
-   "title": "Privacy Requirements",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#aal_privacy",
-   "identity": true,
-   "parent": "2.4"
-  },
-  {
-   "id": "2.4.4",
    "title": "Redress Requirements",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#redress-requirements",
+   "normative": true,
    "identity": true,
    "parent": "2.4"
   },
@@ -200,6 +200,7 @@
    "title": "Summary of Requirements",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#summary-of-requirements",
+   "normative": true,
    "identity": true,
    "parent": "2"
   },
@@ -208,6 +209,7 @@
    "title": "Authenticator and Verifier Requirements",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#AAL_SEC5",
+   "normative": true,
    "identity": true
   },
   {
@@ -215,62 +217,61 @@
    "title": "Requirements by Authenticator Type",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#reqauthtype",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
   {
    "id": "3.1.1",
-   "title": "Passwords",
+   "title": "Look-Up Secrets",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#password",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#lookupsecrets",
+   "normative": true,
    "identity": true,
    "parent": "3.1"
   },
   {
    "id": "3.1.2",
-   "title": "Look-Up Secrets",
+   "title": "Out-of-Band Devices",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#lookupsecrets",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#out-of-band",
+   "normative": true,
    "identity": true,
    "parent": "3.1"
   },
   {
    "id": "3.1.3",
-   "title": "Out-of-Band Devices",
+   "title": "Single-Factor OTP",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#out-of-band",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#singlefactorOTP",
+   "normative": true,
    "identity": true,
    "parent": "3.1"
   },
   {
    "id": "3.1.4",
-   "title": "Single-Factor OTP",
+   "title": "Multi-Factor OTPs",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#singlefactorOTP",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#multifactorOTP",
+   "normative": true,
    "identity": true,
    "parent": "3.1"
   },
   {
    "id": "3.1.5",
-   "title": "Multi-Factor OTPs",
+   "title": "Single-Factor Cryptographic Authentication",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#multifactorOTP",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sfc",
+   "normative": true,
    "identity": true,
    "parent": "3.1"
   },
   {
    "id": "3.1.6",
-   "title": "Single-Factor Cryptographic Authentication",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sfc",
-   "identity": true,
-   "parent": "3.1"
-  },
-  {
-   "id": "3.1.7",
    "title": "Multi-Factor Cryptographic Authentication",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#mfc",
+   "normative": true,
    "identity": true,
    "parent": "3.1"
   },
@@ -279,110 +280,106 @@
    "title": "General Authenticator Requirements",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#general-authenticator-requirements",
+   "normative": true,
    "identity": true,
    "parent": "3"
   },
   {
    "id": "3.2.1",
-   "title": "Physical Authenticators",
+   "title": "Rate Limiting (Throttling)",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#physical-authenticators",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#throttle",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.2",
-   "title": "Rate Limiting (Throttling)",
+   "title": "Use of Biometrics",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#throttle",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#biometric_use",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.3",
-   "title": "Use of Biometrics",
+   "title": "Attestation",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#biometric_use",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#attestation",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.4",
-   "title": "Attestation",
+   "title": "Phishing Resistance",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#attestation",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#verifimpers",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.5",
-   "title": "Phishing Resistance",
+   "title": "Verifier-CSP or IdP Communications",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#verifimpers",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#csp-verifier",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.6",
-   "title": "Verifier-CSP or IdP Communications",
+   "title": "Authentication Intent",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#csp-verifier",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#intent",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.7",
-   "title": "Replay Resistance",
+   "title": "Restricted Authenticators",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#replay",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#restricted",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.8",
-   "title": "Authentication Intent",
+   "title": "Activation Secrets",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#intent",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#s-5-2-10",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.9",
-   "title": "Restricted Authenticators",
+   "title": "Connected Authenticators",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#restricted",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#s-5-2-11",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.10",
-   "title": "Activation Secrets",
+   "title": "Random Values",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#s-5-2-10",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#randomness",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
   {
    "id": "3.2.11",
-   "title": "Connected Authenticators",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#s-5-2-11",
-   "identity": true,
-   "parent": "3.2"
-  },
-  {
-   "id": "3.2.12",
-   "title": "Random Values",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#randomness",
-   "identity": true,
-   "parent": "3.2"
-  },
-  {
-   "id": "3.2.13",
    "title": "Exportability",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#export",
+   "normative": true,
    "identity": true,
    "parent": "3.2"
   },
@@ -391,109 +388,96 @@
    "title": "Authenticator Event Management",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sec6",
+   "normative": true,
    "identity": true
   },
   {
+   "id": "4.0.1",
+   "title": "Binding at Enrollment",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#binding-at-enrollment",
+   "normative": true,
+   "identity": true,
+   "parent": "4.0"
+  },
+  {
+   "id": "4.0.2",
+   "title": "Binding to a Subscriber-Provided Authenticator",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#bind-subscriber-authenticator",
+   "normative": true,
+   "identity": true,
+   "parent": "4.0"
+  },
+  {
+   "id": "4.0.3",
+   "title": "Renewal",
+   "level": "subsection",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#renewal",
+   "normative": true,
+   "identity": true,
+   "parent": "4.0"
+  },
+  {
    "id": "4.1",
-   "title": "Authenticator Binding",
+   "title": "Account Recovery",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#binding",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#recovery",
+   "normative": true,
    "identity": true,
    "parent": "4"
   },
   {
    "id": "4.1.1",
-   "title": "Binding at Enrollment",
+   "title": "Account Recovery Methods",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#binding-at-enrollment",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#account-recovery-methods",
+   "normative": true,
    "identity": true,
    "parent": "4.1"
   },
   {
    "id": "4.1.2",
-   "title": "Post-Enrollment Binding",
+   "title": "Recovery Requirements by IAL/AAL",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#post-enroll-bind",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#recovery-requirements-by-ialaal",
+   "normative": true,
    "identity": true,
    "parent": "4.1"
   },
   {
    "id": "4.1.3",
-   "title": "Binding to a Subscriber-Provided Authenticator",
+   "title": "Account Recovery Notification",
    "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#bind-subscriber-authenticator",
-   "identity": true,
-   "parent": "4.1"
-  },
-  {
-   "id": "4.1.4",
-   "title": "Renewal",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#renewal",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#recoverynotification",
+   "normative": true,
    "identity": true,
    "parent": "4.1"
   },
   {
    "id": "4.2",
-   "title": "Account Recovery",
+   "title": "Expiration",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#recovery",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#expiration",
+   "normative": true,
    "identity": true,
    "parent": "4"
   },
   {
-   "id": "4.2.1",
-   "title": "Account Recovery Methods",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#account-recovery-methods",
-   "identity": true,
-   "parent": "4.2"
-  },
-  {
-   "id": "4.2.2",
-   "title": "Recovery Requirements by IAL/AAL",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#recovery-requirements-by-ialaal",
-   "identity": true,
-   "parent": "4.2"
-  },
-  {
-   "id": "4.2.3",
-   "title": "Account Recovery Notification",
-   "level": "subsection",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#recoverynotification",
-   "identity": true,
-   "parent": "4.2"
-  },
-  {
    "id": "4.3",
-   "title": "Loss, Theft, Damage, and Compromise",
+   "title": "Invalidation",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#loss-theft-damage-and-compromise",
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#invalidation",
+   "normative": true,
    "identity": true,
    "parent": "4"
   },
   {
    "id": "4.4",
-   "title": "Expiration",
-   "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#expiration",
-   "identity": true,
-   "parent": "4"
-  },
-  {
-   "id": "4.5",
-   "title": "Invalidation",
-   "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#invalidation",
-   "identity": true,
-   "parent": "4"
-  },
-  {
-   "id": "4.6",
    "title": "Account Notifications",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#notification",
+   "normative": true,
    "identity": true,
    "parent": "4"
   },
@@ -502,6 +486,7 @@
    "title": "Session Management",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sessmgmt",
+   "normative": true,
    "identity": true
   },
   {
@@ -509,6 +494,7 @@
    "title": "Session Bindings",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#bindings",
+   "normative": true,
    "identity": true,
    "parent": "5"
   },
@@ -517,6 +503,7 @@
    "title": "Browser Cookies",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sesscookies",
+   "normative": true,
    "identity": true,
    "parent": "5.1"
   },
@@ -525,6 +512,7 @@
    "title": "Access Tokens",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#access-tokens",
+   "normative": true,
    "identity": true,
    "parent": "5.1"
   },
@@ -533,6 +521,7 @@
    "title": "Reauthentication",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sessionreauthn",
+   "normative": true,
    "identity": true,
    "parent": "5"
   },
@@ -541,6 +530,7 @@
    "title": "Session Monitoring",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#monitoring",
+   "normative": true,
    "identity": true,
    "parent": "5"
   },
@@ -549,38 +539,30 @@
    "title": "Threats and Security Considerations",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sec8",
-   "identity": true
+   "normative": false
   },
   {
    "id": "6.1",
-   "title": "Authenticator Threats",
+   "title": "Threat Mitigation Strategies",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#authenticator-threats",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#threat-mitigation-strategies",
+   "normative": false,
    "parent": "6"
   },
   {
    "id": "6.2",
-   "title": "Threat Mitigation Strategies",
+   "title": "Authenticator Recovery",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#threat-mitigation-strategies",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#authenticator-recovery",
+   "normative": false,
    "parent": "6"
   },
   {
    "id": "6.3",
-   "title": "Authenticator Recovery",
-   "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#authenticator-recovery",
-   "identity": true,
-   "parent": "6"
-  },
-  {
-   "id": "6.4",
    "title": "Session Attacks",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#session-attacks",
-   "identity": true,
+   "normative": false,
    "parent": "6"
   },
   {
@@ -588,38 +570,30 @@
    "title": "Privacy Considerations",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#privacy",
-   "identity": true
+   "normative": false
   },
   {
    "id": "7.1",
-   "title": "Privacy Risk Assessment",
+   "title": "Privacy Controls",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#privacy-risk-assessment",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#privacy-controls",
+   "normative": false,
    "parent": "7"
   },
   {
    "id": "7.2",
-   "title": "Privacy Controls",
+   "title": "Use Limitation",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#privacy-controls",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#use-limitation",
+   "normative": false,
    "parent": "7"
   },
   {
    "id": "7.3",
-   "title": "Use Limitation",
-   "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#use-limitation",
-   "identity": true,
-   "parent": "7"
-  },
-  {
-   "id": "7.4",
    "title": "Agency-Specific Privacy Compliance",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#agency-privacy",
-   "identity": true,
+   "normative": false,
    "parent": "7"
   },
   {
@@ -627,14 +601,14 @@
    "title": "Customer Experience Considerations",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sec10",
-   "identity": true
+   "normative": false
   },
   {
    "id": "8.1",
    "title": "Usability",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#usability",
-   "identity": true,
+   "normative": false,
    "parent": "8"
   },
   {
@@ -642,7 +616,7 @@
    "title": "Common Usability Considerations for Authenticators",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#usabilitycommon",
-   "identity": true,
+   "normative": false,
    "parent": "8.1"
   },
   {
@@ -650,7 +624,7 @@
    "title": "Usability Considerations by Authenticator Type",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#usability-considerations-by-authenticator-type",
-   "identity": true,
+   "normative": false,
    "parent": "8.1"
   },
   {
@@ -658,7 +632,7 @@
    "title": "Summary of Usability Considerations",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#summary-of-usability-considerations",
-   "identity": true,
+   "normative": false,
    "parent": "8.1"
   },
   {
@@ -666,7 +640,7 @@
    "title": "Usability Considerations for Biometrics",
    "level": "subsection",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#biomusability",
-   "identity": true,
+   "normative": false,
    "parent": "8.1"
   },
   {
@@ -674,7 +648,7 @@
    "title": "Customer Success Considerations",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#customer-success",
-   "identity": true,
+   "normative": false,
    "parent": "8"
   },
   {
@@ -682,46 +656,38 @@
    "title": "Strength of Passwords",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#appA",
-   "identity": true
+   "normative": false
   },
   {
    "id": "9.1",
-   "title": "Introduction",
+   "title": "Length",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#introduction",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#length",
+   "normative": false,
    "parent": "9"
   },
   {
    "id": "9.2",
-   "title": "Length",
+   "title": "Complexity",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#length",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#complexity",
+   "normative": false,
    "parent": "9"
   },
   {
    "id": "9.3",
-   "title": "Complexity",
+   "title": "Central vs. Local Verification",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#complexity",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#central-vs-local-verification",
+   "normative": false,
    "parent": "9"
   },
   {
    "id": "9.4",
-   "title": "Central vs. Local Verification",
-   "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#central-vs-local-verification",
-   "identity": true,
-   "parent": "9"
-  },
-  {
-   "id": "9.5",
    "title": "Summary",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#summary",
-   "identity": true,
+   "normative": false,
    "parent": "9"
   },
   {
@@ -729,54 +695,46 @@
    "title": "Syncable Authenticators",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#appB",
-   "identity": true
+   "normative": false
   },
   {
    "id": "10.1",
-   "title": "Introduction",
+   "title": "Cloning Authentication Keys",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#introduction",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#cloning",
+   "normative": false,
    "parent": "10"
   },
   {
    "id": "10.2",
-   "title": "Cloning Authentication Keys",
+   "title": "Implementation Requirements",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#cloning",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#implementation-requirements",
+   "normative": false,
    "parent": "10"
   },
   {
    "id": "10.3",
-   "title": "Implementation Requirements",
+   "title": "Sharing",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#implementation-requirements",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sharing",
+   "normative": false,
    "parent": "10"
   },
   {
    "id": "10.4",
-   "title": "Sharing",
+   "title": "Example",
    "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#sharing",
-   "identity": true,
+   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#example",
+   "normative": false,
    "parent": "10"
   },
   {
    "id": "10.5",
-   "title": "Example",
-   "level": "section",
-   "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#example",
-   "identity": true,
-   "parent": "10"
-  },
-  {
-   "id": "10.6",
    "title": "Security Considerations",
    "level": "section",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#security-considerations",
-   "identity": true,
+   "normative": false,
    "parent": "10"
   },
   {
@@ -784,14 +742,14 @@
    "title": "Glossary",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#def-and-acr",
-   "identity": true
+   "normative": false
   },
   {
    "id": "12",
    "title": "Change Log",
    "level": "chapter",
    "anchor": "https://pages.nist.gov/800-63-4/sp800-63b.html#s-d",
-   "identity": true
+   "normative": false
   }
  ]
 }

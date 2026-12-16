@@ -25,10 +25,54 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-01",
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2"
+    ],
+    "r3": [
+     "03.01.01"
+    ],
+    "r2": [
+     "3.1.1"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.1"
+    ],
+    "csf": [
+     "PR.AA-01",
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Identity Stores"
+    ],
+    "dowzt": [
+     "1.1"
+    ],
+    "sp800207": [
+     "DS-IDM"
+    ],
+    "sp1835": [
+     "icam-identity-management"
+    ],
+    "ficam": [
+     "Identity Management - Creation"
+    ],
+    "dodicam": [
+     "C1.1.1"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "dodfed": [
+     "6.2.a"
+    ],
+    "sp80063a": [
+     "5.1"
+    ],
+    "sp80063c": [
+     "5.11"
+    ]
+   },
    "actors": "Account manager, supervisor, identity governance team",
    "trigger": "A person joins, an application owner requests a service account, or an agent is registered",
    "steps": [
@@ -65,9 +109,38 @@
     "people",
     "nonHuman"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(1)",
+     "AC-2(4)",
+     "AC-2(8)"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "ztmm": [
+     "id|Identity Stores",
+     "id|Automation & Orchestration"
+    ],
+    "dowzt": [
+     "1.9"
+    ],
+    "ficam": [
+     "Identity Management - Provisioning"
+    ],
+    "dodicam": [
+     "C1.3.2"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "sp80063c": [
+     "4.1",
+     "4.6.3",
+     "4.6.4",
+     "4.6.5"
+    ]
+   },
    "actors": "HR system, identity store, application owners",
    "trigger": "An HR record changes: hire, transfer, status change or separation",
    "steps": [
@@ -101,9 +174,36 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(2)",
+     "AC-2(3)"
+    ],
+    "r2": [
+     "3.5.6"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.6"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "ztmm": [
+     "id|Automation & Orchestration"
+    ],
+    "ficam": [
+     "Identity Management - Deactivation"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "sp80063a": [
+     "5.2"
+    ],
+    "sp80063c": [
+     "4.6.7"
+    ]
+   },
    "actors": "Identity store, identity governance",
    "trigger": "An account passes its expiry, sits unused past the agency-defined period, or loses its business need",
    "steps": [
@@ -137,9 +237,64 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-4",
+     "IA-4(1)",
+     "IA-4(5)",
+     "IA-4(6)",
+     "IA-4(8)",
+     "IA-4(9)"
+    ],
+    "r3": [
+     "03.05.05"
+    ],
+    "r2": [
+     "3.5.5",
+     "3.5.6"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.5",
+     "IA.L2-3.5.6"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "ztmm": [
+     "id|Identity Stores"
+    ],
+    "dowzt": [
+     "1.1"
+    ],
+    "sp800207": [
+     "DS-IDM"
+    ],
+    "sp1835": [
+     "icam-identity-management"
+    ],
+    "ficam": [
+     "Identity Management - Creation",
+     "Identity Management - Identity Aggregation"
+    ],
+    "dodicam": [
+     "C1.1.1",
+     "C2.3"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "dodfed": [
+     "5.4"
+    ],
+    "sp80063a": [
+     "5.4"
+    ],
+    "sp80063c": [
+     "3.4.1",
+     "3.8.1",
+     "3.8.2"
+    ]
+   },
    "actors": "Identity store, agent registry",
    "trigger": "A new person, service or agent needs an identity",
    "steps": [
@@ -171,9 +326,21 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-4(4)"
+    ],
+    "ficam": [
+     "Identity Management - Maintenance"
+    ],
+    "dodicam": [
+     "C3.1",
+     "C3.2"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ]
+   },
    "actors": "Identity store, HR and contracting sources",
    "trigger": "An identity is created or its affiliation changes",
    "steps": [
@@ -200,9 +367,35 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "PS-4",
+     "PS-4(1)",
+     "PS-4(2)"
+    ],
+    "r3": [
+     "03.09.02"
+    ],
+    "r2": [
+     "3.9.2"
+    ],
+    "cmmc": [
+     "PS.L2-3.9.2"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "ficam": [
+     "Identity Management - Deactivation",
+     "Credential Management - Revocation"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "sp80063b": [
+     "4.3"
+    ]
+   },
    "actors": "HR, supervisor, identity store",
    "trigger": "Separation is recorded",
    "steps": [
@@ -234,9 +427,29 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "PS-5"
+    ],
+    "r3": [
+     "03.09.02"
+    ],
+    "r2": [
+     "3.9.2"
+    ],
+    "cmmc": [
+     "PS.L2-3.9.2"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ficam": [
+     "Identity Management - Maintenance"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "HR, gaining and losing supervisors",
    "trigger": "A transfer or reassignment is recorded",
    "steps": [
@@ -263,9 +476,52 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-12",
+     "IA-12(1)",
+     "IA-12(6)"
+    ],
+    "csf": [
+     "PR.AA-02"
+    ],
+    "ficam": [
+     "Identity Management - Identity Proofing",
+     "Credential Management - Sponsorship",
+     "Credential Management - Registration"
+    ],
+    "cyberai": [
+     "PR.AA-02"
+    ],
+    "sp80063": [
+     "3.3.1",
+     "3.3.2"
+    ],
+    "sp80063a": [
+     "IAL1",
+     "IAL2",
+     "2.1.1",
+     "2.1.2",
+     "2.1.3",
+     "2.2",
+     "3.1",
+     "3.4",
+     "3.5",
+     "3.7",
+     "3.15.1",
+     "3.15.2",
+     "3.15.3",
+     "3.15.4",
+     "3.15.5",
+     "3.15.6",
+     "3.16",
+     "4.0.1",
+     "4.1.1",
+     "4.2.1",
+     "4.2.2",
+     "4.3"
+    ]
+   },
    "actors": "Applicant, registrar or proofing service",
    "trigger": "A new employee, contractor or member of the public enrolls",
    "steps": [
@@ -293,9 +549,28 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-12(2)"
+    ],
+    "csf": [
+     "PR.AA-02"
+    ],
+    "ficam": [
+     "Identity Management - Identity Proofing"
+    ],
+    "cyberai": [
+     "PR.AA-02"
+    ],
+    "sp80063a": [
+     "IAL2",
+     "IAL3",
+     "2.3.1",
+     "4.0.2",
+     "4.1.2",
+     "4.2.2"
+    ]
+   },
    "actors": "Applicant, proofing service",
    "trigger": "Proofing begins",
    "steps": [
@@ -322,9 +597,43 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-12(3)"
+    ],
+    "csf": [
+     "PR.AA-02"
+    ],
+    "ficam": [
+     "Identity Management - Identity Proofing"
+    ],
+    "cyberai": [
+     "PR.AA-02"
+    ],
+    "sp80063a": [
+     "IAL2",
+     "IAL3",
+     "2.3.2",
+     "2.4",
+     "3.2.1",
+     "3.2.3",
+     "3.11",
+     "3.12",
+     "3.13",
+     "3.14",
+     "4.0.3",
+     "4.0.4",
+     "4.0.5",
+     "4.0.6",
+     "4.1.3",
+     "4.1.4",
+     "4.1.5",
+     "4.1.6",
+     "4.2.3",
+     "4.2.4",
+     "4.2.5"
+    ]
+   },
    "actors": "Proofing service, issuing sources",
    "trigger": "Evidence is presented",
    "steps": [
@@ -351,9 +660,63 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-2",
+     "IA-2(5)",
+     "IA-2(10)"
+    ],
+    "r3": [
+     "03.05.01"
+    ],
+    "r2": [
+     "3.5.1",
+     "3.5.2"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.1",
+     "IA.L2-3.5.2"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "sp800207": [
+     "Tenet 6"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-4"
+    ],
+    "ficam": [
+     "Access Management - Authentication"
+    ],
+    "dodicam": [
+     "C1.3.3"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "5.1.a"
+    ],
+    "sp80063": [
+     "3.3.1",
+     "3.3.2"
+    ],
+    "sp80063b": [
+     "AAL1",
+     "2.1.1",
+     "2.1.2",
+     "2.5",
+     "3.2.6",
+     "3.2.9"
+    ],
+    "sp80063c": [
+     "4.5"
+    ]
+   },
    "actors": "Employee or contractor, identity provider",
    "trigger": "A user signs in to any agency resource",
    "steps": [
@@ -380,9 +743,44 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-2(1)"
+    ],
+    "r3": [
+     "03.05.03"
+    ],
+    "r2": [
+     "3.5.3"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.3"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.3"
+    ],
+    "dodztra": [
+     "1.1"
+    ],
+    "sp1835": [
+     "icam-multi-factor-authentication"
+    ],
+    "ficam": [
+     "Access Management - Authentication"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "5.1.b"
+    ]
+   },
    "actors": "Administrator, identity provider",
    "trigger": "A privileged user signs in",
    "steps": [
@@ -410,9 +808,50 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-2(2)",
+     "IA-2(6)",
+     "IA-2(13)"
+    ],
+    "r3": [
+     "03.05.03"
+    ],
+    "r2": [
+     "3.5.3"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.3"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.3"
+    ],
+    "dodztra": [
+     "1.1"
+    ],
+    "sp1835": [
+     "icam-multi-factor-authentication"
+    ],
+    "ficam": [
+     "Access Management - Authentication"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "sp80063b": [
+     "AAL2",
+     "2.2.1",
+     "3.1.2",
+     "3.1.3",
+     "3.1.4"
+    ]
+   },
    "actors": "All users, identity provider",
    "trigger": "A non-privileged user signs in",
    "steps": [
@@ -440,9 +879,38 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-2(8)"
+    ],
+    "r3": [
+     "03.05.04"
+    ],
+    "r2": [
+     "3.5.4"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.4"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.3"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "sp80063b": [
+     "AAL2",
+     "AAL3",
+     "2.2.1",
+     "3.2.4"
+    ]
+   },
    "actors": "User, identity provider",
    "trigger": "Any sign-in to a network account",
    "steps": [
@@ -469,9 +937,34 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-2(12)"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.3",
+     "1.5"
+    ],
+    "ficam": [
+     "Credential Management - Generation & Issuance"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "sp80063b": [
+     "AAL3",
+     "2.3.1",
+     "2.3.2",
+     "3.1.6",
+     "3.2.4"
+    ]
+   },
    "actors": "Federal employee or contractor, relying application",
    "trigger": "A user presents a PIV card or derived PIV credential",
    "steps": [
@@ -505,9 +998,66 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-5",
+     "IA-5(5)",
+     "IA-5(6)",
+     "IA-5(8)",
+     "IA-5(10)",
+     "IA-5(12)",
+     "IA-5(13)",
+     "IA-5(15)",
+     "IA-5(16)",
+     "IA-5(17)"
+    ],
+    "r3": [
+     "03.05.12"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "dowzt": [
+     "1.5"
+    ],
+    "sp1835": [
+     "icam-access-credential-management"
+    ],
+    "ficam": [
+     "Credential Management - Generation & Issuance",
+     "Credential Management - Maintenance",
+     "Credential Management - Revocation"
+    ],
+    "dodicam": [
+     "C1.2.1"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "sp80063a": [
+     "5.1"
+    ],
+    "sp80063b": [
+     "3.1.1",
+     "3.2.2",
+     "3.2.3",
+     "3.2.7",
+     "3.2.11",
+     "4.0.1",
+     "4.0.2",
+     "4.0.3",
+     "4.1.1",
+     "4.1.2",
+     "4.1.3",
+     "4.2",
+     "4.3",
+     "4.4"
+    ],
+    "sp80063c": [
+     "3.16.1",
+     "3.16.2"
+    ]
+   },
    "actors": "Credential service, user, workload identity service",
    "trigger": "An authenticator is issued, renewed, lost or compromised",
    "steps": [
@@ -535,9 +1085,46 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-10",
+     "IA-11"
+    ],
+    "r3": [
+     "03.05.01"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "ztmm": [
+     "id|Authentication"
+    ],
+    "dowzt": [
+     "1.8"
+    ],
+    "dodztra": [
+     "1.1"
+    ],
+    "sp800207": [
+     "Tenet 6"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "5.3"
+    ],
+    "sp80063b": [
+     "2.1.3",
+     "2.2.2",
+     "2.3.3",
+     "5.2"
+    ],
+    "sp80063c": [
+     "4.7",
+     "4.8"
+    ]
+   },
    "actors": "User, identity provider, continuous access evaluation",
    "trigger": "Session age, a privilege change or a risk signal",
    "steps": [
@@ -564,9 +1151,42 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.IR-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-17",
+     "AC-17(1)",
+     "AC-17(2)",
+     "AC-17(3)",
+     "AC-17(4)",
+     "AC-17(6)",
+     "AC-17(9)",
+     "AC-17(10)"
+    ],
+    "r3": [
+     "03.01.12"
+    ],
+    "r2": [
+     "3.1.12",
+     "3.1.13",
+     "3.1.14",
+     "3.1.15"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.12",
+     "AC.L2-3.1.13",
+     "AC.L2-3.1.14",
+     "AC.L2-3.1.15"
+    ],
+    "csf": [
+     "PR.IR-01"
+    ],
+    "sp800207": [
+     "PEP"
+    ],
+    "sp1835": [
+     "core-pep"
+    ]
+   },
    "actors": "Remote user, network enforcement point",
    "trigger": "A user connects from outside agency facilities",
    "steps": [
@@ -597,9 +1217,33 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-19",
+     "AC-19(4)",
+     "AC-19(5)"
+    ],
+    "r3": [
+     "03.01.18"
+    ],
+    "r2": [
+     "3.1.18",
+     "3.1.19"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.18",
+     "AC.L2-3.1.19"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ],
+    "dodztra": [
+     "2.2.2"
+    ],
+    "sp800207": [
+     "Tenet 4"
+    ]
+   },
    "actors": "User, device management",
    "trigger": "A phone or tablet requests agency access",
    "steps": [
@@ -628,9 +1272,78 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(11)",
+     "AC-3",
+     "AC-3(2)",
+     "AC-3(3)",
+     "AC-3(4)",
+     "AC-3(5)",
+     "AC-3(7)",
+     "AC-3(8)",
+     "AC-3(9)",
+     "AC-3(10)",
+     "AC-3(11)",
+     "AC-3(12)",
+     "AC-3(13)",
+     "AC-3(14)",
+     "AC-3(15)",
+     "AC-25"
+    ],
+    "r3": [
+     "03.01.02"
+    ],
+    "r2": [
+     "3.1.1",
+     "3.1.2"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.1",
+     "AC.L2-3.1.2"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.2"
+    ],
+    "dodztra": [
+     "2.1"
+    ],
+    "sp800207": [
+     "Tenet 4",
+     "Tenet 6",
+     "PE",
+     "PEP"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-3",
+     "ID-SEG-REC-5"
+    ],
+    "sp1835": [
+     "core-pdp",
+     "core-pep"
+    ],
+    "ficam": [
+     "Access Management - Authorization"
+    ],
+    "dodicam": [
+     "C1.3.4"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "cosis": [
+     "AC-3"
+    ],
+    "dodfed": [
+     "6.2.c"
+    ]
+   },
    "actors": "Policy engine, enforcement points",
    "trigger": "Any request to any resource",
    "steps": [
@@ -667,9 +1380,32 @@
     "people",
     "nonHuman"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-5"
+    ],
+    "r3": [
+     "03.01.04"
+    ],
+    "r2": [
+     "3.1.4"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.4"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "sp1835": [
+     "icam-identity-governance"
+    ],
+    "ficam": [
+     "Governance - Identity Governance"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "Identity governance, process owners",
    "trigger": "An access request would combine conflicting duties",
    "steps": [
@@ -698,9 +1434,43 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(6)",
+     "AC-6",
+     "AC-6(8)"
+    ],
+    "r3": [
+     "03.01.05"
+    ],
+    "r2": [
+     "3.1.5"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.5"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.7"
+    ],
+    "sp800207": [
+     "DS-DAP"
+    ],
+    "sp1835": [
+     "icam-access-credential-management"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "airmf": [
+     "MAP 4.2"
+    ]
+   },
    "actors": "Authorization policy, identity governance, agent owners",
    "trigger": "Access is requested or reviewed",
    "steps": [
@@ -732,9 +1502,30 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-6(2)",
+     "AC-6(3)"
+    ],
+    "r3": [
+     "03.01.06"
+    ],
+    "r2": [
+     "3.1.6"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.6"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "dowzt": [
+     "1.4"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "Administrator, privileged access management",
    "trigger": "An administrator does everyday work",
    "steps": [
@@ -761,9 +1552,47 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-6(1)",
+     "AC-6(5)",
+     "AC-6(6)",
+     "AC-6(10)"
+    ],
+    "r3": [
+     "03.01.06",
+     "03.01.07"
+    ],
+    "r2": [
+     "3.1.5",
+     "3.1.7",
+     "3.1.15"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.5",
+     "AC.L2-3.1.7",
+     "AC.L2-3.1.15"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.4"
+    ],
+    "dodztra": [
+     "2.3",
+     "2.4"
+    ],
+    "ficam": [
+     "Access Management - Privileged Access Management"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "Privileged access management, system owners",
    "trigger": "A privileged role is requested",
    "steps": [
@@ -793,9 +1622,35 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-6(7)"
+    ],
+    "r3": [
+     "03.01.05"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Governance"
+    ],
+    "dowzt": [
+     "1.7"
+    ],
+    "sp1835": [
+     "icam-identity-governance"
+    ],
+    "ficam": [
+     "Governance - Identity Governance"
+    ],
+    "dodicam": [
+     "C2.2"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "Identity governance, supervisors, agent owners",
    "trigger": "The review cycle opens",
    "steps": [
@@ -822,9 +1677,29 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.PS-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-6(9)"
+    ],
+    "r3": [
+     "03.01.07"
+    ],
+    "r2": [
+     "3.1.7"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.7"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ],
+    "dowzt": [
+     "1.4"
+    ],
+    "dodztra": [
+     "2.4"
+    ]
+   },
    "actors": "Privileged access management, logging pipeline",
    "trigger": "A privileged function runs",
    "steps": [
@@ -851,9 +1726,26 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(7)"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "dowzt": [
+     "1.4"
+    ],
+    "dodztra": [
+     "2.4"
+    ],
+    "ficam": [
+     "Access Management - Privileged Access Management"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "Privileged access management",
    "trigger": "A privileged account is created or changed",
    "steps": [
@@ -883,10 +1775,54 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-05",
-    "ID.AM-07"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-16",
+     "AC-16(1)",
+     "AC-16(2)",
+     "AC-16(3)",
+     "AC-16(4)",
+     "AC-16(5)",
+     "AC-16(6)",
+     "AC-16(7)",
+     "AC-16(8)",
+     "AC-16(9)",
+     "AC-16(10)"
+    ],
+    "csf": [
+     "ID.AM-07",
+     "PR.AA-05"
+    ],
+    "dowzt": [
+     "1.2"
+    ],
+    "dodztra": [
+     "2.1"
+    ],
+    "sp800207": [
+     "Tenet 4",
+     "DS-DAP"
+    ],
+    "ficam": [
+     "Access Management - Digital Policy Administration"
+    ],
+    "dodicam": [
+     "C1.3.1"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "dodfed": [
+     "4.2.d",
+     "4.3.g",
+     "4.4.g-2",
+     "4.6.e",
+     "6.2.c"
+    ],
+    "sp80063c": [
+     "3.12.2"
+    ]
+   },
    "actors": "Authorization policy, data classification",
    "trigger": "Data is labeled or an identity attribute changes",
    "steps": [
@@ -914,9 +1850,23 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(9)"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "dowzt": [
+     "1.1"
+    ],
+    "dodicam": [
+     "C1.1.2"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ]
+   },
    "actors": "Agent registry, application owners",
    "trigger": "A shared or group account is found or requested",
    "steps": [
@@ -944,9 +1894,31 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-9"
+    ],
+    "r2": [
+     "3.5.1",
+     "3.5.2"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.1",
+     "IA.L2-3.5.2"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-2"
+    ],
+    "dodicam": [
+     "C1.1.2"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ]
+   },
    "actors": "Workload identity service, identity-tier enforcement point",
    "trigger": "A service or agent calls another service",
    "steps": [
@@ -974,9 +1946,20 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-13(3)"
+    ],
+    "csf": [
+     "PR.AA-04"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-5"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ]
+   },
    "actors": "Token service, agent, the person it acts for",
    "trigger": "An agent needs to act on a person's behalf",
    "steps": [
@@ -1009,9 +1992,40 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-24",
+     "AC-24(1)",
+     "AC-24(2)"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.2"
+    ],
+    "sp800207": [
+     "PE"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-3"
+    ],
+    "sp1835": [
+     "core-pdp"
+    ],
+    "ficam": [
+     "Access Management - Authorization"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "airmf": [
+     "MAP 4.2"
+    ]
+   },
    "actors": "Policy engine, agent, identity-tier enforcement point",
    "trigger": "An agent calls a tool or data source",
    "steps": [
@@ -1038,9 +2052,42 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-5(9)",
+     "IA-8"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "dowzt": [
+     "1.5"
+    ],
+    "sp1835": [
+     "icam-federated-identity"
+    ],
+    "ficam": [
+     "Federation - Authentication Broker"
+    ],
+    "dodicam": [
+     "C1.1.3"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "4.2.a",
+     "5.1.a"
+    ],
+    "sp80063c": [
+     "FAL1",
+     "3.2.2",
+     "3.8.1",
+     "3.8.3",
+     "4.2",
+     "5.2"
+    ]
+   },
    "actors": "Public user or partner, federation broker",
    "trigger": "A non-organizational user signs in",
    "steps": [
@@ -1067,9 +2114,27 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-8(1)",
+     "IA-8(5)"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "dowzt": [
+     "1.5"
+    ],
+    "dodicam": [
+     "C1.2.2"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "3.e"
+    ]
+   },
    "actors": "Visiting federal employee, relying application",
    "trigger": "A user from another agency presents PIV",
    "steps": [
@@ -1096,9 +2161,23 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-8(2)"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "dodicam": [
+     "C1.2.2"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "dodfed": [
+     "5.1.b"
+    ]
+   },
    "actors": "Public user, federation broker",
    "trigger": "A user presents an external credential",
    "steps": [
@@ -1121,9 +2200,44 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-8(4)"
+    ],
+    "csf": [
+     "PR.AA-04"
+    ],
+    "dowzt": [
+     "1.5"
+    ],
+    "sp1835": [
+     "icam-federated-identity"
+    ],
+    "ficam": [
+     "Federation - Policy Alignment"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "dodfed": [
+     "5.1.f"
+    ],
+    "sp80063": [
+     "3.3.1",
+     "3.3.2"
+    ],
+    "sp80063c": [
+     "FAL2",
+     "2.1",
+     "2.5",
+     "3.1",
+     "3.3.1",
+     "3.3.2",
+     "3.3.3",
+     "4.10",
+     "5.7"
+    ]
+   },
    "actors": "Federation broker, relying parties",
    "trigger": "A new federation connection is set up",
    "steps": [
@@ -1148,9 +2262,35 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-13"
+    ],
+    "csf": [
+     "PR.AA-04"
+    ],
+    "dowzt": [
+     "1.9"
+    ],
+    "ficam": [
+     "Federation - Authentication Broker"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "dodfed": [
+     "4.1.d",
+     "4.2.a",
+     "4.3.j",
+     "4.6.b",
+     "4.6.i",
+     "5.1.d"
+    ],
+    "sp80063c": [
+     "3.2.1",
+     "3.6.3"
+    ]
+   },
    "actors": "Identity provider, token service, their operators",
    "trigger": "Applications rely on the identity provider for authentication and authorization",
    "steps": [
@@ -1183,9 +2323,19 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-13(1)"
+    ],
+    "csf": [
+     "PR.DS-01"
+    ],
+    "sp80063c": [
+     "3.6.1",
+     "3.6.2",
+     "5.4.1"
+    ]
+   },
    "actors": "Key management, token service",
    "trigger": "A signing key is created, used or rotated",
    "steps": [
@@ -1218,9 +2368,41 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-13(2)"
+    ],
+    "csf": [
+     "PR.AA-04"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "dodfed": [
+     "4.4.i"
+    ],
+    "sp80063c": [
+     "FAL1",
+     "FAL2",
+     "FAL3",
+     "2.2",
+     "2.3",
+     "2.4",
+     "3.11.1",
+     "3.13.1",
+     "3.13.3",
+     "3.14",
+     "3.15",
+     "3.17",
+     "4.9",
+     "4.11.1",
+     "4.11.2",
+     "5.1.1",
+     "5.3.4",
+     "5.9",
+     "5.10"
+    ]
+   },
    "actors": "Identity-tier enforcement point, relying application",
    "trigger": "A token or assertion is presented",
    "steps": [
@@ -1249,9 +2431,38 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-23",
+     "SC-23(1)",
+     "SC-23(3)",
+     "SC-23(5)"
+    ],
+    "csf": [
+     "PR.AA-04"
+    ],
+    "sp800207": [
+     "Tenet 3",
+     "PA"
+    ],
+    "sp1835": [
+     "core-pdp"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "sp80063b": [
+     "5.1.1",
+     "5.1.2"
+    ],
+    "sp80063c": [
+     "FAL3",
+     "2.4",
+     "3.9",
+     "3.15",
+     "5.3.4"
+    ]
+   },
    "actors": "Policy administrator, token service, enforcement points",
    "trigger": "A session is established",
    "steps": [
@@ -1284,9 +2495,51 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(5)",
+     "AC-12",
+     "AC-12(1)",
+     "AC-12(2)",
+     "AC-12(3)"
+    ],
+    "r3": [
+     "03.01.11"
+    ],
+    "r2": [
+     "3.1.11"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.11"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "ztmm": [
+     "id|Access Management"
+    ],
+    "dowzt": [
+     "1.8"
+    ],
+    "sp800207": [
+     "Tenet 3",
+     "PA"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "dodfed": [
+     "5.3"
+    ],
+    "sp80063b": [
+     "5.3"
+    ],
+    "sp80063c": [
+     "3.9",
+     "4.7",
+     "4.8"
+    ]
+   },
    "actors": "Policy administrator, continuous access evaluation",
    "trigger": "Inactivity, a risk change or a revoked entitlement",
    "steps": [
@@ -1319,9 +2572,26 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.PS-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AU-2"
+    ],
+    "r3": [
+     "03.03.01"
+    ],
+    "r2": [
+     "3.3.1"
+    ],
+    "cmmc": [
+     "AU.L2-3.3.1"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ],
+    "dodfed": [
+     "5.5.1"
+    ]
+   },
    "actors": "Logging pipeline, system owners",
    "trigger": "Logging requirements are set or reviewed",
    "steps": [
@@ -1346,9 +2616,16 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.PS-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AU-3",
+     "AU-3(1)",
+     "AU-3(3)"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ]
+   },
    "actors": "Logging pipeline",
    "trigger": "A record is written",
    "steps": [
@@ -1373,9 +2650,30 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.PS-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AU-12",
+     "AU-12(1)",
+     "AU-12(2)",
+     "AU-12(3)",
+     "AU-12(4)"
+    ],
+    "r2": [
+     "3.3.1"
+    ],
+    "cmmc": [
+     "AU.L2-3.3.1"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ],
+    "sp800207": [
+     "Tenet 7"
+    ],
+    "dodicam": [
+     "C2.1"
+    ]
+   },
    "actors": "All components, logging pipeline",
    "trigger": "A logged event occurs",
    "steps": [
@@ -1412,9 +2710,27 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.PS-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AU-11",
+     "AU-11(1)"
+    ],
+    "r2": [
+     "3.3.1"
+    ],
+    "cmmc": [
+     "AU.L2-3.3.1"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ],
+    "sp80063a": [
+     "3.1"
+    ],
+    "sp80063b": [
+     "2.4.1"
+    ]
+   },
    "actors": "Logging pipeline",
    "trigger": "Records age",
    "steps": [
@@ -1439,9 +2755,14 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.PS-04"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SA-15(13)"
+    ],
+    "csf": [
+     "PR.PS-04"
+    ]
+   },
    "actors": "Developers, logging pipeline",
    "trigger": "A system is built or updated",
    "steps": [
@@ -1466,9 +2787,33 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "DE.AE-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AU-6",
+     "AU-6(1)",
+     "AU-6(4)",
+     "AU-6(5)",
+     "AU-6(6)",
+     "AU-6(7)",
+     "AU-6(8)",
+     "AU-6(9)"
+    ],
+    "r3": [
+     "03.03.05"
+    ],
+    "csf": [
+     "DE.AE-02"
+    ],
+    "ztmm": [
+     "id|Visibility & Analytics"
+    ],
+    "sp800207": [
+     "Tenet 7"
+    ],
+    "dodfed": [
+     "5.5.2"
+    ]
+   },
    "actors": "Security operations",
    "trigger": "Records arrive",
    "steps": [
@@ -1497,9 +2842,26 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "DE.AE-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AU-6(3)"
+    ],
+    "r2": [
+     "3.3.5"
+    ],
+    "cmmc": [
+     "AU.L2-3.3.5"
+    ],
+    "csf": [
+     "DE.AE-03"
+    ],
+    "dodicam": [
+     "C2.1"
+    ],
+    "dodfed": [
+     "4.2.e"
+    ]
+   },
    "actors": "Security operations",
    "trigger": "Related events sit in different systems",
    "steps": [
@@ -1524,9 +2886,36 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "DE.CM-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(12)"
+    ],
+    "csf": [
+     "DE.CM-03"
+    ],
+    "ztmm": [
+     "id|Risk Assessments",
+     "id|Visibility & Analytics"
+    ],
+    "dowzt": [
+     "1.6"
+    ],
+    "dodztra": [
+     "1.2"
+    ],
+    "sp1835": [
+     "sa-identity-monitoring"
+    ],
+    "ficam": [
+     "Governance - Analytics"
+    ],
+    "dodfed": [
+     "5.5.2"
+    ],
+    "sp80063b": [
+     "5.3"
+    ]
+   },
    "actors": "Identity threat detection",
    "trigger": "An account behaves differently from its pattern",
    "steps": [
@@ -1555,10 +2944,22 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "DE.CM-03",
-    "RS.MI-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-2(13)"
+    ],
+    "csf": [
+     "DE.CM-03",
+     "RS.MI-01"
+    ],
+    "ztmm": [
+     "id|Risk Assessments",
+     "id|Automation & Orchestration"
+    ],
+    "ficam": [
+     "Governance - Mitigation"
+    ]
+   },
    "actors": "Identity threat detection, security operations",
    "trigger": "An account is assessed as high risk",
    "steps": [
@@ -1591,10 +2992,54 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "DE.CM-03",
-    "DE.CM-09"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SI-4",
+     "SI-4(1)",
+     "SI-4(2)",
+     "SI-4(3)",
+     "SI-4(4)",
+     "SI-4(5)",
+     "SI-4(7)",
+     "SI-4(9)",
+     "SI-4(10)",
+     "SI-4(11)",
+     "SI-4(12)",
+     "SI-4(13)",
+     "SI-4(14)",
+     "SI-4(15)",
+     "SI-4(16)",
+     "SI-4(17)",
+     "SI-4(18)",
+     "SI-4(19)",
+     "SI-4(20)",
+     "SI-4(21)",
+     "SI-4(22)",
+     "SI-4(23)",
+     "SI-4(24)",
+     "SI-4(25)"
+    ],
+    "csf": [
+     "DE.AE-02",
+     "DE.CM-01",
+     "DE.CM-03",
+     "DE.CM-09"
+    ],
+    "ztmm": [
+     "id|Visibility & Analytics"
+    ],
+    "airmf": [
+     "MANAGE 4.1",
+     "MEASURE 2.4"
+    ],
+    "sp80063": [
+     "3.7"
+    ],
+    "sp80063a": [
+     "3.2.1",
+     "3.2.2"
+    ]
+   },
    "actors": "Security operations",
    "trigger": "Continuous",
    "steps": [
@@ -1631,9 +3076,42 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "RS.MI-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IR-4",
+     "IR-4(1)",
+     "IR-4(2)",
+     "IR-4(3)",
+     "IR-4(4)",
+     "IR-4(5)",
+     "IR-4(6)",
+     "IR-4(7)",
+     "IR-4(8)",
+     "IR-4(9)",
+     "IR-4(10)",
+     "IR-4(11)",
+     "IR-4(12)",
+     "IR-4(13)",
+     "IR-4(14)",
+     "IR-4(15)"
+    ],
+    "csf": [
+     "DE.AE-04",
+     "RS.AN-03",
+     "RS.MA-01",
+     "RS.MI-01",
+     "RS.MI-02"
+    ],
+    "airmf": [
+     "MANAGE 4.3"
+    ],
+    "sp80063": [
+     "3.7"
+    ],
+    "sp80063a": [
+     "5.3"
+    ]
+   },
    "actors": "Incident responders",
    "trigger": "An identity compromise is confirmed",
    "steps": [
@@ -1668,9 +3146,18 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "DE.CM-09"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SI-3",
+     "SI-3(4)",
+     "SI-3(6)",
+     "SI-3(8)",
+     "SI-3(10)"
+    ],
+    "csf": [
+     "DE.CM-09"
+    ]
+   },
    "actors": "Endpoint protection",
    "trigger": "Code runs on an endpoint",
    "steps": [
@@ -1699,9 +3186,15 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.RA-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SI-5",
+     "SI-5(1)"
+    ],
+    "csf": [
+     "ID.RA-02"
+    ]
+   },
    "actors": "Threat intelligence, security operations",
    "trigger": "An advisory or directive is issued",
    "steps": [
@@ -1730,9 +3223,16 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.RA-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "PM-16",
+     "PM-16(1)"
+    ],
+    "csf": [
+     "ID.RA-02",
+     "ID.RA-03"
+    ]
+   },
    "actors": "Agency security program",
    "trigger": "Ongoing",
    "steps": [
@@ -1761,9 +3261,21 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-12",
+     "SC-12(1)",
+     "SC-12(2)",
+     "SC-12(3)",
+     "SC-12(6)"
+    ],
+    "csf": [
+     "PR.DS-01"
+    ],
+    "sp80063c": [
+     "3.6.1"
+    ]
+   },
    "actors": "Key management, workload identity service",
    "trigger": "A key is generated, distributed, rotated or retired",
    "steps": [
@@ -1797,10 +3309,28 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-01",
-    "PR.DS-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-7",
+     "SC-13"
+    ],
+    "r3": [
+     "03.13.11"
+    ],
+    "r2": [
+     "3.13.11"
+    ],
+    "cmmc": [
+     "SC.L2-3.13.11"
+    ],
+    "csf": [
+     "PR.DS-01",
+     "PR.DS-02"
+    ],
+    "sp80063b": [
+     "3.2.10"
+    ]
+   },
    "actors": "Key management, system owners",
    "trigger": "A system uses cryptography",
    "steps": [
@@ -1830,9 +3360,17 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-17"
+    ],
+    "sp800207": [
+     "DS-PKI"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ]
+   },
    "actors": "PKI, relying parties",
    "trigger": "A certificate is requested or validated",
    "steps": [
@@ -1861,9 +3399,24 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-5(2)",
+     "IA-5(14)"
+    ],
+    "sp800207": [
+     "DS-PKI"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "sp80063b": [
+     "AAL3",
+     "2.3.2",
+     "3.1.5",
+     "3.1.6"
+    ]
+   },
    "actors": "Relying application, PKI",
    "trigger": "A certificate is presented for authentication",
    "steps": [
@@ -1892,9 +3445,32 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-8",
+     "SC-8(2)",
+     "SC-8(3)",
+     "SC-8(4)",
+     "SC-8(5)"
+    ],
+    "csf": [
+     "PR.DS-02"
+    ],
+    "sp800207": [
+     "Tenet 2"
+    ],
+    "sp80063a": [
+     "3.5"
+    ],
+    "sp80063b": [
+     "3.2.5"
+    ],
+    "sp80063c": [
+     "3.13.2",
+     "4.11.1",
+     "4.11.2"
+    ]
+   },
    "actors": "Enforcement points, data protection",
    "trigger": "Data moves between components",
    "steps": [
@@ -1923,9 +3499,31 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-8(1)"
+    ],
+    "r2": [
+     "3.1.13"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.13"
+    ],
+    "csf": [
+     "PR.DS-02"
+    ],
+    "sp800207": [
+     "Tenet 2"
+    ],
+    "sp800207a": [
+     "ID-SEG-REC-1"
+    ],
+    "dodfed": [
+     "4.3.j",
+     "4.6.i",
+     "6.2.d"
+    ]
+   },
    "actors": "Network enforcement points",
    "trigger": "A connection is established",
    "steps": [
@@ -1954,9 +3552,19 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-28",
+     "SC-28(2)",
+     "SC-28(3)"
+    ],
+    "csf": [
+     "PR.DS-01"
+    ],
+    "sp80063c": [
+     "3.11.3"
+    ]
+   },
    "actors": "Data protection",
    "trigger": "Data is stored",
    "steps": [
@@ -1981,9 +3589,23 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-28(1)"
+    ],
+    "r2": [
+     "3.1.19"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.19"
+    ],
+    "csf": [
+     "PR.DS-01"
+    ],
+    "dodfed": [
+     "6.2.d"
+    ]
+   },
    "actors": "Data protection, key management",
    "trigger": "Sensitive or long-lived data is stored",
    "steps": [
@@ -2012,10 +3634,42 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.AM-01",
-    "ID.AM-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-8",
+     "CM-8(1)",
+     "CM-8(2)",
+     "CM-8(3)",
+     "CM-8(4)",
+     "CM-8(6)",
+     "CM-8(7)",
+     "CM-8(8)",
+     "CM-8(9)"
+    ],
+    "r3": [
+     "03.04.10"
+    ],
+    "r2": [
+     "3.4.1"
+    ],
+    "cmmc": [
+     "CM.L2-3.4.1"
+    ],
+    "csf": [
+     "ID.AM-01",
+     "ID.AM-02",
+     "ID.AM-08"
+    ],
+    "dodztra": [
+     "2.2.1"
+    ],
+    "sp800207": [
+     "Tenet 1"
+    ],
+    "airmf": [
+     "GOVERN 1.6"
+    ]
+   },
    "actors": "Asset management, agent registry",
    "trigger": "A device, service or agent appears",
    "steps": [
@@ -2045,9 +3699,15 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.AM-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "PM-5",
+     "PM-5(1)"
+    ],
+    "csf": [
+     "ID.AM-02"
+    ]
+   },
    "actors": "Agency CIO",
    "trigger": "Ongoing",
    "steps": [
@@ -2072,9 +3732,36 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "DE.CM-09"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CA-7",
+     "CA-7(1)",
+     "CA-7(3)",
+     "CA-7(4)",
+     "CA-7(5)",
+     "CA-7(6)"
+    ],
+    "csf": [
+     "DE.CM-09"
+    ],
+    "sp800207": [
+     "Tenet 5"
+    ],
+    "dodfed": [
+     "3.b",
+     "4.2.b"
+    ],
+    "airmf": [
+     "GOVERN 1.5",
+     "MANAGE 3.1",
+     "MANAGE 4.1"
+    ],
+    "sp80063": [
+     "3.5.1",
+     "3.5.2",
+     "3.5.3"
+    ]
+   },
    "actors": "CDM, system owners, authorizing official",
    "trigger": "Ongoing",
    "steps": [
@@ -2105,9 +3792,27 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-2",
+     "CM-2(2)",
+     "CM-2(3)",
+     "CM-2(6)",
+     "CM-2(7)"
+    ],
+    "r3": [
+     "03.04.01"
+    ],
+    "r2": [
+     "3.4.1"
+    ],
+    "cmmc": [
+     "CM.L2-3.4.1"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ]
+   },
    "actors": "Device management",
    "trigger": "A device is enrolled or its baseline is updated",
    "steps": [
@@ -2136,9 +3841,22 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-6",
+     "CM-6(1)",
+     "CM-6(2)"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ],
+    "dodztra": [
+     "2.2.3"
+    ],
+    "sp800207": [
+     "Tenet 5"
+    ]
+   },
    "actors": "Device management, posture management",
    "trigger": "Settings are set or checked",
    "steps": [
@@ -2167,9 +3885,28 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.RA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "RA-5",
+     "RA-5(2)",
+     "RA-5(3)",
+     "RA-5(4)",
+     "RA-5(5)",
+     "RA-5(6)",
+     "RA-5(8)",
+     "RA-5(10)",
+     "RA-5(11)"
+    ],
+    "csf": [
+     "ID.RA-01"
+    ],
+    "dodztra": [
+     "2.2.2"
+    ],
+    "airmf": [
+     "MEASURE 2.7"
+    ]
+   },
    "actors": "Vulnerability management",
    "trigger": "Scan schedule or a new disclosure",
    "steps": [
@@ -2198,10 +3935,23 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.RA-01",
-    "PR.PS-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SI-2",
+     "SI-2(2)",
+     "SI-2(3)",
+     "SI-2(4)",
+     "SI-2(5)",
+     "SI-2(6)"
+    ],
+    "csf": [
+     "ID.RA-01",
+     "PR.PS-02"
+    ],
+    "dodztra": [
+     "2.2.3"
+    ]
+   },
    "actors": "System owners, vulnerability management",
    "trigger": "A flaw is found",
    "steps": [
@@ -2230,9 +3980,15 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.RA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SI-2(7)"
+    ],
+    "csf": [
+     "ID.IM-03",
+     "ID.RA-01"
+    ]
+   },
    "actors": "Developers, vulnerability management",
    "trigger": "A flaw recurs or is severe",
    "steps": [
@@ -2261,9 +4017,21 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.AM-07"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "RA-2",
+     "RA-2(1)"
+    ],
+    "csf": [
+     "ID.AM-07"
+    ],
+    "sp80063": [
+     "3.1",
+     "3.2.1",
+     "3.2.2",
+     "3.2.4"
+    ]
+   },
    "actors": "System owner, authorizing official",
    "trigger": "A system is planned or changes",
    "steps": [
@@ -2288,9 +4056,15 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.AM-07"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-12",
+     "CM-12(1)"
+    ],
+    "csf": [
+     "ID.AM-07"
+    ]
+   },
    "actors": "Data classification",
    "trigger": "Data is created or moved",
    "steps": [
@@ -2315,9 +4089,14 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.AM-07"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "MP-3"
+    ],
+    "csf": [
+     "ID.AM-07"
+    ]
+   },
    "actors": "Data classification, data owners",
    "trigger": "CUI is created",
    "steps": [
@@ -2346,10 +4125,55 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.IR-01",
-    "PR.DS-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-4",
+     "AC-4(1)",
+     "AC-4(2)",
+     "AC-4(3)",
+     "AC-4(4)",
+     "AC-4(5)",
+     "AC-4(6)",
+     "AC-4(7)",
+     "AC-4(8)",
+     "AC-4(9)",
+     "AC-4(10)",
+     "AC-4(11)",
+     "AC-4(12)",
+     "AC-4(13)",
+     "AC-4(14)",
+     "AC-4(15)",
+     "AC-4(17)",
+     "AC-4(19)",
+     "AC-4(20)",
+     "AC-4(21)",
+     "AC-4(22)",
+     "AC-4(23)",
+     "AC-4(24)",
+     "AC-4(25)",
+     "AC-4(26)",
+     "AC-4(27)",
+     "AC-4(28)",
+     "AC-4(29)",
+     "AC-4(30)",
+     "AC-4(31)",
+     "AC-4(32)"
+    ],
+    "r3": [
+     "03.01.03"
+    ],
+    "r2": [
+     "3.1.3"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.3"
+    ],
+    "csf": [
+     "ID.AM-03",
+     "PR.DS-02",
+     "PR.IR-01"
+    ]
+   },
    "actors": "Network enforcement points, data protection",
    "trigger": "Information moves between domains",
    "steps": [
@@ -2378,9 +4202,40 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.IR-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-7",
+     "SC-7(3)",
+     "SC-7(4)",
+     "SC-7(5)",
+     "SC-7(7)",
+     "SC-7(8)",
+     "SC-7(9)",
+     "SC-7(10)",
+     "SC-7(11)",
+     "SC-7(12)",
+     "SC-7(13)",
+     "SC-7(14)",
+     "SC-7(15)",
+     "SC-7(16)",
+     "SC-7(17)",
+     "SC-7(18)",
+     "SC-7(19)",
+     "SC-7(20)",
+     "SC-7(21)",
+     "SC-7(22)",
+     "SC-7(23)",
+     "SC-7(24)",
+     "SC-7(25)",
+     "SC-7(26)",
+     "SC-7(27)",
+     "SC-7(28)",
+     "SC-7(29)"
+    ],
+    "csf": [
+     "PR.IR-01"
+    ]
+   },
    "actors": "Network enforcement points",
    "trigger": "Traffic reaches a resource",
    "steps": [
@@ -2405,9 +4260,23 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-1"
+    ],
+    "ztmm": [
+     "id|Governance"
+    ],
+    "ficam": [
+     "Access Management - Digital Policy Administration"
+    ],
+    "csf": [
+     "GV.OC-03",
+     "GV.PO",
+     "GV.RR-02",
+     "PR.AA-05"
+    ]
+   },
    "actors": "CISO, ICAM program office, system owners",
    "trigger": "A new system is authorized, or a law, directive or incident changes what access must look like",
    "steps": [
@@ -2435,9 +4304,30 @@
     "people",
     "nonHuman"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-18",
+     "AC-18(1)",
+     "AC-18(3)",
+     "AC-18(4)",
+     "AC-18(5)"
+    ],
+    "r3": [
+     "03.01.16"
+    ],
+    "r2": [
+     "3.1.16",
+     "3.1.17"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.16",
+     "AC.L2-3.1.17"
+    ],
+    "csf": [
+     "PR.AA-05",
+     "PR.IR-01"
+    ]
+   },
    "actors": "Network team, endpoint team",
    "trigger": "A device joins an agency wireless network",
    "steps": [
@@ -2467,9 +4357,36 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "ID.AM-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-20",
+     "AC-20(1)",
+     "AC-20(2)",
+     "AC-20(3)",
+     "AC-20(4)",
+     "AC-20(5)"
+    ],
+    "r3": [
+     "03.01.20"
+    ],
+    "r2": [
+     "3.1.20",
+     "3.1.21"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.20",
+     "AC.L2-3.1.21"
+    ],
+    "csf": [
+     "GV.SC-02",
+     "ID.AM-02",
+     "PR.IR-01"
+    ],
+    "airmf": [
+     "GOVERN 6.1",
+     "MANAGE 3.1"
+    ]
+   },
    "actors": "System owner, policy administrator, external partners",
    "trigger": "A user reaches agency resources from a partner, contractor or personal system",
    "steps": [
@@ -2502,9 +4419,18 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "DE.CM-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-23",
+     "AU-13",
+     "AU-13(1)",
+     "AU-13(2)",
+     "AU-13(3)"
+    ],
+    "csf": [
+     "DE.CM-03"
+    ]
+   },
    "actors": "Security operations, data owners",
    "trigger": "A scheduled scan or a tip suggests agency data or credentials appeared outside the agency",
    "steps": [
@@ -2536,9 +4462,15 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "RS.AN-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AU-7",
+     "AU-7(1)"
+    ],
+    "csf": [
+     "RS.AN-03"
+    ]
+   },
    "actors": "SOC analysts, auditors, identity team",
    "trigger": "An investigation, audit or periodic review needs identity activity on demand",
    "steps": [
@@ -2567,9 +4499,29 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.IM-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CA-2",
+     "CA-2(1)",
+     "CA-2(2)",
+     "CA-2(3)"
+    ],
+    "csf": [
+     "ID.IM-02"
+    ],
+    "dodfed": [
+     "3.b",
+     "4.3.e",
+     "4.4.f",
+     "4.4.k",
+     "4.6.c"
+    ],
+    "airmf": [
+     "GOVERN 4.3",
+     "MEASURE 2.6",
+     "MEASURE 2.7"
+    ]
+   },
    "actors": "Control assessors, ISSO",
    "trigger": "An assessment is due, or a component or policy changes",
    "steps": [
@@ -2596,9 +4548,16 @@
     "people",
     "nonHuman"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-10",
+     "CM-10(1)"
+    ],
+    "csf": [
+     "PR.PS-01",
+     "PR.PS-02"
+    ]
+   },
    "actors": "Endpoint team, software asset manager",
    "trigger": "Software is requested, installed or found in inventory",
    "steps": [
@@ -2620,9 +4579,16 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.PS-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-11",
+     "CM-11(2)",
+     "CM-11(3)"
+    ],
+    "csf": [
+     "PR.PS-02"
+    ]
+   },
    "actors": "Endpoint team, users",
    "trigger": "A user tries to install software",
    "steps": [
@@ -2648,9 +4614,18 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.PS-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-14"
+    ],
+    "csf": [
+     "ID.RA-09",
+     "PR.PS-02"
+    ],
+    "airmf": [
+     "MANAGE 3.2"
+    ]
+   },
    "actors": "Endpoint team, PKI team",
    "trigger": "A component, update or firmware image is installed",
    "steps": [
@@ -2674,9 +4649,20 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-4",
+     "CM-4(1)",
+     "CM-4(2)"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ],
+    "dodfed": [
+     "4.3.h",
+     "4.6.f"
+    ]
+   },
    "actors": "Change board, system owner, ICAM team",
    "trigger": "A change to a device, identity system or access policy is proposed",
    "steps": [
@@ -2702,9 +4688,18 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-5",
+     "CM-5(1)",
+     "CM-5(4)",
+     "CM-5(5)",
+     "CM-5(6)"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ]
+   },
    "actors": "Configuration managers, privileged administrators",
    "trigger": "An administrator changes a configuration",
    "steps": [
@@ -2731,9 +4726,23 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CM-7",
+     "CM-7(1)",
+     "CM-7(2)",
+     "CM-7(3)",
+     "CM-7(4)",
+     "CM-7(5)",
+     "CM-7(6)",
+     "CM-7(7)",
+     "CM-7(8)",
+     "CM-7(9)"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ]
+   },
    "actors": "System administrators, endpoint and cloud teams",
    "trigger": "A system is built, or a scan finds an unneeded service",
    "steps": [
@@ -2765,9 +4774,23 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "RS.MA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "CP-10",
+     "CP-10(2)",
+     "CP-10(4)",
+     "CP-10(6)"
+    ],
+    "csf": [
+     "RS.MA-01"
+    ],
+    "dodfed": [
+     "4.3.k"
+    ],
+    "airmf": [
+     "GOVERN 6.2"
+    ]
+   },
    "actors": "Incident response, ICAM operations",
    "trigger": "An outage or attack takes identity or security services down",
    "steps": [
@@ -2795,9 +4818,25 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-1"
+    ],
+    "ztmm": [
+     "id|Governance"
+    ],
+    "csf": [
+     "GV.PO",
+     "PR.AA-01"
+    ],
+    "sp80063": [
+     "3.3.3",
+     "3.3.4",
+     "3.4.2",
+     "3.4.3",
+     "3.4.4"
+    ]
+   },
    "actors": "CISO, ICAM program office",
    "trigger": "A new authenticator type, assurance level or directive changes how identities authenticate",
    "steps": [
@@ -2828,9 +4867,34 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-3",
+     "IA-3(1)",
+     "IA-3(3)",
+     "IA-3(4)"
+    ],
+    "r3": [
+     "03.05.02"
+    ],
+    "r2": [
+     "3.5.1",
+     "3.5.2"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.1",
+     "IA.L2-3.5.2"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "dodicam": [
+     "C1.1.2"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ]
+   },
    "actors": "Endpoint and network teams, PKI team",
    "trigger": "A device requests a network or application connection",
    "steps": [
@@ -2863,9 +4927,16 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "RS.MA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "IR-5",
+     "IR-5(1)"
+    ],
+    "csf": [
+     "RS.MA-01",
+     "RS.MA-03"
+    ]
+   },
    "actors": "SOC, incident response team",
    "trigger": "An identity alert, such as a compromised credential, becomes an incident",
    "steps": [
@@ -2892,9 +4963,14 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "MP-2"
+    ],
+    "csf": [
+     "PR.DS-01"
+    ]
+   },
    "actors": "Endpoint team",
    "trigger": "A user connects removable media",
    "steps": [
@@ -2916,9 +4992,19 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "MP-6",
+     "MP-6(1)",
+     "MP-6(2)",
+     "MP-6(3)",
+     "MP-6(7)",
+     "MP-6(8)"
+    ],
+    "csf": [
+     "PR.DS-01"
+    ]
+   },
    "actors": "Endpoint team, property officer",
    "trigger": "A device or drive is reissued, repaired or disposed of",
    "steps": [
@@ -2944,9 +5030,21 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "MP-7",
+     "MP-7(2)"
+    ],
+    "r2": [
+     "3.1.21"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.21"
+    ],
+    "csf": [
+     "PR.DS-01"
+    ]
+   },
    "actors": "Endpoint team",
    "trigger": "A device sees a media type the policy restricts",
    "steps": [
@@ -2972,9 +5070,20 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-06"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "PE-2",
+     "PE-2(1)",
+     "PE-2(2)",
+     "PE-2(3)"
+    ],
+    "csf": [
+     "PR.AA-06"
+    ],
+    "cyberai": [
+     "PR.AA-06"
+    ]
+   },
    "actors": "Physical security, HR, identity team",
    "trigger": "A person needs physical access, or leaves",
    "steps": [
@@ -3001,9 +5110,14 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "PL-9"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ]
+   },
    "actors": "Cloud security team",
    "trigger": "A cloud account or service is created or changed",
    "steps": [
@@ -3027,9 +5141,36 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "ID.RA-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "RA-3",
+     "RA-3(1)",
+     "RA-3(2)",
+     "RA-3(3)",
+     "RA-3(4)"
+    ],
+    "ztmm": [
+     "id|Risk Assessments"
+    ],
+    "csf": [
+     "GV.RM-03",
+     "ID.RA-01"
+    ],
+    "airmf": [
+     "MAP 1.6",
+     "MAP 4.1",
+     "MAP 5.1",
+     "MEASURE 2.10"
+    ],
+    "sp80063": [
+     "3.2.1",
+     "3.2.3",
+     "3.3.3",
+     "3.4.1",
+     "3.4.2",
+     "3.8"
+    ]
+   },
    "actors": "Risk officer, ISSO, SOC",
    "trigger": "A periodic assessment, a new threat or a major change",
    "steps": [
@@ -3064,9 +5205,14 @@
     "people",
     "nonHuman"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-10"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "Endpoint and network teams",
    "trigger": "A session ends or sits idle past the set time",
    "steps": [
@@ -3088,9 +5234,15 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-11",
+     "SC-11(1)"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ]
+   },
    "actors": "Endpoint team",
    "trigger": "A user enters credentials or approves an authentication",
    "steps": [
@@ -3112,9 +5264,17 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-15",
+     "SC-15(1)",
+     "SC-15(3)",
+     "SC-15(4)"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "Endpoint team, users",
    "trigger": "A collaboration device is activated",
    "steps": [
@@ -3142,9 +5302,47 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-02"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-16",
+     "SC-16(1)",
+     "SC-16(2)",
+     "SC-16(3)"
+    ],
+    "csf": [
+     "PR.AA-04",
+     "PR.DS-02"
+    ],
+    "ficam": [
+     "Federation - Attribute Exchange"
+    ],
+    "cyberai": [
+     "PR.AA-04"
+    ],
+    "dodfed": [
+     "4.2.c",
+     "4.2.d",
+     "4.3.f",
+     "4.3.g",
+     "4.4.g-2",
+     "4.6.d",
+     "4.6.e",
+     "5.1.c",
+     "5.1.e",
+     "5.2",
+     "6.2.b"
+    ],
+    "sp80063c": [
+     "3.10.1",
+     "3.10.2",
+     "3.12.1",
+     "3.12.2",
+     "3.12.3",
+     "3.13.1",
+     "4.9",
+     "5.8"
+    ]
+   },
    "actors": "Federation and PKI teams",
    "trigger": "Attributes travel with a request, assertion or token",
    "steps": [
@@ -3171,9 +5369,19 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-18",
+     "SC-18(1)",
+     "SC-18(2)",
+     "SC-18(3)",
+     "SC-18(4)",
+     "SC-18(5)"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ]
+   },
    "actors": "Endpoint team",
    "trigger": "Scripts or mobile code try to run on a device",
    "steps": [
@@ -3199,9 +5407,19 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.IR-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-3",
+     "SC-3(1)",
+     "SC-3(2)",
+     "SC-3(3)",
+     "SC-3(4)",
+     "SC-3(5)"
+    ],
+    "csf": [
+     "PR.IR-01"
+    ]
+   },
    "actors": "Endpoint and cloud teams",
    "trigger": "Security functions are deployed on endpoints or workloads",
    "steps": [
@@ -3227,9 +5445,15 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.IR-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-32",
+     "SC-32(1)"
+    ],
+    "csf": [
+     "PR.IR-01"
+    ]
+   },
    "actors": "Network and application architects",
    "trigger": "A system is designed or segmented",
    "steps": [
@@ -3256,9 +5480,18 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.IR-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-6(4)",
+     "SC-39",
+     "SC-39(1)",
+     "SC-39(2)"
+    ],
+    "csf": [
+     "PR.DS-10",
+     "PR.IR-01"
+    ]
+   },
    "actors": "Cloud and platform teams",
    "trigger": "Workloads run on shared infrastructure",
    "steps": [
@@ -3282,9 +5515,16 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-4",
+     "SC-4(2)"
+    ],
+    "csf": [
+     "PR.DS-01",
+     "PR.DS-10"
+    ]
+   },
    "actors": "Platform and data teams",
    "trigger": "Memory, storage or caches are reused between users or processes",
    "steps": [
@@ -3306,9 +5546,14 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-41"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ]
+   },
    "actors": "Network and endpoint teams",
    "trigger": "A device or network port is not needed",
    "steps": [
@@ -3336,9 +5581,14 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SC-43"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ]
+   },
    "actors": "System owners",
    "trigger": "A component that could cause harm if misused is deployed",
    "steps": [
@@ -3366,9 +5616,20 @@
     "nonHuman",
     "agents"
    ],
-   "csf": [
-    "PR.DS-10"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SI-10",
+     "SI-10(1)",
+     "SI-10(2)",
+     "SI-10(3)",
+     "SI-10(4)",
+     "SI-10(5)",
+     "SI-10(6)"
+    ],
+    "csf": [
+     "PR.DS-10"
+    ]
+   },
    "actors": "Application and security teams",
    "trigger": "A request, token or attribute arrives at an identity function",
    "steps": [
@@ -3390,9 +5651,32 @@
    "appliesTo": [
     "nonHuman"
    ],
-   "csf": [
-    "PR.DS-01"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SI-7",
+     "SI-7(1)",
+     "SI-7(2)",
+     "SI-7(3)",
+     "SI-7(5)",
+     "SI-7(6)",
+     "SI-7(7)",
+     "SI-7(8)",
+     "SI-7(9)",
+     "SI-7(10)",
+     "SI-7(12)",
+     "SI-7(15)",
+     "SI-7(16)",
+     "SI-7(17)"
+    ],
+    "csf": [
+     "ID.RA-09",
+     "PR.DS-01",
+     "DE.CM-09"
+    ],
+    "airmf": [
+     "MANAGE 3.2"
+    ]
+   },
    "actors": "Endpoint and PKI teams",
    "trigger": "Software, firmware or a trust store changes",
    "steps": [
@@ -3419,9 +5703,16 @@
    "appliesTo": [
     "people"
    ],
-   "csf": [
-    "DE.CM-03"
-   ],
+   "frameworks": {
+    "sp80053": [
+     "SI-8",
+     "SI-8(2)",
+     "SI-8(3)"
+    ],
+    "csf": [
+     "DE.CM-03"
+    ]
+   },
    "actors": "Email security team, SOC",
    "trigger": "A message arrives at or leaves the agency",
    "steps": [
@@ -3434,6 +5725,663 @@
    "evidence": "Filtering configuration; blocked message reports",
    "references": [
     "sp1835"
+   ]
+  },
+  {
+   "control": "AC-7",
+   "summary": "Limit repeated failed sign-in attempts",
+   "theme": "mfa",
+   "appliesTo": [
+    "people",
+    "nonHuman"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-7",
+     "AC-7(2)",
+     "AC-7(3)",
+     "AC-7(4)"
+    ],
+    "r3": [
+     "03.01.08"
+    ],
+    "r2": [
+     "3.1.8"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.8"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ],
+    "sp80063b": [
+     "3.2.1",
+     "3.2.8"
+    ]
+   },
+   "actors": "Identity provider, security operations",
+   "trigger": "Consecutive failed sign-ins on one account, or many accounts from one source",
+   "steps": [
+    {
+     "component": "idp",
+     "action": "Locks the account or delays the next attempt after the agency-defined number of consecutive failures"
+    },
+    {
+     "component": "itdr",
+     "action": "Flags password spraying and guessing spread across many accounts"
+    },
+    {
+     "component": "siem",
+     "action": "Alerts operators and records the lockout"
+    }
+   ],
+   "outcome": "Guessing attacks stall without locking legitimate users out for long",
+   "evidence": "Lockout and throttling settings; lockout events; spraying detections",
+   "references": [
+    "sp80063b",
+    "sp171"
+   ]
+  },
+  {
+   "control": "AC-8",
+   "summary": "Show the system use notice before sign-in",
+   "theme": "mfa",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-8"
+    ],
+    "r3": [
+     "03.01.09"
+    ],
+    "r2": [
+     "3.1.9"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.9"
+    ]
+   },
+   "actors": "User, identity provider",
+   "trigger": "A user reaches the sign-in page of an agency system",
+   "steps": [
+    {
+     "component": "idp",
+     "action": "Displays the approved privacy and security notice before sign-in and keeps it until the user acknowledges it"
+    }
+   ],
+   "outcome": "Every user sees the notice that applicable CUI and federal rules require",
+   "evidence": "Approved notice text; screenshots of sign-in pages; acknowledgment records",
+   "references": [
+    "sp171"
+   ]
+  },
+  {
+   "control": "AC-11",
+   "summary": "Lock an unattended device and require sign-in to unlock",
+   "theme": "mfa",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-11",
+     "AC-11(1)"
+    ],
+    "r3": [
+     "03.01.10"
+    ],
+    "r2": [
+     "3.1.10"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.10"
+    ],
+    "csf": [
+     "PR.PS-01"
+    ]
+   },
+   "actors": "User, device management",
+   "trigger": "A managed device sits idle for the agency-defined period, or the user locks it",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Enforces the inactivity lock with a pattern-hiding display on every managed device"
+    },
+    {
+     "component": "idp",
+     "action": "Requires the user to authenticate again to unlock"
+    }
+   ],
+   "outcome": "An unattended device shows nothing and cannot be used by someone else",
+   "evidence": "Device lock policy and compliance reports",
+   "references": [
+    "sp171"
+   ]
+  },
+  {
+   "control": "AC-22",
+   "summary": "Control who can post to public systems, and check what is posted",
+   "theme": "pam",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-22"
+    ],
+    "r3": [
+     "03.01.22"
+    ],
+    "r2": [
+     "3.1.22"
+    ],
+    "cmmc": [
+     "AC.L2-3.1.22"
+    ],
+    "csf": [
+     "PR.AA-05"
+    ],
+    "cyberai": [
+     "PR.AA-05"
+    ],
+    "cosis": [
+     "AC-22"
+    ]
+   },
+   "actors": "Designated posters, content owners, data protection team",
+   "trigger": "Content is posted to, or found on, a publicly accessible system",
+   "steps": [
+    {
+     "component": "iga",
+     "action": "Grants publishing rights only to designated, trained individuals"
+    },
+    {
+     "component": "dclass",
+     "action": "Scans public content before and after posting for CUI and other nonpublic information"
+    },
+    {
+     "component": "iga",
+     "action": "Removes publishing rights when the designation ends"
+    }
+   ],
+   "outcome": "No CUI reaches a public system, and only accountable people publish",
+   "evidence": "List of designated posters; content reviews; removals of nonpublic information",
+   "references": [
+    "sp171"
+   ]
+  },
+  {
+   "control": "IA-5(1)",
+   "summary": "Make passwords hard to guess and safe to store",
+   "theme": "mfa",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-5(1)",
+     "IA-5(7)",
+     "IA-5(18)"
+    ],
+    "r3": [
+     "03.05.07"
+    ],
+    "r2": [
+     "3.5.7",
+     "3.5.8",
+     "3.5.9",
+     "3.5.10"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.7",
+     "IA.L2-3.5.8",
+     "IA.L2-3.5.9",
+     "IA.L2-3.5.10"
+    ],
+    "csf": [
+     "PR.AA-01"
+    ],
+    "cyberai": [
+     "PR.AA-01"
+    ],
+    "sp80063b": [
+     "3.2.8"
+    ]
+   },
+   "actors": "User, identity provider",
+   "trigger": "A user sets, changes or uses a password",
+   "steps": [
+    {
+     "component": "idp",
+     "action": "Rejects passwords found on the list of common, expected or compromised passwords"
+    },
+    {
+     "component": "idp",
+     "action": "Stores passwords only salted and hashed, and sends them only over encrypted channels"
+    },
+    {
+     "component": "cred",
+     "action": "Forces an immediate change from a temporary password at first use"
+    }
+   ],
+   "outcome": "Where passwords remain, they resist guessing and theft; MFA still applies",
+   "evidence": "Blocklist source and update record; password storage configuration; temporary password settings",
+   "references": [
+    "sp80063b",
+    "sp171"
+   ]
+  },
+  {
+   "control": "IA-6",
+   "summary": "Hide authentication input as it is typed",
+   "theme": "mfa",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-6"
+    ],
+    "r3": [
+     "03.05.11"
+    ],
+    "r2": [
+     "3.5.11"
+    ],
+    "cmmc": [
+     "IA.L2-3.5.11"
+    ],
+    "csf": [
+     "PR.AA-03"
+    ],
+    "cyberai": [
+     "PR.AA-03"
+    ]
+   },
+   "actors": "User, identity provider",
+   "trigger": "A user enters a password, PIN or code",
+   "steps": [
+    {
+     "component": "idp",
+     "action": "Masks authentication input on sign-in pages and devices"
+    }
+   ],
+   "outcome": "Shoulder surfing and screen capture don't reveal secrets",
+   "evidence": "Sign-in page and device settings",
+   "references": [
+    "sp171"
+   ]
+  },
+  {
+   "control": "CA-3",
+   "summary": "Approve and record every federation trust agreement",
+   "theme": "fed",
+   "appliesTo": [
+    "people",
+    "nonHuman"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "CA-3",
+     "CA-3(6)",
+     "CA-3(7)"
+    ],
+    "dodfed": [
+     "3.a",
+     "3.c",
+     "3.d",
+     "3.e",
+     "4.1.a",
+     "4.1.b",
+     "4.1.c",
+     "4.1.d",
+     "4.1.e",
+     "4.1.f",
+     "4.2.f",
+     "4.3.a",
+     "4.3.b",
+     "4.3.c",
+     "4.3.d",
+     "4.3.h",
+     "4.3.i",
+     "4.4.a",
+     "4.4.b",
+     "4.4.c",
+     "4.4.d",
+     "4.4.e",
+     "4.4.g",
+     "4.4.h",
+     "4.4.j",
+     "4.4.l",
+     "4.5.a",
+     "4.5.b",
+     "4.5.c",
+     "4.6.a",
+     "4.6.f",
+     "4.6.g",
+     "4.6.h",
+     "5.1.g",
+     "6.1",
+     "6.2.e",
+     "6.2.f"
+    ],
+    "sp80063c": [
+     "2.3",
+     "3.5.1",
+     "3.5.2",
+     "4.3.1",
+     "4.3.2",
+     "4.4.1",
+     "4.4.2",
+     "5.3.1",
+     "5.3.2",
+     "5.3.3",
+     "5.5"
+    ]
+   },
+   "actors": "Federation authority, identity provider and relying party owners, partner organizations",
+   "trigger": "A partner, identity provider or relying party asks to join, change or leave a federation",
+   "steps": [
+    {
+     "component": "fed",
+     "action": "Records the trust agreement: parties, assurance levels, attributes exchanged, security requirements and notice periods"
+    },
+    {
+     "component": "iga",
+     "action": "Routes the agreement for approval by the federation authority and schedules its periodic review"
+    },
+    {
+     "component": "fed",
+     "action": "Admits the partner's metadata only after approval, and removes it when the agreement ends or a required audit is missed"
+    }
+   ],
+   "outcome": "Every federated identity provider and relying party runs under an approved, current agreement",
+   "evidence": "Approved agreements and practice statements; review and audit records; metadata registry matched to agreements",
+   "references": [
+    "dodicamff",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-12(4)",
+   "summary": "Validate and verify identity in person, or at a supervised kiosk",
+   "theme": "lc",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-12(4)"
+    ],
+    "sp80063a": [
+     "IAL3",
+     "2.1.3",
+     "4.0.7",
+     "4.0.8",
+     "4.1.7",
+     "4.1.8",
+     "4.2.6",
+     "4.2.7"
+    ]
+   },
+   "actors": "Applicant, proofing agent or supervised kiosk",
+   "trigger": "An applicant proofs on site, or the assurance level requires a physical or supervised session",
+   "steps": [
+    {
+     "component": "proof",
+     "action": "Inspects physical evidence and compares the applicant to it in person, or through a supervised remote station or kiosk"
+    },
+    {
+     "component": "proof",
+     "action": "Records the agent, location and evidence checked for the proofing record"
+    }
+   ],
+   "outcome": "High-assurance identities rest on evidence that a trained person or controlled station examined",
+   "evidence": "Proofing records with agent, location and evidence; kiosk and station controls",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-12(5)",
+   "summary": "Confirm the address of record and notify the person of every proofing",
+   "theme": "lc",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "IA-12(5)"
+    ],
+    "sp80063a": [
+     "3.8",
+     "3.9",
+     "3.10",
+     "4.0.9",
+     "4.1.9",
+     "4.2.8"
+    ]
+   },
+   "actors": "Applicant, proofing service",
+   "trigger": "Identity proofing completes, or a proofing session is paused and resumed",
+   "steps": [
+    {
+     "component": "proof",
+     "action": "Sends a confirmation code to a validated address of record and accepts enrollment only when it comes back in time"
+    },
+    {
+     "component": "proof",
+     "action": "Notifies the person at the address of record that proofing took place, so an impostor's enrollment is caught"
+    }
+   ],
+   "outcome": "Enrollment proves control of a validated address, and the real person learns of any proofing in their name",
+   "evidence": "Confirmation code settings and lifetimes; notification records",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "PM-26",
+   "summary": "Give people a way to dispute identity decisions and get them fixed",
+   "theme": "lc",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "PM-26"
+    ],
+    "sp80063": [
+     "3.6"
+    ],
+    "sp80063a": [
+     "3.2.3",
+     "3.6",
+     "3.15.2"
+    ],
+    "sp80063b": [
+     "2.4.3"
+    ],
+    "sp80063c": [
+     "3.5.3"
+    ]
+   },
+   "actors": "Applicant or subscriber, proofing service, identity provider, federation operator",
+   "trigger": "A person is refused proofing, locked out, or affected by a wrong attribute or decision",
+   "steps": [
+    {
+     "component": "proof",
+     "action": "Publishes how to seek redress and offers alternatives such as a trusted referee or in-person proofing"
+    },
+    {
+     "component": "idp",
+     "action": "Takes reports of authentication and recovery problems and resolves them within set times"
+    },
+    {
+     "component": "fed",
+     "action": "Routes disputes about shared attributes to the party that holds them and records the outcome"
+    }
+   ],
+   "outcome": "No one is shut out of a service by an identity error they cannot correct",
+   "evidence": "Published redress process; case records with resolution times",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "PT-3",
+   "summary": "Collect and share only the identity data each purpose needs",
+   "theme": "fed",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-21",
+     "AC-21(1)",
+     "AC-21(2)",
+     "IA-8(6)",
+     "PT-3"
+    ],
+    "sp80063": [
+     "3.4.1"
+    ],
+    "sp80063a": [
+     "3.3.1"
+    ],
+    "sp80063b": [
+     "2.4.2"
+    ],
+    "sp80063c": [
+     "3.4.1",
+     "3.7",
+     "3.10.2",
+     "3.11.2",
+     "3.11.3",
+     "4.6.1",
+     "4.6.2",
+     "4.6.6",
+     "5.6"
+    ]
+   },
+   "actors": "Proofing service, identity provider, federation operator, relying parties",
+   "trigger": "Identity attributes are collected, stored or released to a relying party",
+   "steps": [
+    {
+     "component": "proof",
+     "action": "Collects only the attributes and evidence the assurance level requires, and keeps them only as long as the stated purpose needs"
+    },
+    {
+     "component": "idp",
+     "action": "Keeps authentication data out of uses other than authentication, fraud prevention and security"
+    },
+    {
+     "component": "fed",
+     "action": "Releases only the attributes each relying party's trust agreement allows, with pairwise identifiers where linking isn't needed and subscriber consent where required"
+    }
+   ],
+   "outcome": "Identity data is used only for the purposes the person was told about",
+   "evidence": "Attribute minimization rules; trust agreement attribute lists; retention schedules; consent records",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "AC-9",
+   "summary": "Tell users when they last signed in",
+   "theme": "mfa",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-9",
+     "AC-9(1)",
+     "AC-9(2)",
+     "AC-9(3)",
+     "AC-9(4)"
+    ]
+   },
+   "actors": "User, identity provider",
+   "trigger": "A user signs in successfully",
+   "steps": [
+    {
+     "component": "idp",
+     "action": "Shows the date and time of the last sign-in, and failed attempts since, so the user can spot use they didn't make"
+    }
+   ],
+   "outcome": "Users notice and report sign-ins that weren't theirs",
+   "evidence": "Sign-in page settings; user reports of unrecognized sign-ins",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "AC-10",
+   "summary": "Limit how many sessions one account can hold at once",
+   "theme": "mfa",
+   "appliesTo": [
+    "people",
+    "nonHuman"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-10"
+    ]
+   },
+   "actors": "Identity provider, token service",
+   "trigger": "An account opens a session while it already has the allowed number open",
+   "steps": [
+    {
+     "component": "idp",
+     "action": "Enforces the agency-set limit on concurrent sessions per account and account type"
+    },
+    {
+     "component": "sts",
+     "action": "Refuses or ends extra sessions and records the event"
+    }
+   ],
+   "outcome": "A stolen credential can't quietly run in parallel with the real user",
+   "evidence": "Concurrent session limits by account type; session refusal records",
+   "references": [
+    "sp80063",
+    "ir8587"
+   ]
+  },
+  {
+   "control": "AC-14",
+   "summary": "Decide what anyone can do without signing in",
+   "theme": "pam",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-14"
+    ]
+   },
+   "actors": "System owner, policy engine",
+   "trigger": "A resource or action is offered without identification or authentication",
+   "steps": [
+    {
+     "component": "authz",
+     "action": "Lists the specific actions allowed without sign-in and the reason for each"
+    },
+    {
+     "component": "pe",
+     "action": "Requires authentication for everything not on that list"
+    }
+   ],
+   "outcome": "Anonymous access is a documented, deliberate exception",
+   "evidence": "Approved list of anonymous actions with rationale; policy engine rules",
+   "references": [
+    "sp80053",
+    "sp800207"
    ]
   }
  ]

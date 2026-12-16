@@ -778,6 +778,104 @@
      "M",
      "H"
     ]
+   },
+   "AC-7": {
+    "title": "Unsuccessful Logon Attempts",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-8": {
+    "title": "System Use Notification",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-11": {
+    "title": "Device Lock",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "AC-22": {
+    "title": "Publicly Accessible Content",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-5(1)": {
+    "title": "Password-based Authentication",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-6": {
+    "title": "Authentication Feedback",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CA-3": {
+    "title": "Information Exchange",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-12(4)": {
+    "title": "In-person Validation and Verification",
+    "baselines": [
+     "H"
+    ]
+   },
+   "IA-12(5)": {
+    "title": "Address Confirmation",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "PM-26": {
+    "title": "Complaint Management",
+    "baselines": [
+     "P"
+    ]
+   },
+   "PT-3": {
+    "title": "Personally Identifiable Information Processing Purposes",
+    "baselines": [
+     "P"
+    ]
+   },
+   "AC-9": {
+    "title": "Previous Logon Notification",
+    "baselines": []
+   },
+   "AC-10": {
+    "title": "Concurrent Session Control",
+    "baselines": [
+     "H"
+    ]
+   },
+   "AC-14": {
+    "title": "Permitted Actions Without Identification or Authentication",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
    }
   }
  },

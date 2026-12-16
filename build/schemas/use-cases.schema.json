@@ -109,13 +109,6 @@
       },
       "minItems": 1
      },
-     "csf": {
-      "type": "array",
-      "items": {
-       "type": "string",
-       "minLength": 1
-      }
-     },
      "actors": {
       "type": "string",
       "minLength": 1
@@ -162,6 +155,22 @@
        "minLength": 1
       },
       "description": "Document ids"
+     },
+     "frameworks": {
+      "type": "object",
+      "description": "The items this use case exercises in each framework, by catalog key (data/catalogs/<key>.json). Mapped directly, item by item: never derived through a crosswalk. sp80053 lists the control the use case is built on.",
+      "required": [
+       "sp80053"
+      ],
+      "minProperties": 1,
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      }
      }
     },
     "required": [
@@ -169,7 +178,7 @@
      "summary",
      "theme",
      "appliesTo",
-     "csf",
+     "frameworks",
      "actors",
      "trigger",
      "steps",

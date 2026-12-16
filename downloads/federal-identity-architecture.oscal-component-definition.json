@@ -3,7 +3,7 @@
   "uuid": "dade8820-8b16-5c42-a0ae-baf422bf3122",
   "metadata": {
    "title": "Federal Identity Security: zero trust identity architecture components",
-   "last-modified": "2026-12-16T19:00:25+00:00",
+   "last-modified": "2026-12-16T19:17:26+00:00",
    "version": "2026-12-16",
    "oscal-version": "1.1.3",
    "remarks": "Vendor-neutral logical components organized by the NIST SP 800-207 logical components, refined by the FICAM Architecture and mapped to SP 1800-35. Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case Explorer, not statements about any product or system. Review before use in an authorization package."
@@ -1642,6 +1642,42 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-12(3)",
           "rel": "reference",
           "text": "Use case for IA-12(3)"
+         }
+        ]
+       },
+       {
+        "uuid": "66ff6f50-a840-5dc4-b73d-71c0fa9a94a5",
+        "control-id": "ia-12.4",
+        "description": "Inspects physical evidence and compares the applicant to it in person, or through a supervised remote station or kiosk. Records the agent, location and evidence checked for the proofing record. Use case: Validate and verify identity in person, or at a supervised kiosk. Evidence: Proofing records with agent, location and evidence; kiosk and station controls.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-12(4)",
+          "rel": "reference",
+          "text": "Use case for IA-12(4)"
+         }
+        ]
+       },
+       {
+        "uuid": "9dc31fb3-e21e-53cc-9655-a5dc4c2cda22",
+        "control-id": "ia-12.5",
+        "description": "Sends a confirmation code to a validated address of record and accepts enrollment only when it comes back in time. Notifies the person at the address of record that proofing took place, so an impostor's enrollment is caught. Use case: Confirm the address of record and notify the person of every proofing. Evidence: Confirmation code settings and lifetimes; notification records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-12(5)",
+          "rel": "reference",
+          "text": "Use case for IA-12(5)"
+         }
+        ]
+       },
+       {
+        "uuid": "89698b4c-d9d2-5807-99da-33c595fc3507",
+        "control-id": "pm-26",
+        "description": "Publishes how to seek redress and offers alternatives such as a trusted referee or in-person proofing. Use case: Give people a way to dispute identity decisions and get them fixed. Evidence: Published redress process; case records with resolution times.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PM-26",
+          "rel": "reference",
+          "text": "Use case for PM-26"
          }
         ]
        }
@@ -3361,6 +3397,16 @@
       "href": "https://doi.org/10.6028/NIST.SP.1800-35",
       "rel": "reference",
       "text": "Guides it: SP 1800-35, Implementing a Zero Trust Architecture. Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Multi - Factor Authentication (MFA)"
+     },
+     {
+      "href": "https://csrc.nist.gov/Projects/protecting-cui",
+      "rel": "reference",
+      "text": "Requires it: SP 800-171 Rev 3 + 800-171A Rev 3. CUI systems must identify and authenticate users, limit failed logons, show the use notice and protect passwords (SP 800-171 Rev 3 03.01.08–09, 03.05)"
+     },
+     {
+      "href": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "rel": "reference",
+      "text": "Guides it: SP 800-63B-4, Authentication and Authenticator Management. Authenticator assurance levels: authenticator types, rate limiting of failed attempts and password rules"
      }
     ],
     "control-implementations": [
@@ -3450,6 +3496,78 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13",
           "rel": "reference",
           "text": "Use case for IA-13"
+         }
+        ]
+       },
+       {
+        "uuid": "622c255e-1065-57d6-beeb-b6fd231601d8",
+        "control-id": "ac-7",
+        "description": "Locks the account or delays the next attempt after the agency-defined number of consecutive failures. Use case: Limit repeated failed sign-in attempts. Evidence: Lockout and throttling settings; lockout events; spraying detections.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-7",
+          "rel": "reference",
+          "text": "Use case for AC-7"
+         }
+        ]
+       },
+       {
+        "uuid": "0de9e0c7-fd11-5796-936c-c259b2375251",
+        "control-id": "ac-8",
+        "description": "Displays the approved privacy and security notice before sign-in and keeps it until the user acknowledges it. Use case: Show the system use notice before sign-in. Evidence: Approved notice text; screenshots of sign-in pages; acknowledgment records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-8",
+          "rel": "reference",
+          "text": "Use case for AC-8"
+         }
+        ]
+       },
+       {
+        "uuid": "afba31d9-b080-561a-8571-416cdd5e4d83",
+        "control-id": "ia-5.1",
+        "description": "Rejects passwords found on the list of common, expected or compromised passwords. Stores passwords only salted and hashed, and sends them only over encrypted channels. Use case: Make passwords hard to guess and safe to store. Evidence: Blocklist source and update record; password storage configuration; temporary password settings.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-5(1)",
+          "rel": "reference",
+          "text": "Use case for IA-5(1)"
+         }
+        ]
+       },
+       {
+        "uuid": "9747b5e4-0252-5325-91b5-4ac9939c4581",
+        "control-id": "ia-6",
+        "description": "Masks authentication input on sign-in pages and devices. Use case: Hide authentication input as it is typed. Evidence: Sign-in page and device settings.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-6",
+          "rel": "reference",
+          "text": "Use case for IA-6"
+         }
+        ]
+       },
+       {
+        "uuid": "dc23e8b4-0590-5da9-9ae3-9db991b8ab39",
+        "control-id": "ac-9",
+        "description": "Shows the date and time of the last sign-in, and failed attempts since, so the user can spot use they didn't make. Use case: Tell users when they last signed in. Evidence: Sign-in page settings; user reports of unrecognized sign-ins.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-9",
+          "rel": "reference",
+          "text": "Use case for AC-9"
+         }
+        ]
+       },
+       {
+        "uuid": "89625b04-f479-5a83-81b5-fb4c529a1f62",
+        "control-id": "ac-10",
+        "description": "Enforces the agency-set limit on concurrent sessions per account and account type. Use case: Limit how many sessions one account can hold at once. Evidence: Concurrent session limits by account type; session refusal records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-10",
+          "rel": "reference",
+          "text": "Use case for AC-10"
          }
         ]
        }
@@ -3560,6 +3678,11 @@
       "href": "https://doi.org/10.6028/NIST.SP.1800-35",
       "rel": "reference",
       "text": "Guides it: SP 1800-35, Implementing a Zero Trust Architecture. Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Federated Identity"
+     },
+     {
+      "href": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
+      "rel": "reference",
+      "text": "Guides it: DoD ICAM Federation Framework. How DoD ICAM service providers federate: trust agreements, minimum identity attributes, assertion content, reauthentication and federation monitoring"
      }
     ],
     "control-implementations": [
@@ -3649,6 +3772,30 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13",
           "rel": "reference",
           "text": "Use case for IA-13"
+         }
+        ]
+       },
+       {
+        "uuid": "3504604c-5cb4-5e83-bf70-d83578e3b75d",
+        "control-id": "ca-3",
+        "description": "Records the trust agreement: parties, assurance levels, attributes exchanged, security requirements and notice periods. Admits the partner's metadata only after approval, and removes it when the agreement ends or a required audit is missed. Use case: Approve and record every federation trust agreement. Evidence: Approved agreements and practice statements; review and audit records; metadata registry matched to agreements.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-3",
+          "rel": "reference",
+          "text": "Use case for CA-3"
+         }
+        ]
+       },
+       {
+        "uuid": "c267ffd7-b6df-5ed8-94e0-73211d6e912e",
+        "control-id": "pt-3",
+        "description": "Releases only the attributes each relying party's trust agreement allows, with pairwise identifiers where linking isn't needed and subscriber consent where required. Use case: Collect and share only the identity data each purpose needs. Evidence: Attribute minimization rules; trust agreement attribute lists; retention schedules; consent records.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PT-3",
+          "rel": "reference",
+          "text": "Use case for PT-3"
          }
         ]
        }
@@ -4273,6 +4420,18 @@
           "text": "Use case for AC-16"
          }
         ]
+       },
+       {
+        "uuid": "d96d6ad4-405f-5f95-95d2-9815023e75f4",
+        "control-id": "ac-14",
+        "description": "Lists the specific actions allowed without sign-in and the reason for each. Use case: Decide what anyone can do without signing in. Evidence: Approved list of anonymous actions with rationale; policy engine rules.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-14",
+          "rel": "reference",
+          "text": "Use case for AC-14"
+         }
+        ]
        }
       ]
      }
@@ -4725,6 +4884,11 @@
       "href": "https://doi.org/10.6028/NIST.SP.1800-35",
       "rel": "reference",
       "text": "Guides it: SP 1800-35, Implementing a Zero Trust Architecture. Its baseline SP 800-53 and CSF 2.0 controls come from the SP 1800-35 Vol E mapping for ICAM - Identity Governance"
+     },
+     {
+      "href": "https://csrc.nist.gov/Projects/protecting-cui",
+      "rel": "reference",
+      "text": "Requires it: SP 800-171 Rev 3 + 800-171A Rev 3. CUI systems must manage accounts and limit who posts to public systems (SP 800-171 Rev 3 03.01.01, 03.01.22)"
      }
     ],
     "control-implementations": [
@@ -4838,6 +5002,18 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6(7)",
           "rel": "reference",
           "text": "Use case for AC-6(7)"
+         }
+        ]
+       },
+       {
+        "uuid": "3d82165c-cce3-54ed-a7ea-967e041c3bdd",
+        "control-id": "ac-22",
+        "description": "Grants publishing rights only to designated, trained individuals. Removes publishing rights when the designation ends. Use case: Control who can post to public systems, and check what is posted. Evidence: List of designated posters; content reviews; removals of nonpublic information.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-22",
+          "rel": "reference",
+          "text": "Use case for AC-22"
          }
         ]
        }
@@ -5235,6 +5411,11 @@
       "href": "https://www.cisa.gov/zero-trust-maturity-model",
       "rel": "reference",
       "text": "Measures it: Zero Trust Maturity Model v2.0. Devices pillar: policy enforcement and compliance monitoring"
+     },
+     {
+      "href": "https://csrc.nist.gov/Projects/protecting-cui",
+      "rel": "reference",
+      "text": "Requires it: SP 800-171 Rev 3 + 800-171A Rev 3. CUI systems must lock idle devices and control mobile device connections (SP 800-171 Rev 3 03.01.10, 03.01.18)"
      }
     ],
     "control-implementations": [
@@ -5588,6 +5769,18 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
           "rel": "reference",
           "text": "Use case for SI-4"
+         }
+        ]
+       },
+       {
+        "uuid": "b6c824f6-ea0c-5868-9ca3-8b039356b050",
+        "control-id": "ac-11",
+        "description": "Enforces the inactivity lock with a pattern-hiding display on every managed device. Use case: Lock an unattended device and require sign-in to unlock. Evidence: Device lock policy and compliance reports.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-11",
+          "rel": "reference",
+          "text": "Use case for AC-11"
          }
         ]
        }
