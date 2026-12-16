@@ -331,7 +331,7 @@ def arch_data(ref, arch, ctl):
         "THN": {t[0]: t[1] for t in ref["themes"]},
         "TIERN": {t[0]: t[1] for t in ref["tiers"]},
         "C": C,
-        "T53": ctl["sp80053"]["titles"], "B53": ctl["sp80053"]["baselines"], "TCSF": ctl["csf"]["titles"],
+        "T53": ctl["sp80053"]["titles"], "S53": ctl["sp80053"]["statements"], "B53": ctl["sp80053"]["baselines"], "TCSF": ctl["csf"]["titles"],
         "TDOW": arch["dowCapabilities"], "CT": arch["citationTypes"],
         "CIT": {c["id"]: {r: [t, b] for r, t, b in c["cites"]} for c in arch["components"]},
         "PLANES": arch["planes"], "PLANE_OF": {c["id"]: c["plane"] for c in arch["components"]},
@@ -401,7 +401,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
     idx = []
     for u in uc["useCases"]:
         x = u["control"]
-        idx.append({"k": "u", "key": x, "t": u["t"], "m": f"{t53[x]} · {themes[u['th']]}", "x": bl(x),
+        idx.append({"k": "u", "key": x, "t": f"{x} {t53[x]}", "m": f"{u['t']} · {themes[u['th']]}", "x": bl(x),
                     "b": " ".join([u["ac"], u["tr"], u["out"], u["ev"], *u["csf"], *(comps[s]["n"] + " " + a for s, a in u["st"])]),
                     "h": f"use-cases/#uc={x}"})
     for c in arch["components"]:

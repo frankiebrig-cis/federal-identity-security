@@ -1,5 +1,5 @@
 {
- "$about": "Use Case Explorer data: one use case per SP 800-53 control in the architecture. Each names its identity theme, CSF 2.0 subcategories, who it applies to (people, nonHuman, agents), actors, trigger, the steps through architecture components, the outcome, the evidence an assessor examines and the reference documents that drive it. identityResolution: for each kind of identity, the component it resolves to and how (illustration). Theme summaries for use cases live in reference.json themes. Edit here, then run build/build.py; build/schemas/use-cases.schema.json documents every field.",
+ "$about": "Use Case Explorer data: one use case per SP 800-53 control in the architecture. Each takes its name and statement from the official control (SP 800-53 catalog) and adds a plain-language summary, its identity theme, CSF 2.0 subcategories, who it applies to (people, nonHuman, agents), actors, trigger, the steps through architecture components, the outcome, the evidence an assessor examines and the reference documents that drive it. identityResolution: for each kind of identity, the component it resolves to and how (illustration). Theme summaries for use cases live in reference.json themes. Edit here, then run build/build.py; build/schemas/use-cases.schema.json documents every field.",
  "asOf": "2026-12-14",
  "identityResolution": {
   "people": {
@@ -18,7 +18,7 @@
  "useCases": [
   {
    "control": "AC-2",
-   "title": "Manage every account from request to removal",
+   "summary": "Manage every account from request to removal",
    "theme": "lc",
    "appliesTo": [
     "people",
@@ -59,7 +59,7 @@
   },
   {
    "control": "AC-2(1)",
-   "title": "Automate joiner, mover and leaver changes",
+   "summary": "Automate joiner, mover and leaver changes",
    "theme": "lc",
    "appliesTo": [
     "people",
@@ -94,7 +94,7 @@
   },
   {
    "control": "AC-2(3)",
-   "title": "Disable accounts that expire, go unused or are no longer needed",
+   "summary": "Disable accounts that expire, go unused or are no longer needed",
    "theme": "lc",
    "appliesTo": [
     "people",
@@ -130,7 +130,7 @@
   },
   {
    "control": "IA-4",
-   "title": "Assign each identity a unique identifier that is never reused",
+   "summary": "Assign each identity a unique identifier that is never reused",
    "theme": "lc",
    "appliesTo": [
     "people",
@@ -166,7 +166,7 @@
   },
   {
    "control": "IA-4(4)",
-   "title": "Mark each person's status: employee, contractor, partner",
+   "summary": "Mark each person's status: employee, contractor, partner",
    "theme": "lc",
    "appliesTo": [
     "people"
@@ -195,7 +195,7 @@
   },
   {
    "control": "PS-4",
-   "title": "Remove access when a person leaves",
+   "summary": "Remove access when a person leaves",
    "theme": "lc",
    "appliesTo": [
     "people"
@@ -229,7 +229,7 @@
   },
   {
    "control": "PS-5",
-   "title": "Adjust access when a person changes roles",
+   "summary": "Adjust access when a person changes roles",
    "theme": "lc",
    "appliesTo": [
     "people"
@@ -258,7 +258,7 @@
   },
   {
    "control": "IA-12",
-   "title": "Proof a person's identity before issuing credentials",
+   "summary": "Proof a person's identity before issuing credentials",
    "theme": "lc",
    "appliesTo": [
     "people"
@@ -288,7 +288,7 @@
   },
   {
    "control": "IA-12(2)",
-   "title": "Collect identity evidence at the right strength",
+   "summary": "Collect identity evidence at the right strength",
    "theme": "lc",
    "appliesTo": [
     "people"
@@ -317,7 +317,7 @@
   },
   {
    "control": "IA-12(3)",
-   "title": "Validate and verify identity evidence",
+   "summary": "Validate and verify identity evidence",
    "theme": "lc",
    "appliesTo": [
     "people"
@@ -346,7 +346,7 @@
   },
   {
    "control": "IA-2",
-   "title": "Authenticate every user before access",
+   "summary": "Authenticate every user before access",
    "theme": "mfa",
    "appliesTo": [
     "people"
@@ -375,7 +375,7 @@
   },
   {
    "control": "IA-2(1)",
-   "title": "Require MFA for privileged accounts",
+   "summary": "Require MFA for privileged accounts",
    "theme": "mfa",
    "appliesTo": [
     "people"
@@ -405,7 +405,7 @@
   },
   {
    "control": "IA-2(2)",
-   "title": "Require MFA for every user",
+   "summary": "Require MFA for every user",
    "theme": "mfa",
    "appliesTo": [
     "people"
@@ -435,7 +435,7 @@
   },
   {
    "control": "IA-2(8)",
-   "title": "Use replay-resistant authentication",
+   "summary": "Use replay-resistant authentication",
    "theme": "mfa",
    "appliesTo": [
     "people"
@@ -464,7 +464,7 @@
   },
   {
    "control": "IA-2(12)",
-   "title": "Accept PIV credentials",
+   "summary": "Accept PIV credentials",
    "theme": "mfa",
    "appliesTo": [
     "people"
@@ -498,7 +498,7 @@
   },
   {
    "control": "IA-5",
-   "title": "Manage authenticators through their whole life",
+   "summary": "Manage authenticators through their whole life",
    "theme": "mfa",
    "appliesTo": [
     "people",
@@ -530,7 +530,7 @@
   },
   {
    "control": "IA-11",
-   "title": "Re-authenticate when risk or context changes",
+   "summary": "Re-authenticate when risk or context changes",
    "theme": "mfa",
    "appliesTo": [
     "people"
@@ -559,7 +559,7 @@
   },
   {
    "control": "AC-17",
-   "title": "Control remote access without a VPN-only perimeter",
+   "summary": "Control remote access without a VPN-only perimeter",
    "theme": "mfa",
    "appliesTo": [
     "people"
@@ -592,7 +592,7 @@
   },
   {
    "control": "AC-19",
-   "title": "Allow mobile devices only when they meet policy",
+   "summary": "Allow mobile devices only when they meet policy",
    "theme": "mfa",
    "appliesTo": [
     "people"
@@ -621,7 +621,7 @@
   },
   {
    "control": "AC-3",
-   "title": "Enforce access decisions at every resource",
+   "summary": "Enforce access decisions at every resource",
    "theme": "pam",
    "appliesTo": [
     "people",
@@ -661,7 +661,7 @@
   },
   {
    "control": "AC-5",
-   "title": "Separate duties that should not sit with one person",
+   "summary": "Separate duties that should not sit with one person",
    "theme": "pam",
    "appliesTo": [
     "people",
@@ -691,7 +691,7 @@
   },
   {
    "control": "AC-6",
-   "title": "Grant only the access each identity needs",
+   "summary": "Grant only the access each identity needs",
    "theme": "pam",
    "appliesTo": [
     "people",
@@ -727,7 +727,7 @@
   },
   {
    "control": "AC-6(2)",
-   "title": "Use separate accounts for administration",
+   "summary": "Use separate accounts for administration",
    "theme": "pam",
    "appliesTo": [
     "people"
@@ -756,7 +756,7 @@
   },
   {
    "control": "AC-6(5)",
-   "title": "Limit privileged accounts to defined roles",
+   "summary": "Limit privileged accounts to defined roles",
    "theme": "pam",
    "appliesTo": [
     "people"
@@ -786,7 +786,7 @@
   },
   {
    "control": "AC-6(7)",
-   "title": "Review user privileges on a schedule",
+   "summary": "Review user privileges on a schedule",
    "theme": "pam",
    "appliesTo": [
     "people",
@@ -817,7 +817,7 @@
   },
   {
    "control": "AC-6(9)",
-   "title": "Log every use of privileged functions",
+   "summary": "Log every use of privileged functions",
    "theme": "pam",
    "appliesTo": [
     "people"
@@ -846,7 +846,7 @@
   },
   {
    "control": "AC-2(7)",
-   "title": "Manage privileged accounts by role",
+   "summary": "Manage privileged accounts by role",
    "theme": "pam",
    "appliesTo": [
     "people"
@@ -876,7 +876,7 @@
   },
   {
    "control": "AC-16",
-   "title": "Attach attributes that access rules can use",
+   "summary": "Attach attributes that access rules can use",
    "theme": "pam",
    "appliesTo": [
     "people",
@@ -908,7 +908,7 @@
   },
   {
    "control": "AC-2(9)",
-   "title": "End shared accounts for services and agents",
+   "summary": "End shared accounts for services and agents",
    "theme": "npe",
    "appliesTo": [
     "nonHuman",
@@ -938,7 +938,7 @@
   },
   {
    "control": "IA-9",
-   "title": "Authenticate every service before it connects",
+   "summary": "Authenticate every service before it connects",
    "theme": "npe",
    "appliesTo": [
     "nonHuman",
@@ -968,7 +968,7 @@
   },
   {
    "control": "IA-13(3)",
-   "title": "Issue delegated, short-lived tokens to agents",
+   "summary": "Issue delegated, short-lived tokens to agents",
    "theme": "npe",
    "appliesTo": [
     "nonHuman",
@@ -1003,7 +1003,7 @@
   },
   {
    "control": "AC-24",
-   "title": "Decide each agent tool call, not just the session",
+   "summary": "Decide each agent tool call, not just the session",
    "theme": "npe",
    "appliesTo": [
     "nonHuman",
@@ -1033,7 +1033,7 @@
   },
   {
    "control": "IA-8",
-   "title": "Authenticate users from outside the agency",
+   "summary": "Authenticate users from outside the agency",
    "theme": "fed",
    "appliesTo": [
     "people"
@@ -1062,7 +1062,7 @@
   },
   {
    "control": "IA-8(1)",
-   "title": "Accept other agencies' PIV credentials",
+   "summary": "Accept other agencies' PIV credentials",
    "theme": "fed",
    "appliesTo": [
     "people"
@@ -1091,7 +1091,7 @@
   },
   {
    "control": "IA-8(2)",
-   "title": "Accept approved external authenticators",
+   "summary": "Accept approved external authenticators",
    "theme": "fed",
    "appliesTo": [
     "people"
@@ -1116,7 +1116,7 @@
   },
   {
    "control": "IA-8(4)",
-   "title": "Use defined federation profiles",
+   "summary": "Use defined federation profiles",
    "theme": "fed",
    "appliesTo": [
     "people"
@@ -1141,7 +1141,7 @@
   },
   {
    "control": "IA-13",
-   "title": "Run identity providers and authorization servers as critical infrastructure",
+   "summary": "Run identity providers and authorization servers as critical infrastructure",
    "theme": "fed",
    "appliesTo": [
     "people",
@@ -1176,7 +1176,7 @@
   },
   {
    "control": "IA-13(1)",
-   "title": "Protect token-signing keys",
+   "summary": "Protect token-signing keys",
    "theme": "fed",
    "appliesTo": [
     "people",
@@ -1211,7 +1211,7 @@
   },
   {
    "control": "IA-13(2)",
-   "title": "Verify every assertion and token received",
+   "summary": "Verify every assertion and token received",
    "theme": "fed",
    "appliesTo": [
     "people",
@@ -1242,7 +1242,7 @@
   },
   {
    "control": "SC-23",
-   "title": "Protect session authenticity",
+   "summary": "Protect session authenticity",
    "theme": "fed",
    "appliesTo": [
     "people",
@@ -1277,7 +1277,7 @@
   },
   {
    "control": "AC-12",
-   "title": "End sessions when conditions are no longer met",
+   "summary": "End sessions when conditions are no longer met",
    "theme": "fed",
    "appliesTo": [
     "people",
@@ -1312,7 +1312,7 @@
   },
   {
    "control": "AU-2",
-   "title": "Decide which identity events to log",
+   "summary": "Decide which identity events to log",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1339,7 +1339,7 @@
   },
   {
    "control": "AU-3",
-   "title": "Make every log record answer who, what, when and where",
+   "summary": "Make every log record answer who, what, when and where",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1366,7 +1366,7 @@
   },
   {
    "control": "AU-12",
-   "title": "Generate audit records in every component",
+   "summary": "Generate audit records in every component",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1405,7 +1405,7 @@
   },
   {
    "control": "AU-11",
-   "title": "Retain logs as long as policy requires",
+   "summary": "Retain logs as long as policy requires",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1432,7 +1432,7 @@
   },
   {
    "control": "SA-15(13)",
-   "title": "Use a defined logging format",
+   "summary": "Use a defined logging format",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1459,7 +1459,7 @@
   },
   {
    "control": "AU-6",
-   "title": "Review and analyze identity activity",
+   "summary": "Review and analyze identity activity",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1490,7 +1490,7 @@
   },
   {
    "control": "AU-6(3)",
-   "title": "Correlate logs across repositories",
+   "summary": "Correlate logs across repositories",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1517,7 +1517,7 @@
   },
   {
    "control": "AC-2(12)",
-   "title": "Monitor accounts for atypical use",
+   "summary": "Monitor accounts for atypical use",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1548,7 +1548,7 @@
   },
   {
    "control": "AC-2(13)",
-   "title": "Disable accounts that pose high risk",
+   "summary": "Disable accounts that pose high risk",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1584,7 +1584,7 @@
   },
   {
    "control": "SI-4",
-   "title": "Monitor systems for attacks and misuse",
+   "summary": "Monitor systems for attacks and misuse",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1624,7 +1624,7 @@
   },
   {
    "control": "IR-4",
-   "title": "Handle identity incidents end to end",
+   "summary": "Handle identity incidents end to end",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1663,7 +1663,7 @@
   },
   {
    "control": "SI-3",
-   "title": "Block malicious code on endpoints",
+   "summary": "Block malicious code on endpoints",
    "theme": "log",
    "appliesTo": [
     "people"
@@ -1692,7 +1692,7 @@
   },
   {
    "control": "SI-5",
-   "title": "Act on security alerts and directives",
+   "summary": "Act on security alerts and directives",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1723,7 +1723,7 @@
   },
   {
    "control": "PM-16",
-   "title": "Run a threat awareness program",
+   "summary": "Run a threat awareness program",
    "theme": "log",
    "appliesTo": [
     "people",
@@ -1754,7 +1754,7 @@
   },
   {
    "control": "SC-12",
-   "title": "Manage cryptographic keys through their life",
+   "summary": "Manage cryptographic keys through their life",
    "theme": "pqc",
    "appliesTo": [
     "people",
@@ -1790,7 +1790,7 @@
   },
   {
    "control": "SC-13",
-   "title": "Use approved cryptography, including post-quantum",
+   "summary": "Use approved cryptography, including post-quantum",
    "theme": "pqc",
    "appliesTo": [
     "people",
@@ -1823,7 +1823,7 @@
   },
   {
    "control": "SC-17",
-   "title": "Issue certificates under an approved policy",
+   "summary": "Issue certificates under an approved policy",
    "theme": "pqc",
    "appliesTo": [
     "people",
@@ -1854,7 +1854,7 @@
   },
   {
    "control": "IA-5(2)",
-   "title": "Validate public key authentication",
+   "summary": "Validate public key authentication",
    "theme": "pqc",
    "appliesTo": [
     "people",
@@ -1885,7 +1885,7 @@
   },
   {
    "control": "SC-8",
-   "title": "Protect data in transit",
+   "summary": "Protect data in transit",
    "theme": "pqc",
    "appliesTo": [
     "people",
@@ -1916,7 +1916,7 @@
   },
   {
    "control": "SC-8(1)",
-   "title": "Encrypt traffic with approved cryptography",
+   "summary": "Encrypt traffic with approved cryptography",
    "theme": "pqc",
    "appliesTo": [
     "people",
@@ -1947,7 +1947,7 @@
   },
   {
    "control": "SC-28",
-   "title": "Protect data at rest",
+   "summary": "Protect data at rest",
    "theme": "pqc",
    "appliesTo": [
     "people",
@@ -1974,7 +1974,7 @@
   },
   {
    "control": "SC-28(1)",
-   "title": "Encrypt stored data that must stay confidential",
+   "summary": "Encrypt stored data that must stay confidential",
    "theme": "pqc",
    "appliesTo": [
     "people",
@@ -2005,7 +2005,7 @@
   },
   {
    "control": "CM-8",
-   "title": "Inventory every component, agents included",
+   "summary": "Inventory every component, agents included",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2038,7 +2038,7 @@
   },
   {
    "control": "PM-5",
-   "title": "Keep an agency-wide system inventory",
+   "summary": "Keep an agency-wide system inventory",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2065,7 +2065,7 @@
   },
   {
    "control": "CA-7",
-   "title": "Monitor controls continuously",
+   "summary": "Monitor controls continuously",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2100,7 +2100,7 @@
   },
   {
    "control": "CM-2",
-   "title": "Maintain baseline configurations",
+   "summary": "Maintain baseline configurations",
    "theme": "inv",
    "appliesTo": [
     "people"
@@ -2129,7 +2129,7 @@
   },
   {
    "control": "CM-6",
-   "title": "Enforce secure configuration settings, identity systems included",
+   "summary": "Enforce secure configuration settings, identity systems included",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2160,7 +2160,7 @@
   },
   {
    "control": "RA-5",
-   "title": "Scan for vulnerabilities, identity infrastructure included",
+   "summary": "Scan for vulnerabilities, identity infrastructure included",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2191,7 +2191,7 @@
   },
   {
    "control": "SI-2",
-   "title": "Remediate flaws in risk order",
+   "summary": "Remediate flaws in risk order",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2223,7 +2223,7 @@
   },
   {
    "control": "SI-2(7)",
-   "title": "Find the root cause of recurring flaws",
+   "summary": "Find the root cause of recurring flaws",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2254,7 +2254,7 @@
   },
   {
    "control": "RA-2",
-   "title": "Categorize information and systems by impact",
+   "summary": "Categorize information and systems by impact",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2281,7 +2281,7 @@
   },
   {
    "control": "CM-12",
-   "title": "Know where sensitive information lives",
+   "summary": "Know where sensitive information lives",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2308,7 +2308,7 @@
   },
   {
    "control": "MP-3",
-   "title": "Mark controlled unclassified information",
+   "summary": "Mark controlled unclassified information",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2339,7 +2339,7 @@
   },
   {
    "control": "AC-4",
-   "title": "Control where information can flow",
+   "summary": "Control where information can flow",
    "theme": "inv",
    "appliesTo": [
     "people",
@@ -2371,7 +2371,7 @@
   },
   {
    "control": "SC-7",
-   "title": "Protect boundaries around each resource",
+   "summary": "Protect boundaries around each resource",
    "theme": "inv",
    "appliesTo": [
     "people",
