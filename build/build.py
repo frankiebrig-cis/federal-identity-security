@@ -214,6 +214,23 @@ def check(ref, arch, ctl, uc):
     return errs, warns
 
 
+def schema_errors():
+    """Validate /data against build/schemas/*.schema.json (shape, types, required and unknown fields).
+    Needs the jsonschema package; CI installs it. Without it the check is skipped with a note."""
+    try:
+        import jsonschema
+    except ImportError:
+        print("info: pip install jsonschema to validate /data against build/schemas")
+        return []
+    errs = []
+    for f in sorted((ROOT / "build" / "schemas").glob("*.schema.json")):
+        name = f.name.removesuffix(".schema.json")
+        data = json.loads((DATA / f"{name}.json").read_text())
+        for e in jsonschema.Draft202012Validator(json.loads(f.read_text())).iter_errors(data):
+            errs.append(f"data/{name}.json /{'/'.join(map(str, e.absolute_path))}: {e.message[:160]}")
+    return errs
+
+
 # ---------------------------------------------------------------- page data
 def reference_data(ref):
     docs, links = ref["documents"], ref["links"]
@@ -422,6 +439,7 @@ def main():
     ref, arch, ctl, uc = load("reference"), load("architecture"), load("controls"), load("use-cases")
     changelog, xw = load("changelog"), load("crosswalks")
     errs, warns = check(ref, arch, ctl, uc)
+    errs += schema_errors()
     for f in sorted([*TPL.rglob("*.html"), *TPL.rglob("*.js"), *TPL.rglob("*.css"), *DATA.glob("*.json")]):
         if re.search(r"^(<{7}|>{7})( |$)|^={7}$", f.read_text(), re.M):
             errs.append(f"{f.relative_to(ROOT)}: unresolved merge conflict markers")

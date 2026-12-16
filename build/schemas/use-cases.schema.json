@@ -1,0 +1,110 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "data/use-cases.json",
+ "type": "object",
+ "required": [
+  "asOf",
+  "useCases",
+  "identityResolution"
+ ],
+ "properties": {
+  "$about": {
+   "type": "string"
+  },
+  "asOf": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "useCases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "control": {
+      "type": "string",
+      "minLength": 1
+     },
+     "t": {
+      "type": "string",
+      "minLength": 1
+     },
+     "th": {
+      "type": "string",
+      "minLength": 1
+     },
+     "csf": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "sc": {
+      "type": "string",
+      "pattern": "^p?n?a?$",
+      "minLength": 1,
+      "description": "p people, n non-human, a agents"
+     },
+     "ac": {
+      "type": "string",
+      "minLength": 1
+     },
+     "tr": {
+      "type": "string",
+      "minLength": 1
+     },
+     "st": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "string",
+         "minLength": 1
+        }
+       ],
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "description": "[component id, action]"
+     },
+     "out": {
+      "type": "string",
+      "minLength": 1
+     },
+     "ev": {
+      "type": "string",
+      "minLength": 1
+     },
+     "r": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1
+     }
+    },
+    "required": [
+     "control",
+     "t",
+     "th",
+     "csf",
+     "sc",
+     "ac",
+     "tr",
+     "st",
+     "out",
+     "ev",
+     "r"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+}
