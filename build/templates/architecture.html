@@ -139,10 +139,10 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 <div class="fbar" id="fbar">
   <div class="fgrid">
     <div class="fld"><label for="q">Search</label><input id="q" type="search" placeholder="Component, AC-6, PR.AA-05, PIV…" autocomplete="off"></div>
-    <div class="fld"><label for="lens">Group by</label><select id="lens"><option value="plane">Plane (SP 800-207)</option><option value="layer">SP 800-207 logical component</option><option value="r207">SP 800-207 role</option><option value="ztmm">ZTMM 2.0 pillar</option></select></div>
-    <div class="fld"><label for="theme">Identity theme</label><select id="theme"></select></div>
-    <div class="fld"><label for="fw">Show on cards</label><select id="fw"><option value="s53">SP 800-53 controls</option><option value="csf">CSF 2.0 subcategories</option><option value="ztmm">ZTMM 2.0 functions</option><option value="dow">DoW ZT capabilities</option><option value="ficam">FICAM services</option><option value="r3">SP 800-171 Rev 3 requirements</option><option value="r2">SP 800-171 Rev 2 / CMMC L2</option><option value="sp80063">SP 800-63-4 assurance levels</option><option value="">Nothing</option></select></div>
-    <div class="fld"><label for="ref">Reference document</label><select id="ref"></select></div>
+    <div class="fld"><label for="lens" title="How components are arranged on the map">Group by</label><select id="lens"><option value="plane">Zero trust plane</option><option value="layer">Layer (SP 800-207 component)</option><option value="r207">Role in SP 800-207</option><option value="ztmm">ZTMM 2.0 pillar</option></select></div>
+    <div class="fld"><label for="theme" title="The outcome a use case serves; 14 themes bundle the use cases">Identity theme</label><select id="theme"></select></div>
+    <div class="fld"><label for="fw" title="Which framework's items appear on each component card">Show on cards</label><select id="fw"></select></div>
+    <div class="fld"><label for="ref" title="Show only components that cite this document">Reference document</label><select id="ref"></select></div>
     <button type="button" class="btn" id="reset">Reset</button>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
@@ -152,9 +152,9 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 <section class="band" id="v-map"><div class="wrap lay"><div id="map"></div><aside class="det" id="det" aria-live="polite"></aside></div></section>
 <section class="band" id="v-controls" hidden><div class="wrap"><p class="lede" style="margin-bottom:16px">Every control, subcategory, function and capability the architecture carries, with the components that carry it. SP 800-53 and CSF 2.0 entries are alignments by control intent; ZTMM 2.0 functions and DoW capabilities use their published names and numbers. SP 800-171 Rev 3, Rev 2 / CMMC Level 2 and SP 800-63-4 are derived through SP 800-53. Filter by framework, identity theme or plane, or search for a control or component.</p><div class="cbar" role="search">
     <div class="fld"><label for="cq">Search the index</label><input id="cq" type="search" placeholder="AC-6, PR.AA-05, 03.05.03, a component…" autocomplete="off"></div>
-    <div class="fld"><label for="cfw">Framework</label><select id="cfw"></select></div>
-    <div class="fld"><label for="cth">Identity theme</label><select id="cth"></select></div>
-    <div class="fld"><label for="cpl">Plane</label><select id="cpl"></select></div>
+    <div class="fld"><label for="cfw" title="Show the items of one framework">Framework</label><select id="cfw"></select></div>
+    <div class="fld"><label for="cth" title="The outcome a use case serves">Identity theme</label><select id="cth"></select></div>
+    <div class="fld"><label for="cpl" title="Where the component acts in SP 800-207">Zero trust plane</label><select id="cpl"></select></div>
     <button type="button" class="btn" id="creset">Reset</button>
   </div>
   <p class="status" id="cstatus" aria-live="polite" style="margin:0 0 14px"></p><div id="ctlidx"></div></div></section>
@@ -165,7 +165,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
 const DATA=/*@DATA@*/null;
 {
 const REFS=DATA.REFS;
-const FWC=DATA.FWC,TREQ=DATA.TREQ;
+const FWC=DATA.FWC,TREQ=DATA.TREQ,OWNN=DATA.OWNN;
 /* ===== Architecture Explorer data =====
    Component taxonomy: NIST SP 800-207 logical components (PDP = PE + PA, PEP, and the data sources that feed the PE),
    refined by the FICAM Architecture services (identity, credential and access management, federation, governance); the ID management data source is split into Identity and ICAM,
@@ -220,7 +220,7 @@ const roleTag=r=>`<i class="r r-${r}">${R207[r]}</i>`;
 const rolesOf=c=>c.r.map(r=>r==="ds"?(c.ds||[]).map(d=>`<i class="r">Data source · ${DS207[d]}</i>`).join(""):roleTag(r)).join("");
 const ficItems=c=>(FIC_OF[c.id]||[]).map(([k,s])=>s);
 const fwItems=(c,fw)=>fw==="ficam"?(FIC_OF[c.id]?ficItems(c):["Outside ICAM scope"]):fw==="s53"?c.s53:fw==="csf"?c.csf:fw==="dow"?c.dow:fw==="ztmm"?c.ztmm.map(z=>z[1]):FWC[fw]?(FWC[fw][c.id]||[]):[];
-const FWD={r3:"SP 800-171 Rev 3",r2:"SP 800-171 Rev 2 / CMMC L2",sp80063:"SP 800-63-4"};
+const FWD=Object.fromEntries(DATA.FWN);
 const fwTitle=(fw,x)=>fw==="s53"?T53[x]:fw==="csf"?TCSF[x]:fw==="dow"?TDOW[x]:x;
 function match(c){
   if(S.theme&&!c.th.includes(S.theme))return false;
@@ -263,7 +263,7 @@ function renderDetail(){
    ${c.csf.length>c.csfo.length?`<tr><th scope="row">CSF 2.0 <span class="pv pv-map">Site refinement</span></th><td>${c.csf.filter(x=>!c.csfo.includes(x)).map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TCSF[x])}</span>`).join("")}</td></tr>`:""}
    <tr><th scope="row">FICAM <span class="pv pv-map">alignment</span></th><td>${FIC_OF[c.id]?FICAM.filter(([k])=>FIC_OF[c.id].some(x=>x[0]===k)).map(([k,n])=>`<span class="ci"><b>${e(n)}</b> ${e(FIC_OF[c.id].filter(x=>x[0]===k).map(x=>x[1]).join(", "))}</span>`).join(""):`<span class="ci mute">Outside ICAM scope: ${e(FIC_OUT[c.id]||"")}</span>`}${(FPB_OF[c.id]||[]).length?`<span class="ci">Playbooks: ${FPB_OF[c.id].map(p=>`<a href="${e(FPB[p][1])}" target="_blank" rel="noopener">${e(FPB[p][0])}</a>`).join(", ")}</span>`:""}</td></tr>
    <tr><th scope="row">ZTMM 2.0</th><td>${c.ztmm.map(([p,f])=>`<span class="ci"><b>${e(PILL[p])}</b> ${e(f)}</span>`).join("")}</td></tr>
-   ${Object.keys(FWD).filter(f=>(FWC[f][c.id]||[]).length).map(f=>`<tr><th scope="row">${FWD[f]} <span class="pv pv-map">derived</span></th><td>${FWC[f][c.id].map(x=>{const b=x.endsWith("*"),k=b?x.slice(0,-1):x;return `<span class="ci"><b>${e(k)}</b> ${e(TREQ[f][k]||"")}${b?' <span class="mute">(base control only)</span>':""}</span>`}).join("")}</td></tr>`).join("")}
+   ${Object.keys(FWD).filter(f=>(FWC[f][c.id]||[]).length).map(f=>`<tr><th scope="row">${FWD[f]} <span class="pv pv-map">via use cases</span></th><td>${FWC[f][c.id].map(k=>`<span class="ci"><b>${e(k)}</b> ${e(TREQ[f][k]||"")}</span>`).join("")}</td></tr>`).join("")}
    <tr><th scope="row">DoW ZT capability</th><td>${c.dow.map(x=>`<span class="ci"><b>${e(x)}</b> ${e(TDOW[x])}</span>`).join("")}</td></tr>
   </tbody></table></div>
   <h5>Reference documents (${refs.length})</h5>${CORD.map(t=>{const rs=refs.filter(r=>CIT[c.id][r.id][0]===t).sort((a,b)=>tierI(a.t)-tierI(b.t));return rs.length?`<p class="ctk ct-${t}">${e(CT[t])}</p><ul class="refl">${rs.map(r=>`<li><a href="${e(refHref(r.id))}"${ON_SITE?"":` target="_blank" rel="noopener"`}>${e(r.n)}</a><span class="why">${e(CIT[c.id][r.id][1])}</span><span>${e(TIERN[r.t])} · ${e(r.w)} · ${e(r.d)}</span></li>`).join("")}</ul>`:""}).join("")}
@@ -271,8 +271,8 @@ function renderDetail(){
 }
 function blTag(x){if(!(x in B53))return "";if(x.startsWith("PM-"))return ` <span class="bl bl-org" title="Program management controls apply organization-wide and sit outside the system baselines">Org-wide</span>`;const b=B53[x];return b?` <span class="bl" title="In the SP 800-53B ${[...b].map(k=>({L:"low",M:"moderate",H:"high"})[k]).join(", ")} baseline${b.length>1?"s":""}">${[...b].join(" ")}</span>`:` <span class="bl bl-none" title="Not in any SP 800-53B baseline: add it by tailoring">No baseline</span>`}
 /* indexes */
-const IXF=[["s53","SP 800-53 Rev. 5",T53,c=>c.s53,"map"],["csf","CSF 2.0",TCSF,c=>c.csf,"map"],["ztmm","ZTMM 2.0",null,c=>c.ztmm.map(z=>PILL[z[0]]+": "+z[1]),"src"],["dow","DoW ZT capabilities",TDOW,c=>c.dow,"src"],["ficam",FICAM_VER+": services",null,c=>(FIC_OF[c.id]||[]).map(([k,s])=>FICAM.find(f=>f[0]===k)[1]+": "+s),"map"],
- ...Object.keys(FWD).map(f=>[f,FWD[f],TREQ[f],c=>(FWC[f][c.id]||[]).map(x=>x.replace("*","")),"der"])];
+const IXF=[["s53",OWNN.s53,T53,c=>c.s53,"map"],["csf",OWNN.csf,TCSF,c=>c.csf,"map"],["ztmm",OWNN.ztmm,null,c=>c.ztmm.map(z=>PILL[z[0]]+": "+z[1]),"src"],["dow",OWNN.dow,TDOW,c=>c.dow,"src"],["ficam",OWNN.ficam+": services",null,c=>(FIC_OF[c.id]||[]).map(([k,s])=>FICAM.find(f=>f[0]===k)[1]+": "+s),"map"],
+ ...Object.keys(FWD).map(f=>[f,FWD[f],TREQ[f],c=>FWC[f][c.id]||[],"uc"])];
 const isBase=(f,c,id)=>FWC[f]&&(FWC[f][c.id]||[]).includes(id+"*");
 const ixPool=()=>C.filter(c=>(!S.cth||c.th.includes(S.cth))&&(!S.cpl||PLANE_OF[c.id]===S.cpl));
 function ixRows(){const pool=ixPool(),q=S.cq.toLowerCase();
@@ -282,7 +282,7 @@ function ixRows(){const pool=ixPool(),q=S.cq.toLowerCase();
 function renderControls(){const F=ixRows(),n=F.reduce((a,f)=>a+f.rows.length,0),act=S.cq||S.cfw||S.cth||S.cpl;
   ["cfw","cth","cpl"].forEach(k=>$(k).classList.toggle("on",!!S[k]));
   $("cstatus").innerHTML=`<b>${n}</b> item${n===1?"":"s"} in ${F.length} framework${F.length===1?"":"s"}${S.cfw?` · ${e(IXF.find(f=>f[0]===S.cfw)[1])}`:""}${S.cth?` · theme: ${e(THN[S.cth])}`:""}${S.cpl?` · plane: ${e(PLANES.find(p=>p[0]===S.cpl)[1])}`:""}${S.cq?` · search: “${e(S.cq)}”`:""}`;
-  const PV={map:'<span class="pv pv-map">Control alignment</span>',src:'<span class="pv pv-src">From the published list</span>',der:'<span class="pv pv-map">Derived via SP 800-53</span>'};
+  const PV={map:'<span class="pv pv-map">Control alignment</span>',src:'<span class="pv pv-src">From the published list</span>',uc:'<span class="pv pv-map">Via use cases</span>'};
   $("ctlidx").innerHTML=F.map(({k,n,pv,rows})=>`<section class="ix"><h3>${e(n)} ${PV[pv]} <span class="n">${rows.length}</span></h3><div class="scroll"><table><thead><tr><th>Item</th><th>Components</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row"><b>${e(r.id)}</b>${k==="s53"?blTag(r.id):""}${r.t?`<span>${e(r.t)}</span>`:""}</th><td>${r.cs.map(c=>`<button type="button" class="dchip" data-go="${c.id}">${e(c.n)}${isBase(k,c,r.id)?'<span class="bo">base control only</span>':""}</button>`).join("")}</td></tr>`).join("")}</tbody></table></div></section>`).join("")||`<p class="mute">Nothing in the index matches.${act?" Try clearing a filter.":""}</p>`;
   tally()}
 function renderRefs(){
@@ -295,6 +295,7 @@ function renderRefs(){
 /* controls bar */
 $("theme").innerHTML='<option value="">All identity themes</option>'+Object.entries(THN).map(([k,n])=>`<option value="${k}">${e(n)} (${C.filter(c=>c.th.includes(k)).length})</option>`).join("");
 const usedRefs=REFS.filter(r=>C.some(c=>c.refs.includes(r.id)));
+$("fw").innerHTML=IXF.map(f=>`<option value="${f[0]}">${e(f[1])}</option>`).join("")+'<option value="">Nothing</option>';
 $("cfw").innerHTML='<option value="">All frameworks</option>'+IXF.map(f=>`<option value="${f[0]}">${e(f[1])}</option>`).join("");
 $("cth").innerHTML='<option value="">All identity themes</option>'+Object.entries(THN).map(([k,n])=>`<option value="${k}">${e(n)}</option>`).join("");
 $("cpl").innerHTML='<option value="">All planes</option>'+PLANES.map(p=>`<option value="${p[0]}">${e(p[1])}</option>`).join("");

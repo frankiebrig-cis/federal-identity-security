@@ -148,6 +148,31 @@ def fw_arch_by_comp(A):
     return out
 
 
+OWN_FW = {"sp80053": "s53", "csf": "csf", "ztmm": "ztmm", "dowzt": "dow", "ficam": "ficam"}  # mapped on the components themselves
+
+
+def arch_frameworks(CATS, uc):
+    """Architecture page: every framework by its official name. The five the components map themselves
+    keep those mappings; every other framework reaches a component through the use cases that implement
+    its items (framework item -> use case -> the components in its steps), with no crosswalk."""
+    FWN, FWC, TREQ, OWN = [], {}, {}, {}
+    for key, label, items in CATS:
+        if key in OWN_FW:
+            OWN[OWN_FW[key]] = label
+            continue
+        m = {}
+        for u in uc["useCases"]:
+            for i in u["fw"].get(key, []):
+                for cid in dict.fromkeys(s for s, a in u["st"]):
+                    if i not in m.setdefault(cid, []): m[cid].append(i)
+        if not m: continue
+        order = {i: n for n, i in enumerate(items)}
+        FWC[key] = {c: sorted(v, key=lambda i: order.get(i, 1e9)) for c, v in m.items()}
+        TREQ[key] = {i: items[i].get("title", "") for v in m.values() for i in v if i in items}
+        FWN.append([key, label])
+    return {"FWN": FWN, "FWC": FWC, "TREQ": TREQ, "OWNN": OWN}
+
+
 # ---------------------------------------------------------------- checks
 def check(ref, arch, ctl, uc):
     errs, warns = [], []
@@ -471,7 +496,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
          "nums": [[len(ref["documents"]), "documents"], [len(ref["links"]), "typed links"], [len(ref["milestones"]), "milestones"]]},
         {"n": "Architecture Explorer", "h": "architecture/", "asOf": arch.get("asOf", ""),
          "p": "A zero trust identity architecture on the SP 800-207 logical components, refined by FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
-         "nums": [[len(arch["components"]), "components"], [n_ctl, "SP 800-53 controls"], [len(M or {}) or 8, "frameworks indexed"]]},
+         "nums": [[len(arch["components"]), "components"], [len(arch["groups"]), "layers"], [len(M or {}) or 8, "frameworks indexed"]]},
         {"n": "Use Case Explorer", "h": "use-cases/", "asOf": uc.get("asOf", ""),
          "p": "How the architecture implements each framework's identity controls and requirements, mapped item by item with no crosswalk in between. Each use case links its references, its components, the framework items it implements and how each identity resolves.",
          "nums": [[len(uc["useCases"]), "use cases"], [sum(len(v) for v in (M or {}).values()), "indexed items"], [sum(1 for v in (M or {}).values() for x in v.values() if x), "with a use case"]]},
@@ -548,7 +573,7 @@ def main():
         return
     pages = {
         "reference/index.html": render("reference.html", reference_data(ref) | {"AMAP": A | {"fcui": A["r3"], "cmmc": A["r2"], "sp80063a": A["sp80063"], "sp80063b": A["sp80063"], "sp80063c": A["sp80063"]}, "COMPN": {c["id"]: c["n"] for c in arch["components"]}, "ACITE": {d: [c["id"] for c in arch["components"] if any(x[0] == d for x in c["cites"])] for d in ("airmf", "ir8596", "ir8605")}}, mobile=True),
-        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {"FWC": fw_arch_by_comp(A), "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels"))}}, mobile=True),
+        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {**arch_frameworks(CATS, uc)}, mobile=True),
         "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc) | {"UCM": M, "IR": uc["identityResolution"], "CATS": [[k, n] for k, n, _ in CATS],
             "CT": {k: {i: items[i].get("title", "") for i in M[k]} for k, _, items in CATS if k not in ("sp80053", "csf")}}, mobile=True),
         "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog, A, M)),
