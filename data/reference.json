@@ -456,7 +456,7 @@
    "issued": "2026-06-02",
    "status": "binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents",
     "Vulnerabilities"
@@ -494,7 +494,7 @@
    "issued": "2026-06-05",
    "status": "binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
@@ -529,12 +529,30 @@
    "issued": "2026-09-29",
    "status": "binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
    "summary": "Terminology only: \"Super Intelligence (SI)\" replaces \"AI\" in non-statutory documents. NIST renamed COSAiS to COSIS on Oct 20, 2026, citing this order.",
    "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/"
+  },
+  {
+   "id": "nspm19",
+   "name": "NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",
+   "tier": "pres",
+   "issuer": "White House",
+   "date": "Dec 11, 2026",
+   "issued": "2026-12-11",
+   "status": "binding",
+   "identityCritical": false,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Vulnerabilities",
+    "AI and agents",
+    "Zero trust"
+   ],
+   "summary": "Agencies keep a dynamically maintained inventory of internet-facing IT and OT systems (30 days), risk-assess and remediate or remove unneeded exposure (90 days), and plan to retire end-of-life systems (12 months). A plan to replace or secure systems that can't be patched through zero trust architecture is due in 90 days. Identity and credentials are not addressed directly; IdPs and PAM servers that face the internet fall under the inventory.",
+   "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
   },
   {
    "id": "nsm22",
@@ -606,11 +624,11 @@
    "issued": "2025-04-03",
    "status": "binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
-   "summary": "Chief AI Officer, AI use-case inventory, minimum practices for high-impact AI; M-26-04 adds unbiased-AI principles. Link the use-case inventory to the agent identity inventory.",
+   "summary": "Chief AI Officer, AI use-case inventory, minimum practices for high-impact AI; M-26-04 adds unbiased-AI principles and sunsets two years after issuance (Dec 11, 2027) unless the OMB Director provides otherwise. Link the use-case inventory to the agent identity inventory.",
    "sourceUrl": "https://www.whitehouse.gov/releases/2025/04/white-house-releases-new-policies-on-federal-agency-ai-use-and-procurement",
    "themeNotes": {
     "npe": "AI use-case inventory to link to agent identity records"
@@ -993,7 +1011,7 @@
    "issued": "2026-02-17",
    "status": "guidance",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents",
     "Identity"
@@ -1123,7 +1141,7 @@
    "issued": "2023-01",
    "status": "guidance",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
@@ -1329,8 +1347,8 @@
    "name": "IR 8480, Attribute Validation Services",
    "tier": "nistir",
    "issuer": "NIST",
-   "date": "Initial public draft",
-   "issued": "2024",
+   "date": "Initial public draft Oct 7, 2024",
+   "issued": "2024-10-07",
    "status": "draft",
    "identityCritical": true,
    "rechecked": "2026-12-16",
@@ -1396,7 +1414,7 @@
    "issued": "2026-06-10",
    "status": "binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Vulnerabilities"
    ],
@@ -2828,7 +2846,8 @@
    "child": "ir8480",
    "parent": "sp80063",
    "type": "build",
-   "basis": "Attribute validation services for SP 800-63 proofing and attribute-based access"
+   "basis": "Attribute validation services for SP 800-63 proofing and attribute-based access; written against the SP 800-63-4 drafts",
+   "parentDraft": true
   },
   {
    "child": "bod2501",
@@ -3303,6 +3322,18 @@
    "parent": "dodicamrd",
    "type": "build",
    "basis": "Section 5.3.2 links the reference architecture to the DoD ICAM Reference Design for identity, credential and access management"
+  },
+  {
+   "child": "nspm19",
+   "parent": "eo14409",
+   "type": "build",
+   "basis": "Extends EO 14409's defense of federal systems against AI-accelerated threats"
+  },
+  {
+   "child": "nspm19",
+   "parent": "eo14434",
+   "type": "build",
+   "basis": "Uses the Super Intelligence terminology EO 14434 set"
   }
  ],
  "frameworks": [

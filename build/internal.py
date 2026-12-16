@@ -37,7 +37,7 @@ def reference(r):
         if d.get("themeNotes"): o["themeNotes"] = d["themeNotes"]
         docs.append(o)
     out["documents"] = docs
-    out["links"] = [{"child": l["child"], "parent": l["parent"], "type": l["type"], "basis": l["basis"]} for l in r["links"]]
+    out["links"] = [{"child": l["child"], "parent": l["parent"], "type": l["type"], "basis": l["basis"], **({"draft": True} if l.get("parentDraft") else {})} for l in r["links"]]
     fws = r["frameworks"]
     out["frameworkLabels"] = {x["document"]: x["itemLabel"] for f in fws for x in f["documents"]}
     out["frameworkKeys"] = {x["document"]: f["id"] for f in fws for x in f["documents"]}

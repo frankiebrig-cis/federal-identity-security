@@ -260,6 +260,10 @@
      "basis": {
       "type": "string",
       "minLength": 1
+     },
+     "parentDraft": {
+      "type": "boolean",
+      "description": "The child was built on a draft edition of the parent, so it may predate the parent's final release"
      }
     },
     "required": [

@@ -59,7 +59,7 @@ ir8596,"IR 8596, Cyber AI Profile",Builds on,csf,Cybersecurity Framework 2.0,A C
 ir8596,"IR 8596, Cyber AI Profile",Builds on,airmf,NIST AI RMF 1.0 + Generative AI Profile,Draws on the AI RMF for AI system risks
 ir8605,"IR 8605, Control Overlays for SI Systems: Overview and Methodology",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",SP 800-53 control overlays for AI systems
 ir8605,"IR 8605, Control Overlays for SI Systems: Overview and Methodology",Implements,eo14434,"EO 14434, Era of Super Intelligence",Renamed COSIS under EO 14434's terminology
-ir8480,"IR 8480, Attribute Validation Services",Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Attribute validation services for SP 800-63 proofing and attribute-based access
+ir8480,"IR 8480, Attribute Validation Services",Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Attribute validation services for SP 800-63 proofing and attribute-based access; written against the SP 800-63-4 drafts
 bod2501,"BOD 25-01, SCuBA",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
 bod2602,"BOD 26-02, End-of-Support Edge Devices",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
 bod2604,"BOD 26-04, Prioritizing Security Updates Based on Risk",Authority,fisma,FISMA 2014,Binding operational directive under 44 U.S.C. 3553(b)(2)
@@ -139,3 +139,5 @@ sp80063b,"SP 800-63B-4, Authentication and Authenticator Management",Builds on,s
 sp80063c,"SP 800-63C-4, Federation and Assertions",Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Volume of the SP 800-63-4 suite; the base volume's risk process selects the FAL.
 dodztra,DoD Zero Trust Reference Architecture v2.0,Builds on,sp800207,"SP 800-207, Zero Trust Architecture",Section 5.3.3 aligns the reference architecture with NIST SP 800-207; its policy engine and policy administrator capabilities use the SP 800-207 definitions
 dodztra,DoD Zero Trust Reference Architecture v2.0,Builds on,dodicamrd,DoD ICAM Reference Design,"Section 5.3.2 links the reference architecture to the DoD ICAM Reference Design for identity, credential and access management"
+nspm19,"NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",Builds on,eo14409,"EO 14409, Advanced AI Innovation and Security",Extends EO 14409's defense of federal systems against AI-accelerated threats
+nspm19,"NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",Builds on,eo14434,"EO 14434, Era of Super Intelligence",Uses the Super Intelligence terminology EO 14434 set

@@ -173,7 +173,7 @@ def check(ref, arch, ctl, uc):
             errs.append(f"link {c} <- {p}: no basis")
         if tiers.index(docs[p]["t"]) > tiers.index(docs[c]["t"]):
             errs.append(f"link {c} <- {p}: parent sits in a lower tier than the child")
-        if t not in ("auth", "req"):
+        if t not in ("auth", "req") and not l.get("draft"):
             cy, py = year_span(docs[c]["d"]), year_span(docs[p]["d"])
             if cy and py and py[0] > cy[1]:
                 errs.append(f"link {c} <- {p} ({t}): parent is newer than the child")

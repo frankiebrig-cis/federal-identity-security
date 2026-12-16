@@ -2,7 +2,7 @@
  "$about": "Every reference document in the Federal Identity Security explorers, one joined record each: metadata, typed lineage (parents and children, each with its basis), identity themes, the control framework it sets, the architecture components that cite it, the use cases that rely on it and its dated milestones. Built from /data by build/build.py; do not edit by hand.",
  "site": "https://frankiebrig-cis.github.io/federal-identity-security/",
  "asOf": "2026-12-16",
- "count": 117,
+ "count": 118,
  "otherSources": [
   {
    "id": "sp171r3",
@@ -1006,7 +1006,7 @@
    "issued": "2026-06-02",
    "status": "Binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents",
     "Vulnerabilities"
@@ -1035,6 +1035,12 @@
      "name": "BOD 26-04, Prioritizing Security Updates Based on Risk",
      "link": "Implements",
      "basis": "The first BOD EO 14409 directed CISA to issue"
+    },
+    {
+     "id": "nspm19",
+     "name": "NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",
+     "link": "Builds on",
+     "basis": "Extends EO 14409's defense of federal systems against AI-accelerated threats"
     }
    ],
    "framework": null,
@@ -1186,7 +1192,7 @@
    "issued": "2026-06-05",
    "status": "Binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
@@ -1291,7 +1297,7 @@
    "issued": "2026-09-29",
    "status": "Binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
@@ -1318,8 +1324,53 @@
      "name": "SI RMF 2.0, Super Intelligence Risk Management Framework (SP 2400-101)",
      "link": "Implements",
      "basis": "Uses Super Intelligence terminology under EO 14434"
+    },
+    {
+     "id": "nspm19",
+     "name": "NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",
+     "link": "Builds on",
+     "basis": "Uses the Super Intelligence terminology EO 14434 set"
     }
    ],
+   "framework": null,
+   "citedBy": [],
+   "useCases": [],
+   "milestones": []
+  },
+  {
+   "id": "nspm19",
+   "name": "NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",
+   "tier": "Presidential direction",
+   "issuer": "White House",
+   "date": "Dec 11, 2026",
+   "issued": "2026-12-11",
+   "status": "Binding",
+   "identityCritical": false,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Vulnerabilities",
+    "AI and agents",
+    "Zero trust"
+   ],
+   "summary": "Agencies keep a dynamically maintained inventory of internet-facing IT and OT systems (30 days), risk-assess and remediate or remove unneeded exposure (90 days), and plan to retire end-of-life systems (12 months). A plan to replace or secure systems that can't be patched through zero trust architecture is due in 90 days. Identity and credentials are not addressed directly; IdPs and PAM servers that face the internet fall under the inventory.",
+   "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+   "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=nspm19",
+   "identityThemes": [],
+   "parents": [
+    {
+     "id": "eo14409",
+     "name": "EO 14409, Advanced AI Innovation and Security",
+     "link": "Builds on",
+     "basis": "Extends EO 14409's defense of federal systems against AI-accelerated threats"
+    },
+    {
+     "id": "eo14434",
+     "name": "EO 14434, Era of Super Intelligence",
+     "link": "Builds on",
+     "basis": "Uses the Super Intelligence terminology EO 14434 set"
+    }
+   ],
+   "children": [],
    "framework": null,
    "citedBy": [],
    "useCases": [],
@@ -1721,11 +1772,11 @@
    "issued": "2025-04-03",
    "status": "Binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
-   "summary": "Chief AI Officer, AI use-case inventory, minimum practices for high-impact AI; M-26-04 adds unbiased-AI principles. Link the use-case inventory to the agent identity inventory.",
+   "summary": "Chief AI Officer, AI use-case inventory, minimum practices for high-impact AI; M-26-04 adds unbiased-AI principles and sunsets two years after issuance (Dec 11, 2027) unless the OMB Director provides otherwise. Link the use-case inventory to the agent identity inventory.",
    "sourceUrl": "https://www.whitehouse.gov/releases/2025/04/white-house-releases-new-policies-on-federal-agency-ai-use-and-procurement",
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=m2521",
    "identityThemes": [
@@ -2634,7 +2685,7 @@
      "id": "ir8480",
      "name": "IR 8480, Attribute Validation Services",
      "link": "Builds on",
-     "basis": "Attribute validation services for SP 800-63 proofing and attribute-based access"
+     "basis": "Attribute validation services for SP 800-63 proofing and attribute-based access; written against the SP 800-63-4 drafts"
     },
     {
      "id": "ficam",
@@ -4608,7 +4659,7 @@
    "issued": "2026-02-17",
    "status": "Guidance",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents",
     "Identity"
@@ -5015,7 +5066,7 @@
    "issued": "2023-01",
    "status": "Guidance",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
@@ -6018,8 +6069,8 @@
    "name": "IR 8480, Attribute Validation Services",
    "tier": "NIST IRs",
    "issuer": "NIST",
-   "date": "Initial public draft",
-   "issued": "2024",
+   "date": "Initial public draft Oct 7, 2024",
+   "issued": "2024-10-07",
    "status": "Draft, pending or verify",
    "identityCritical": true,
    "rechecked": "2026-12-16",
@@ -6040,7 +6091,7 @@
      "id": "sp80063",
      "name": "SP 800-63-4, Digital Identity Guidelines",
      "link": "Builds on",
-     "basis": "Attribute validation services for SP 800-63 proofing and attribute-based access"
+     "basis": "Attribute validation services for SP 800-63 proofing and attribute-based access; written against the SP 800-63-4 drafts"
     }
    ],
    "children": [],
@@ -6276,7 +6327,7 @@
    "issued": "2026-06-10",
    "status": "Binding",
    "identityCritical": false,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Vulnerabilities"
    ],
