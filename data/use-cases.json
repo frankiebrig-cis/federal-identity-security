@@ -2395,6 +2395,1046 @@
     "sp800207",
     "m2209"
    ]
+  },
+  {
+   "control": "AC-1",
+   "summary": "Set the access control policy the policy engine enforces",
+   "theme": "pam",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "actors": "CISO, ICAM program office, system owners",
+   "trigger": "A new system is authorized, or a law, directive or incident changes what access must look like",
+   "steps": [
+    {
+     "component": "pe",
+     "action": "Loads the approved access control policy as the rules its trust algorithm applies"
+    },
+    {
+     "component": "uem",
+     "action": "Carries the device-side settings the policy requires"
+    }
+   ],
+   "outcome": "Access decisions trace to a written, current, approved policy",
+   "evidence": "Signed policy and procedures; review dates; policy version loaded in the policy engine",
+   "references": [
+    "sp1835",
+    "m2209"
+   ]
+  },
+  {
+   "control": "AC-18",
+   "summary": "Allow wireless connections only for authenticated, authorized devices and users",
+   "theme": "mfa",
+   "appliesTo": [
+    "people",
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "actors": "Network team, endpoint team",
+   "trigger": "A device joins an agency wireless network",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Pushes the approved wireless profile and certificate to the managed device"
+    },
+    {
+     "component": "pepnet",
+     "action": "Admits the connection only after the device and user authenticate"
+    },
+    {
+     "component": "pe",
+     "action": "Decides access for the session from device posture and identity"
+    }
+   ],
+   "outcome": "No device reaches agency resources over wireless without proving who it is",
+   "evidence": "Wireless configuration baseline; authentication logs for wireless sessions; list of authorized wireless devices",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "AC-20",
+   "summary": "Govern access from systems the agency does not own or manage",
+   "theme": "fed",
+   "appliesTo": [
+    "people"
+   ],
+   "csf": [
+    "ID.AM-02"
+   ],
+   "actors": "System owner, policy administrator, external partners",
+   "trigger": "A user reaches agency resources from a partner, contractor or personal system",
+   "steps": [
+    {
+     "component": "pe",
+     "action": "Treats the external system as untrusted and weighs its posture in the decision"
+    },
+    {
+     "component": "remcon",
+     "action": "Brokers the session without extending the network to the external system"
+    },
+    {
+     "component": "pa",
+     "action": "Limits the session to the resources the terms of use allow"
+    }
+   ],
+   "outcome": "External systems get only the access the agency's terms allow, and never network-level trust",
+   "evidence": "Terms of use or agreements for external systems; session policies for unmanaged devices; access logs",
+   "references": [
+    "sp1835",
+    "m2209"
+   ]
+  },
+  {
+   "control": "AU-13",
+   "summary": "Watch for agency information disclosed outside the agency",
+   "theme": "log",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "DE.CM-03"
+   ],
+   "actors": "Security operations, data owners",
+   "trigger": "A scheduled scan or a tip suggests agency data or credentials appeared outside the agency",
+   "steps": [
+    {
+     "component": "netmon",
+     "action": "Watches traffic for information leaving through unauthorized paths"
+    },
+    {
+     "component": "netdisc",
+     "action": "Finds exposed services and stores that should not be public"
+    },
+    {
+     "component": "cwp",
+     "action": "Flags cloud workloads exposing data or secrets"
+    }
+   ],
+   "outcome": "Leaked data or credentials are found and acted on quickly",
+   "evidence": "Monitoring schedule and sources; disclosure findings and response tickets",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "AU-7",
+   "summary": "Reduce audit records into reports investigators can use",
+   "theme": "log",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "RS.AN-03"
+   ],
+   "actors": "SOC analysts, auditors, identity team",
+   "trigger": "An investigation, audit or periodic review needs identity activity on demand",
+   "steps": [
+    {
+     "component": "logs",
+     "action": "Supplies the full identity and access records, unchanged"
+    },
+    {
+     "component": "siem",
+     "action": "Filters, correlates and reports on them without altering the originals"
+    }
+   ],
+   "outcome": "Analysts answer who did what, when and from where in minutes, with the original records intact",
+   "evidence": "Saved reports and queries; evidence that reduction leaves original records unaltered",
+   "references": [
+    "sp1835",
+    "m2614"
+   ]
+  },
+  {
+   "control": "CA-2",
+   "summary": "Assess whether zero trust controls work as intended",
+   "theme": "log",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "ID.IM-02"
+   ],
+   "actors": "Control assessors, ISSO",
+   "trigger": "An assessment is due, or a component or policy changes",
+   "steps": [
+    {
+     "component": "sctlv",
+     "action": "Tests the controls the architecture relies on, including access enforcement paths"
+    },
+    {
+     "component": "siem",
+     "action": "Supplies the logs that show the controls operating"
+    }
+   ],
+   "outcome": "Control effectiveness is measured, not assumed, and findings feed the plan of action",
+   "evidence": "Assessment plan and report; control validation test results; POA&M entries",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "CM-10",
+   "summary": "Restrict software to what the agency is licensed and permitted to use",
+   "theme": "inv",
+   "appliesTo": [
+    "people",
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.PS-01"
+   ],
+   "actors": "Endpoint team, software asset manager",
+   "trigger": "Software is requested, installed or found in inventory",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Tracks installed software against licenses and the approved list, and removes the rest"
+    }
+   ],
+   "outcome": "Only licensed, approved software runs on managed devices",
+   "evidence": "Software inventory against licenses; removal records",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "CM-11",
+   "summary": "Control what users can install",
+   "theme": "pam",
+   "appliesTo": [
+    "people"
+   ],
+   "csf": [
+    "PR.PS-02"
+   ],
+   "actors": "Endpoint team, users",
+   "trigger": "A user tries to install software",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Enforces the install policy and blocks unapproved installs"
+    },
+    {
+     "component": "edr",
+     "action": "Detects and reports installs that bypass policy"
+    }
+   ],
+   "outcome": "Users cannot turn their own privileges into unapproved software on agency devices",
+   "evidence": "Install policy; blocked and allowed install logs",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "CM-14",
+   "summary": "Run only software and firmware with a valid signature",
+   "theme": "pqc",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.PS-02"
+   ],
+   "actors": "Endpoint team, PKI team",
+   "trigger": "A component, update or firmware image is installed",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Verifies the code signature against trusted signing certificates before installing"
+    }
+   ],
+   "outcome": "Unsigned or tampered components are refused before they run",
+   "evidence": "Signature verification policy; trusted signer list; refused-install logs",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "CM-4",
+   "summary": "Analyze the security impact of a change before it is made",
+   "theme": "lc",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "PR.PS-01"
+   ],
+   "actors": "Change board, system owner, ICAM team",
+   "trigger": "A change to a device, identity system or access policy is proposed",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Tests the proposed configuration change on representative devices"
+    },
+    {
+     "component": "pe",
+     "action": "Is checked for how the change alters access decisions"
+    }
+   ],
+   "outcome": "Changes that would weaken identity or access controls are caught before release",
+   "evidence": "Impact analyses in change records; test results",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "CM-5",
+   "summary": "Limit who can change systems, and record every change",
+   "theme": "pam",
+   "appliesTo": [
+    "people"
+   ],
+   "csf": [
+    "PR.PS-01"
+   ],
+   "actors": "Configuration managers, privileged administrators",
+   "trigger": "An administrator changes a configuration",
+   "steps": [
+    {
+     "component": "pam",
+     "action": "Grants change rights only to approved administrators, just in time"
+    },
+    {
+     "component": "uem",
+     "action": "Accepts configuration changes only through the managed channel and logs them"
+    }
+   ],
+   "outcome": "Only authorized people can change configurations, and each change is attributable",
+   "evidence": "Change-rights roster; privileged session records; configuration change logs",
+   "references": [
+    "sp1835",
+    "bod2501"
+   ]
+  },
+  {
+   "control": "CM-7",
+   "summary": "Run only the functions, ports and services each system needs",
+   "theme": "pam",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.PS-01"
+   ],
+   "actors": "System administrators, endpoint and cloud teams",
+   "trigger": "A system is built, or a scan finds an unneeded service",
+   "steps": [
+    {
+     "component": "edr",
+     "action": "Blocks unauthorized programs and services on endpoints"
+    },
+    {
+     "component": "cwp",
+     "action": "Removes unneeded functions from cloud workloads"
+    },
+    {
+     "component": "saw",
+     "action": "Gives administrators a locked-down workstation that runs only admin tools"
+    }
+   ],
+   "outcome": "The attack surface shrinks to what the mission needs",
+   "evidence": "Approved function lists; scan results; allowlist policy",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "CP-10",
+   "summary": "Restore identity and security services after a disruption",
+   "theme": "log",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "RS.MA-01"
+   ],
+   "actors": "Incident response, ICAM operations",
+   "trigger": "An outage or attack takes identity or security services down",
+   "steps": [
+    {
+     "component": "siem",
+     "action": "Confirms the restored systems are reporting and clean before access reopens"
+    },
+    {
+     "component": "idstore",
+     "action": "Restores identity records from known-good backups"
+    }
+   ],
+   "outcome": "Identity services come back in a known-good state, not a compromised one",
+   "evidence": "Recovery plans; restoration test results; post-recovery validation",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "IA-1",
+   "summary": "Set the identification and authentication policy",
+   "theme": "mfa",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "PR.AA-01"
+   ],
+   "actors": "CISO, ICAM program office",
+   "trigger": "A new authenticator type, assurance level or directive changes how identities authenticate",
+   "steps": [
+    {
+     "component": "cred",
+     "action": "Applies the authenticator rules the policy sets"
+    },
+    {
+     "component": "pki",
+     "action": "Applies the certificate policies the policy adopts"
+    },
+    {
+     "component": "authz",
+     "action": "Uses the policy's rules for who may authenticate to what"
+    }
+   ],
+   "outcome": "Every authenticator and assurance level traces to written, current policy",
+   "evidence": "Identification and authentication policy and procedures; review dates",
+   "references": [
+    "sp1835",
+    "sp80063"
+   ]
+  },
+  {
+   "control": "IA-3",
+   "summary": "Identify and authenticate devices before they connect",
+   "theme": "npe",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.AA-03"
+   ],
+   "actors": "Endpoint and network teams, PKI team",
+   "trigger": "A device requests a network or application connection",
+   "steps": [
+    {
+     "component": "pki",
+     "action": "Issues the device a certificate as its identity"
+    },
+    {
+     "component": "cred",
+     "action": "Binds the device credential to the device record"
+    },
+    {
+     "component": "pepnet",
+     "action": "Authenticates the device certificate before the connection is allowed"
+    }
+   ],
+   "outcome": "Only known, authenticated devices connect",
+   "evidence": "Device certificate inventory; device authentication logs",
+   "references": [
+    "sp1835",
+    "fpki"
+   ]
+  },
+  {
+   "control": "IR-5",
+   "summary": "Track identity incidents from detection to closure",
+   "theme": "log",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "RS.MA-01"
+   ],
+   "actors": "SOC, incident response team",
+   "trigger": "An identity alert, such as a compromised credential, becomes an incident",
+   "steps": [
+    {
+     "component": "siem",
+     "action": "Opens and tracks the incident with its evidence and status"
+    },
+    {
+     "component": "itdr",
+     "action": "Adds the identity-specific signals and actions taken"
+    }
+   ],
+   "outcome": "Every identity incident is recorded, tracked and closed with its lessons",
+   "evidence": "Incident records and timelines; closure reports",
+   "references": [
+    "sp1835",
+    "m2614"
+   ]
+  },
+  {
+   "control": "MP-2",
+   "summary": "Limit access to removable media to authorized users",
+   "theme": "pam",
+   "appliesTo": [
+    "people"
+   ],
+   "csf": [
+    "PR.DS-01"
+   ],
+   "actors": "Endpoint team",
+   "trigger": "A user connects removable media",
+   "steps": [
+    {
+     "component": "edr",
+     "action": "Allows media access only for users and devices the policy permits"
+    }
+   ],
+   "outcome": "Removable media is not a path around access control",
+   "evidence": "Media access policy; allowed and blocked media events",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "MP-6",
+   "summary": "Sanitize media before reuse or disposal",
+   "theme": "inv",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.DS-01"
+   ],
+   "actors": "Endpoint team, property officer",
+   "trigger": "A device or drive is reissued, repaired or disposed of",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Triggers the wipe and records it against the device"
+    },
+    {
+     "component": "edr",
+     "action": "Confirms the device is removed from service"
+    }
+   ],
+   "outcome": "No credentials, keys or data leave on retired media",
+   "evidence": "Sanitization records by device; disposal certificates",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "MP-7",
+   "summary": "Restrict which media types can be used",
+   "theme": "inv",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.DS-01"
+   ],
+   "actors": "Endpoint team",
+   "trigger": "A device sees a media type the policy restricts",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Applies the media type policy to managed devices"
+    },
+    {
+     "component": "edr",
+     "action": "Blocks prohibited media and records the attempt"
+    }
+   ],
+   "outcome": "Only approved media types work on agency devices",
+   "evidence": "Media use policy; device control logs",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "PE-2",
+   "summary": "Authorize physical access from the authoritative identity",
+   "theme": "lc",
+   "appliesTo": [
+    "people"
+   ],
+   "csf": [
+    "PR.AA-06"
+   ],
+   "actors": "Physical security, HR, identity team",
+   "trigger": "A person needs physical access, or leaves",
+   "steps": [
+    {
+     "component": "idstore",
+     "action": "Supplies the authoritative identity and status that physical access is granted against"
+    },
+    {
+     "component": "proof",
+     "action": "Supplies the proofing record behind the credential used at the door"
+    }
+   ],
+   "outcome": "Physical access follows the same identity lifecycle as logical access",
+   "evidence": "Physical access authorization lists; reconciliation against the identity store",
+   "references": [
+    "sp1835",
+    "hspd12"
+   ]
+  },
+  {
+   "control": "PL-9",
+   "summary": "Manage security settings centrally across clouds",
+   "theme": "inv",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.PS-01"
+   ],
+   "actors": "Cloud security team",
+   "trigger": "A cloud account or service is created or changed",
+   "steps": [
+    {
+     "component": "cspm",
+     "action": "Applies and checks one central baseline across cloud accounts"
+    }
+   ],
+   "outcome": "Cloud identity and access settings are consistent and centrally governed",
+   "evidence": "Central policy baseline; drift findings",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "RA-3",
+   "summary": "Assess identity and access risk across the enterprise",
+   "theme": "inv",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "ID.RA-01"
+   ],
+   "actors": "Risk officer, ISSO, SOC",
+   "trigger": "A periodic assessment, a new threat or a major change",
+   "steps": [
+    {
+     "component": "netdisc",
+     "action": "Finds the assets and services in scope"
+    },
+    {
+     "component": "uem",
+     "action": "Reports device posture"
+    },
+    {
+     "component": "siem",
+     "action": "Supplies observed threats and incidents"
+    },
+    {
+     "component": "edr",
+     "action": "Supplies endpoint threat findings"
+    }
+   ],
+   "outcome": "Risk to identities and access is known and drives priorities",
+   "evidence": "Risk assessment report; risk register entries",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-10",
+   "summary": "End network connections at session end or after inactivity",
+   "theme": "fed",
+   "appliesTo": [
+    "people",
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "actors": "Endpoint and network teams",
+   "trigger": "A session ends or sits idle past the set time",
+   "steps": [
+    {
+     "component": "edr",
+     "action": "Terminates the endpoint's network connection for the session"
+    }
+   ],
+   "outcome": "Idle connections do not stay open for reuse",
+   "evidence": "Disconnect settings; session termination events",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-11",
+   "summary": "Give users a trusted path for authentication",
+   "theme": "mfa",
+   "appliesTo": [
+    "people"
+   ],
+   "csf": [
+    "PR.AA-03"
+   ],
+   "actors": "Endpoint team",
+   "trigger": "A user enters credentials or approves an authentication",
+   "steps": [
+    {
+     "component": "edr",
+     "action": "Protects the sign-in path so other software cannot capture or spoof it"
+    }
+   ],
+   "outcome": "Credentials go only to the real authentication function",
+   "evidence": "Trusted path configuration; tests of sign-in spoofing resistance",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-15",
+   "summary": "Control collaboration devices such as cameras and microphones",
+   "theme": "pam",
+   "appliesTo": [
+    "people"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "actors": "Endpoint team, users",
+   "trigger": "A collaboration device is activated",
+   "steps": [
+    {
+     "component": "edr",
+     "action": "Blocks remote activation and shows users when devices are active"
+    },
+    {
+     "component": "pe",
+     "action": "Applies policy on which sessions may use collaboration devices"
+    }
+   ],
+   "outcome": "Cameras and microphones cannot be turned on behind a user's back",
+   "evidence": "Device control policy; activation logs",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-16",
+   "summary": "Send identity attributes with integrity across systems",
+   "theme": "fed",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "PR.DS-02"
+   ],
+   "actors": "Federation and PKI teams",
+   "trigger": "Attributes travel with a request, assertion or token",
+   "steps": [
+    {
+     "component": "pki",
+     "action": "Signs the attributes so receivers can verify them"
+    },
+    {
+     "component": "sts",
+     "action": "Binds attributes into signed tokens"
+    }
+   ],
+   "outcome": "Receivers can trust the attributes they act on",
+   "evidence": "Signing configuration; attribute verification at relying parties",
+   "references": [
+    "sp1835",
+    "ir8587"
+   ]
+  },
+  {
+   "control": "SC-18",
+   "summary": "Control mobile code",
+   "theme": "npe",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.PS-01"
+   ],
+   "actors": "Endpoint team",
+   "trigger": "Scripts or mobile code try to run on a device",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Applies the allowed mobile code policy"
+    },
+    {
+     "component": "edr",
+     "action": "Blocks unauthorized mobile code"
+    }
+   ],
+   "outcome": "Only approved mobile code runs",
+   "evidence": "Mobile code policy; blocked execution events",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-3",
+   "summary": "Isolate security functions from everything else",
+   "theme": "pqc",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.IR-01"
+   ],
+   "actors": "Endpoint and cloud teams",
+   "trigger": "Security functions are deployed on endpoints or workloads",
+   "steps": [
+    {
+     "component": "uem",
+     "action": "Configures hardware-backed isolation for security functions on devices"
+    },
+    {
+     "component": "cwp",
+     "action": "Isolates security agents from the workloads they protect"
+    }
+   ],
+   "outcome": "Malware in ordinary code cannot tamper with the security functions",
+   "evidence": "Isolation configuration; integrity test results",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-32",
+   "summary": "Partition systems by the access each part needs",
+   "theme": "npe",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.IR-01"
+   ],
+   "actors": "Network and application architects",
+   "trigger": "A system is designed or segmented",
+   "steps": [
+    {
+     "component": "pepnet",
+     "action": "Separates network zones so each enforces its own access"
+    },
+    {
+     "component": "pepid",
+     "action": "Separates service identities so each partition authorizes its own calls"
+    }
+   ],
+   "outcome": "A breach of one partition does not reach the others",
+   "evidence": "Partition design; enforcement rules between partitions",
+   "references": [
+    "sp1835",
+    "sp800207a"
+   ]
+  },
+  {
+   "control": "SC-39",
+   "summary": "Keep each process in its own execution domain",
+   "theme": "npe",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.IR-01"
+   ],
+   "actors": "Cloud and platform teams",
+   "trigger": "Workloads run on shared infrastructure",
+   "steps": [
+    {
+     "component": "cwp",
+     "action": "Enforces process and container isolation"
+    }
+   ],
+   "outcome": "One workload cannot read another's memory or credentials",
+   "evidence": "Isolation settings; runtime findings",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-4",
+   "summary": "Prevent leftover data in shared resources",
+   "theme": "pqc",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "PR.DS-01"
+   ],
+   "actors": "Platform and data teams",
+   "trigger": "Memory, storage or caches are reused between users or processes",
+   "steps": [
+    {
+     "component": "dprot",
+     "action": "Clears or encrypts shared resources so prior contents cannot be read"
+    }
+   ],
+   "outcome": "Keys, tokens and data from one session do not leak into the next",
+   "evidence": "Configuration for clearing shared resources; test results",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-41",
+   "summary": "Disable unneeded ports and I/O devices",
+   "theme": "npe",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.PS-01"
+   ],
+   "actors": "Network and endpoint teams",
+   "trigger": "A device or network port is not needed",
+   "steps": [
+    {
+     "component": "pepnet",
+     "action": "Disables or blocks unused network ports"
+    },
+    {
+     "component": "pepid",
+     "action": "Blocks service interfaces that have no authorized use"
+    }
+   ],
+   "outcome": "Unused ports cannot be used to bypass enforcement",
+   "evidence": "Port inventory and settings",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SC-43",
+   "summary": "Set usage restrictions for components that could be misused",
+   "theme": "pam",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "PR.AA-05"
+   ],
+   "actors": "System owners",
+   "trigger": "A component that could cause harm if misused is deployed",
+   "steps": [
+    {
+     "component": "pepnet",
+     "action": "Enforces the usage rules at the network tier"
+    },
+    {
+     "component": "pepid",
+     "action": "Enforces the usage rules at the identity tier"
+    }
+   ],
+   "outcome": "Risky components are used only as authorized",
+   "evidence": "Usage restrictions; enforcement logs",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SI-10",
+   "summary": "Validate inputs to identity and access functions",
+   "theme": "fed",
+   "appliesTo": [
+    "people",
+    "nonHuman",
+    "agents"
+   ],
+   "csf": [
+    "PR.DS-10"
+   ],
+   "actors": "Application and security teams",
+   "trigger": "A request, token or attribute arrives at an identity function",
+   "steps": [
+    {
+     "component": "sctlv",
+     "action": "Tests that identity functions reject malformed or malicious input"
+    }
+   ],
+   "outcome": "Malformed assertions and injected attributes do not change access decisions",
+   "evidence": "Validation tests; rejected-input logs",
+   "references": [
+    "sp1835"
+   ]
+  },
+  {
+   "control": "SI-7",
+   "summary": "Detect unauthorized changes to software, firmware and identity data",
+   "theme": "pqc",
+   "appliesTo": [
+    "nonHuman"
+   ],
+   "csf": [
+    "PR.DS-01"
+   ],
+   "actors": "Endpoint and PKI teams",
+   "trigger": "Software, firmware or a trust store changes",
+   "steps": [
+    {
+     "component": "pki",
+     "action": "Signs what may run and verifies the signatures"
+    },
+    {
+     "component": "edr",
+     "action": "Detects integrity violations on endpoints and alerts"
+    }
+   ],
+   "outcome": "Tampering with code or trust stores is caught",
+   "evidence": "Integrity check results; signing policy",
+   "references": [
+    "sp1835",
+    "fpki"
+   ]
+  },
+  {
+   "control": "SI-8",
+   "summary": "Block spam and phishing that targets credentials",
+   "theme": "mfa",
+   "appliesTo": [
+    "people"
+   ],
+   "csf": [
+    "DE.CM-03"
+   ],
+   "actors": "Email security team, SOC",
+   "trigger": "A message arrives at or leaves the agency",
+   "steps": [
+    {
+     "component": "apr",
+     "action": "Filters unsolicited and phishing messages at entry and exit"
+    }
+   ],
+   "outcome": "Fewer credential-theft messages reach users",
+   "evidence": "Filtering configuration; blocked message reports",
+   "references": [
+    "sp1835"
+   ]
   }
  ]
 }

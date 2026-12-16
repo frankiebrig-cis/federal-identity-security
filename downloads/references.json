@@ -640,6 +640,11 @@
      "control": "IA-2(12)",
      "useCase": "Accept PIV credentials",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-2(12)"
+    },
+    {
+     "control": "PE-2",
+     "useCase": "Authorize physical access from the authoritative identity",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PE-2"
     }
    ],
    "milestones": []
@@ -1693,6 +1698,16 @@
      "control": "SC-7",
      "useCase": "Protect boundaries around each resource",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7"
+    },
+    {
+     "control": "AC-1",
+     "useCase": "Set the access control policy the policy engine enforces",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-1"
+    },
+    {
+     "control": "AC-20",
+     "useCase": "Govern access from systems the agency does not own or manage",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20"
     }
    ],
    "milestones": []
@@ -1897,6 +1912,16 @@
      "control": "SI-4",
      "useCase": "Monitor systems for attacks and misuse",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4"
+    },
+    {
+     "control": "AU-7",
+     "useCase": "Reduce audit records into reports investigators can use",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-7"
+    },
+    {
+     "control": "IR-5",
+     "useCase": "Track identity incidents from detection to closure",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IR-5"
     }
    ],
    "milestones": [
@@ -2790,6 +2815,11 @@
      "control": "IA-13(1)",
      "useCase": "Protect token-signing keys",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-13(1)"
+    },
+    {
+     "control": "IA-1",
+     "useCase": "Set the identification and authentication policy",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1"
     }
    ],
    "milestones": []
@@ -4240,6 +4270,186 @@
      "control": "CM-2",
      "useCase": "Maintain baseline configurations",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-2"
+    },
+    {
+     "control": "AC-1",
+     "useCase": "Set the access control policy the policy engine enforces",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-1"
+    },
+    {
+     "control": "AC-18",
+     "useCase": "Allow wireless connections only for authenticated, authorized devices and users",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-18"
+    },
+    {
+     "control": "AC-20",
+     "useCase": "Govern access from systems the agency does not own or manage",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20"
+    },
+    {
+     "control": "AU-13",
+     "useCase": "Watch for agency information disclosed outside the agency",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13"
+    },
+    {
+     "control": "AU-7",
+     "useCase": "Reduce audit records into reports investigators can use",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-7"
+    },
+    {
+     "control": "CA-2",
+     "useCase": "Assess whether zero trust controls work as intended",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-2"
+    },
+    {
+     "control": "CM-10",
+     "useCase": "Restrict software to what the agency is licensed and permitted to use",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-10"
+    },
+    {
+     "control": "CM-11",
+     "useCase": "Control what users can install",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-11"
+    },
+    {
+     "control": "CM-14",
+     "useCase": "Run only software and firmware with a valid signature",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-14"
+    },
+    {
+     "control": "CM-4",
+     "useCase": "Analyze the security impact of a change before it is made",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-4"
+    },
+    {
+     "control": "CM-5",
+     "useCase": "Limit who can change systems, and record every change",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-5"
+    },
+    {
+     "control": "CM-7",
+     "useCase": "Run only the functions, ports and services each system needs",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-7"
+    },
+    {
+     "control": "CP-10",
+     "useCase": "Restore identity and security services after a disruption",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CP-10"
+    },
+    {
+     "control": "IA-1",
+     "useCase": "Set the identification and authentication policy",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1"
+    },
+    {
+     "control": "IA-3",
+     "useCase": "Identify and authenticate devices before they connect",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3"
+    },
+    {
+     "control": "IR-5",
+     "useCase": "Track identity incidents from detection to closure",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IR-5"
+    },
+    {
+     "control": "MP-2",
+     "useCase": "Limit access to removable media to authorized users",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-2"
+    },
+    {
+     "control": "MP-6",
+     "useCase": "Sanitize media before reuse or disposal",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-6"
+    },
+    {
+     "control": "MP-7",
+     "useCase": "Restrict which media types can be used",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-7"
+    },
+    {
+     "control": "PE-2",
+     "useCase": "Authorize physical access from the authoritative identity",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PE-2"
+    },
+    {
+     "control": "PL-9",
+     "useCase": "Manage security settings centrally across clouds",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PL-9"
+    },
+    {
+     "control": "RA-3",
+     "useCase": "Assess identity and access risk across the enterprise",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3"
+    },
+    {
+     "control": "SC-10",
+     "useCase": "End network connections at session end or after inactivity",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-10"
+    },
+    {
+     "control": "SC-11",
+     "useCase": "Give users a trusted path for authentication",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-11"
+    },
+    {
+     "control": "SC-15",
+     "useCase": "Control collaboration devices such as cameras and microphones",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-15"
+    },
+    {
+     "control": "SC-16",
+     "useCase": "Send identity attributes with integrity across systems",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-16"
+    },
+    {
+     "control": "SC-18",
+     "useCase": "Control mobile code",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-18"
+    },
+    {
+     "control": "SC-3",
+     "useCase": "Isolate security functions from everything else",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-3"
+    },
+    {
+     "control": "SC-32",
+     "useCase": "Partition systems by the access each part needs",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-32"
+    },
+    {
+     "control": "SC-39",
+     "useCase": "Keep each process in its own execution domain",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-39"
+    },
+    {
+     "control": "SC-4",
+     "useCase": "Prevent leftover data in shared resources",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-4"
+    },
+    {
+     "control": "SC-41",
+     "useCase": "Disable unneeded ports and I/O devices",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-41"
+    },
+    {
+     "control": "SC-43",
+     "useCase": "Set usage restrictions for components that could be misused",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-43"
+    },
+    {
+     "control": "SI-10",
+     "useCase": "Validate inputs to identity and access functions",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-10"
+    },
+    {
+     "control": "SI-7",
+     "useCase": "Detect unauthorized changes to software, firmware and identity data",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-7"
+    },
+    {
+     "control": "SI-8",
+     "useCase": "Block spam and phishing that targets credentials",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-8"
     }
    ],
    "milestones": []
@@ -4374,6 +4584,11 @@
      "control": "SC-8",
      "useCase": "Protect data in transit",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-8"
+    },
+    {
+     "control": "SC-32",
+     "useCase": "Partition systems by the access each part needs",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-32"
     }
    ],
    "milestones": []
@@ -5285,6 +5500,11 @@
      "control": "SC-12",
      "useCase": "Manage cryptographic keys through their life",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-12"
+    },
+    {
+     "control": "SC-16",
+     "useCase": "Send identity attributes with integrity across systems",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-16"
     }
    ],
    "milestones": []
@@ -5958,6 +6178,11 @@
      "control": "CM-6",
      "useCase": "Enforce secure configuration settings, identity systems included",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-6"
+    },
+    {
+     "control": "CM-5",
+     "useCase": "Limit who can change systems, and record every change",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-5"
     }
    ],
    "milestones": [
@@ -7943,6 +8168,16 @@
      "control": "IA-5(2)",
      "useCase": "Validate public key authentication",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-5(2)"
+    },
+    {
+     "control": "IA-3",
+     "useCase": "Identify and authenticate devices before they connect",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3"
+    },
+    {
+     "control": "SI-7",
+     "useCase": "Detect unauthorized changes to software, firmware and identity data",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-7"
     }
    ],
    "milestones": [

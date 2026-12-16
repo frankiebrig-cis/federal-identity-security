@@ -3,7 +3,7 @@
   "uuid": "dade8820-8b16-5c42-a0ae-baf422bf3122",
   "metadata": {
    "title": "Federal Identity Security: zero trust identity architecture components",
-   "last-modified": "2026-12-16T18:34:56+00:00",
+   "last-modified": "2026-12-16T18:37:08+00:00",
    "version": "2026-12-16",
    "oscal-version": "1.1.3",
    "remarks": "Vendor-neutral logical components from NIST SP 1800-35 and the FICAM Architecture, placed in their SP 800-207 roles. Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case Explorer, not statements about any product or system. Review before use in an authorization package."
@@ -144,7 +144,7 @@
        {
         "uuid": "c9726522-f867-5a5e-b840-cf022d73fa23",
         "control-id": "ac-20",
-        "description": "Carries this control.",
+        "description": "Treats the external system as untrusted and weighs its posture in the decision. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
@@ -168,7 +168,7 @@
        {
         "uuid": "5716791c-c50b-55ec-b1c4-9e3f5fb533d0",
         "control-id": "sc-15",
-        "description": "Carries this control.",
+        "description": "Applies policy on which sessions may use collaboration devices. Use case: Control collaboration devices such as cameras and microphones. Evidence: Device control policy; activation logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-15",
@@ -296,7 +296,7 @@
        {
         "uuid": "44b3512d-fe0c-5195-b747-b6c9a634f453",
         "control-id": "ac-20",
-        "description": "Carries this control.",
+        "description": "Limits the session to the resources the terms of use allow. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
@@ -320,7 +320,7 @@
        {
         "uuid": "bab65157-bf6e-5e91-9ba9-10250f4baa77",
         "control-id": "sc-15",
-        "description": "Carries this control.",
+        "description": "Supports: Control collaboration devices such as cameras and microphones. Use case: Control collaboration devices such as cameras and microphones. Evidence: Device control policy; activation logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-15",
@@ -521,7 +521,7 @@
        {
         "uuid": "d477bd33-dcbd-5aef-8c6a-8fd562f5a3de",
         "control-id": "ac-18",
-        "description": "Carries this control.",
+        "description": "Admits the connection only after the device and user authenticate. Use case: Allow wireless connections only for authenticated, authorized devices and users. Evidence: Wireless configuration baseline; authentication logs for wireless sessions; list of authorized wireless devices.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-18",
@@ -545,7 +545,7 @@
        {
         "uuid": "a2e22874-8a73-5b9d-a504-04eb90d64ac1",
         "control-id": "ac-20",
-        "description": "Carries this control.",
+        "description": "Supports: Govern access from systems the agency does not own or manage. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
@@ -593,7 +593,7 @@
        {
         "uuid": "74ddc2db-3bb6-565b-842f-a202b97e3b62",
         "control-id": "sc-15",
-        "description": "Carries this control.",
+        "description": "Supports: Control collaboration devices such as cameras and microphones. Use case: Control collaboration devices such as cameras and microphones. Evidence: Device control policy; activation logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-15",
@@ -617,7 +617,7 @@
        {
         "uuid": "6a7855c8-5f67-54c0-97bf-e752f77e7fb1",
         "control-id": "sc-32",
-        "description": "Carries this control.",
+        "description": "Separates network zones so each enforces its own access. Use case: Partition systems by the access each part needs. Evidence: Partition design; enforcement rules between partitions.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-32",
@@ -629,7 +629,7 @@
        {
         "uuid": "ed6f679d-7037-5d01-a976-e7e3c5717f94",
         "control-id": "sc-41",
-        "description": "Carries this control.",
+        "description": "Disables or blocks unused network ports. Use case: Disable unneeded ports and I/O devices. Evidence: Port inventory and settings.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-41",
@@ -641,7 +641,7 @@
        {
         "uuid": "1d5687f9-75e7-5b1d-b7b8-1975e635e9fc",
         "control-id": "sc-43",
-        "description": "Carries this control.",
+        "description": "Enforces the usage rules at the network tier. Use case: Set usage restrictions for components that could be misused. Evidence: Usage restrictions; enforcement logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-43",
@@ -852,7 +852,7 @@
        {
         "uuid": "e8b68aa4-a4ad-5594-84f3-826385078792",
         "control-id": "ac-18",
-        "description": "Carries this control.",
+        "description": "Supports: Allow wireless connections only for authenticated, authorized devices and users. Use case: Allow wireless connections only for authenticated, authorized devices and users. Evidence: Wireless configuration baseline; authentication logs for wireless sessions; list of authorized wireless devices.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-18",
@@ -876,7 +876,7 @@
        {
         "uuid": "9df47bde-5a03-569b-b52a-8bc7d1aff0ea",
         "control-id": "ac-20",
-        "description": "Carries this control.",
+        "description": "Supports: Govern access from systems the agency does not own or manage. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
@@ -924,7 +924,7 @@
        {
         "uuid": "5a06a80e-dfc6-5aab-843f-4fd5fd410a08",
         "control-id": "sc-15",
-        "description": "Carries this control.",
+        "description": "Supports: Control collaboration devices such as cameras and microphones. Use case: Control collaboration devices such as cameras and microphones. Evidence: Device control policy; activation logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-15",
@@ -948,7 +948,7 @@
        {
         "uuid": "b21d700a-2ff8-53fd-8ef5-a3e37651290c",
         "control-id": "sc-32",
-        "description": "Carries this control.",
+        "description": "Separates service identities so each partition authorizes its own calls. Use case: Partition systems by the access each part needs. Evidence: Partition design; enforcement rules between partitions.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-32",
@@ -960,7 +960,7 @@
        {
         "uuid": "883ed1d1-4231-57fe-999a-f7849e4a2d7b",
         "control-id": "sc-41",
-        "description": "Carries this control.",
+        "description": "Blocks service interfaces that have no authorized use. Use case: Disable unneeded ports and I/O devices. Evidence: Port inventory and settings.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-41",
@@ -972,7 +972,7 @@
        {
         "uuid": "c6084458-3cf9-5f0e-969f-c8a6b4dcb4e2",
         "control-id": "sc-43",
-        "description": "Carries this control.",
+        "description": "Enforces the usage rules at the identity tier. Use case: Set usage restrictions for components that could be misused. Evidence: Usage restrictions; enforcement logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-43",
@@ -1277,7 +1277,7 @@
        {
         "uuid": "faad19b9-714d-5093-a0bc-c22a6b353d46",
         "control-id": "pe-2",
-        "description": "Carries this control.",
+        "description": "Supplies the authoritative identity and status that physical access is granted against. Use case: Authorize physical access from the authoritative identity. Evidence: Physical access authorization lists; reconciliation against the identity store.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PE-2",
@@ -1576,7 +1576,7 @@
        {
         "uuid": "eac11896-e6b6-56e0-98e4-d1887426de1e",
         "control-id": "pe-2",
-        "description": "Carries this control.",
+        "description": "Supplies the proofing record behind the credential used at the door. Use case: Authorize physical access from the authoritative identity. Evidence: Physical access authorization lists; reconciliation against the identity store.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PE-2",
@@ -1884,7 +1884,7 @@
        {
         "uuid": "ddc959fa-b555-5dd9-af5c-7b0f549ae0f5",
         "control-id": "pe-2",
-        "description": "Carries this control.",
+        "description": "Supports: Authorize physical access from the authoritative identity. Use case: Authorize physical access from the authoritative identity. Evidence: Physical access authorization lists; reconciliation against the identity store.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PE-2",
@@ -2184,7 +2184,7 @@
        {
         "uuid": "3eae3d0d-fe0e-5a74-9435-ac609352c437",
         "control-id": "pe-2",
-        "description": "Carries this control.",
+        "description": "Supports: Authorize physical access from the authoritative identity. Use case: Authorize physical access from the authoritative identity. Evidence: Physical access authorization lists; reconciliation against the identity store.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PE-2",
@@ -2427,7 +2427,7 @@
        {
         "uuid": "947e55da-ca06-58e5-ab31-f1ea02d7a303",
         "control-id": "ia-1",
-        "description": "Carries this control.",
+        "description": "Applies the authenticator rules the policy sets. Use case: Set the identification and authentication policy. Evidence: Identification and authentication policy and procedures; review dates.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1",
@@ -2451,7 +2451,7 @@
        {
         "uuid": "10d5e2c7-dc30-59dc-8518-d85a5b3d806f",
         "control-id": "ia-3",
-        "description": "Carries this control.",
+        "description": "Binds the device credential to the device record. Use case: Identify and authenticate devices before they connect. Evidence: Device certificate inventory; device authentication logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3",
@@ -2745,7 +2745,7 @@
        {
         "uuid": "673e7687-e837-5bf8-8b18-38f5dfd7b0d5",
         "control-id": "ia-1",
-        "description": "Carries this control.",
+        "description": "Applies the certificate policies the policy adopts. Use case: Set the identification and authentication policy. Evidence: Identification and authentication policy and procedures; review dates.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1",
@@ -2769,7 +2769,7 @@
        {
         "uuid": "950cf461-ecbe-59e3-8b36-869d7463fd45",
         "control-id": "ia-3",
-        "description": "Carries this control.",
+        "description": "Issues the device a certificate as its identity. Use case: Identify and authenticate devices before they connect. Evidence: Device certificate inventory; device authentication logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3",
@@ -2853,7 +2853,7 @@
        {
         "uuid": "87b3a0ef-3607-5803-b8ce-5f0a00a11696",
         "control-id": "sc-16",
-        "description": "Carries this control.",
+        "description": "Signs the attributes so receivers can verify them. Use case: Send identity attributes with integrity across systems. Evidence: Signing configuration; attribute verification at relying parties.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-16",
@@ -2865,7 +2865,7 @@
        {
         "uuid": "c94a91a6-d793-5b31-97ae-78318ffa5f9b",
         "control-id": "si-7",
-        "description": "Carries this control.",
+        "description": "Signs what may run and verifies the signatures. Use case: Detect unauthorized changes to software, firmware and identity data. Evidence: Integrity check results; signing policy.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-7",
@@ -3123,7 +3123,7 @@
        {
         "uuid": "4d072fea-03dc-585d-980d-227ed5fe417c",
         "control-id": "ia-1",
-        "description": "Carries this control.",
+        "description": "Supports: Set the identification and authentication policy. Use case: Set the identification and authentication policy. Evidence: Identification and authentication policy and procedures; review dates.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1",
@@ -3147,7 +3147,7 @@
        {
         "uuid": "2900582a-4fb8-5e27-a2ab-451acce3d566",
         "control-id": "ia-3",
-        "description": "Carries this control.",
+        "description": "Supports: Identify and authenticate devices before they connect. Use case: Identify and authenticate devices before they connect. Evidence: Device certificate inventory; device authentication logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3",
@@ -3823,7 +3823,7 @@
        {
         "uuid": "33d97e80-40d9-547c-ba2e-827c292dcfbb",
         "control-id": "ia-1",
-        "description": "Carries this control.",
+        "description": "Supports: Set the identification and authentication policy. Use case: Set the identification and authentication policy. Evidence: Identification and authentication policy and procedures; review dates.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1",
@@ -3847,7 +3847,7 @@
        {
         "uuid": "97f674f8-b7dc-56cd-9a43-9deb2715ac51",
         "control-id": "ia-3",
-        "description": "Carries this control.",
+        "description": "Supports: Identify and authenticate devices before they connect. Use case: Identify and authenticate devices before they connect. Evidence: Device certificate inventory; device authentication logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3",
@@ -4157,7 +4157,7 @@
        {
         "uuid": "e1340709-5cd5-591e-9d77-8f03d8679d24",
         "control-id": "ia-1",
-        "description": "Carries this control.",
+        "description": "Uses the policy's rules for who may authenticate to what. Use case: Set the identification and authentication policy. Evidence: Identification and authentication policy and procedures; review dates.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1",
@@ -4181,7 +4181,7 @@
        {
         "uuid": "ffeeda57-c2d2-58c4-930c-0dd241680ab7",
         "control-id": "ia-3",
-        "description": "Carries this control.",
+        "description": "Supports: Identify and authenticate devices before they connect. Use case: Identify and authenticate devices before they connect. Evidence: Device certificate inventory; device authentication logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3",
@@ -4440,7 +4440,7 @@
        {
         "uuid": "b0067356-4207-540e-80bb-dcf060c1a345",
         "control-id": "ia-1",
-        "description": "Carries this control.",
+        "description": "Supports: Set the identification and authentication policy. Use case: Set the identification and authentication policy. Evidence: Identification and authentication policy and procedures; review dates.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-1",
@@ -4464,7 +4464,7 @@
        {
         "uuid": "5faa3949-3605-5461-a3de-d0db72d2ca7f",
         "control-id": "ia-3",
-        "description": "Carries this control.",
+        "description": "Supports: Identify and authenticate devices before they connect. Use case: Identify and authenticate devices before they connect. Evidence: Device certificate inventory; device authentication logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IA-3",
@@ -5096,7 +5096,7 @@
        {
         "uuid": "64bcabb5-f40b-5c97-b9c0-571f1e76fb2b",
         "control-id": "ac-1",
-        "description": "Carries this control.",
+        "description": "Carries the device-side settings the policy requires. Use case: Set the access control policy the policy engine enforces. Evidence: Signed policy and procedures; review dates; policy version loaded in the policy engine.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-1",
@@ -5144,7 +5144,7 @@
        {
         "uuid": "fc58b55b-683b-5c93-8d24-f13cd4654924",
         "control-id": "ac-18",
-        "description": "Carries this control.",
+        "description": "Pushes the approved wireless profile and certificate to the managed device. Use case: Allow wireless connections only for authenticated, authorized devices and users. Evidence: Wireless configuration baseline; authentication logs for wireless sessions; list of authorized wireless devices.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-18",
@@ -5168,7 +5168,7 @@
        {
         "uuid": "c2fd5200-1415-5139-94d8-62ead10c752f",
         "control-id": "ac-20",
-        "description": "Carries this control.",
+        "description": "Supports: Govern access from systems the agency does not own or manage. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
@@ -5204,7 +5204,7 @@
        {
         "uuid": "d6c5e7d1-232e-5425-a619-9c2dff46bb9a",
         "control-id": "cm-4",
-        "description": "Carries this control.",
+        "description": "Tests the proposed configuration change on representative devices. Use case: Analyze the security impact of a change before it is made. Evidence: Impact analyses in change records; test results.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-4",
@@ -5216,7 +5216,7 @@
        {
         "uuid": "8b74457a-736f-5995-8993-04db1fbf07f9",
         "control-id": "cm-5",
-        "description": "Carries this control.",
+        "description": "Accepts configuration changes only through the managed channel and logs them. Use case: Limit who can change systems, and record every change. Evidence: Change-rights roster; privileged session records; configuration change logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-5",
@@ -5240,7 +5240,7 @@
        {
         "uuid": "bcd28e30-6731-5f2b-bc3a-5058841bc808",
         "control-id": "cm-10",
-        "description": "Carries this control.",
+        "description": "Tracks installed software against licenses and the approved list, and removes the rest. Use case: Restrict software to what the agency is licensed and permitted to use. Evidence: Software inventory against licenses; removal records.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-10",
@@ -5252,7 +5252,7 @@
        {
         "uuid": "b35ce8a0-d12c-5ecf-991e-98c47d4d10b8",
         "control-id": "cm-11",
-        "description": "Carries this control.",
+        "description": "Enforces the install policy and blocks unapproved installs. Use case: Control what users can install. Evidence: Install policy; blocked and allowed install logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-11",
@@ -5264,7 +5264,7 @@
        {
         "uuid": "2bd6542e-12c9-5744-83c7-48bf7ff72da1",
         "control-id": "cm-14",
-        "description": "Carries this control.",
+        "description": "Verifies the code signature against trusted signing certificates before installing. Use case: Run only software and firmware with a valid signature. Evidence: Signature verification policy; trusted signer list; refused-install logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-14",
@@ -5288,7 +5288,7 @@
        {
         "uuid": "a4f8ad54-1701-57f3-9174-643df6040127",
         "control-id": "mp-6",
-        "description": "Carries this control.",
+        "description": "Triggers the wipe and records it against the device. Use case: Sanitize media before reuse or disposal. Evidence: Sanitization records by device; disposal certificates.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-6",
@@ -5300,7 +5300,7 @@
        {
         "uuid": "285283f1-a559-58cf-a11b-d36ec1c1d658",
         "control-id": "mp-7",
-        "description": "Carries this control.",
+        "description": "Applies the media type policy to managed devices. Use case: Restrict which media types can be used. Evidence: Media use policy; device control logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-7",
@@ -5324,7 +5324,7 @@
        {
         "uuid": "7de49b02-6a8c-5ac8-b14d-d641de3b6f67",
         "control-id": "ra-3",
-        "description": "Carries this control.",
+        "description": "Reports device posture. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
@@ -5348,7 +5348,7 @@
        {
         "uuid": "c558db4b-1bfb-5afa-b494-38eb89fec127",
         "control-id": "sc-18",
-        "description": "Carries this control.",
+        "description": "Applies the allowed mobile code policy. Use case: Control mobile code. Evidence: Mobile code policy; blocked execution events.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-18",
@@ -5360,7 +5360,7 @@
        {
         "uuid": "f87736ef-cab8-5b4d-aa72-ec63f81b3e1f",
         "control-id": "sc-3",
-        "description": "Carries this control.",
+        "description": "Configures hardware-backed isolation for security functions on devices. Use case: Isolate security functions from everything else. Evidence: Isolation configuration; integrity test results.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-3",
@@ -5632,7 +5632,7 @@
        {
         "uuid": "2acfe11f-aa22-57a1-b19d-f554988020cb",
         "control-id": "ac-20",
-        "description": "Carries this control.",
+        "description": "Supports: Govern access from systems the agency does not own or manage. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
@@ -5668,7 +5668,7 @@
        {
         "uuid": "bbc5a51a-03f2-5bb8-a83e-d5623d429aae",
         "control-id": "cm-7",
-        "description": "Carries this control.",
+        "description": "Blocks unauthorized programs and services on endpoints. Use case: Run only the functions, ports and services each system needs. Evidence: Approved function lists; scan results; allowlist policy.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-7",
@@ -5704,7 +5704,7 @@
        {
         "uuid": "2ea0151f-7989-54a2-82f7-4d0c3491349e",
         "control-id": "mp-2",
-        "description": "Carries this control.",
+        "description": "Allows media access only for users and devices the policy permits. Use case: Limit access to removable media to authorized users. Evidence: Media access policy; allowed and blocked media events.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-2",
@@ -5716,7 +5716,7 @@
        {
         "uuid": "0bb3fae8-c7f0-5fa4-8af8-9f928094dd7b",
         "control-id": "mp-6",
-        "description": "Carries this control.",
+        "description": "Confirms the device is removed from service. Use case: Sanitize media before reuse or disposal. Evidence: Sanitization records by device; disposal certificates.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-6",
@@ -5728,7 +5728,7 @@
        {
         "uuid": "10c8204b-a32d-5a09-a5d4-d69a835ff5fd",
         "control-id": "mp-7",
-        "description": "Carries this control.",
+        "description": "Blocks prohibited media and records the attempt. Use case: Restrict which media types can be used. Evidence: Media use policy; device control logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=MP-7",
@@ -5752,7 +5752,7 @@
        {
         "uuid": "1b3d23d9-5bbd-5064-bf9d-e626cff786d3",
         "control-id": "ra-3",
-        "description": "Carries this control.",
+        "description": "Supplies endpoint threat findings. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
@@ -5788,7 +5788,7 @@
        {
         "uuid": "33562635-2806-5849-a514-f2a2c3fcb319",
         "control-id": "sc-10",
-        "description": "Carries this control.",
+        "description": "Terminates the endpoint's network connection for the session. Use case: End network connections at session end or after inactivity. Evidence: Disconnect settings; session termination events.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-10",
@@ -5800,7 +5800,7 @@
        {
         "uuid": "ed3a05c1-e808-58e8-80bc-06932fdd7aa0",
         "control-id": "sc-11",
-        "description": "Carries this control.",
+        "description": "Protects the sign-in path so other software cannot capture or spoof it. Use case: Give users a trusted path for authentication. Evidence: Trusted path configuration; tests of sign-in spoofing resistance.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-11",
@@ -5824,7 +5824,7 @@
        {
         "uuid": "aaa2e27d-c1aa-5f7a-9df9-0142cc0b75a5",
         "control-id": "sc-15",
-        "description": "Carries this control.",
+        "description": "Blocks remote activation and shows users when devices are active. Use case: Control collaboration devices such as cameras and microphones. Evidence: Device control policy; activation logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-15",
@@ -5836,7 +5836,7 @@
        {
         "uuid": "c52568ba-b614-57fe-b1b4-ade837fbcee2",
         "control-id": "sc-18",
-        "description": "Carries this control.",
+        "description": "Blocks unauthorized mobile code. Use case: Control mobile code. Evidence: Mobile code policy; blocked execution events.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-18",
@@ -5896,7 +5896,7 @@
        {
         "uuid": "c3032f8d-be0f-5222-a661-9bf923b4ae53",
         "control-id": "si-7",
-        "description": "Carries this control.",
+        "description": "Detects integrity violations on endpoints and alerts. Use case: Detect unauthorized changes to software, firmware and identity data. Evidence: Integrity check results; signing policy.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-7",
@@ -6403,7 +6403,7 @@
        {
         "uuid": "51065234-fa27-5984-9243-a13c09e5e537",
         "control-id": "au-7",
-        "description": "Carries this control.",
+        "description": "Filters, correlates and reports on them without altering the originals. Use case: Reduce audit records into reports investigators can use. Evidence: Saved reports and queries; evidence that reduction leaves original records unaltered.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-7",
@@ -6439,7 +6439,7 @@
        {
         "uuid": "9e0f4e25-431b-5843-816e-19854d2abdff",
         "control-id": "ir-5",
-        "description": "Carries this control.",
+        "description": "Opens and tracks the incident with its evidence and status. Use case: Track identity incidents from detection to closure. Evidence: Incident records and timelines; closure reports.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IR-5",
@@ -6451,7 +6451,7 @@
        {
         "uuid": "defebd2a-989b-51e6-963c-06529ac019bd",
         "control-id": "ra-3",
-        "description": "Carries this control.",
+        "description": "Supplies observed threats and incidents. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
@@ -6487,7 +6487,7 @@
        {
         "uuid": "3f6667df-49c5-5898-b3f3-6aadf385b79c",
         "control-id": "cp-10",
-        "description": "Carries this control.",
+        "description": "Confirms the restored systems are reporting and clean before access reopens. Use case: Restore identity and security services after a disruption. Evidence: Recovery plans; restoration test results; post-recovery validation.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CP-10",
@@ -7307,7 +7307,7 @@
        {
         "uuid": "fd0b233b-e3f3-5b39-bd16-225ea595d555",
         "control-id": "sc-4",
-        "description": "Carries this control.",
+        "description": "Clears or encrypts shared resources so prior contents cannot be read. Use case: Prevent leftover data in shared resources. Evidence: Configuration for clearing shared resources; test results.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-4",
@@ -7454,7 +7454,7 @@
        {
         "uuid": "5a6fbaf0-15e2-5475-a927-36e6f8f618f1",
         "control-id": "ca-2",
-        "description": "Carries this control.",
+        "description": "Tests the controls the architecture relies on, including access enforcement paths. Use case: Assess whether zero trust controls work as intended. Evidence: Assessment plan and report; control validation test results; POA&M entries.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-2",
@@ -7490,7 +7490,7 @@
        {
         "uuid": "ac5a9e17-80c6-507c-8542-de93b039ad51",
         "control-id": "si-10",
-        "description": "Carries this control.",
+        "description": "Tests that identity functions reject malformed or malicious input. Use case: Validate inputs to identity and access functions. Evidence: Validation tests; rejected-input logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-10",
@@ -7577,7 +7577,7 @@
        {
         "uuid": "3e6cae4d-f912-536c-a637-c1ce567787ef",
         "control-id": "au-13",
-        "description": "Carries this control.",
+        "description": "Finds exposed services and stores that should not be public. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
@@ -7601,7 +7601,7 @@
        {
         "uuid": "e505d03f-52e3-540a-b21c-cca0afe309ee",
         "control-id": "ra-3",
-        "description": "Carries this control.",
+        "description": "Finds the assets and services in scope. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
@@ -7827,7 +7827,7 @@
        {
         "uuid": "f9577317-2ab0-5b03-b9e2-9a3d649b6b12",
         "control-id": "si-8",
-        "description": "Carries this control.",
+        "description": "Filters unsolicited and phishing messages at entry and exit. Use case: Block spam and phishing that targets credentials. Evidence: Filtering configuration; blocked message reports.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-8",
@@ -7904,7 +7904,7 @@
        {
         "uuid": "911f15da-f726-51d4-b586-20e28bbcbeed",
         "control-id": "au-13",
-        "description": "Carries this control.",
+        "description": "Watches traffic for information leaving through unauthorized paths. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
@@ -7928,7 +7928,7 @@
        {
         "uuid": "116b7163-74f0-55a8-8b3e-7f7b285e07ff",
         "control-id": "ra-3",
-        "description": "Carries this control.",
+        "description": "Supports: Assess identity and access risk across the enterprise. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
@@ -8545,7 +8545,7 @@
        {
         "uuid": "c18ddf6c-1155-58d5-b261-642afe70ada1",
         "control-id": "au-13",
-        "description": "Carries this control.",
+        "description": "Flags cloud workloads exposing data or secrets. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
@@ -8557,7 +8557,7 @@
        {
         "uuid": "657d46a2-6cb0-5e37-bf5f-d3a8977f558e",
         "control-id": "cm-7",
-        "description": "Carries this control.",
+        "description": "Removes unneeded functions from cloud workloads. Use case: Run only the functions, ports and services each system needs. Evidence: Approved function lists; scan results; allowlist policy.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-7",
@@ -8581,7 +8581,7 @@
        {
         "uuid": "6d126979-e17a-530a-992d-d905cbe9b1dc",
         "control-id": "sc-3",
-        "description": "Carries this control.",
+        "description": "Isolates security agents from the workloads they protect. Use case: Isolate security functions from everything else. Evidence: Isolation configuration; integrity test results.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-3",
@@ -8593,7 +8593,7 @@
        {
         "uuid": "b5edb43d-c215-5d3b-9083-421046d32125",
         "control-id": "sc-39",
-        "description": "Carries this control.",
+        "description": "Enforces process and container isolation. Use case: Keep each process in its own execution domain. Evidence: Isolation settings; runtime findings.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-39",
@@ -8687,7 +8687,7 @@
        {
         "uuid": "b8083374-93b1-57e9-a255-afb61f87d701",
         "control-id": "pl-9",
-        "description": "Carries this control.",
+        "description": "Applies and checks one central baseline across cloud accounts. Use case: Manage security settings centrally across clouds. Evidence: Central policy baseline; drift findings.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PL-9",
@@ -8995,7 +8995,7 @@
        {
         "uuid": "1f300fcc-996a-553a-9e42-28f847464c53",
         "control-id": "ac-20",
-        "description": "Carries this control.",
+        "description": "Brokers the session without extending the network to the external system. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
@@ -9187,7 +9187,7 @@
        {
         "uuid": "b65f6d4c-67c6-514f-b444-a8ff2742acd1",
         "control-id": "cm-7",
-        "description": "Carries this control.",
+        "description": "Gives administrators a locked-down workstation that runs only admin tools. Use case: Run only the functions, ports and services each system needs. Evidence: Approved function lists; scan results; allowlist policy.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-7",
