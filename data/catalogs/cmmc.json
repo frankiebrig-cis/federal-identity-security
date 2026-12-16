@@ -1,13 +1,13 @@
 {
  "framework": "cmmc",
  "document": "cmmc",
- "release": "Level 2 (32 CFR 170.14)",
+ "release": "Level 2 (32 CFR 170.14); Assessment Guide Version 2.13 (Sept 2024)",
  "edition": "Level 2",
  "released": "2024-12-16",
  "source": {
-  "url": "https://csrc.nist.gov/files/pubs/sp/800/171/r2/upd1/final/docs/sp800-171r2-security-reqs.xlsx",
-  "sha256": "7c7a3c17f13542b4b17ac4c2d1c60c4bc1934989c1a394e2e6c841919c09de3b",
-  "name": "CMMC Level 2 practices: the 110 SP 800-171 Rev 2 requirements (32 CFR 170.14(c)(3)), ids in the CMMC model's DOMAIN.L2-requirement form"
+  "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
+  "sha256": "0dcaba1626a0d23893981d74dd3f0f2338fff54cece67d81bc811ce76392d867",
+  "name": "CMMC Assessment Guide Level 2, Version 2.13: requirement numbers, short names and statements (32 CFR 170.14(c))"
  },
  "identityRule": "AC and IA domains, plus practices the site maps",
  "items": [
@@ -18,157 +18,179 @@
   },
   {
    "id": "AC.L2-3.1.1",
-   "title": "Limit system access to authorized users, processes acting on behalf of authorized users, and devices (including other systems).",
+   "title": "Authorized Access Control [CUI Data]",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Limit system access to authorized users, processes acting on behalf of authorized users, and devices (including other systems)."
   },
   {
    "id": "AC.L2-3.1.2",
-   "title": "Limit system access to the types of transactions and functions that authorized users are permitted to execute.",
+   "title": "Transaction & Function Control",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Limit system access to the types of transactions and functions that authorized users are permitted to execute."
   },
   {
    "id": "AC.L2-3.1.3",
-   "title": "Control the flow of CUI in accordance with approved authorizations.",
+   "title": "Control CUI Flow",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Control the flow of CUI in accordance with approved authorizations."
   },
   {
    "id": "AC.L2-3.1.4",
-   "title": "Separate the duties of individuals to reduce the risk of malevolent activity without collusion.",
+   "title": "Separation of Duties",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Separate the duties of individuals to reduce the risk of malevolent activity without collusion."
   },
   {
    "id": "AC.L2-3.1.5",
-   "title": "Employ the principle of least privilege, including for specific security functions and privileged accounts.",
+   "title": "Least Privilege",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Employ the principle of least privilege, including for specific security functions and privileged accounts."
   },
   {
    "id": "AC.L2-3.1.6",
-   "title": "Use non-privileged accounts or roles when accessing nonsecurity functions",
+   "title": "Non-Privileged Account Use",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Use non-privileged accounts or roles when accessing nonsecurity functions."
   },
   {
    "id": "AC.L2-3.1.7",
-   "title": "Prevent non-privileged users from executing privileged functions and capture the execution of such functions in audit logs.",
+   "title": "Privileged Functions",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Prevent non-privileged users from executing privileged functions and capture the execution of such functions in audit logs."
   },
   {
    "id": "AC.L2-3.1.8",
-   "title": "Limit unsuccessful logon attempts.",
+   "title": "Unsuccessful Logon Attempts",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Limit unsuccessful logon attempts."
   },
   {
    "id": "AC.L2-3.1.9",
-   "title": "Provide privacy and security notices consistent with applicable CUI rules.",
+   "title": "Privacy & Security Notices",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Provide privacy and security notices consistent with applicable CUI rules."
   },
   {
    "id": "AC.L2-3.1.10",
-   "title": "Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity",
+   "title": "Session Lock",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity."
   },
   {
    "id": "AC.L2-3.1.11",
-   "title": "Terminate (automatically) a user session after a defined condition.",
+   "title": "Session Termination",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Terminate (automatically) a user session after a defined condition."
   },
   {
    "id": "AC.L2-3.1.12",
-   "title": "Monitor and control remote access sessions.",
+   "title": "Control Remote Access",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Monitor and control remote access sessions."
   },
   {
    "id": "AC.L2-3.1.13",
-   "title": "Employ cryptographic mechanisms to protect the confidentiality of remote access sessions.",
+   "title": "Remote Access Confidentiality",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Employ cryptographic mechanisms to protect the confidentiality of remote access sessions."
   },
   {
    "id": "AC.L2-3.1.14",
-   "title": "Route remote access via managed access control points.",
+   "title": "Remote Access Routing",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Route remote access via managed access control points."
   },
   {
    "id": "AC.L2-3.1.15",
-   "title": "Authorize remote execution of privileged commands and remote access to security-relevant information.",
+   "title": "Privileged Remote Access",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Authorize remote execution of privileged commands and remote access to security-relevant information."
   },
   {
    "id": "AC.L2-3.1.16",
-   "title": "Authorize wireless access prior to allowing such connections",
+   "title": "Wireless Access Authorization",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Authorize wireless access prior to allowing such connections."
   },
   {
    "id": "AC.L2-3.1.17",
-   "title": "Protect wireless access using authentication and encryption",
+   "title": "Wireless Access Protection",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Protect wireless access using authentication and encryption."
   },
   {
    "id": "AC.L2-3.1.18",
-   "title": "Control connection of mobile devices.",
+   "title": "Mobile Device Connection",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Control connection of mobile devices."
   },
   {
    "id": "AC.L2-3.1.19",
-   "title": "Encrypt CUI on mobile devices and mobile computing platforms.[23]",
+   "title": "Encrypt CUI on Mobile",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Encrypt CUI on mobile devices and mobile computing platforms."
   },
   {
    "id": "AC.L2-3.1.20",
-   "title": "Verify and control/limit connections to and use of external systems.",
+   "title": "External Connections [CUI Data]",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Verify and control/limit connections to and use of external systems."
   },
   {
    "id": "AC.L2-3.1.21",
-   "title": "Limit use of portable storage devices on external systems.",
+   "title": "Portable Storage Use",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Limit use of portable storage devices on external systems."
   },
   {
    "id": "AC.L2-3.1.22",
-   "title": "Control CUI posted or processed on publicly accessible systems.",
+   "title": "Control Public Information [CUI Data]",
    "level": "practice",
    "parent": "AC",
-   "identity": true
+   "identity": true,
+   "statement": "Control CUI posted or processed on publicly accessible systems."
   },
   {
    "id": "AT",
@@ -177,21 +199,24 @@
   },
   {
    "id": "AT.L2-3.2.1",
-   "title": "Ensure that managers, systems administrators, and users of organizational systems are made aware of the security risks associated with their activities and of the applicable policies, standards, and procedures related to the security of those systems.",
+   "title": "Role-Based Risk Awareness",
    "level": "practice",
-   "parent": "AT"
+   "parent": "AT",
+   "statement": "Ensure that managers, systems administrators, and users of organizational systems are made aware of the security risks associated with their activities and of the applicable policies, standards, and procedures related to the security of those systems."
   },
   {
    "id": "AT.L2-3.2.2",
-   "title": "Ensure that personnel are trained to carry out their assigned information security-related duties and responsibilities.",
+   "title": "Role-Based Training",
    "level": "practice",
-   "parent": "AT"
+   "parent": "AT",
+   "statement": "Ensure that personnel are trained to carry out their assigned information security-related duties and responsibilities."
   },
   {
    "id": "AT.L2-3.2.3",
-   "title": "Provide security awareness training on recognizing and reporting potential indicators of insider threat.",
+   "title": "Insider Threat Awareness",
    "level": "practice",
-   "parent": "AT"
+   "parent": "AT",
+   "statement": "Provide security awareness training on recognizing and reporting potential indicators of insider threat."
   },
   {
    "id": "AU",
@@ -200,59 +225,68 @@
   },
   {
    "id": "AU.L2-3.3.1",
-   "title": "Create and retain system audit logs and records to the extent needed to enable the monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity",
+   "title": "System Auditing",
    "level": "practice",
    "parent": "AU",
-   "identity": true
+   "identity": true,
+   "statement": "Create and retain system audit logs and records to the extent needed to enable the monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity."
   },
   {
    "id": "AU.L2-3.3.2",
-   "title": "Ensure that the actions of individual system users can be uniquely traced to those users, so they can be held accountable for their actions.",
+   "title": "User Accountability",
    "level": "practice",
-   "parent": "AU"
+   "parent": "AU",
+   "statement": "Ensure that the actions of individual system users can be uniquely traced to those users so they can be held accountable for their actions."
   },
   {
    "id": "AU.L2-3.3.3",
-   "title": "Review and update logged events.",
+   "title": "Event Review",
    "level": "practice",
-   "parent": "AU"
+   "parent": "AU",
+   "statement": "Review and update logged events."
   },
   {
    "id": "AU.L2-3.3.4",
-   "title": "Alert in the event of an audit logging process failure.",
+   "title": "Audit Failure Alerting",
    "level": "practice",
-   "parent": "AU"
+   "parent": "AU",
+   "statement": "Alert in the event of an audit logging process failure."
   },
   {
    "id": "AU.L2-3.3.5",
-   "title": "Correlate audit record review, analysis, and reporting processes for investigation and response to indications of unlawful, unauthorized, suspicious, or unusual activity.",
+   "title": "Audit Correlation",
    "level": "practice",
    "parent": "AU",
-   "identity": true
+   "identity": true,
+   "statement": "Correlate audit record review, analysis, and reporting processes for investigation and response to indications of unlawful, unauthorized, suspicious, or unusual activity."
   },
   {
    "id": "AU.L2-3.3.6",
-   "title": "Provide audit record reduction and report generation to support on-demand analysis and reporting.",
+   "title": "Reduction & Reporting",
    "level": "practice",
-   "parent": "AU"
+   "parent": "AU",
+   "statement": "Provide audit record reduction and report generation to support on-demand analysis and reporting."
   },
   {
    "id": "AU.L2-3.3.7",
-   "title": "Provide a system capability that compares and synchronizes internal system clocks with an authoritative source to generate time stamps for audit records",
+   "title": "Authoritative Time Source",
    "level": "practice",
-   "parent": "AU"
+   "parent": "AU",
+   "statement": "Provide a system capability that compares and synchronizes internal system clocks with an authoritative source to generate time stamps for audit records."
   },
   {
    "id": "AU.L2-3.3.8",
-   "title": "Protect audit information and audit logging tools from unauthorized access, modification, and deletion.",
+   "title": "Audit Protection",
    "level": "practice",
-   "parent": "AU"
+   "parent": "AU",
+   "statement": "Protect audit information and audit logging tools from unauthorized access, modification, and deletion."
   },
   {
    "id": "AU.L2-3.3.9",
-   "title": "Limit management of audit logging functionality to a subset of privileged users.",
+   "title": "Audit Management",
    "level": "practice",
-   "parent": "AU"
+   "parent": "AU",
+   "statement": "Limit management of audit logging functionality to a subset of privileged users."
   },
   {
    "id": "CM",
@@ -261,58 +295,67 @@
   },
   {
    "id": "CM.L2-3.4.1",
-   "title": "Establish and maintain baseline configurations and inventories of organizational systems (including hardware, software, firmware, and documentation) throughout the respective system development life cycles.",
+   "title": "System Baselining",
    "level": "practice",
    "parent": "CM",
-   "identity": true
+   "identity": true,
+   "statement": "Establish and maintain baseline configurations and inventories of organizational systems (including hardware, software, firmware, and documentation) throughout the respective system development life cycles."
   },
   {
    "id": "CM.L2-3.4.2",
-   "title": "Establish and enforce security configuration settings for information technology products employed in organizational systems.",
+   "title": "Security Configuration Enforcement",
    "level": "practice",
-   "parent": "CM"
+   "parent": "CM",
+   "statement": "Establish and enforce security configuration settings for information technology products employed in organizational systems."
   },
   {
    "id": "CM.L2-3.4.3",
-   "title": "Track, review, approve or disapprove, and log changes to organizational systems.",
+   "title": "System Change Management",
    "level": "practice",
-   "parent": "CM"
+   "parent": "CM",
+   "statement": "Track, review, approve or disapprove, and log changes to organizational systems."
   },
   {
    "id": "CM.L2-3.4.4",
-   "title": "Analyze the security impact of changes prior to implementation.",
+   "title": "Security Impact Analysis",
    "level": "practice",
-   "parent": "CM"
+   "parent": "CM",
+   "statement": "Analyze the security impact of changes prior to implementation."
   },
   {
    "id": "CM.L2-3.4.5",
-   "title": "Define, document, approve, and enforce physical and logical access restrictions associated with changes to organizational systems.",
+   "title": "Access Restrictions for Change",
    "level": "practice",
-   "parent": "CM"
+   "parent": "CM",
+   "statement": "Define, document, approve, and enforce physical and logical access restrictions associated with changes to organizational systems."
   },
   {
    "id": "CM.L2-3.4.6",
-   "title": "Employ the principle of least functionality by configuring organizational systems to provide only essential capabilities.",
+   "title": "Least Functionality",
    "level": "practice",
-   "parent": "CM"
+   "parent": "CM",
+   "statement": "Employ the principle of least functionality by configuring organizational systems to provide only essential capabilities."
   },
   {
    "id": "CM.L2-3.4.7",
-   "title": "Restrict, disable, or prevent the use of nonessential programs, functions, ports, protocols, and services.",
+   "title": "Nonessential Functionality",
    "level": "practice",
-   "parent": "CM"
+   "parent": "CM",
+   "statement": "Restrict, disable, or prevent the use of nonessential programs, functions, ports, protocols, and services."
   },
   {
    "id": "CM.L2-3.4.8",
-   "title": "Apply deny-by-exception (blacklisting) policy to prevent the use of unauthorized software or deny-all, permit-by-exception (whitelisting) policy to allow the execution of authorized software.",
+   "title": "Application Execution Policy",
    "level": "practice",
-   "parent": "CM"
+   "parent": "CM",
+   "statement": "Apply deny-by-exception (blacklisting) policy to prevent the use of unauthorized software or deny-all, permit-by-exception (whitelisting) policy to allow the execution of authorized software."
   },
   {
    "id": "CM.L2-3.4.9",
-   "title": "Control and monitor user-installed software.",
+   "title": "User-Installed Software",
    "level": "practice",
-   "parent": "CM"
+   "parent": "CM",
+   "statement": "Control and monitor user-installed software."
   },
   {
    "id": "IA",
@@ -321,80 +364,91 @@
   },
   {
    "id": "IA.L2-3.5.1",
-   "title": "Identify system users, processes acting on behalf of users, and devices.",
+   "title": "Identification [CUI Data]",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Identify system users, processes acting on behalf of users, and devices."
   },
   {
    "id": "IA.L2-3.5.2",
-   "title": "Authenticate (or verify) the identities of users, processes, or devices, as a prerequisite to allowing access to organizational systems.",
+   "title": "Authentication [CUI Data]",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Authenticate (or verify) the identities of users, processes, or devices, as a prerequisite to allowing access to organizational systems."
   },
   {
    "id": "IA.L2-3.5.3",
-   "title": "Use multifactor authentication for local and network access to privileged accounts and for network access to non-privileged accounts.[24] [25].",
+   "title": "Multifactor Authentication",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Use multifactor authentication for local and network access to privileged accounts and for network access to non-privileged accounts."
   },
   {
    "id": "IA.L2-3.5.4",
-   "title": "Employ replay-resistant authentication mechanisms for network access to privileged and non-privileged accounts.",
+   "title": "Replay-Resistant Authentication",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Employ replay-resistant authentication mechanisms for network access to privileged and non-privileged accounts."
   },
   {
    "id": "IA.L2-3.5.5",
-   "title": "Prevent reuse of identifiers for a defined period.",
+   "title": "Identifier Reuse",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Prevent reuse of identifiers for a defined period."
   },
   {
    "id": "IA.L2-3.5.6",
-   "title": "Disable identifiers after a defined period of inactivity.",
+   "title": "Identifier Handling",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Disable identifiers after a defined period of inactivity."
   },
   {
    "id": "IA.L2-3.5.7",
-   "title": "Enforce a minimum password complexity and change of characters when new passwords are created.",
+   "title": "Password Complexity",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Enforce a minimum password complexity and change of characters when new passwords are created."
   },
   {
    "id": "IA.L2-3.5.8",
-   "title": "Prohibit password reuse for a specified number of generations.",
+   "title": "Password Reuse",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Prohibit password reuse for a specified number of generations."
   },
   {
    "id": "IA.L2-3.5.9",
-   "title": "Allow temporary password use for system logons with an immediate change to a permanent password.",
+   "title": "Temporary Passwords",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Allow temporary password use for system logons with an immediate change to a permanent password."
   },
   {
    "id": "IA.L2-3.5.10",
-   "title": "Store and transmit only cryptographically-protected passwords.",
+   "title": "Cryptographically-Protected Passwords",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Store and transmit only cryptographically-protected passwords."
   },
   {
    "id": "IA.L2-3.5.11",
-   "title": "Obscure feedback of authentication information",
+   "title": "Obscure Feedback",
    "level": "practice",
    "parent": "IA",
-   "identity": true
+   "identity": true,
+   "statement": "Obscure feedback of authentication information."
   },
   {
    "id": "IR",
@@ -403,21 +457,24 @@
   },
   {
    "id": "IR.L2-3.6.1",
-   "title": "Establish an operational incident-handling capability for organizational systems that includes preparation, detection, analysis, containment, recovery, and user response activities.",
+   "title": "Incident Handling",
    "level": "practice",
-   "parent": "IR"
+   "parent": "IR",
+   "statement": "Establish an operational incident-handling capability for organizational systems that includes preparation, detection, analysis, containment, recovery, and user response activities."
   },
   {
    "id": "IR.L2-3.6.2",
-   "title": "Track, document, and report incidents to designated officials and/or authorities both internal and external to the organization.",
+   "title": "Incident Reporting",
    "level": "practice",
-   "parent": "IR"
+   "parent": "IR",
+   "statement": "Track, document, and report incidents to designated officials and/or authorities both internal and external to the organization."
   },
   {
    "id": "IR.L2-3.6.3",
-   "title": "Test the organizational incident response capability.",
+   "title": "Incident Response Testing",
    "level": "practice",
-   "parent": "IR"
+   "parent": "IR",
+   "statement": "Test the organizational incident response capability."
   },
   {
    "id": "MA",
@@ -426,39 +483,45 @@
   },
   {
    "id": "MA.L2-3.7.1",
-   "title": "Perform maintenance on organizational systems.[26].",
+   "title": "Perform Maintenance",
    "level": "practice",
-   "parent": "MA"
+   "parent": "MA",
+   "statement": "Perform maintenance on organizational systems."
   },
   {
    "id": "MA.L2-3.7.2",
-   "title": "Provide controls on the tools, techniques, mechanisms, and personnel used to conduct system maintenance.",
+   "title": "System Maintenance Control",
    "level": "practice",
-   "parent": "MA"
+   "parent": "MA",
+   "statement": "Provide controls on the tools, techniques, mechanisms, and personnel used to conduct system maintenance."
   },
   {
    "id": "MA.L2-3.7.3",
-   "title": "Ensure equipment removed for off-site maintenance is sanitized of any CUI.",
+   "title": "Equipment Sanitization",
    "level": "practice",
-   "parent": "MA"
+   "parent": "MA",
+   "statement": "Ensure equipment removed for off-site maintenance is sanitized of any CUI."
   },
   {
    "id": "MA.L2-3.7.4",
-   "title": "Check media containing diagnostic and test programs for malicious code before the media are used in organizational systems.",
+   "title": "Media Inspection",
    "level": "practice",
-   "parent": "MA"
+   "parent": "MA",
+   "statement": "Check media containing diagnostic and test programs for malicious code before the media are used in organizational systems."
   },
   {
    "id": "MA.L2-3.7.5",
-   "title": "Require multifactor authentication to establish nonlocal maintenance sessions via external network connections and terminate such connections when nonlocal maintenance is complete.",
+   "title": "Nonlocal Maintenance",
    "level": "practice",
-   "parent": "MA"
+   "parent": "MA",
+   "statement": "Require multifactor authentication to establish nonlocal maintenance sessions via external network connections and terminate such connections when nonlocal maintenance is complete."
   },
   {
    "id": "MA.L2-3.7.6",
-   "title": "Supervise the maintenance activities of maintenance personnel without required access authorization.",
+   "title": "Maintenance Personnel",
    "level": "practice",
-   "parent": "MA"
+   "parent": "MA",
+   "statement": "Supervise the maintenance activities of maintenance personnel without required access authorization."
   },
   {
    "id": "MP",
@@ -467,57 +530,66 @@
   },
   {
    "id": "MP.L2-3.8.1",
-   "title": "Protect (i.e., physically control and securely store) system media containing CUI, both paper and digital.",
+   "title": "Media Protection",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Protect (i.e., physically control and securely store) system media containing CUI, both paper and digital."
   },
   {
    "id": "MP.L2-3.8.2",
-   "title": "Limit access to CUI on system media to authorized users",
+   "title": "Media Access",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Limit access to CUI on system media to authorized users."
   },
   {
    "id": "MP.L2-3.8.3",
-   "title": "Sanitize or destroy system media containing CUI before disposal or release for reuse.",
+   "title": "Media Disposal [CUI Data]",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Sanitize or destroy system media containing CUI before disposal or release for reuse."
   },
   {
    "id": "MP.L2-3.8.4",
-   "title": "Mark media with necessary CUI markings and distribution limitations.[27]",
+   "title": "Media Markings",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Mark media with necessary CUI markings and distribution limitations."
   },
   {
    "id": "MP.L2-3.8.5",
-   "title": "Control access to media containing CUI and maintain accountability for media during transport outside of controlled areas.",
+   "title": "Media Accountability",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Control access to media containing CUI and maintain accountability for media during transport outside of controlled areas."
   },
   {
    "id": "MP.L2-3.8.6",
-   "title": "Implement cryptographic mechanisms to protect the confidentiality of CUI stored on digital media during transport unless otherwise protected by alternative physical safeguards.",
+   "title": "Portable Storage Encryption",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Implement cryptographic mechanisms to protect the confidentiality of CUI stored on digital media during transport unless otherwise protected by alternative physical safeguards."
   },
   {
    "id": "MP.L2-3.8.7",
-   "title": "Control the use of removable media on system components.",
+   "title": "Removeable Media",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Control the use of removable media on system components."
   },
   {
    "id": "MP.L2-3.8.8",
-   "title": "Prohibit the use of portable storage devices when such devices have no identifiable owner.",
+   "title": "Shared Media",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Prohibit the use of portable storage devices when such devices have no identifiable owner."
   },
   {
    "id": "MP.L2-3.8.9",
-   "title": "Protect the confidentiality of backup CUI at storage locations.",
+   "title": "Protect Backups",
    "level": "practice",
-   "parent": "MP"
+   "parent": "MP",
+   "statement": "Protect the confidentiality of backup CUI at storage locations."
   },
   {
    "id": "PS",
@@ -526,16 +598,18 @@
   },
   {
    "id": "PS.L2-3.9.1",
-   "title": "Screen individuals prior to authorizing access to organizational systems containing CUI.",
+   "title": "Screen Individuals",
    "level": "practice",
-   "parent": "PS"
+   "parent": "PS",
+   "statement": "Screen individuals prior to authorizing access to organizational systems containing CUI."
   },
   {
    "id": "PS.L2-3.9.2",
-   "title": "Ensure that organizational systems containing CUI are protected during and after personnel actions such as terminations and transfers",
+   "title": "Personnel Actions",
    "level": "practice",
    "parent": "PS",
-   "identity": true
+   "identity": true,
+   "statement": "Ensure that organizational systems containing CUI are protected during and after personnel actions such as terminations and transfers."
   },
   {
    "id": "PE",
@@ -544,39 +618,45 @@
   },
   {
    "id": "PE.L2-3.10.1",
-   "title": "Limit physical access to organizational systems, equipment, and the respective operating environments to authorized individuals.",
+   "title": "Limit Physical Access [CUI Data]",
    "level": "practice",
-   "parent": "PE"
+   "parent": "PE",
+   "statement": "Limit physical access to organizational systems, equipment, and the respective operating environments to authorized individuals."
   },
   {
    "id": "PE.L2-3.10.2",
-   "title": "Protect and monitor the physical facility and support infrastructure for organizational systems.",
+   "title": "Monitor Facility",
    "level": "practice",
-   "parent": "PE"
+   "parent": "PE",
+   "statement": "Protect and monitor the physical facility and support infrastructure for organizational systems."
   },
   {
    "id": "PE.L2-3.10.3",
-   "title": "Escort visitors and monitor visitor activity.",
+   "title": "Escort Visitors [CUI Data]",
    "level": "practice",
-   "parent": "PE"
+   "parent": "PE",
+   "statement": "Escort visitors and monitor visitor activity."
   },
   {
    "id": "PE.L2-3.10.4",
-   "title": "Maintain audit logs of physical access.",
+   "title": "Physical Access Logs [CUI Data]",
    "level": "practice",
-   "parent": "PE"
+   "parent": "PE",
+   "statement": "Maintain audit logs of physical access."
   },
   {
    "id": "PE.L2-3.10.5",
-   "title": "Control and manage physical access devices.",
+   "title": "Manage Physical Access [CUI Data]",
    "level": "practice",
-   "parent": "PE"
+   "parent": "PE",
+   "statement": "Control and manage physical access devices."
   },
   {
    "id": "PE.L2-3.10.6",
-   "title": "Enforce safeguarding measures for CUI at alternate work sites.",
+   "title": "Alternative Work Sites",
    "level": "practice",
-   "parent": "PE"
+   "parent": "PE",
+   "statement": "Enforce safeguarding measures for CUI at alternate work sites."
   },
   {
    "id": "RA",
@@ -585,21 +665,24 @@
   },
   {
    "id": "RA.L2-3.11.1",
-   "title": "Periodically assess the risk to organizational operations (including mission, functions, image, or reputation), organizational assets, and individuals, resulting from the operation of organizational systems and the associated processing, storage, or transmission of CUI",
+   "title": "RIsk Assessments",
    "level": "practice",
-   "parent": "RA"
+   "parent": "RA",
+   "statement": "Periodically assess the risk to organizational operations (including mission, functions, image, or reputation), organizational assets, and individuals, resulting from the operation of organizational systems and the associated processing, storage, or transmission of CUI."
   },
   {
    "id": "RA.L2-3.11.2",
-   "title": "Scan for vulnerabilities in organizational systems and applications periodically and when new vulnerabilities affecting those systems and applications are identified.",
+   "title": "Vulnerability Scan",
    "level": "practice",
-   "parent": "RA"
+   "parent": "RA",
+   "statement": "Scan for vulnerabilities in organizational systems and applications periodically and when new vulnerabilities affecting those systems and applications are identified."
   },
   {
    "id": "RA.L2-3.11.3",
-   "title": "Remediate vulnerabilities in accordance with risk assessments.",
+   "title": "Vulnerability Remediation",
    "level": "practice",
-   "parent": "RA"
+   "parent": "RA",
+   "statement": "Remediate vulnerabilities in accordance with risk assessments."
   },
   {
    "id": "CA",
@@ -608,27 +691,31 @@
   },
   {
    "id": "CA.L2-3.12.1",
-   "title": "Periodically assess the security controls in organizational systems to determine if the controls are effective in their application.",
+   "title": "Security Control Assessment",
    "level": "practice",
-   "parent": "CA"
+   "parent": "CA",
+   "statement": "Periodically assess the security controls in organizational systems to determine if the controls are effective in their application."
   },
   {
    "id": "CA.L2-3.12.2",
-   "title": "Develop and implement plans of action designed to correct deficiencies and reduce or eliminate vulnerabilities in organizational systems.",
+   "title": "operational Plan of Action",
    "level": "practice",
-   "parent": "CA"
+   "parent": "CA",
+   "statement": "Develop and implement plans of action designed to correct deficiencies and reduce or eliminate vulnerabilities in organizational systems."
   },
   {
    "id": "CA.L2-3.12.3",
-   "title": "Monitor security controls on an ongoing basis to ensure the continued effectiveness of the controls.",
+   "title": "Security Control Monitoring",
    "level": "practice",
-   "parent": "CA"
+   "parent": "CA",
+   "statement": "Monitor security controls on an ongoing basis to ensure the continued effectiveness of the controls."
   },
   {
    "id": "CA.L2-3.12.4",
-   "title": "Develop, document, and periodically update system security plans that describe system boundaries, system environments of operation, how security requirements are implemented, and the relationships with or connections to other systems.[28]",
+   "title": "System Security Plan",
    "level": "practice",
-   "parent": "CA"
+   "parent": "CA",
+   "statement": "Develop, document, and periodically update system security plans that describe system boundaries, system environments of operation, how security requirements are implemented, and the relationships with or connections to other systems."
   },
   {
    "id": "SC",
@@ -637,100 +724,116 @@
   },
   {
    "id": "SC.L2-3.13.1",
-   "title": "Monitor, control, and protect communications (i.e., information transmitted or received by organizational systems) at the external boundaries and key internal boundaries of organizational systems.",
+   "title": "Boundary Protection [CUI Data]",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Monitor, control, and protect communications (i.e., information transmitted or received by organizational systems) at the external boundaries and key internal boundaries of organizational systems."
   },
   {
    "id": "SC.L2-3.13.2",
-   "title": "Employ architectural designs, software development techniques, and systems engineering principles that promote effective information security within organizational systems.",
+   "title": "Security Engineering",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Employ architectural designs, software development techniques, and systems engineering principles that promote effective information security within organizational systems."
   },
   {
    "id": "SC.L2-3.13.3",
-   "title": "Separate user functionality from system management functionality.",
+   "title": "Role Separation",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Separate user functionality from system management functionality."
   },
   {
    "id": "SC.L2-3.13.4",
-   "title": "Prevent unauthorized and unintended information transfer via shared system resources.",
+   "title": "Shared Resource Control",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Prevent unauthorized and unintended information transfer via shared system resources."
   },
   {
    "id": "SC.L2-3.13.5",
-   "title": "Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks.",
+   "title": "Public-Access System Separation [CUI Data]",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks."
   },
   {
    "id": "SC.L2-3.13.6",
-   "title": "Deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception).",
+   "title": "Network Communication by Exception",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception)."
   },
   {
    "id": "SC.L2-3.13.7",
-   "title": "Prevent remote devices from simultaneously establishing non-remote connections with organizational systems and communicating via some other connection to resources in external networks (i.e., split tunneling).",
+   "title": "Split Tunneling",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Prevent remote devices from simultaneously establishing non-remote connections with organizational systems and communicating via some other connection to resources in external networks (i.e., split tunneling)."
   },
   {
    "id": "SC.L2-3.13.8",
-   "title": "Implement cryptographic mechanisms to prevent unauthorized disclosure of CUI during transmission unless otherwise protected by alternative physical safeguards.",
+   "title": "Data in Transit",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Implement cryptographic mechanisms to prevent unauthorized disclosure of CUI during transmission unless otherwise protected by alternative physical safeguards."
   },
   {
    "id": "SC.L2-3.13.9",
-   "title": "Terminate network connections associated with communications sessions at the end of the sessions or after a defined period of inactivity.",
+   "title": "Connections Termination",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Terminate network connections associated with communications sessions at the end of the sessions or after a defined period of inactivity."
   },
   {
    "id": "SC.L2-3.13.10",
-   "title": "Establish and manage cryptographic keys for cryptography employed in organizational systems.",
+   "title": "Key Management",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Establish and manage cryptographic keys for cryptography employed in organizational systems."
   },
   {
    "id": "SC.L2-3.13.11",
-   "title": "Employ FIPS-validated cryptography when used to protect the confidentiality of CUI.",
+   "title": "CUI Encryption",
    "level": "practice",
    "parent": "SC",
-   "identity": true
+   "identity": true,
+   "statement": "Employ FIPS-validated cryptography when used to protect the confidentiality of CUI."
   },
   {
    "id": "SC.L2-3.13.12",
-   "title": "Prohibit remote activation of collaborative computing devices and provide indication of devices in use to users present at the device.[29].",
+   "title": "Collaborative Device Control",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Prohibit remote activation of collaborative computing devices and provide indication of devices in use to users present at the device."
   },
   {
    "id": "SC.L2-3.13.13",
-   "title": "Control and monitor the use of mobile code.",
+   "title": "Mobile Code",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Control and monitor the use of mobile code."
   },
   {
    "id": "SC.L2-3.13.14",
-   "title": "Control and monitor the use of Voice over Internet Protocol (VoIP) technologies.",
+   "title": "Voice over Internet Protocol",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Control and monitor the use of Voice over Internet Protocol (VoIP) technologies."
   },
   {
    "id": "SC.L2-3.13.15",
-   "title": "Protect the authenticity of communications sessions.",
+   "title": "Communications Authenticity",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Protect the authenticity of communications sessions."
   },
   {
    "id": "SC.L2-3.13.16",
-   "title": "Protect the confidentiality of CUI at rest.",
+   "title": "Data at Rest",
    "level": "practice",
-   "parent": "SC"
+   "parent": "SC",
+   "statement": "Protect the confidentiality of CUI at rest."
   },
   {
    "id": "SI",
@@ -739,45 +842,52 @@
   },
   {
    "id": "SI.L2-3.14.1",
-   "title": "Identify, report, and correct system flaws in a timely manner.",
+   "title": "Flaw Remediation [CUI Data]",
    "level": "practice",
-   "parent": "SI"
+   "parent": "SI",
+   "statement": "Identify, report, and correct system flaws in a timely manner."
   },
   {
    "id": "SI.L2-3.14.2",
-   "title": "Provide protection from malicious code at designated locations within organizational systems.",
+   "title": "Malicious Code Protection [CUI Data]",
    "level": "practice",
-   "parent": "SI"
+   "parent": "SI",
+   "statement": "Provide protection from malicious code at designated locations within organizational systems."
   },
   {
    "id": "SI.L2-3.14.3",
-   "title": "Monitor system security alerts and advisories and take action in response.",
+   "title": "Security Alerts & Advisories",
    "level": "practice",
-   "parent": "SI"
+   "parent": "SI",
+   "statement": "Monitor system security alerts and advisories and take action in response."
   },
   {
    "id": "SI.L2-3.14.4",
-   "title": "Update malicious code protection mechanisms when new releases are available.",
+   "title": "Update Malicious Code Protection [CUI Data]",
    "level": "practice",
-   "parent": "SI"
+   "parent": "SI",
+   "statement": "Update malicious code protection mechanisms when new releases are available."
   },
   {
    "id": "SI.L2-3.14.5",
-   "title": "Perform periodic scans of organizational systems and real-time scans of files from external sources as files are downloaded, opened, or executed.",
+   "title": "System & File Scanning [CUI Data]",
    "level": "practice",
-   "parent": "SI"
+   "parent": "SI",
+   "statement": "Perform periodic scans of organizational systems and real-time scans of files from external sources as files are downloaded, opened, or executed."
   },
   {
    "id": "SI.L2-3.14.6",
-   "title": "Monitor organizational systems, including inbound and outbound communications traffic, to detect attacks and indicators of potential attacks.",
+   "title": "Monitor Communications for Attacks",
    "level": "practice",
-   "parent": "SI"
+   "parent": "SI",
+   "statement": "Monitor organizational systems, including inbound and outbound communications traffic, to detect attacks and indicators of potential attacks."
   },
   {
    "id": "SI.L2-3.14.7",
-   "title": "Identify unauthorized use of organizational systems.",
+   "title": "Identify Unauthorized Use",
    "level": "practice",
-   "parent": "SI"
+   "parent": "SI",
+   "statement": "Identify unauthorized use of organizational systems."
   }
  ]
 }

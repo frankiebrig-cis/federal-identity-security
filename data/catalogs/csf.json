@@ -402,7 +402,8 @@
    "id": "ID.IM-02",
    "title": "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
    "level": "subcategory",
-   "parent": "ID.IM"
+   "parent": "ID.IM",
+   "identity": true
   },
   {
    "id": "ID.IM-03",
@@ -770,7 +771,8 @@
    "id": "PR.DS-10",
    "title": "The confidentiality, integrity, and availability of data-in-use are protected",
    "level": "subcategory",
-   "parent": "PR.DS"
+   "parent": "PR.DS",
+   "identity": true
   },
   {
    "id": "PR.DS-11",
@@ -1211,7 +1213,8 @@
    "id": "RS.AN-03",
    "title": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
    "level": "subcategory",
-   "parent": "RS.AN"
+   "parent": "RS.AN",
+   "identity": true
   },
   {
    "id": "RS.AN-04",
@@ -1316,7 +1319,8 @@
    "id": "RS.MA-01",
    "title": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
    "level": "subcategory",
-   "parent": "RS.MA"
+   "parent": "RS.MA",
+   "identity": true
   },
   {
    "id": "RS.MA-02",

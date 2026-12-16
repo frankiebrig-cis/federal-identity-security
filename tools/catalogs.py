@@ -36,13 +36,14 @@ SRC = {
     "ztmm": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf",
     "dowzt": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
     "dodfed": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
+    "cmmcag": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
 OFFLINE = "--offline" in sys.argv
 # Hosts that refuse automated downloads: save the official file to .cache/<key><suffix> by hand.
 MANUAL = {"ztmm": "cisa.gov refuses automated downloads", "dowzt": "dodcio.defense.gov refuses automated downloads",
-          "dodfed": "dodcio.defense.gov refuses automated downloads"}
+          "dodfed": "dodcio.defense.gov refuses automated downloads", "cmmcag": "dodcio.defense.gov refuses automated downloads"}
 
 
 def fetch(key):
@@ -269,6 +270,8 @@ def r2_and_cmmc(identity_extra):
         if fam not in fams:
             fams[fam] = fid; items.append({"id": fid, "title": fam, "level": "family"})
             cm.append({"id": CMMC_FAM[fam], "title": fam, "level": "domain"})
+        r[T] = re.sub(r"(\s*\[\d+\])+\.?$", "", r[T]).strip()  # spreadsheet keeps footnote markers, e.g. "...platforms.[23]"
+        if not r[T].endswith("."): r[T] += "."
         it = {"id": r[I], "title": r[T], "level": "requirement", "parent": fid}
         if fam in ("Access Control", "Identification and Authentication") or r[I] in identity_extra: it["identity"] = True
         items.append(it)
@@ -291,7 +294,37 @@ def r2_and_cmmc(identity_extra):
         for t in re.findall(r"03\.\d\d\.\d\d", r[b]):
             rr.append({"from": r[a], "to": t, "relationship": "withdrawn into" if r[w] else "transition"})
     xr = {"from": "r2", "to": "r3", "official": True, "source": src | {"name": "NIST SP 800-171 Rev 3: analysis of changes from Rev 2 (Change Analysis sheet)"}, "pairs": rr}
+    cmmc = cmmc_guide(cmmc, {i["id"]: i for i in items})
     return r2, cmmc, xw, xr
+
+
+def cmmc_guide(cmmc, r2items):
+    """Official practice short names and statements from the CMMC Assessment Guide Level 2 (32 CFR 170.14(c))."""
+    import subprocess, tempfile
+    b, src = fetch("cmmcag")
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        L = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, text=True, check=True).stdout.split("\n")
+    names = {m[1]: m[2].strip() for l in L if (m := re.match(r"^\s*([A-Z]{2}\.L2-3\.\d+\.\d+) – (.+?)\s*\.{4,}", l))}
+    stmts, cur = {}, None
+    for l in L:
+        m = re.match(r"^([A-Z]{2}\.L2-3\.\d+\.\d+) – [A-Z0-9 ,/()\-\[\]&']+$", l.strip())
+        if m and not l.startswith(" "): cur = m[1]; stmts[cur] = []; continue
+        if cur:
+            if l.strip().startswith("ASSESSMENT OBJECTIVES"): cur = None; continue
+            if l.strip(): stmts[cur].append(l.strip())
+    stmts = {k: re.sub(r"(\w)- (\w)", r"\1-\2", " ".join(v)) for k, v in stmts.items()}
+    prac = [i for i in cmmc["items"] if i["level"] == "practice"]
+    miss = [i["id"] for i in prac if i["id"] not in names or not stmts.get(i["id"])]
+    if miss: sys.exit(f"CMMC Assessment Guide: no name or statement for {miss[:5]}")
+    norm = lambda x: re.sub(r"\W", "", x).lower()
+    for i in prac:
+        if norm(stmts[i["id"]]) != norm(r2items[i["id"].split("-", 1)[1]]["title"]):
+            sys.exit(f"CMMC {i['id']}: guide statement differs from SP 800-171 Rev 2")
+        i["statement"] = stmts[i["id"]]; i["title"] = names[i["id"]]
+    cmmc["release"] = "Level 2 (32 CFR 170.14); Assessment Guide Version 2.13 (Sept 2024)"
+    cmmc["source"] = src | {"name": "CMMC Assessment Guide Level 2, Version 2.13: requirement numbers, short names and statements (32 CFR 170.14(c))"}
+    return cmmc
 
 
 # ---------- CSF 2.0 -> SP 800-53 Rev 5.2.0 (NIST informative references) ----------

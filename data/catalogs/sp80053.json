@@ -1764,7 +1764,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "AU-7(1)",
@@ -1775,7 +1776,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "AU-7(2)",
@@ -1998,28 +2000,32 @@
    "id": "AU-13",
    "title": "Monitoring for Information Disclosure",
    "group": "Audit and Accountability",
-   "statement": "a. Monitor [Assignment: organization-defined open-source information and/or information sites] [Assignment: organization-defined frequency] for evidence of unauthorized disclosure of organizational information; and\nb. If an information disclosure is discovered:\n  1. Notify [Assignment: organization-defined personnel or roles]; and\n  2. Take the following additional actions: [Assignment: organization-defined additional actions]."
+   "statement": "a. Monitor [Assignment: organization-defined open-source information and/or information sites] [Assignment: organization-defined frequency] for evidence of unauthorized disclosure of organizational information; and\nb. If an information disclosure is discovered:\n  1. Notify [Assignment: organization-defined personnel or roles]; and\n  2. Take the following additional actions: [Assignment: organization-defined additional actions].",
+   "identity": true
   },
   {
    "id": "AU-13(1)",
    "title": "Use of Automated Tools",
    "group": "Audit and Accountability",
    "parent": "AU-13",
-   "statement": "Monitor open-source information and information sites using [Assignment: organization-defined automated mechanisms]."
+   "statement": "Monitor open-source information and information sites using [Assignment: organization-defined automated mechanisms].",
+   "identity": true
   },
   {
    "id": "AU-13(2)",
    "title": "Review of Monitored Sites",
    "group": "Audit and Accountability",
    "parent": "AU-13",
-   "statement": "Review the list of open-source information sites being monitored [Assignment: organization-defined frequency]."
+   "statement": "Review the list of open-source information sites being monitored [Assignment: organization-defined frequency].",
+   "identity": true
   },
   {
    "id": "AU-13(3)",
    "title": "Unauthorized Replication of Information",
    "group": "Audit and Accountability",
    "parent": "AU-13",
-   "statement": "Employ discovery techniques, processes, and tools to determine if external entities are replicating organizational information in an unauthorized manner."
+   "statement": "Employ discovery techniques, processes, and tools to determine if external entities are replicating organizational information in an unauthorized manner.",
+   "identity": true
   },
   {
    "id": "AU-14",
@@ -2103,7 +2109,8 @@
     "M",
     "H",
     "P"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CA-2(1)",
@@ -2114,7 +2121,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CA-2(2)",
@@ -2124,14 +2132,16 @@
    "statement": "Include as part of control assessments, [Assignment: organization-defined specialized assessment frequency], [Selection: announced; unannounced], [Selection (one or more): in-depth monitoring; security instrumentation; automated security test cases; vulnerability scanning; malicious user testing; insider threat assessment; performance and load testing; data leakage or data loss assessment; [Assignment: organization-defined other forms of assessment] ].",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CA-2(3)",
    "title": "Leveraging Results from External Organizations",
    "group": "Assessment, Authorization, and Monitoring",
    "parent": "CA-2",
-   "statement": "Leverage the results of control assessments performed by [Assignment: organization-defined external organization(s)] on [Assignment: organization-defined system] when the assessment meets [Assignment: organization-defined requirements]."
+   "statement": "Leverage the results of control assessments performed by [Assignment: organization-defined external organization(s)] on [Assignment: organization-defined system] when the assessment meets [Assignment: organization-defined requirements].",
+   "identity": true
   },
   {
    "id": "CA-3",
@@ -2547,7 +2557,8 @@
     "M",
     "H",
     "P"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-4(1)",
@@ -2557,7 +2568,8 @@
    "statement": "Analyze changes to the system in a separate test environment before implementation in an operational environment, looking for security and privacy impacts due to flaws, weaknesses, incompatibility, or intentional malice.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-4(2)",
@@ -2568,7 +2580,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-5",
@@ -2579,7 +2592,8 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-5(1)",
@@ -2589,7 +2603,8 @@
    "statement": "(a) Enforce access restrictions using [Assignment: organization-defined automated mechanisms]; and\n(b) Automatically generate audit records of the enforcement actions.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-5(2)",
@@ -2610,21 +2625,24 @@
    "title": "Dual Authorization",
    "group": "Configuration Management",
    "parent": "CM-5",
-   "statement": "Enforce dual authorization for implementing changes to [Assignment: organization-defined system components and system-level information]."
+   "statement": "Enforce dual authorization for implementing changes to [Assignment: organization-defined system components and system-level information].",
+   "identity": true
   },
   {
    "id": "CM-5(5)",
    "title": "Privilege Limitation for Production and Operation",
    "group": "Configuration Management",
    "parent": "CM-5",
-   "statement": "(a) Limit privileges to change system components and system-related information within a production or operational environment; and\n(b) Review and reevaluate privileges [Assignment: organization-defined frequency]."
+   "statement": "(a) Limit privileges to change system components and system-related information within a production or operational environment; and\n(b) Review and reevaluate privileges [Assignment: organization-defined frequency].",
+   "identity": true
   },
   {
    "id": "CM-5(6)",
    "title": "Limit Library Privileges",
    "group": "Configuration Management",
    "parent": "CM-5",
-   "statement": "Limit privileges to change software resident within software libraries."
+   "statement": "Limit privileges to change software resident within software libraries.",
+   "identity": true
   },
   {
    "id": "CM-5(7)",
@@ -2690,7 +2708,8 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-7(1)",
@@ -2701,7 +2720,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-7(2)",
@@ -2712,21 +2732,24 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-7(3)",
    "title": "Registration Compliance",
    "group": "Configuration Management",
    "parent": "CM-7",
-   "statement": "Ensure compliance with [Assignment: organization-defined registration requirements]."
+   "statement": "Ensure compliance with [Assignment: organization-defined registration requirements].",
+   "identity": true
   },
   {
    "id": "CM-7(4)",
    "title": "Unauthorized Software — Deny-by-exception",
    "group": "Configuration Management",
    "parent": "CM-7",
-   "statement": "(a) Identify [Assignment: organization-defined software programs];\n(b) Employ an allow-all, deny-by-exception policy to prohibit the execution of unauthorized software programs on the system; and\n(c) Review and update the list of unauthorized software programs [Assignment: organization-defined frequency]."
+   "statement": "(a) Identify [Assignment: organization-defined software programs];\n(b) Employ an allow-all, deny-by-exception policy to prohibit the execution of unauthorized software programs on the system; and\n(c) Review and update the list of unauthorized software programs [Assignment: organization-defined frequency].",
+   "identity": true
   },
   {
    "id": "CM-7(5)",
@@ -2737,35 +2760,40 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-7(6)",
    "title": "Confined Environments with Limited Privileges",
    "group": "Configuration Management",
    "parent": "CM-7",
-   "statement": "Require that the following user-installed software execute in a confined physical or virtual machine environment with limited privileges: [Assignment: organization-defined user-installed software]."
+   "statement": "Require that the following user-installed software execute in a confined physical or virtual machine environment with limited privileges: [Assignment: organization-defined user-installed software].",
+   "identity": true
   },
   {
    "id": "CM-7(7)",
    "title": "Code Execution in Protected Environments",
    "group": "Configuration Management",
    "parent": "CM-7",
-   "statement": "Allow execution of binary or machine-executable code only in confined physical or virtual machine environments and with the explicit approval of [Assignment: organization-defined personnel or roles] when such code is:\n  (a) Obtained from sources with limited or no warranty; and/or\n  (b) Without the provision of source code."
+   "statement": "Allow execution of binary or machine-executable code only in confined physical or virtual machine environments and with the explicit approval of [Assignment: organization-defined personnel or roles] when such code is:\n  (a) Obtained from sources with limited or no warranty; and/or\n  (b) Without the provision of source code.",
+   "identity": true
   },
   {
    "id": "CM-7(8)",
    "title": "Binary or Machine Executable Code",
    "group": "Configuration Management",
    "parent": "CM-7",
-   "statement": "(a) Prohibit the use of binary or machine-executable code from sources with limited or no warranty or without the provision of source code; and\n(b) Allow exceptions only for compelling mission or operational requirements and with the approval of the authorizing official."
+   "statement": "(a) Prohibit the use of binary or machine-executable code from sources with limited or no warranty or without the provision of source code; and\n(b) Allow exceptions only for compelling mission or operational requirements and with the approval of the authorizing official.",
+   "identity": true
   },
   {
    "id": "CM-7(9)",
    "title": "Prohibiting The Use of Unauthorized Hardware",
    "group": "Configuration Management",
    "parent": "CM-7",
-   "statement": "(a) Identify [Assignment: organization-defined hardware components];\n(b) Prohibit the use or connection of unauthorized hardware components;\n(c) Review and update the list of authorized hardware components [Assignment: organization-defined frequency]."
+   "statement": "(a) Identify [Assignment: organization-defined hardware components];\n(b) Prohibit the use or connection of unauthorized hardware components;\n(c) Review and update the list of authorized hardware components [Assignment: organization-defined frequency].",
+   "identity": true
   },
   {
    "id": "CM-8",
@@ -2890,14 +2918,16 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-10(1)",
    "title": "Open-source Software",
    "group": "Configuration Management",
    "parent": "CM-10",
-   "statement": "Establish the following restrictions on the use of open-source software: [Assignment: organization-defined restrictions]."
+   "statement": "Establish the following restrictions on the use of open-source software: [Assignment: organization-defined restrictions].",
+   "identity": true
   },
   {
    "id": "CM-11",
@@ -2908,7 +2938,8 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CM-11(1)",
@@ -2922,14 +2953,16 @@
    "title": "Software Installation with Privileged Status",
    "group": "Configuration Management",
    "parent": "CM-11",
-   "statement": "Allow user installation of software only with explicit privileged status."
+   "statement": "Allow user installation of software only with explicit privileged status.",
+   "identity": true
   },
   {
    "id": "CM-11(3)",
    "title": "Automated Enforcement and Monitoring",
    "group": "Configuration Management",
    "parent": "CM-11",
-   "statement": "Enforce and monitor compliance with software installation policies using [Assignment: organization-defined automated mechanisms]."
+   "statement": "Enforce and monitor compliance with software installation policies using [Assignment: organization-defined automated mechanisms].",
+   "identity": true
   },
   {
    "id": "CM-12",
@@ -2964,7 +2997,8 @@
    "id": "CM-14",
    "title": "Signed Components",
    "group": "Configuration Management",
-   "statement": "Prevent the installation of [Assignment: organization-defined software and firmware components] without verification that the component has been digitally signed using a certificate that is recognized and approved by the organization."
+   "statement": "Prevent the installation of [Assignment: organization-defined software and firmware components] without verification that the component has been digitally signed using a certificate that is recognized and approved by the organization.",
+   "identity": true
   },
   {
    "id": "CP-1",
@@ -3410,7 +3444,8 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CP-10(1)",
@@ -3428,7 +3463,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CP-10(3)",
@@ -3445,7 +3481,8 @@
    "statement": "Provide the capability to restore system components within [Assignment: organization-defined restoration time periods] from configuration-controlled and integrity-protected information representing a known, operational state for the components.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "CP-10(5)",
@@ -3459,7 +3496,8 @@
    "title": "Component Protection",
    "group": "Contingency Planning",
    "parent": "CP-10",
-   "statement": "Protect system components used for recovery and reconstitution."
+   "statement": "Protect system components used for recovery and reconstitution.",
+   "identity": true
   },
   {
    "id": "CP-11",
@@ -4404,7 +4442,8 @@
     "M",
     "H",
     "P"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "IR-5(1)",
@@ -4414,7 +4453,8 @@
    "statement": "Track incidents and collect and analyze incident information using [Assignment: organization-defined automated mechanisms].",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "IR-6",
@@ -4822,7 +4862,8 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "MP-2(1)",
@@ -4921,7 +4962,8 @@
     "M",
     "H",
     "P"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "MP-6(1)",
@@ -4931,7 +4973,8 @@
    "statement": "Review, approve, track, document, and verify media sanitization and disposal actions.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "MP-6(2)",
@@ -4941,7 +4984,8 @@
    "statement": "Test sanitization equipment and procedures [Assignment: organization-defined frequency] to ensure that the intended sanitization is being achieved.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "MP-6(3)",
@@ -4951,7 +4995,8 @@
    "statement": "Apply nondestructive sanitization techniques to portable storage devices prior to connecting such devices to the system under the following circumstances: [Assignment: organization-defined circumstances].",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "MP-6(4)",
@@ -4979,14 +5024,16 @@
    "title": "Dual Authorization",
    "group": "Media Protection",
    "parent": "MP-6",
-   "statement": "Enforce dual authorization for the sanitization of [Assignment: organization-defined system media]."
+   "statement": "Enforce dual authorization for the sanitization of [Assignment: organization-defined system media].",
+   "identity": true
   },
   {
    "id": "MP-6(8)",
    "title": "Remote Purging or Wiping of Information",
    "group": "Media Protection",
    "parent": "MP-6",
-   "statement": "Provide the capability to purge or wipe information from [Assignment: organization-defined systems or system components] [Selection: remotely; under [Assignment: organization-defined conditions] ]."
+   "statement": "Provide the capability to purge or wipe information from [Assignment: organization-defined systems or system components] [Selection: remotely; under [Assignment: organization-defined conditions] ].",
+   "identity": true
   },
   {
    "id": "MP-7",
@@ -4997,7 +5044,8 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "MP-7(1)",
@@ -5011,7 +5059,8 @@
    "title": "Prohibit Use of Sanitization-resistant Media",
    "group": "Media Protection",
    "parent": "MP-7",
-   "statement": "Prohibit the use of sanitization-resistant media in organizational systems."
+   "statement": "Prohibit the use of sanitization-resistant media in organizational systems.",
+   "identity": true
   },
   {
    "id": "MP-8",
@@ -5067,28 +5116,32 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "PE-2(1)",
    "title": "Access by Position or Role",
    "group": "Physical and Environmental Protection",
    "parent": "PE-2",
-   "statement": "Authorize physical access to the facility where the system resides based on position or role."
+   "statement": "Authorize physical access to the facility where the system resides based on position or role.",
+   "identity": true
   },
   {
    "id": "PE-2(2)",
    "title": "Two Forms of Identification",
    "group": "Physical and Environmental Protection",
    "parent": "PE-2",
-   "statement": "Require two forms of identification from the following forms of identification for visitor access to the facility where the system resides: [Assignment: organization-defined list of acceptable forms of identification]."
+   "statement": "Require two forms of identification from the following forms of identification for visitor access to the facility where the system resides: [Assignment: organization-defined list of acceptable forms of identification].",
+   "identity": true
   },
   {
    "id": "PE-2(3)",
    "title": "Restrict Unescorted Access",
    "group": "Physical and Environmental Protection",
    "parent": "PE-2",
-   "statement": "Restrict unescorted access to the facility where the system resides to personnel with [Selection (one or more): security clearances for all information contained within the system; formal access authorizations for all information contained within the system; need for access to all information contained within the system; [Assignment: organization-defined physical access authorizations] ]."
+   "statement": "Restrict unescorted access to the facility where the system resides to personnel with [Selection (one or more): security clearances for all information contained within the system; formal access authorizations for all information contained within the system; need for access to all information contained within the system; [Assignment: organization-defined physical access authorizations] ].",
+   "identity": true
   },
   {
    "id": "PE-3",
@@ -5669,7 +5722,8 @@
    "statement": "Centrally manage [Assignment: organization-defined controls and related processes].",
    "baselines": [
     "P"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "PL-10",
@@ -6386,7 +6440,8 @@
     "M",
     "H",
     "P"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "RA-3(1)",
@@ -6398,28 +6453,32 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "RA-3(2)",
    "title": "Use of All-source Intelligence",
    "group": "Risk Assessment",
    "parent": "RA-3",
-   "statement": "Use all-source intelligence to assist in the analysis of risk."
+   "statement": "Use all-source intelligence to assist in the analysis of risk.",
+   "identity": true
   },
   {
    "id": "RA-3(3)",
    "title": "Dynamic Threat Awareness",
    "group": "Risk Assessment",
    "parent": "RA-3",
-   "statement": "Determine the current cyber threat environment on an ongoing basis using [Assignment: organization-defined means]."
+   "statement": "Determine the current cyber threat environment on an ongoing basis using [Assignment: organization-defined means].",
+   "identity": true
   },
   {
    "id": "RA-3(4)",
    "title": "Predictive Cyber Analytics",
    "group": "Risk Assessment",
    "parent": "RA-3",
-   "statement": "Employ the following advanced automation and analytics capabilities to predict and identify risks to [Assignment: organization-defined systems or system components]: [Assignment: organization-defined advanced automation and analytics capabilities]."
+   "statement": "Employ the following advanced automation and analytics capabilities to predict and identify risks to [Assignment: organization-defined systems or system components]: [Assignment: organization-defined advanced automation and analytics capabilities].",
+   "identity": true
   },
   {
    "id": "RA-4",
@@ -7730,42 +7789,48 @@
    "statement": "Isolate security functions from nonsecurity functions.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SC-3(1)",
    "title": "Hardware Separation",
    "group": "System and Communications Protection",
    "parent": "SC-3",
-   "statement": "Employ hardware separation mechanisms to implement security function isolation."
+   "statement": "Employ hardware separation mechanisms to implement security function isolation.",
+   "identity": true
   },
   {
    "id": "SC-3(2)",
    "title": "Access and Flow Control Functions",
    "group": "System and Communications Protection",
    "parent": "SC-3",
-   "statement": "Isolate security functions enforcing access and information flow control from nonsecurity functions and from other security functions."
+   "statement": "Isolate security functions enforcing access and information flow control from nonsecurity functions and from other security functions.",
+   "identity": true
   },
   {
    "id": "SC-3(3)",
    "title": "Minimize Nonsecurity Functionality",
    "group": "System and Communications Protection",
    "parent": "SC-3",
-   "statement": "Minimize the number of nonsecurity functions included within the isolation boundary containing security functions."
+   "statement": "Minimize the number of nonsecurity functions included within the isolation boundary containing security functions.",
+   "identity": true
   },
   {
    "id": "SC-3(4)",
    "title": "Module Coupling and Cohesiveness",
    "group": "System and Communications Protection",
    "parent": "SC-3",
-   "statement": "Implement security functions as largely independent modules that maximize internal cohesiveness within modules and minimize coupling between modules."
+   "statement": "Implement security functions as largely independent modules that maximize internal cohesiveness within modules and minimize coupling between modules.",
+   "identity": true
   },
   {
    "id": "SC-3(5)",
    "title": "Layered Structures",
    "group": "System and Communications Protection",
    "parent": "SC-3",
-   "statement": "Implement security functions as a layered structure minimizing interactions between layers of the design and avoiding any dependence by lower layers on the functionality or correctness of higher layers."
+   "statement": "Implement security functions as a layered structure minimizing interactions between layers of the design and avoiding any dependence by lower layers on the functionality or correctness of higher layers.",
+   "identity": true
   },
   {
    "id": "SC-4",
@@ -7775,7 +7840,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SC-4(1)",
@@ -7789,7 +7855,8 @@
    "title": "Multilevel or Periods Processing",
    "group": "System and Communications Protection",
    "parent": "SC-4",
-   "statement": "Prevent unauthorized information transfer via shared resources in accordance with [Assignment: organization-defined procedures] when system processing explicitly switches between different information classification levels or security categories."
+   "statement": "Prevent unauthorized information transfer via shared resources in accordance with [Assignment: organization-defined procedures] when system processing explicitly switches between different information classification levels or security categories.",
+   "identity": true
   },
   {
    "id": "SC-5",
@@ -8168,20 +8235,23 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SC-11",
    "title": "Trusted Path",
    "group": "System and Communications Protection",
-   "statement": "a. Provide a [Selection: physically; logically] isolated trusted communications path for communications between the user and the trusted components of the system; and\nb. Permit users to invoke the trusted communications path for communications between the user and the following security functions of the system, including at a minimum, authentication and re-authentication: [Assignment: organization-defined security functions]."
+   "statement": "a. Provide a [Selection: physically; logically] isolated trusted communications path for communications between the user and the trusted components of the system; and\nb. Permit users to invoke the trusted communications path for communications between the user and the following security functions of the system, including at a minimum, authentication and re-authentication: [Assignment: organization-defined security functions].",
+   "identity": true
   },
   {
    "id": "SC-11(1)",
    "title": "Irrefutable Communications Path",
    "group": "System and Communications Protection",
    "parent": "SC-11",
-   "statement": "(a) Provide a trusted communications path that is irrefutably distinguishable from other communications paths; and\n(b) Initiate the trusted communications path for communications between the [Assignment: organization-defined security functions] of the system and the user."
+   "statement": "(a) Provide a trusted communications path that is irrefutably distinguishable from other communications paths; and\n(b) Initiate the trusted communications path for communications between the [Assignment: organization-defined security functions] of the system and the user.",
+   "identity": true
   },
   {
    "id": "SC-12",
@@ -8299,14 +8369,16 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SC-15(1)",
    "title": "Physical or Logical Disconnect",
    "group": "System and Communications Protection",
    "parent": "SC-15",
-   "statement": "Provide [Selection (one or more): physical; logical] disconnect of collaborative computing devices in a manner that supports ease of use."
+   "statement": "Provide [Selection (one or more): physical; logical] disconnect of collaborative computing devices in a manner that supports ease of use.",
+   "identity": true
   },
   {
    "id": "SC-15(2)",
@@ -8320,41 +8392,47 @@
    "title": "Disabling and Removal in Secure Work Areas",
    "group": "System and Communications Protection",
    "parent": "SC-15",
-   "statement": "Disable or remove collaborative computing devices and applications from [Assignment: organization-defined systems or system components] in [Assignment: organization-defined secure work areas]."
+   "statement": "Disable or remove collaborative computing devices and applications from [Assignment: organization-defined systems or system components] in [Assignment: organization-defined secure work areas].",
+   "identity": true
   },
   {
    "id": "SC-15(4)",
    "title": "Explicitly Indicate Current Participants",
    "group": "System and Communications Protection",
    "parent": "SC-15",
-   "statement": "Provide an explicit indication of current participants in [Assignment: organization-defined online meetings and teleconferences]."
+   "statement": "Provide an explicit indication of current participants in [Assignment: organization-defined online meetings and teleconferences].",
+   "identity": true
   },
   {
    "id": "SC-16",
    "title": "Transmission of Security and Privacy Attributes",
    "group": "System and Communications Protection",
-   "statement": "Associate [Assignment: organization-defined security and privacy attributes] with information exchanged between systems and between system components."
+   "statement": "Associate [Assignment: organization-defined security and privacy attributes] with information exchanged between systems and between system components.",
+   "identity": true
   },
   {
    "id": "SC-16(1)",
    "title": "Integrity Verification",
    "group": "System and Communications Protection",
    "parent": "SC-16",
-   "statement": "Verify the integrity of transmitted security and privacy attributes."
+   "statement": "Verify the integrity of transmitted security and privacy attributes.",
+   "identity": true
   },
   {
    "id": "SC-16(2)",
    "title": "Anti-spoofing Mechanisms",
    "group": "System and Communications Protection",
    "parent": "SC-16",
-   "statement": "Implement anti-spoofing mechanisms to prevent adversaries from falsifying the security attributes indicating the successful application of the security process."
+   "statement": "Implement anti-spoofing mechanisms to prevent adversaries from falsifying the security attributes indicating the successful application of the security process.",
+   "identity": true
   },
   {
    "id": "SC-16(3)",
    "title": "Cryptographic Binding",
    "group": "System and Communications Protection",
    "parent": "SC-16",
-   "statement": "Implement [Assignment: organization-defined mechanisms or techniques] to bind security and privacy attributes to transmitted information."
+   "statement": "Implement [Assignment: organization-defined mechanisms or techniques] to bind security and privacy attributes to transmitted information.",
+   "identity": true
   },
   {
    "id": "SC-17",
@@ -8375,42 +8453,48 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SC-18(1)",
    "title": "Identify Unacceptable Code and Take Corrective Actions",
    "group": "System and Communications Protection",
    "parent": "SC-18",
-   "statement": "Identify [Assignment: organization-defined unacceptable mobile code] and take [Assignment: organization-defined corrective actions]."
+   "statement": "Identify [Assignment: organization-defined unacceptable mobile code] and take [Assignment: organization-defined corrective actions].",
+   "identity": true
   },
   {
    "id": "SC-18(2)",
    "title": "Acquisition, Development, and Use",
    "group": "System and Communications Protection",
    "parent": "SC-18",
-   "statement": "Verify that the acquisition, development, and use of mobile code to be deployed in the system meets [Assignment: organization-defined mobile code requirements]."
+   "statement": "Verify that the acquisition, development, and use of mobile code to be deployed in the system meets [Assignment: organization-defined mobile code requirements].",
+   "identity": true
   },
   {
    "id": "SC-18(3)",
    "title": "Prevent Downloading and Execution",
    "group": "System and Communications Protection",
    "parent": "SC-18",
-   "statement": "Prevent the download and execution of [Assignment: organization-defined unacceptable mobile code]."
+   "statement": "Prevent the download and execution of [Assignment: organization-defined unacceptable mobile code].",
+   "identity": true
   },
   {
    "id": "SC-18(4)",
    "title": "Prevent Automatic Execution",
    "group": "System and Communications Protection",
    "parent": "SC-18",
-   "statement": "Prevent the automatic execution of mobile code in [Assignment: organization-defined software applications] and enforce [Assignment: organization-defined actions] prior to executing the code."
+   "statement": "Prevent the automatic execution of mobile code in [Assignment: organization-defined software applications] and enforce [Assignment: organization-defined actions] prior to executing the code.",
+   "identity": true
   },
   {
    "id": "SC-18(5)",
    "title": "Allow Execution Only in Confined Environments",
    "group": "System and Communications Protection",
    "parent": "SC-18",
-   "statement": "Allow execution of permitted mobile code only in confined virtual machine environments."
+   "statement": "Allow execution of permitted mobile code only in confined virtual machine environments.",
+   "identity": true
   },
   {
    "id": "SC-19",
@@ -8679,14 +8763,16 @@
    "id": "SC-32",
    "title": "System Partitioning",
    "group": "System and Communications Protection",
-   "statement": "Partition the system into [Assignment: organization-defined system components] residing in separate [Selection: physical; logical] domains or environments based on [Assignment: organization-defined circumstances for the physical or logical separation of components]."
+   "statement": "Partition the system into [Assignment: organization-defined system components] residing in separate [Selection: physical; logical] domains or environments based on [Assignment: organization-defined circumstances for the physical or logical separation of components].",
+   "identity": true
   },
   {
    "id": "SC-32(1)",
    "title": "Separate Physical Domains for Privileged Functions",
    "group": "System and Communications Protection",
    "parent": "SC-32",
-   "statement": "Partition privileged functions into separate physical domains."
+   "statement": "Partition privileged functions into separate physical domains.",
+   "identity": true
   },
   {
    "id": "SC-33",
@@ -8775,21 +8861,24 @@
     "L",
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SC-39(1)",
    "title": "Hardware Separation",
    "group": "System and Communications Protection",
    "parent": "SC-39",
-   "statement": "Implement hardware separation mechanisms to facilitate process isolation."
+   "statement": "Implement hardware separation mechanisms to facilitate process isolation.",
+   "identity": true
   },
   {
    "id": "SC-39(2)",
    "title": "Separate Execution Domain Per Thread",
    "group": "System and Communications Protection",
    "parent": "SC-39",
-   "statement": "Maintain a separate execution domain for each thread in [Assignment: organization-defined multi-threaded processing]."
+   "statement": "Maintain a separate execution domain for each thread in [Assignment: organization-defined multi-threaded processing].",
+   "identity": true
   },
   {
    "id": "SC-40",
@@ -8829,7 +8918,8 @@
    "id": "SC-41",
    "title": "Port and I/O Device Access",
    "group": "System and Communications Protection",
-   "statement": "[Selection: physically; logically] disable or remove [Assignment: organization-defined connection ports or input/output devices] on the following systems or system components: [Assignment: organization-defined systems or system components]."
+   "statement": "[Selection: physically; logically] disable or remove [Assignment: organization-defined connection ports or input/output devices] on the following systems or system components: [Assignment: organization-defined systems or system components].",
+   "identity": true
   },
   {
    "id": "SC-42",
@@ -8876,7 +8966,8 @@
    "id": "SC-43",
    "title": "Usage Restrictions",
    "group": "System and Communications Protection",
-   "statement": "a. Establish usage restrictions and implementation guidelines for the following system components: [Assignment: organization-defined components]; and\nb. Authorize, monitor, and control the use of such components within the system."
+   "statement": "a. Establish usage restrictions and implementation guidelines for the following system components: [Assignment: organization-defined components]; and\nb. Authorize, monitor, and control the use of such components within the system.",
+   "identity": true
   },
   {
    "id": "SC-44",
@@ -9414,7 +9505,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-7(1)",
@@ -9425,7 +9517,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-7(2)",
@@ -9435,14 +9528,16 @@
    "statement": "Employ automated tools that provide notification to [Assignment: organization-defined personnel or roles] upon discovering discrepancies during integrity verification.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-7(3)",
    "title": "Centrally Managed Integrity Tools",
    "group": "System and Information Integrity",
    "parent": "SI-7",
-   "statement": "Employ centrally managed integrity verification tools."
+   "statement": "Employ centrally managed integrity verification tools.",
+   "identity": true
   },
   {
    "id": "SI-7(4)",
@@ -9459,14 +9554,16 @@
    "statement": "Automatically [Selection (one or more): shut down the system; restart the system; implement [Assignment: organization-defined controls] ] when integrity violations are discovered.",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-7(6)",
    "title": "Cryptographic Protection",
    "group": "System and Information Integrity",
    "parent": "SI-7",
-   "statement": "Implement cryptographic mechanisms to detect unauthorized changes to software, firmware, and information."
+   "statement": "Implement cryptographic mechanisms to detect unauthorized changes to software, firmware, and information.",
+   "identity": true
   },
   {
    "id": "SI-7(7)",
@@ -9477,28 +9574,32 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-7(8)",
    "title": "Auditing Capability for Significant Events",
    "group": "System and Information Integrity",
    "parent": "SI-7",
-   "statement": "Upon detection of a potential integrity violation, provide the capability to audit the event and initiate the following actions: [Selection (one or more): generate an audit record; alert current user; alert [Assignment: organization-defined personnel or roles]; [Assignment: organization-defined other actions] ]."
+   "statement": "Upon detection of a potential integrity violation, provide the capability to audit the event and initiate the following actions: [Selection (one or more): generate an audit record; alert current user; alert [Assignment: organization-defined personnel or roles]; [Assignment: organization-defined other actions] ].",
+   "identity": true
   },
   {
    "id": "SI-7(9)",
    "title": "Verify Boot Process",
    "group": "System and Information Integrity",
    "parent": "SI-7",
-   "statement": "Verify the integrity of the boot process of the following system components: [Assignment: organization-defined system components]."
+   "statement": "Verify the integrity of the boot process of the following system components: [Assignment: organization-defined system components].",
+   "identity": true
   },
   {
    "id": "SI-7(10)",
    "title": "Protection of Boot Firmware",
    "group": "System and Information Integrity",
    "parent": "SI-7",
-   "statement": "Implement the following mechanisms to protect the integrity of boot firmware in [Assignment: organization-defined system components]: [Assignment: organization-defined mechanisms]."
+   "statement": "Implement the following mechanisms to protect the integrity of boot firmware in [Assignment: organization-defined system components]: [Assignment: organization-defined mechanisms].",
+   "identity": true
   },
   {
    "id": "SI-7(11)",
@@ -9512,7 +9613,8 @@
    "title": "Integrity Verification",
    "group": "System and Information Integrity",
    "parent": "SI-7",
-   "statement": "Require that the integrity of the following user-installed software be verified prior to execution: [Assignment: organization-defined user-installed software]."
+   "statement": "Require that the integrity of the following user-installed software be verified prior to execution: [Assignment: organization-defined user-installed software].",
+   "identity": true
   },
   {
    "id": "SI-7(13)",
@@ -9536,21 +9638,24 @@
    "statement": "Implement cryptographic mechanisms to authenticate the following software or firmware components prior to installation: [Assignment: organization-defined software or firmware components].",
    "baselines": [
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-7(16)",
    "title": "Time Limit on Process Execution Without Supervision",
    "group": "System and Information Integrity",
    "parent": "SI-7",
-   "statement": "Prohibit processes from executing without supervision for more than [Assignment: organization-defined time period]."
+   "statement": "Prohibit processes from executing without supervision for more than [Assignment: organization-defined time period].",
+   "identity": true
   },
   {
    "id": "SI-7(17)",
    "title": "Runtime Application Self-protection",
    "group": "System and Information Integrity",
    "parent": "SI-7",
-   "statement": "Implement [Assignment: organization-defined controls] for application self-protection at runtime."
+   "statement": "Implement [Assignment: organization-defined controls] for application self-protection at runtime.",
+   "identity": true
   },
   {
    "id": "SI-8",
@@ -9560,7 +9665,8 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-8(1)",
@@ -9578,14 +9684,16 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-8(3)",
    "title": "Continuous Learning Capability",
    "group": "System and Information Integrity",
    "parent": "SI-8",
-   "statement": "Implement spam protection mechanisms with a learning capability to more effectively identify legitimate communications traffic."
+   "statement": "Implement spam protection mechanisms with a learning capability to more effectively identify legitimate communications traffic.",
+   "identity": true
   },
   {
    "id": "SI-9",
@@ -9601,49 +9709,56 @@
    "baselines": [
     "M",
     "H"
-   ]
+   ],
+   "identity": true
   },
   {
    "id": "SI-10(1)",
    "title": "Manual Override Capability",
    "group": "System and Information Integrity",
    "parent": "SI-10",
-   "statement": "(a) Provide a manual override capability for input validation of the following information inputs: [Assignment: organization-defined information inputs];\n(b) Restrict the use of the manual override capability to only [Assignment: organization-defined authorized individuals]; and\n(c) Audit the use of the manual override capability."
+   "statement": "(a) Provide a manual override capability for input validation of the following information inputs: [Assignment: organization-defined information inputs];\n(b) Restrict the use of the manual override capability to only [Assignment: organization-defined authorized individuals]; and\n(c) Audit the use of the manual override capability.",
+   "identity": true
   },
   {
    "id": "SI-10(2)",
    "title": "Review and Resolve Errors",
    "group": "System and Information Integrity",
    "parent": "SI-10",
-   "statement": "Review and resolve input validation errors within [Assignment: organization-defined time period]."
+   "statement": "Review and resolve input validation errors within [Assignment: organization-defined time period].",
+   "identity": true
   },
   {
    "id": "SI-10(3)",
    "title": "Predictable Behavior",
    "group": "System and Information Integrity",
    "parent": "SI-10",
-   "statement": "Verify that the system behaves in a predictable and documented manner when invalid inputs are received."
+   "statement": "Verify that the system behaves in a predictable and documented manner when invalid inputs are received.",
+   "identity": true
   },
   {
    "id": "SI-10(4)",
    "title": "Timing Interactions",
    "group": "System and Information Integrity",
    "parent": "SI-10",
-   "statement": "Account for timing interactions among system components in determining appropriate responses for invalid inputs."
+   "statement": "Account for timing interactions among system components in determining appropriate responses for invalid inputs.",
+   "identity": true
   },
   {
    "id": "SI-10(5)",
    "title": "Restrict Inputs to Trusted Sources and Approved Formats",
    "group": "System and Information Integrity",
    "parent": "SI-10",
-   "statement": "Restrict the use of information inputs to [Assignment: organization-defined trusted sources] and/or [Assignment: organization-defined formats]."
+   "statement": "Restrict the use of information inputs to [Assignment: organization-defined trusted sources] and/or [Assignment: organization-defined formats].",
+   "identity": true
   },
   {
    "id": "SI-10(6)",
    "title": "Injection Prevention",
    "group": "System and Information Integrity",
    "parent": "SI-10",
-   "statement": "Prevent untrusted data injections."
+   "statement": "Prevent untrusted data injections.",
+   "identity": true
   },
   {
    "id": "SI-11",
