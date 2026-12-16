@@ -231,20 +231,21 @@
        "minLength": 1
       }
      },
-     "sp80053": {
+     "sp80053Site": {
       "type": "array",
       "items": {
        "type": "string",
        "minLength": 1
       },
-      "description": "Control ids (controls.json)"
+      "description": "Site-authored refinements: SP 800-53 controls (controls.json) beyond the official base. The base comes from the official SP 1800-35 Vol E mapping of the component's sp1835 ids (data/crosswalks/sp1835--sp80053.json)."
      },
-     "csf": {
+     "csfSite": {
       "type": "array",
       "items": {
        "type": "string",
        "minLength": 1
-      }
+      },
+      "description": "Site-authored refinements: CSF 2.0 subcategories beyond the official SP 1800-35 base (data/crosswalks/sp1835--csf.json)."
      },
      "ztmm": {
       "type": "array",
@@ -347,8 +348,8 @@
      "sp800207Roles",
      "definedIn",
      "themes",
-     "sp80053",
-     "csf",
+     "sp80053Site",
+     "csfSite",
      "ztmm",
      "dowCapabilities",
      "citations",

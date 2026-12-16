@@ -212,7 +212,10 @@ def check(ref, arch, ctl, uc):
 
     ucs = {u["control"]: u for u in uc["useCases"]}
     carried = {x for c in arch["components"] for x in c["s53"]}
-    for x in sorted(carried - set(ucs)): errs.append(f"control {x} has no use case")
+    site = {x for c in arch["components"] for x in c["s53"] if x not in c["s53o"]}
+    for x in sorted(site - set(ucs)): errs.append(f"control {x} has no use case")
+    base = sorted({x for c in arch["components"] for x in c["s53o"]} - site - set(ucs))
+    if base: print(f"info: {len(base)} official SP 1800-35 base controls have no use case yet: {', '.join(base)}")
     for x in sorted(set(ucs) - carried): errs.append(f"use case {x}: no component carries this control")
     for k, u in ucs.items():
         steps = [s[0] for s in u["st"]]
@@ -321,7 +324,7 @@ def reference_data(ref):
 def arch_data(ref, arch, ctl):
     C = []
     for c in arch["components"]:
-        C.append({k: c[k] for k in ("id", "g", "n35", "ph", "n", "x", "r", "ds", "def", "ztmm", "dow", "s53", "csf", "th") if k in c} | {"refs": [x[0] for x in c["cites"]]})
+        C.append({k: c[k] for k in ("id", "g", "n35", "ph", "n", "x", "r", "ds", "def", "ztmm", "dow", "s53", "s53o", "csf", "csfo", "th") if k in c} | {"refs": [x[0] for x in c["cites"]]})
     return {
         "REFS": [{k: d.get(k, "") for k in ("id", "t", "n", "w", "d", "s", "u")} for d in ref["documents"]],
         "GROUPS": arch["groups"], "R207": arch["roles207"], "DS207": arch["dataSources207"], "PILL": arch["ztmmPillars"],

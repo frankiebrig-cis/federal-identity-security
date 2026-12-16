@@ -518,8 +518,8 @@ def sp80063(vol):
 def main():
     arch = json.loads((ROOT / "data/architecture.json").read_text())
     uc = json.loads((ROOT / "data/use-cases.json").read_text())
-    used53 = {x for c in arch["components"] for x in c["sp80053"]} | {u["control"] for u in uc["useCases"]}
-    usedcsf = {x for c in arch["components"] for x in c["csf"]} | {x for u in uc["useCases"] for x in u["csf"]}
+    used53 = {x for c in arch["components"] for x in c["sp80053Site"]} | {u["control"] for u in uc["useCases"]}
+    usedcsf = {x for c in arch["components"] for x in c["csfSite"]} | {x for u in uc["useCases"] for x in u["csf"]}
     xw171 = json.loads((ROOT / "data/crosswalks.json").read_text())
     save(CAT / "sp80053.json", sp80053(used53))
     save(CAT / "csf.json", csf(usedcsf))

@@ -4,6 +4,14 @@
  "sp80053": {
   "source": "NIST SP 800-53 Release 5.2.0 and SP 800-53B (NIST OSCAL content)",
   "controls": {
+   "AC-1": {
+    "title": "Policy and Procedures",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
    "AC-2": {
     "title": "Account Management",
     "baselines": [
@@ -123,8 +131,24 @@
      "H"
     ]
    },
+   "AC-18": {
+    "title": "Wireless Access",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
    "AC-19": {
     "title": "Access Control for Mobile Devices",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AC-20": {
+    "title": "Use of External Systems",
     "baselines": [
      "L",
      "M",
@@ -166,6 +190,13 @@
      "H"
     ]
    },
+   "AU-7": {
+    "title": "Audit Record Reduction and Report Generation",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
    "AU-11": {
     "title": "Audit Record Retention",
     "baselines": [
@@ -176,6 +207,18 @@
    },
    "AU-12": {
     "title": "Audit Record Generation",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "AU-13": {
+    "title": "Monitoring for Information Disclosure",
+    "baselines": []
+   },
+   "CA-2": {
+    "title": "Control Assessments",
     "baselines": [
      "L",
      "M",
@@ -198,8 +241,32 @@
      "H"
     ]
    },
+   "CM-4": {
+    "title": "Impact Analyses",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CM-5": {
+    "title": "Access Restrictions for Change",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
    "CM-6": {
     "title": "Configuration Settings",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CM-7": {
+    "title": "Least Functionality",
     "baselines": [
      "L",
      "M",
@@ -214,9 +281,45 @@
      "H"
     ]
    },
+   "CM-10": {
+    "title": "Software Usage Restrictions",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "CM-11": {
+    "title": "User-installed Software",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
    "CM-12": {
     "title": "Information Location",
     "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "CM-14": {
+    "title": "Signed Components",
+    "baselines": []
+   },
+   "CP-10": {
+    "title": "System Recovery and Reconstitution",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-1": {
+    "title": "Policy and Procedures",
+    "baselines": [
+     "L",
      "M",
      "H"
     ]
@@ -257,6 +360,13 @@
     "title": "Acceptance of PIV Credentials",
     "baselines": [
      "L",
+     "M",
+     "H"
+    ]
+   },
+   "IA-3": {
+    "title": "Device Identification and Authentication",
+    "baselines": [
      "M",
      "H"
     ]
@@ -380,12 +490,56 @@
      "H"
     ]
    },
+   "IR-5": {
+    "title": "Incident Monitoring",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "MP-2": {
+    "title": "Media Access",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
    "MP-3": {
     "title": "Media Marking",
     "baselines": [
      "M",
      "H"
     ]
+   },
+   "MP-6": {
+    "title": "Media Sanitization",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "MP-7": {
+    "title": "Media Use",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "PE-2": {
+    "title": "Physical Access Authorizations",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "PL-9": {
+    "title": "Central Management",
+    "baselines": []
    },
    "PM-5": {
     "title": "System Inventory",
@@ -419,6 +573,14 @@
      "H"
     ]
    },
+   "RA-3": {
+    "title": "Risk Assessment",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
    "RA-5": {
     "title": "Vulnerability Monitoring and Scanning",
     "baselines": [
@@ -430,6 +592,19 @@
    "SA-15(13)": {
     "title": "Logging Syntax",
     "baselines": []
+   },
+   "SC-3": {
+    "title": "Security Function Isolation",
+    "baselines": [
+     "H"
+    ]
+   },
+   "SC-4": {
+    "title": "Information in Shared System Resources",
+    "baselines": [
+     "M",
+     "H"
+    ]
    },
    "SC-7": {
     "title": "Boundary Protection",
@@ -453,6 +628,17 @@
      "H"
     ]
    },
+   "SC-10": {
+    "title": "Network Disconnect",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SC-11": {
+    "title": "Trusted Path",
+    "baselines": []
+   },
    "SC-12": {
     "title": "Cryptographic Key Establishment and Management",
     "baselines": [
@@ -469,8 +655,27 @@
      "H"
     ]
    },
+   "SC-15": {
+    "title": "Collaborative Computing Devices and Applications",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SC-16": {
+    "title": "Transmission of Security and Privacy Attributes",
+    "baselines": []
+   },
    "SC-17": {
     "title": "Public Key Infrastructure Certificates",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SC-18": {
+    "title": "Mobile Code",
     "baselines": [
      "M",
      "H"
@@ -496,6 +701,26 @@
      "M",
      "H"
     ]
+   },
+   "SC-32": {
+    "title": "System Partitioning",
+    "baselines": []
+   },
+   "SC-39": {
+    "title": "Process Isolation",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
+   },
+   "SC-41": {
+    "title": "Port and I/O Device Access",
+    "baselines": []
+   },
+   "SC-43": {
+    "title": "Usage Restrictions",
+    "baselines": []
    },
    "SI-2": {
     "title": "Flaw Remediation",
@@ -532,6 +757,27 @@
      "M",
      "H"
     ]
+   },
+   "SI-7": {
+    "title": "Software, Firmware, and Information Integrity",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SI-8": {
+    "title": "Spam Protection",
+    "baselines": [
+     "M",
+     "H"
+    ]
+   },
+   "SI-10": {
+    "title": "Information Input Validation",
+    "baselines": [
+     "M",
+     "H"
+    ]
    }
   }
  },
@@ -540,13 +786,26 @@
   "titles": {
    "DE.AE-02": "Potentially adverse events are analyzed",
    "DE.AE-03": "Information is correlated from multiple sources",
+   "DE.AE-04": "The estimated impact and scope of adverse events are understood",
+   "DE.CM-01": "Networks and network services are monitored to find potentially adverse events",
    "DE.CM-03": "Personnel activity and technology usage are monitored",
    "DE.CM-09": "Hardware, software and runtime environments are monitored",
+   "GV.OC-03": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
+   "GV.PO": "Policy",
+   "GV.RM-03": "Cybersecurity risk management activities and outcomes are included in enterprise risk management processes",
+   "GV.RR-02": "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",
+   "GV.SC-02": "Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
    "ID.AM-01": "Hardware inventories are maintained",
    "ID.AM-02": "Software, service and system inventories are maintained",
+   "ID.AM-03": "Representations of the organization's authorized network communication and internal and external network data flows are maintained",
    "ID.AM-07": "Data and metadata inventories are maintained",
+   "ID.AM-08": "Systems, hardware, software, services, and data are managed throughout their life cycles",
+   "ID.IM-02": "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
+   "ID.IM-03": "Improvements are identified from execution of operational processes, procedures, and activities",
    "ID.RA-01": "Vulnerabilities in assets are identified and recorded",
    "ID.RA-02": "Threat intelligence is received",
+   "ID.RA-03": "Internal and external threats to the organization are identified and recorded",
+   "ID.RA-09": "The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
    "PR.AA-01": "Identities and credentials for users, services and hardware are managed",
    "PR.AA-02": "Identities are proofed and bound to credentials",
    "PR.AA-03": "Users, services and hardware are authenticated",
@@ -554,11 +813,16 @@
    "PR.AA-05": "Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",
    "PR.DS-01": "Data at rest is protected",
    "PR.DS-02": "Data in transit is protected",
+   "PR.DS-10": "The confidentiality, integrity, and availability of data-in-use are protected",
    "PR.IR-01": "Networks and environments are protected from unauthorized logical access",
    "PR.PS-01": "Configuration management practices are applied",
    "PR.PS-02": "Software is maintained, replaced and removed commensurate with risk",
    "PR.PS-04": "Log records are generated for continuous monitoring",
-   "RS.MI-01": "Incidents are contained"
+   "RS.AN-03": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+   "RS.MA-01": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+   "RS.MA-03": "Incidents are categorized and prioritized",
+   "RS.MI-01": "Incidents are contained",
+   "RS.MI-02": "Incidents are eradicated"
   }
  }
 }

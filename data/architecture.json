@@ -250,13 +250,8 @@
     "mfa",
     "npe"
    ],
-   "sp80053": [
-    "AC-3",
-    "AC-24"
-   ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -338,13 +333,11 @@
     "mfa",
     "fed"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AC-12",
     "SC-23"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -405,14 +398,10 @@
    "themes": [
     "mfa"
    ],
-   "sp80053": [
-    "AC-4",
-    "AC-17",
-    "SC-7",
+   "sp80053Site": [
     "SC-8(1)"
    ],
-   "csf": [
-    "PR.IR-01",
+   "csfSite": [
     "PR.DS-02"
    ],
    "ztmm": [
@@ -479,17 +468,14 @@
     "npe",
     "fed"
    ],
-   "sp80053": [
-    "AC-3",
+   "sp80053Site": [
     "IA-9",
     "IA-13(2)",
-    "SC-8",
-    "SC-23"
+    "SC-8"
    ],
-   "csf": [
+   "csfSite": [
     "PR.AA-03",
     "PR.AA-04",
-    "PR.AA-05",
     "PR.DS-02"
    ],
    "ztmm": [
@@ -561,8 +547,7 @@
     "lc",
     "inv"
    ],
-   "sp80053": [
-    "AC-2",
+   "sp80053Site": [
     "AC-2(1)",
     "AC-2(3)",
     "IA-4",
@@ -570,9 +555,7 @@
     "PS-4",
     "PS-5"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -671,14 +654,12 @@
    "themes": [
     "lc"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "IA-12",
     "IA-12(2)",
     "IA-12(3)"
    ],
-   "csf": [
-    "PR.AA-02"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -753,16 +734,13 @@
     "lc",
     "inv"
    ],
-   "sp80053": [
-    "AC-2",
+   "sp80053Site": [
     "AC-2(9)",
-    "AC-6",
     "CM-8",
     "IA-4",
     "IA-9"
    ],
-   "csf": [
-    "PR.AA-01",
+   "csfSite": [
     "ID.AM-02"
    ],
    "ztmm": [
@@ -872,13 +850,11 @@
     "npe",
     "pqc"
    ],
-   "sp80053": [
-    "IA-5",
+   "sp80053Site": [
     "IA-9",
     "SC-12"
    ],
-   "csf": [
-    "PR.AA-01",
+   "csfSite": [
     "PR.AA-03"
    ],
    "ztmm": [
@@ -970,13 +946,11 @@
     "lc",
     "pqc"
    ],
-   "sp80053": [
-    "IA-5",
+   "sp80053Site": [
     "IA-2(12)"
    ],
-   "csf": [
-    "PR.AA-01",
-    "PR.AA-02"
+   "csfSite": [
+    "PR.AA-01"
    ],
    "ztmm": [
     {
@@ -1073,14 +1047,11 @@
     "fed",
     "mfa"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "SC-17",
     "IA-5(2)"
    ],
-   "csf": [
-    "PR.AA-03",
-    "PR.DS-02"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -1174,12 +1145,12 @@
     "fed",
     "inv"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "SC-12",
     "SC-13",
     "IA-13(1)"
    ],
-   "csf": [
+   "csfSite": [
     "PR.DS-01",
     "PR.DS-02"
    ],
@@ -1280,8 +1251,7 @@
     "mfa",
     "fed"
    ],
-   "sp80053": [
-    "IA-2",
+   "sp80053Site": [
     "IA-2(1)",
     "IA-2(2)",
     "IA-2(8)",
@@ -1289,9 +1259,7 @@
     "IA-11",
     "IA-13"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -1385,14 +1353,13 @@
    "themes": [
     "fed"
    ],
-   "sp80053": [
-    "IA-8",
+   "sp80053Site": [
     "IA-8(1)",
     "IA-8(2)",
     "IA-8(4)",
     "IA-13"
    ],
-   "csf": [
+   "csfSite": [
     "PR.AA-04"
    ],
    "ztmm": [
@@ -1487,14 +1454,13 @@
     "npe",
     "pqc"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "IA-13",
     "IA-13(1)",
     "IA-13(3)",
     "SC-23"
    ],
-   "csf": [
-    "PR.AA-04",
+   "csfSite": [
     "PR.AA-05"
    ],
    "ztmm": [
@@ -1574,12 +1540,10 @@
     "pam",
     "npe"
    ],
-   "sp80053": [
-    "AC-3",
-    "AC-6",
+   "sp80053Site": [
     "AC-16"
    ],
-   "csf": [
+   "csfSite": [
     "PR.AA-05"
    ],
    "ztmm": [
@@ -1672,13 +1636,13 @@
    "themes": [
     "pam"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AC-2(7)",
     "AC-6(2)",
     "AC-6(5)",
     "AC-6(9)"
    ],
-   "csf": [
+   "csfSite": [
     "PR.AA-05"
    ],
    "ztmm": [
@@ -1759,15 +1723,11 @@
     "pam",
     "npe"
    ],
-   "sp80053": [
-    "AC-2",
-    "AC-5",
-    "AC-6",
+   "sp80053Site": [
     "AC-6(7)"
    ],
-   "csf": [
-    "PR.AA-01",
-    "PR.AA-05"
+   "csfSite": [
+    "PR.AA-01"
    ],
    "ztmm": [
     {
@@ -1866,12 +1826,12 @@
    "themes": [
     "inv"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "CM-8",
     "CA-7",
     "PM-5"
    ],
-   "csf": [
+   "csfSite": [
     "ID.AM-01",
     "ID.AM-02"
    ],
@@ -1953,14 +1913,8 @@
     "inv",
     "mfa"
    ],
-   "sp80053": [
-    "CM-2",
-    "CM-6",
-    "AC-19"
-   ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -2019,13 +1973,8 @@
    "themes": [
     "log"
    ],
-   "sp80053": [
-    "SI-3",
-    "SI-4"
-   ],
-   "csf": [
-    "DE.CM-09"
-   ],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -2080,14 +2029,12 @@
     "inv",
     "pam"
    ],
-   "sp80053": [
-    "RA-5",
+   "sp80053Site": [
     "SI-2",
     "SI-2(7)",
     "CM-6"
    ],
-   "csf": [
-    "ID.RA-01",
+   "csfSite": [
     "PR.PS-02"
    ],
    "ztmm": [
@@ -2170,14 +2117,14 @@
    "themes": [
     "log"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AU-2",
     "AU-3",
     "AU-11",
     "AU-12",
     "SA-15(13)"
    ],
-   "csf": [
+   "csfSite": [
     "PR.PS-04"
    ],
    "ztmm": [
@@ -2247,15 +2194,11 @@
    "themes": [
     "log"
    ],
-   "sp80053": [
-    "AU-6",
+   "sp80053Site": [
     "AU-6(3)",
-    "SI-4",
-    "IR-4"
+    "SI-4"
    ],
-   "csf": [
-    "DE.AE-02",
-    "DE.AE-03",
+   "csfSite": [
     "RS.MI-01"
    ],
    "ztmm": [
@@ -2328,15 +2271,13 @@
     "fed",
     "npe"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "SI-4",
     "AC-2(12)",
     "AC-2(13)",
     "AU-6"
    ],
-   "csf": [
-    "DE.CM-03"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -2408,12 +2349,11 @@
     "mfa",
     "lc"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AC-12",
-    "IA-11",
-    "SI-4"
+    "IA-11"
    ],
-   "csf": [
+   "csfSite": [
     "DE.CM-03",
     "PR.AA-05"
    ],
@@ -2489,11 +2429,11 @@
    "themes": [
     "log"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "PM-16",
     "SI-5"
    ],
-   "csf": [
+   "csfSite": [
     "ID.RA-02"
    ],
    "ztmm": [
@@ -2547,13 +2487,13 @@
    "themes": [
     "inv"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "RA-2",
     "AC-16",
     "CM-12",
     "MP-3"
    ],
-   "csf": [
+   "csfSite": [
     "ID.AM-07"
    ],
    "ztmm": [
@@ -2615,17 +2555,12 @@
    "themes": [
     "pqc"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AC-3",
     "AC-4",
-    "SC-8",
-    "SC-28",
     "SC-28(1)"
    ],
-   "csf": [
-    "PR.DS-01",
-    "PR.DS-02"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "data",
@@ -2706,8 +2641,8 @@
     "SP 1800-35 security analytics: security controls validation"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -2750,8 +2685,8 @@
     "SP 1800-35 security analytics: network discovery"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -2798,8 +2733,8 @@
     "SP 1800-35 security analytics: security monitoring"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -2842,8 +2777,8 @@
     "SP 1800-35 security analytics: application protection and response"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
@@ -2890,8 +2825,8 @@
     "SP 1800-35 security analytics: network monitoring"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "net",
@@ -2938,8 +2873,8 @@
     "SP 1800-35 security analytics: traffic inspection"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "net",
@@ -2982,8 +2917,8 @@
     "SP 1800-35 security analytics: endpoint monitoring"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3024,8 +2959,8 @@
     "SP 1800-35 security analytics: firmware assurance"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3063,8 +2998,8 @@
     "SP 1800-35 security analytics: centralized management"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -3102,8 +3037,8 @@
     "SP 1800-35 data security: data integrity"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "data",
@@ -3141,8 +3076,8 @@
     "SP 1800-35 data security: data availability"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "data",
@@ -3183,8 +3118,8 @@
     "SP 1800-35 data security: auditing and compliance"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -3224,8 +3159,8 @@
     "SP 1800-35 resource protection: application connector"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
@@ -3272,8 +3207,8 @@
     "SP 1800-35 resource protection: cloud workload protection"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
@@ -3316,8 +3251,8 @@
     "SP 1800-35 resource protection: cloud security posture management"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3364,8 +3299,8 @@
     "SP 1800-35 Volume E mappings: Endpoint security: endpoint compliance"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3410,8 +3345,8 @@
     "SP 1800-35 Volume E mappings: Resource protection: PaaS/Kubernetes security"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
@@ -3451,8 +3386,8 @@
     "SP 1800-35 Volume E mappings: General: remote connectivity"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "net",
@@ -3497,8 +3432,8 @@
     "SP 1800-35 Volume E mappings: General: configuration management"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3541,8 +3476,8 @@
     "SP 1800-35 Volume E mappings: General: secure admin workstation"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3585,8 +3520,8 @@
     "SP 1800-35 Volume E mappings: General: virtual desktop"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
