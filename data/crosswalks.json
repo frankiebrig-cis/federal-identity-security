@@ -1,18 +1,18 @@
 {
- "$about": "Official crosswalks used to place framework requirements on architecture components. sp171r3: SP 800-53 source controls for each SP 800-171 Rev 3 requirement, from NIST's OSCAL catalog. r2toR3: the Rev 3 requirement(s) that carry each Rev 2 requirement (used for DFARS 7012 and CMMC Level 2). sp80063: which component each SP 800-63-4 assurance level governs, from the volume that defines it. build/build.py computes the component mapping from these and data/architecture.json. sp80063Controls: the SP 800-53 controls whose use cases apply each SP 800-63-4 level (alignment by control intent: IA-12 cites SP 800-63A, IA-2 and IA-5 cite SP 800-63B, IA-8 and IA-13 cover federation and assertions).",
+ "$about": "Official crosswalks used to place framework requirements on architecture components. sp171r3: SP 800-53 source controls for each SP 800-171 Rev 3 requirement, from NIST's OSCAL catalog. r2toR3: the Rev 3 requirement(s) that carry each Rev 2 requirement (used for DFARS 7012 and CMMC Level 2). sp80063: which component each SP 800-63-4 assurance level governs, from the volume that defines it. build/build.py computes the component mapping from these and data/architecture.json. sources: where each crosswalk comes from (name, url). sp80063Controls: the SP 800-53 controls whose use cases apply each SP 800-63-4 level (alignment by control intent: IA-12 cites SP 800-63A, IA-2 and IA-5 cite SP 800-63B, IA-8 and IA-13 cover federation and assertions).",
  "sources": {
-  "sp171r3": [
-   "NIST SP 800-171 Rev 3, OSCAL catalog v1.1.0 (Oct 22, 2026): source controls per requirement",
-   "https://github.com/usnistgov/oscal-content/tree/main/nist.gov/SP800-171/rev3"
-  ],
-  "r2toR3": [
-   "NIST SP 800-171 Rev 3, analysis of changes from Rev 2 (requirement correspondence)",
-   "https://csrc.nist.gov/pubs/sp/800/171/r3/final"
-  ],
-  "sp80063": [
-   "NIST SP 800-63-4: IAL in 63A-4, AAL in 63B-4, FAL in 63C-4",
-   "https://pages.nist.gov/800-63-4/"
-  ]
+  "sp171r3": {
+   "name": "NIST SP 800-171 Rev 3, OSCAL catalog v1.1.0 (Oct 22, 2026): source controls per requirement",
+   "url": "https://github.com/usnistgov/oscal-content/tree/main/nist.gov/SP800-171/rev3"
+  },
+  "r2toR3": {
+   "name": "NIST SP 800-171 Rev 3, analysis of changes from Rev 2 (requirement correspondence)",
+   "url": "https://csrc.nist.gov/pubs/sp/800/171/r3/final"
+  },
+  "sp80063": {
+   "name": "NIST SP 800-63-4: IAL in 63A-4, AAL in 63B-4, FAL in 63C-4",
+   "url": "https://pages.nist.gov/800-63-4/"
+  }
  },
  "sp171r3": {
   "03.01.01": [

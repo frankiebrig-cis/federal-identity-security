@@ -36,8 +36,8 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
         return " ".join(b53.get(x, "")) or "No baseline"
 
     T = {}
-    T["Documents"] = (["ID", "Tier", "Name", "Issuer", "Date", "Status", "Identity-critical", "Rechecked", "Topics", "What it does", "Source URL"],
-        [[d["id"], tiers[d["t"]], d["n"], d["w"], d["d"], ref["statusLabels"].get(d["s"], d["s"]), "Yes" if d.get("k") else "", d.get("v") or "",
+    T["Documents"] = (["ID", "Tier", "Name", "Issuer", "Date", "Issued (ISO)", "Status", "Identity-critical", "Rechecked", "Topics", "What it does", "Source URL"],
+        [[d["id"], tiers[d["t"]], d["n"], d["w"], d["d"], d.get("iso") or "", ref["statusLabels"].get(d["s"], d["s"]), "Yes" if d.get("k") else "", d.get("v") or "",
           "; ".join(d.get("tp", [])), d.get("x", ""), d.get("u", "")] for d in ref["documents"]])
     T["Links"] = (["Child ID", "Child", "Link type", "Parent ID", "Parent", "Basis"],
         [[l["child"], docs[l["child"]]["n"], ref["linkTypes"][l["type"]], l["parent"], docs[l["parent"]]["n"], l["basis"]] for l in ref["links"]])
@@ -158,7 +158,7 @@ def references(ref, arch, uc, A=None):
             fw = {"label": ref["frameworkLabels"].get(i, ""), "byTheme": {themes.get(k, k): [{"id": c[0], "title": c[1]} for c in v]
                   for k, v in ref["frameworkControls"][i].items()}}
         out.append({
-            "id": i, "name": d["n"], "tier": tiers[d["t"]], "issuer": d["w"], "date": d["d"],
+            "id": i, "name": d["n"], "tier": tiers[d["t"]], "issuer": d["w"], "date": d["d"], "issued": d.get("iso"),
             "status": sl.get(d["s"], d["s"]), "identityCritical": bool(d.get("k")), "rechecked": d.get("v") or None,
             "topics": d.get("tp", []), "summary": d.get("x", ""), "sourceUrl": d.get("u") or None,
             "explorerUrl": f"{SITE}reference/#doc={i}",
@@ -174,17 +174,17 @@ def references(ref, arch, uc, A=None):
 def other_sources(root, arch):
     """Sources the explorers use that are not on the policy map: crosswalk data and FICAM playbooks."""
     xw = json.loads((root / "data" / "crosswalks.json").read_text())
-    out = [{"id": k, "kind": "Crosswalk source", "name": n, "url": u} for k, (n, u) in xw["sources"].items()]
+    out = [{"id": k, "kind": "Crosswalk source", "name": v["name"], "url": v["url"]} for k, v in xw["sources"].items()]
     out += [{"id": k, "kind": "FICAM playbook", "name": n, "url": u} for k, (n, u) in arch["ficamPlaybooks"].items()]
     out.append({"id": "sp80053-oscal", "kind": "Control catalog", "name": "NIST SP 800-53 Rev. 5 OSCAL catalog (control titles for the OSCAL export)", "url": CATALOG})
     return out
 
 
 def references_table(R):
-    head = ["ID", "Name", "Tier", "Issuer", "Date", "Status", "Identity-critical", "Rechecked", "Source URL", "Explorer URL",
+    head = ["ID", "Name", "Tier", "Issuer", "Date", "Issued (ISO)", "Status", "Identity-critical", "Rechecked", "Source URL", "Explorer URL",
             "Identity themes", "Parents", "Children", "Framework", "Framework items", "Cited by components", "Use cases", "Milestones"]
     j = "; ".join
-    rows = [[r["id"], r["name"], r["tier"], r["issuer"], r["date"], r["status"], "Yes" if r["identityCritical"] else "", r["rechecked"] or "",
+    rows = [[r["id"], r["name"], r["tier"], r["issuer"], r["date"], r["issued"] or "", r["status"], "Yes" if r["identityCritical"] else "", r["rechecked"] or "",
              r["sourceUrl"] or "", r["explorerUrl"], j(t["theme"] for t in r["identityThemes"]),
              j(f"{p['id']} ({p['link']})" for p in r["parents"]), j(f"{c['id']} ({c['link']})" for c in r["children"]),
              r["framework"]["label"] if r["framework"] else "",

@@ -6,18 +6,20 @@
 
 Each page is a template in build/templates with one placeholder, /*@DATA@*/, that receives the data
 the page needs. Pages stay single, self-contained files, so they work on GitHub Pages and as artifacts.
+
+/data uses readable field names and is checked against build/schemas/*.schema.json first.
+build/internal.py then turns it into the compact shapes the checks, pages and downloads use, so the
+page templates and the published files do not depend on how /data is laid out.
 """
 import json, re, sys, pathlib, datetime
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import internal  # readable /data -> the compact shapes the pages use
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 TPL = ROOT / "build" / "templates"
 
 
-def load(name):
-    d = json.loads((DATA / f"{name}.json").read_text())
-    d.pop("$about", None)
-    return d
 
 
 def year_span(s):
@@ -138,9 +140,12 @@ def check(ref, arch, ctl, uc):
             errs.append(f"{d['id']}: unknown tier {d['t']}")
         v = d.get("v")
         if v and not (isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", v) and v <= ref.get("asOf", v)):
-            errs.append(f"{d['id']}: v must be 0 or a recheck date (YYYY-MM-DD) no later than asOf")
+            errs.append(f"{d['id']}: rechecked must be null or a date (YYYY-MM-DD) no later than asOf")
         if v and not d.get("u"):
-            errs.append(f"{d['id']}: rechecked but has no source URL (u)")
+            errs.append(f"{d['id']}: rechecked but has no sourceUrl")
+        iso = d.get("iso")
+        if iso and iso > ref.get("asOf", iso)[:len(iso)]:
+            errs.append(f"{d['id']}: issued {iso} is later than asOf; use null until it is issued")
     seen = set()
     for l in ref["links"]:
         c, p, t = l["child"], l["parent"], l["type"]
@@ -239,7 +244,7 @@ def reference_data(ref):
         parents.setdefault(l["child"], []).append(l["parent"])
     D = []
     for d in docs:
-        d = {k: v for k, v in d.items() if k != "themeNotes"}
+        d = {k: v for k, v in d.items() if k not in ("themeNotes", "iso")}
         # keep the field order the page was written with
         out = {}
         for k in ("id", "t", "n", "w", "d", "s", "k", "v", "tp"):
@@ -436,10 +441,12 @@ def render(template, data, mobile=False):
 
 
 def main():
-    ref, arch, ctl, uc = load("reference"), load("architecture"), load("controls"), load("use-cases")
-    changelog, xw = load("changelog"), load("crosswalks")
+    schema = schema_errors()  # before translating, so a bad value is reported, not a traceback
+    if schema:
+        for e in schema: print("error:", e)
+        sys.exit(f"{len(schema)} schema error(s); nothing written")
+    ref, arch, ctl, uc, changelog, xw = internal.load_all()
     errs, warns = check(ref, arch, ctl, uc)
-    errs += schema_errors()
     for f in sorted([*TPL.rglob("*.html"), *TPL.rglob("*.js"), *TPL.rglob("*.css"), *DATA.glob("*.json")]):
         if re.search(r"^(<{7}|>{7})( |$)|^={7}$", f.read_text(), re.M):
             errs.append(f"{f.relative_to(ROOT)}: unresolved merge conflict markers")
