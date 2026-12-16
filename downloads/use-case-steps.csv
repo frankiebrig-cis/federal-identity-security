@@ -260,3 +260,8 @@ PM-26,3,fed,Federation and authentication broker,Access runtime,Routes disputes 
 PT-3,1,proof,Identity proofing,Governance,"Collects only the attributes and evidence the assurance level requires, and keeps them only as long as the stated purpose needs"
 PT-3,2,idp,Identity provider and authentication,Access runtime,"Keeps authentication data out of uses other than authentication, fraud prevention and security"
 PT-3,3,fed,Federation and authentication broker,Access runtime,"Releases only the attributes each relying party's trust agreement allows, with pairwise identifiers where linking isn't needed and subscriber consent where required"
+AC-9,1,idp,Identity provider and authentication,Access runtime,"Shows the date and time of the last sign-in, and failed attempts since, so the user can spot use they didn't make"
+AC-10,1,idp,Identity provider and authentication,Access runtime,Enforces the agency-set limit on concurrent sessions per account and account type
+AC-10,2,sts,Token and authorization service,Access runtime,Refuses or ends extra sessions and records the event
+AC-14,1,authz,Authorization policy,Governance,Lists the specific actions allowed without sign-in and the reason for each
+AC-14,2,pe,Policy engine,Access runtime,Requires authentication for everything not on that list

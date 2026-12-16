@@ -858,6 +858,24 @@
     "baselines": [
      "P"
     ]
+   },
+   "AC-9": {
+    "title": "Previous Logon Notification",
+    "baselines": []
+   },
+   "AC-10": {
+    "title": "Concurrent Session Control",
+    "baselines": [
+     "H"
+    ]
+   },
+   "AC-14": {
+    "title": "Permitted Actions Without Identification or Authentication",
+    "baselines": [
+     "L",
+     "M",
+     "H"
+    ]
    }
   }
  },

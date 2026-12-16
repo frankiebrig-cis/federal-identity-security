@@ -468,7 +468,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
          "p": "A zero trust identity architecture on the SP 800-207 logical components, refined by FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
          "nums": [[len(arch["components"]), "components"], [n_ctl, "SP 800-53 controls"], [len(M or {}) or 8, "frameworks indexed"]]},
         {"n": "Use Case Explorer", "h": "use-cases/", "asOf": uc.get("asOf", ""),
-         "p": "One use case for every SP 800-53 control in the architecture, each with four links: its references, its components, its controls in every framework and how each identity resolves.",
+         "p": "How the architecture implements each framework's identity controls and requirements, mapped item by item with no crosswalk in between. Each use case links its references, its components, the framework items it implements and how each identity resolves.",
          "nums": [[len(uc["useCases"]), "use cases"], [sum(len(v) for v in (M or {}).values()), "indexed items"], [sum(1 for v in (M or {}).values() for x in v.values() if x), "with a use case"]]},
     ]
     asof = max(x for x in (ref.get("asOf"), arch.get("asOf"), uc.get("asOf"), ctl.get("asOf")) if x)

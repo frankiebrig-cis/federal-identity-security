@@ -7,7 +7,7 @@ Vendor-neutral explorers for federal identity security, published with GitHub Pa
 | `/` | Landing page linking the explorers | Live |
 | `/reference/` | **Reference Explorer:** policy map from law and national strategy down to oversight, with lineage, identity-theme and control-framework drill-downs, and a dated-milestones view (`/reference/#milestones`); `/reference/#doc=ID` opens one document | Live |
 | `/architecture/` | **Architecture Explorer:** 28 components organized by the NIST SP 800-207 logical components (PDP, PEP, data sources), refined by the FICAM Architecture and mapped to SP 1800-35, tied to its reference documents and to SP 800-53, CSF 2.0, ZTMM 2.0 and DoW zero trust capabilities; control and reference indexes | Live |
-| `/use-cases/` | **Use Case Explorer:** one use case per SP 800-53 control in the architecture (76), grouped by identity theme, with CSF 2.0 subcategories, components and planes, evidence and driving references; SP 800-53 and CSF 2.0 indexes; `/use-cases/#uc=AC-2` opens one use case | Live |
+| `/use-cases/` | **Use Case Explorer:** 126 use cases that say how the architecture implements each framework's identity controls and requirements, mapped directly item by item (no crosswalk), grouped by identity theme, with components and planes, evidence and driving references; a control index for every framework; `/use-cases/#uc=AC-2` opens one use case | Live |
 | `/downloads/` | Excel workbook, CSV tables and an OSCAL component definition, built from `/data` | Live |
 | `/data/` | Source data for every page and download | Live |
 
@@ -20,7 +20,7 @@ All content lives in `/data` as JSON. Edit the data there, never in the pages:
 | `data/reference.json` | Reference documents, typed links (child, parent, type, basis), identity-theme notes, framework controls, dated milestones |
 | `data/architecture.json` | The 28 components, layered by the NIST SP 800-207 logical components (policy decision point, policy enforcement point, and the eight data sources), with the SP 1800-35 component each maps to and its SP 1800-35 Vol E ids (`sp1835`; see `data/crosswalks/sp1835--sp800207.json`), plane, SP 800-53 and CSF 2.0 site refinements (`sp80053Site`, `csfSite`) on top of the official SP 1800-35 base controls, SP 800-207 roles, frameworks, citations (reference, type, reason), FICAM services and playbooks |
 | `data/controls.json` | SP 800-53 titles and SP 800-53B baselines (Release 5.2.0), CSF 2.0 titles |
-| `data/use-cases.json` | One use case per SP 800-53 control |
+| `data/use-cases.json` | The use cases; each lists, under `frameworks`, the identity items of every framework catalog it implements (`{catalogKey: [item ids]}`), mapped directly |
 | `data/changelog.json` | The change log on the landing page, newest first |
 | `data/crosswalks.json` | NIST crosswalks (SP 800-171r3, r2 to r3, SP 800-63) to SP 800-53, with their sources |
 | `data/catalogs/<framework>.json` | Each framework's full catalog at its latest official release, identity-relevant items flagged, with source URL and SHA-256 |

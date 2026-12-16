@@ -111,7 +111,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-2(1)"
+     "AC-2(1)",
+     "AC-2(4)",
+     "AC-2(8)"
     ],
     "csf": [
      "PR.AA-01"
@@ -174,6 +176,7 @@
    ],
    "frameworks": {
     "sp80053": [
+     "AC-2(2)",
      "AC-2(3)"
     ],
     "r2": [
@@ -236,7 +239,12 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-4"
+     "IA-4",
+     "IA-4(1)",
+     "IA-4(5)",
+     "IA-4(6)",
+     "IA-4(8)",
+     "IA-4(9)"
     ],
     "r3": [
      "03.05.05"
@@ -361,7 +369,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "PS-4"
+     "PS-4",
+     "PS-4(1)",
+     "PS-4(2)"
     ],
     "r3": [
      "03.09.02"
@@ -468,7 +478,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-12"
+     "IA-12",
+     "IA-12(1)",
+     "IA-12(6)"
     ],
     "csf": [
      "PR.AA-02"
@@ -650,7 +662,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-2"
+     "IA-2",
+     "IA-2(5)",
+     "IA-2(10)"
     ],
     "r3": [
      "03.05.01"
@@ -796,7 +810,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-2(2)"
+     "IA-2(2)",
+     "IA-2(6)",
+     "IA-2(13)"
     ],
     "r3": [
      "03.05.03"
@@ -984,7 +1000,16 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-5"
+     "IA-5",
+     "IA-5(5)",
+     "IA-5(6)",
+     "IA-5(8)",
+     "IA-5(10)",
+     "IA-5(12)",
+     "IA-5(13)",
+     "IA-5(15)",
+     "IA-5(16)",
+     "IA-5(17)"
     ],
     "r3": [
      "03.05.12"
@@ -1062,6 +1087,7 @@
    ],
    "frameworks": {
     "sp80053": [
+     "IA-10",
      "IA-11"
     ],
     "r3": [
@@ -1127,7 +1153,14 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-17"
+     "AC-17",
+     "AC-17(1)",
+     "AC-17(2)",
+     "AC-17(3)",
+     "AC-17(4)",
+     "AC-17(6)",
+     "AC-17(9)",
+     "AC-17(10)"
     ],
     "r3": [
      "03.01.12"
@@ -1186,7 +1219,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-19"
+     "AC-19",
+     "AC-19(4)",
+     "AC-19(5)"
     ],
     "r3": [
      "03.01.18"
@@ -1239,7 +1274,22 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-3"
+     "AC-2(11)",
+     "AC-3",
+     "AC-3(2)",
+     "AC-3(3)",
+     "AC-3(4)",
+     "AC-3(5)",
+     "AC-3(7)",
+     "AC-3(8)",
+     "AC-3(9)",
+     "AC-3(10)",
+     "AC-3(11)",
+     "AC-3(12)",
+     "AC-3(13)",
+     "AC-3(14)",
+     "AC-3(15)",
+     "AC-25"
     ],
     "r3": [
      "03.01.02"
@@ -1386,7 +1436,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-6"
+     "AC-2(6)",
+     "AC-6",
+     "AC-6(8)"
     ],
     "r3": [
      "03.01.05"
@@ -1452,7 +1504,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-6(2)"
+     "AC-6(2)",
+     "AC-6(3)"
     ],
     "r3": [
      "03.01.06"
@@ -1501,7 +1554,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-6(5)"
+     "AC-6(1)",
+     "AC-6(5)",
+     "AC-6(6)",
+     "AC-6(10)"
     ],
     "r3": [
      "03.01.06",
@@ -1721,7 +1777,17 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-16"
+     "AC-16",
+     "AC-16(1)",
+     "AC-16(2)",
+     "AC-16(3)",
+     "AC-16(4)",
+     "AC-16(5)",
+     "AC-16(6)",
+     "AC-16(7)",
+     "AC-16(8)",
+     "AC-16(9)",
+     "AC-16(10)"
     ],
     "csf": [
      "ID.AM-07",
@@ -1928,7 +1994,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-24"
+     "AC-24",
+     "AC-24(1)",
+     "AC-24(2)"
     ],
     "csf": [
      "PR.AA-05"
@@ -1986,6 +2054,7 @@
    ],
    "frameworks": {
     "sp80053": [
+     "IA-5(9)",
      "IA-8"
     ],
     "csf": [
@@ -2047,7 +2116,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-8(1)"
+     "IA-8(1)",
+     "IA-8(5)"
     ],
     "csf": [
      "PR.AA-03"
@@ -2363,7 +2433,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-23"
+     "SC-23",
+     "SC-23(1)",
+     "SC-23(3)",
+     "SC-23(5)"
     ],
     "csf": [
      "PR.AA-04"
@@ -2424,7 +2497,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-12"
+     "AC-2(5)",
+     "AC-12",
+     "AC-12(1)",
+     "AC-12(2)",
+     "AC-12(3)"
     ],
     "r3": [
      "03.01.11"
@@ -2541,7 +2618,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AU-3"
+     "AU-3",
+     "AU-3(1)",
+     "AU-3(3)"
     ],
     "csf": [
      "PR.PS-04"
@@ -2573,7 +2652,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AU-12"
+     "AU-12",
+     "AU-12(1)",
+     "AU-12(2)",
+     "AU-12(3)",
+     "AU-12(4)"
     ],
     "r2": [
      "3.3.1"
@@ -2629,7 +2712,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AU-11"
+     "AU-11",
+     "AU-11(1)"
     ],
     "r2": [
      "3.3.1"
@@ -2705,7 +2789,14 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AU-6"
+     "AU-6",
+     "AU-6(1)",
+     "AU-6(4)",
+     "AU-6(5)",
+     "AU-6(6)",
+     "AU-6(7)",
+     "AU-6(8)",
+     "AU-6(9)"
     ],
     "r3": [
      "03.03.05"
@@ -2903,7 +2994,30 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SI-4"
+     "SI-4",
+     "SI-4(1)",
+     "SI-4(2)",
+     "SI-4(3)",
+     "SI-4(4)",
+     "SI-4(5)",
+     "SI-4(7)",
+     "SI-4(9)",
+     "SI-4(10)",
+     "SI-4(11)",
+     "SI-4(12)",
+     "SI-4(13)",
+     "SI-4(14)",
+     "SI-4(15)",
+     "SI-4(16)",
+     "SI-4(17)",
+     "SI-4(18)",
+     "SI-4(19)",
+     "SI-4(20)",
+     "SI-4(21)",
+     "SI-4(22)",
+     "SI-4(23)",
+     "SI-4(24)",
+     "SI-4(25)"
     ],
     "csf": [
      "DE.AE-02",
@@ -2964,7 +3078,22 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IR-4"
+     "IR-4",
+     "IR-4(1)",
+     "IR-4(2)",
+     "IR-4(3)",
+     "IR-4(4)",
+     "IR-4(5)",
+     "IR-4(6)",
+     "IR-4(7)",
+     "IR-4(8)",
+     "IR-4(9)",
+     "IR-4(10)",
+     "IR-4(11)",
+     "IR-4(12)",
+     "IR-4(13)",
+     "IR-4(14)",
+     "IR-4(15)"
     ],
     "csf": [
      "DE.AE-04",
@@ -3019,7 +3148,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SI-3"
+     "SI-3",
+     "SI-3(4)",
+     "SI-3(6)",
+     "SI-3(8)",
+     "SI-3(10)"
     ],
     "csf": [
      "DE.CM-09"
@@ -3055,7 +3188,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SI-5"
+     "SI-5",
+     "SI-5(1)"
     ],
     "csf": [
      "ID.RA-02"
@@ -3091,7 +3225,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "PM-16"
+     "PM-16",
+     "PM-16(1)"
     ],
     "csf": [
      "ID.RA-02",
@@ -3128,7 +3263,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-12"
+     "SC-12",
+     "SC-12(1)",
+     "SC-12(2)",
+     "SC-12(3)",
+     "SC-12(6)"
     ],
     "csf": [
      "PR.DS-01"
@@ -3172,6 +3311,7 @@
    ],
    "frameworks": {
     "sp80053": [
+     "IA-7",
      "SC-13"
     ],
     "r3": [
@@ -3261,7 +3401,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-5(2)"
+     "IA-5(2)",
+     "IA-5(14)"
     ],
     "sp800207": [
      "DS-PKI"
@@ -3306,7 +3447,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-8"
+     "SC-8",
+     "SC-8(2)",
+     "SC-8(3)",
+     "SC-8(4)",
+     "SC-8(5)"
     ],
     "csf": [
      "PR.DS-02"
@@ -3409,7 +3554,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-28"
+     "SC-28",
+     "SC-28(2)",
+     "SC-28(3)"
     ],
     "csf": [
      "PR.DS-01"
@@ -3489,7 +3636,15 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-8"
+     "CM-8",
+     "CM-8(1)",
+     "CM-8(2)",
+     "CM-8(3)",
+     "CM-8(4)",
+     "CM-8(6)",
+     "CM-8(7)",
+     "CM-8(8)",
+     "CM-8(9)"
     ],
     "r3": [
      "03.04.10"
@@ -3546,7 +3701,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "PM-5"
+     "PM-5",
+     "PM-5(1)"
     ],
     "csf": [
      "ID.AM-02"
@@ -3578,7 +3734,12 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CA-7"
+     "CA-7",
+     "CA-7(1)",
+     "CA-7(3)",
+     "CA-7(4)",
+     "CA-7(5)",
+     "CA-7(6)"
     ],
     "csf": [
      "DE.CM-09"
@@ -3633,7 +3794,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-2"
+     "CM-2",
+     "CM-2(2)",
+     "CM-2(3)",
+     "CM-2(6)",
+     "CM-2(7)"
     ],
     "r3": [
      "03.04.01"
@@ -3678,7 +3843,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-6"
+     "CM-6",
+     "CM-6(1)",
+     "CM-6(2)"
     ],
     "csf": [
      "PR.PS-01"
@@ -3720,7 +3887,15 @@
    ],
    "frameworks": {
     "sp80053": [
-     "RA-5"
+     "RA-5",
+     "RA-5(2)",
+     "RA-5(3)",
+     "RA-5(4)",
+     "RA-5(5)",
+     "RA-5(6)",
+     "RA-5(8)",
+     "RA-5(10)",
+     "RA-5(11)"
     ],
     "csf": [
      "ID.RA-01"
@@ -3762,7 +3937,12 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SI-2"
+     "SI-2",
+     "SI-2(2)",
+     "SI-2(3)",
+     "SI-2(4)",
+     "SI-2(5)",
+     "SI-2(6)"
     ],
     "csf": [
      "ID.RA-01",
@@ -3839,7 +4019,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "RA-2"
+     "RA-2",
+     "RA-2(1)"
     ],
     "csf": [
      "ID.AM-07"
@@ -3877,7 +4058,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-12"
+     "CM-12",
+     "CM-12(1)"
     ],
     "csf": [
      "ID.AM-07"
@@ -3945,7 +4127,37 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-4"
+     "AC-4",
+     "AC-4(1)",
+     "AC-4(2)",
+     "AC-4(3)",
+     "AC-4(4)",
+     "AC-4(5)",
+     "AC-4(6)",
+     "AC-4(7)",
+     "AC-4(8)",
+     "AC-4(9)",
+     "AC-4(10)",
+     "AC-4(11)",
+     "AC-4(12)",
+     "AC-4(13)",
+     "AC-4(14)",
+     "AC-4(15)",
+     "AC-4(17)",
+     "AC-4(19)",
+     "AC-4(20)",
+     "AC-4(21)",
+     "AC-4(22)",
+     "AC-4(23)",
+     "AC-4(24)",
+     "AC-4(25)",
+     "AC-4(26)",
+     "AC-4(27)",
+     "AC-4(28)",
+     "AC-4(29)",
+     "AC-4(30)",
+     "AC-4(31)",
+     "AC-4(32)"
     ],
     "r3": [
      "03.01.03"
@@ -3992,7 +4204,33 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-7"
+     "SC-7",
+     "SC-7(3)",
+     "SC-7(4)",
+     "SC-7(5)",
+     "SC-7(7)",
+     "SC-7(8)",
+     "SC-7(9)",
+     "SC-7(10)",
+     "SC-7(11)",
+     "SC-7(12)",
+     "SC-7(13)",
+     "SC-7(14)",
+     "SC-7(15)",
+     "SC-7(16)",
+     "SC-7(17)",
+     "SC-7(18)",
+     "SC-7(19)",
+     "SC-7(20)",
+     "SC-7(21)",
+     "SC-7(22)",
+     "SC-7(23)",
+     "SC-7(24)",
+     "SC-7(25)",
+     "SC-7(26)",
+     "SC-7(27)",
+     "SC-7(28)",
+     "SC-7(29)"
     ],
     "csf": [
      "PR.IR-01"
@@ -4068,7 +4306,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-18"
+     "AC-18",
+     "AC-18(1)",
+     "AC-18(3)",
+     "AC-18(4)",
+     "AC-18(5)"
     ],
     "r3": [
      "03.01.16"
@@ -4117,7 +4359,12 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-20"
+     "AC-20",
+     "AC-20(1)",
+     "AC-20(2)",
+     "AC-20(3)",
+     "AC-20(4)",
+     "AC-20(5)"
     ],
     "r3": [
      "03.01.20"
@@ -4174,7 +4421,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AU-13"
+     "AC-23",
+     "AU-13",
+     "AU-13(1)",
+     "AU-13(2)",
+     "AU-13(3)"
     ],
     "csf": [
      "DE.CM-03"
@@ -4213,7 +4464,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AU-7"
+     "AU-7",
+     "AU-7(1)"
     ],
     "csf": [
      "RS.AN-03"
@@ -4249,7 +4501,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CA-2"
+     "CA-2",
+     "CA-2(1)",
+     "CA-2(2)",
+     "CA-2(3)"
     ],
     "csf": [
      "ID.IM-02"
@@ -4295,7 +4550,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-10"
+     "CM-10",
+     "CM-10(1)"
     ],
     "csf": [
      "PR.PS-01",
@@ -4325,7 +4581,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-11"
+     "CM-11",
+     "CM-11(2)",
+     "CM-11(3)"
     ],
     "csf": [
      "PR.PS-02"
@@ -4393,7 +4651,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-4"
+     "CM-4",
+     "CM-4(1)",
+     "CM-4(2)"
     ],
     "csf": [
      "PR.PS-01"
@@ -4430,7 +4690,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-5"
+     "CM-5",
+     "CM-5(1)",
+     "CM-5(4)",
+     "CM-5(5)",
+     "CM-5(6)"
     ],
     "csf": [
      "PR.PS-01"
@@ -4464,7 +4728,16 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CM-7"
+     "CM-7",
+     "CM-7(1)",
+     "CM-7(2)",
+     "CM-7(3)",
+     "CM-7(4)",
+     "CM-7(5)",
+     "CM-7(6)",
+     "CM-7(7)",
+     "CM-7(8)",
+     "CM-7(9)"
     ],
     "csf": [
      "PR.PS-01"
@@ -4503,7 +4776,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CP-10"
+     "CP-10",
+     "CP-10(2)",
+     "CP-10(4)",
+     "CP-10(6)"
     ],
     "csf": [
      "RS.MA-01"
@@ -4593,7 +4869,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-3"
+     "IA-3",
+     "IA-3(1)",
+     "IA-3(3)",
+     "IA-3(4)"
     ],
     "r3": [
      "03.05.02"
@@ -4650,7 +4929,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IR-5"
+     "IR-5",
+     "IR-5(1)"
     ],
     "csf": [
      "RS.MA-01",
@@ -4714,7 +4994,12 @@
    ],
    "frameworks": {
     "sp80053": [
-     "MP-6"
+     "MP-6",
+     "MP-6(1)",
+     "MP-6(2)",
+     "MP-6(3)",
+     "MP-6(7)",
+     "MP-6(8)"
     ],
     "csf": [
      "PR.DS-01"
@@ -4747,7 +5032,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "MP-7"
+     "MP-7",
+     "MP-7(2)"
     ],
     "r2": [
      "3.1.21"
@@ -4786,7 +5072,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "PE-2"
+     "PE-2",
+     "PE-2(1)",
+     "PE-2(2)",
+     "PE-2(3)"
     ],
     "csf": [
      "PR.AA-06"
@@ -4854,7 +5143,11 @@
    ],
    "frameworks": {
     "sp80053": [
-     "RA-3"
+     "RA-3",
+     "RA-3(1)",
+     "RA-3(2)",
+     "RA-3(3)",
+     "RA-3(4)"
     ],
     "ztmm": [
      "id|Risk Assessments"
@@ -4943,7 +5236,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-11"
+     "SC-11",
+     "SC-11(1)"
     ],
     "csf": [
      "PR.AA-03"
@@ -4972,7 +5266,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-15"
+     "SC-15",
+     "SC-15(1)",
+     "SC-15(3)",
+     "SC-15(4)"
     ],
     "csf": [
      "PR.AA-05"
@@ -5007,7 +5304,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-16"
+     "SC-16",
+     "SC-16(1)",
+     "SC-16(2)",
+     "SC-16(3)"
     ],
     "csf": [
      "PR.AA-04",
@@ -5071,7 +5371,12 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-18"
+     "SC-18",
+     "SC-18(1)",
+     "SC-18(2)",
+     "SC-18(3)",
+     "SC-18(4)",
+     "SC-18(5)"
     ],
     "csf": [
      "PR.PS-01"
@@ -5104,7 +5409,12 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-3"
+     "SC-3",
+     "SC-3(1)",
+     "SC-3(2)",
+     "SC-3(3)",
+     "SC-3(4)",
+     "SC-3(5)"
     ],
     "csf": [
      "PR.IR-01"
@@ -5137,7 +5447,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-32"
+     "SC-32",
+     "SC-32(1)"
     ],
     "csf": [
      "PR.IR-01"
@@ -5171,7 +5482,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-39"
+     "AC-6(4)",
+     "SC-39",
+     "SC-39(1)",
+     "SC-39(2)"
     ],
     "csf": [
      "PR.DS-10",
@@ -5203,7 +5517,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SC-4"
+     "SC-4",
+     "SC-4(2)"
     ],
     "csf": [
      "PR.DS-01",
@@ -5303,7 +5618,13 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SI-10"
+     "SI-10",
+     "SI-10(1)",
+     "SI-10(2)",
+     "SI-10(3)",
+     "SI-10(4)",
+     "SI-10(5)",
+     "SI-10(6)"
     ],
     "csf": [
      "PR.DS-10"
@@ -5332,7 +5653,20 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SI-7"
+     "SI-7",
+     "SI-7(1)",
+     "SI-7(2)",
+     "SI-7(3)",
+     "SI-7(5)",
+     "SI-7(6)",
+     "SI-7(7)",
+     "SI-7(8)",
+     "SI-7(9)",
+     "SI-7(10)",
+     "SI-7(12)",
+     "SI-7(15)",
+     "SI-7(16)",
+     "SI-7(17)"
     ],
     "csf": [
      "ID.RA-09",
@@ -5371,7 +5705,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "SI-8"
+     "SI-8",
+     "SI-8(2)",
+     "SI-8(3)"
     ],
     "csf": [
      "DE.CM-03"
@@ -5401,7 +5737,10 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-7"
+     "AC-7",
+     "AC-7(2)",
+     "AC-7(3)",
+     "AC-7(4)"
     ],
     "r3": [
      "03.01.08"
@@ -5490,7 +5829,8 @@
    ],
    "frameworks": {
     "sp80053": [
-     "AC-11"
+     "AC-11",
+     "AC-11(1)"
     ],
     "r3": [
      "03.01.10"
@@ -5584,7 +5924,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "IA-5(1)"
+     "IA-5(1)",
+     "IA-5(7)",
+     "IA-5(18)"
     ],
     "r3": [
      "03.05.07"
@@ -5685,7 +6027,9 @@
    ],
    "frameworks": {
     "sp80053": [
-     "CA-3"
+     "CA-3",
+     "CA-3(6)",
+     "CA-3(7)"
     ],
     "dodfed": [
      "3.a",
@@ -5898,6 +6242,10 @@
    ],
    "frameworks": {
     "sp80053": [
+     "AC-21",
+     "AC-21(1)",
+     "AC-21(2)",
+     "IA-8(6)",
      "PT-3"
     ],
     "sp80063": [
@@ -5941,6 +6289,99 @@
    "evidence": "Attribute minimization rules; trust agreement attribute lists; retention schedules; consent records",
    "references": [
     "sp80063"
+   ]
+  },
+  {
+   "control": "AC-9",
+   "summary": "Tell users when they last signed in",
+   "theme": "mfa",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-9",
+     "AC-9(1)",
+     "AC-9(2)",
+     "AC-9(3)",
+     "AC-9(4)"
+    ]
+   },
+   "actors": "User, identity provider",
+   "trigger": "A user signs in successfully",
+   "steps": [
+    {
+     "component": "idp",
+     "action": "Shows the date and time of the last sign-in, and failed attempts since, so the user can spot use they didn't make"
+    }
+   ],
+   "outcome": "Users notice and report sign-ins that weren't theirs",
+   "evidence": "Sign-in page settings; user reports of unrecognized sign-ins",
+   "references": [
+    "sp80063"
+   ]
+  },
+  {
+   "control": "AC-10",
+   "summary": "Limit how many sessions one account can hold at once",
+   "theme": "mfa",
+   "appliesTo": [
+    "people",
+    "nonHuman"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-10"
+    ]
+   },
+   "actors": "Identity provider, token service",
+   "trigger": "An account opens a session while it already has the allowed number open",
+   "steps": [
+    {
+     "component": "idp",
+     "action": "Enforces the agency-set limit on concurrent sessions per account and account type"
+    },
+    {
+     "component": "sts",
+     "action": "Refuses or ends extra sessions and records the event"
+    }
+   ],
+   "outcome": "A stolen credential can't quietly run in parallel with the real user",
+   "evidence": "Concurrent session limits by account type; session refusal records",
+   "references": [
+    "sp80063",
+    "ir8587"
+   ]
+  },
+  {
+   "control": "AC-14",
+   "summary": "Decide what anyone can do without signing in",
+   "theme": "pam",
+   "appliesTo": [
+    "people"
+   ],
+   "frameworks": {
+    "sp80053": [
+     "AC-14"
+    ]
+   },
+   "actors": "System owner, policy engine",
+   "trigger": "A resource or action is offered without identification or authentication",
+   "steps": [
+    {
+     "component": "authz",
+     "action": "Lists the specific actions allowed without sign-in and the reason for each"
+    },
+    {
+     "component": "pe",
+     "action": "Requires authentication for everything not on that list"
+    }
+   ],
+   "outcome": "Anonymous access is a documented, deliberate exception",
+   "evidence": "Approved list of anonymous actions with rationale; policy engine rules",
+   "references": [
+    "sp80053",
+    "sp800207"
    ]
   }
  ]

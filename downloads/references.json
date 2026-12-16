@@ -2896,6 +2896,16 @@
      "control": "PT-3",
      "useCase": "Collect and share only the identity data each purpose needs",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PT-3"
+    },
+    {
+     "control": "AC-9",
+     "useCase": "Tell users when they last signed in",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-9"
+    },
+    {
+     "control": "AC-10",
+     "useCase": "Limit how many sessions one account can hold at once",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-10"
     }
    ],
    "milestones": []
@@ -3402,6 +3412,11 @@
      "control": "AC-6",
      "useCase": "Grant only the access each identity needs",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-6"
+    },
+    {
+     "control": "AC-14",
+     "useCase": "Decide what anyone can do without signing in",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-14"
     }
    ],
    "milestones": []
@@ -3813,6 +3828,11 @@
      "control": "SC-7",
      "useCase": "Protect boundaries around each resource",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7"
+    },
+    {
+     "control": "AC-14",
+     "useCase": "Decide what anyone can do without signing in",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-14"
     }
    ],
    "milestones": []
@@ -5439,6 +5459,11 @@
      "control": "SC-16",
      "useCase": "Send identity attributes with integrity across systems",
      "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-16"
+    },
+    {
+     "control": "AC-10",
+     "useCase": "Limit how many sessions one account can hold at once",
+     "url": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-10"
     }
    ],
    "milestones": []
