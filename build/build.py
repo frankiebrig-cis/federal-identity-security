@@ -359,15 +359,20 @@ def uc_data(ref, arch, ctl, uc):
 
 
 CHAINS = [  # label, document, component, control: one per identity theme; each step must be a real link in the data (checked below)
-    ("Account lifecycle", "m1917", "idstore", "AC-2"),
-    ("Phishing-resistant MFA", "m2209", "idp", "IA-2(1)"),
-    ("Least privilege", "bod2501", "pam", "AC-6(5)"),
-    ("Machine and workload identities", "sp800207a", "wid", "IA-9"),
-    ("AI agent tokens", "nccoeagent", "sts", "IA-13(3)"),
-    ("Federation and tokens", "ir8587", "sts", "IA-13(1)"),
-    ("Identity logging", "m2614", "logs", "AU-11"),
-    ("Post-quantum keys", "m2615", "kms", "SC-12"),
-    ("Identity and entitlement inventory", "fismam", "iga", "AC-6(7)"),
+    ("Establish and prove identity", "sp80063", "proof", "IA-12"),
+    ("Govern accounts and access over time", "m1917", "idstore", "AC-2"),
+    ("Authenticate with phishing-resistant credentials", "m2209", "idp", "IA-2(1)"),
+    ("Control privileged access", "bod2501", "pam", "AC-6(5)"),
+    ("Decide and enforce every request", "m2209", "pe", "AC-3"),
+    ("Keep trust current during a session", "ir8587", "cae", "AC-12"),
+    ("Trust across agencies and partners", "m2618", "fed", "IA-8"),
+    ("Identities for services and AI agents", "nccoeagent", "sts", "IA-13(3)"),
+    ("Protect keys, certificates and the move to PQC", "m2615", "kms", "SC-12"),
+    ("Detect and respond to identity threats", "m2614", "logs", "AU-11"),
+    ("Know every asset and its risk", "m2209", "cdm", "CM-8"),
+    ("Harden devices and systems", "eo14028", "edr", "SI-3"),
+    ("Protect data by who may see it", "cui2002", "dclass", "MP-3"),
+    ("Respect privacy and give recourse", "sp80063", "proof", "PM-26"),
 ]
 ROLES = [
     ("Policy lead", "What does this policy require, what does it build on, and what implements it?", "Reference Explorer", "reference/"),
