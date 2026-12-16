@@ -416,6 +416,7 @@ ROLES = [
     ("Policy lead", "What does this policy require, what does it build on, and what implements it?", "Documents view", "explore/#v=docs"),
     ("Assessor or ISSO", "Which controls apply, in which baseline, and what evidence shows them working?", "Framework items: SP 800-53", "explore/#v=items&fw=sp80053"),
     ("Enterprise architect", "Where does each identity function sit in zero trust, and what defines it?", "Components by plane", "explore/"),
+    ("Security engineer", "How does a request move from subject to resource, and which data sources feed the decision?", "Data flow", "explore/#v=flow"),
     ("ICAM program manager", "Which FICAM services and playbooks does each use case rely on?", "Framework items: FICAM", "explore/#v=items&fw=ficam"),
     ("CUI contractor or CMMC lead", "Which SP 800-171 and CMMC Level 2 requirements does the architecture carry, and with which use cases?", "Framework items: CMMC Level 2", "explore/#v=items&fw=cmmc"),
     ("Authentication lead", "Which components and use cases deliver each SP 800-63-4 assurance level?", "Framework items: SP 800-63B-4", "explore/#v=items&fw=sp80063b"),
@@ -499,6 +500,7 @@ def home_data(ref, arch, ctl, uc, changelog, CATS, M):
         {"n": "Use cases", "h": "explore/#v=uc", "p": "How the architecture meets each requirement, with evidence", "nums": [[len(uc["useCases"]), "use cases"]]},
         {"n": "Framework items", "h": "explore/#v=items", "p": "Every framework's identity requirements and their use cases", "nums": [[n_items, "items"], [len(M or {}), "frameworks"]]},
         {"n": "Milestones", "h": "explore/#v=ms", "p": "Every dated action, past and upcoming", "nums": [[len(ref["milestones"]), "milestones"]]},
+        {"n": "Data flow", "h": "explore/#v=flow", "p": "SP 800-207 Figure 2 as a map; pick a use case to draw its path", "nums": [[len(uc["useCases"]), "flows"]]},
     ]
     asof = max(x for x in (ref.get("asOf"), arch.get("asOf"), uc.get("asOf"), ctl.get("asOf")) if x)
     return {"IDX": idx, "CARDS": cards, "CHAINS": chains,

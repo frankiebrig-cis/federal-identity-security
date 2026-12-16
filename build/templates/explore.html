@@ -250,6 +250,20 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
 .pbar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;width:100%;margin:0 0 6px;padding:6px 12px;border:1px solid var(--acc);border-radius:8px;background:var(--accs);font-size:14px}.pbar a{color:var(--acc);font-weight:600}.pbar .olink{color:var(--acc);font-size:14px}
 .det ul.ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
 @media(max-width:760px){.xbtn{display:none!important}.xf{display:flex!important}}
+.fl-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 14px;overflow-x:auto}
+.flow-svg{display:block;width:100%;min-width:760px;height:auto;font-family:inherit}
+.fl-box rect{fill:light-dark(#f6f7f8,#24272b);stroke:var(--line)}.fl-box.fl-end rect{fill:var(--panel);stroke-dasharray:4 3}
+.fl-bt{font-size:12px;font-weight:700;fill:var(--ink)}.fl-bd{font-size:11px;fill:var(--mute)}
+.fl-pill{cursor:pointer}.fl-pill rect{fill:var(--panel);stroke:var(--line)}.fl-pill text{font-size:11px;fill:var(--ink)}
+.fl-pill.on rect{stroke:var(--acc);stroke-width:1.6;fill:var(--accs)}.fl-pill.sel rect{stroke-width:3}
+.fl-pill.dim{opacity:.38}.fl-pill.off{opacity:.3}.fl-pill:hover rect,.fl-pill:focus rect{stroke:var(--acc);stroke-width:2}.fl-pill:focus{outline:none}
+.fl-n{font-weight:700;fill:var(--acc)!important}
+.fl-base{stroke:var(--mute);stroke-width:1.2;opacity:.55;fill:none}.fl-ahb{fill:var(--mute)}.fl-aha{fill:var(--acc)}
+.fl-lab{font-size:11px;fill:var(--mute)}
+.fl-path{stroke:var(--acc);stroke-width:2.4;fill:none}.fl-step{fill:var(--acc)}.fl-stept{font-size:11px;font-weight:700;fill:#fff}
+.fl-hd{margin:0 0 12px}.fl-hd h3{margin:2px 0 6px}.fl-steps{margin:8px 0 10px}
+.fl-pick section{margin:0 0 10px}.fl-pick h4{margin:0 0 6px;font-size:13px}.fl-pick h4 .n{color:var(--mute);font-weight:400}
+.fl-ucs{display:flex;flex-wrap:wrap;gap:6px}.fl-ucs .dchip.sel{border-color:var(--acc);background:var(--accs)}
 </style>
 </head>
 <body>
@@ -275,10 +289,10 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
   <div class="xf" id="xf" hidden>
     <div class="fld" data-v="comp"><label for="cfw" title="Which framework's items appear on each component card">Show on cards</label><select id="cfw"></select></div>
     <div class="fld" data-v="comp"><label for="ref" title="Show only components that cite this document">Cited by document</label><select id="ref"></select></div>
-    <div class="fld" data-v="uc"><label for="plane" title="Where it acts in SP 800-207: governance, access runtime, execution, data and protection, or observability">Zero trust plane</label><select id="plane"></select></div>
-    <div class="fld" data-v="uc"><label for="bl" title="The Low, Moderate or High control baseline that includes the use case's SP 800-53 control">Baseline (SP 800-53B)</label><select id="bl"></select></div>
-    <div class="fld" data-v="uc"><label for="sc" title="Who the use case covers: people, non-human identities such as services and devices, or AI agents">Identity type</label><select id="sc"></select></div>
-    <div class="fld" data-v="uc"><label for="fic" title="The FICAM Architecture service the use case relies on">FICAM service area</label><select id="fic"></select></div>
+    <div class="fld" data-v="uc flow"><label for="plane" title="Where it acts in SP 800-207: governance, access runtime, execution, data and protection, or observability">Zero trust plane</label><select id="plane"></select></div>
+    <div class="fld" data-v="uc flow"><label for="bl" title="The Low, Moderate or High control baseline that includes the use case's SP 800-53 control">Baseline (SP 800-53B)</label><select id="bl"></select></div>
+    <div class="fld" data-v="uc flow"><label for="sc" title="Who the use case covers: people, non-human identities such as services and devices, or AI agents">Identity type</label><select id="sc"></select></div>
+    <div class="fld" data-v="uc flow"><label for="fic" title="The FICAM Architecture service the use case relies on">FICAM service area</label><select id="fic"></select></div>
     <div class="fld" data-v="items"><label for="gap" title="Items that no use case implements yet">Coverage</label><select id="gap"><option value="">All items</option><option value="1">Only items with no use case</option></select></div>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
@@ -331,7 +345,8 @@ const VIEWS={
  comp:{n:"Components",sorts:[["","Architecture order"],["name","Name (A to Z)"],["n","Most use cases"]],x:["cfw","ref"]},
  uc:{n:"Use cases",sorts:[["","Theme (grouped)"],["ctl","Control number"],["fw","Most framework items"],["bl","Baseline (Low first)"]],x:["plane","bl","sc","fic"]},
  items:{n:"Framework items",sorts:[["","Framework order"],["n","Most use cases"]],x:["gap"]},
- ms:{n:"Milestones",sorts:[["","By date"],["up","Upcoming first"]],x:[]}};
+ ms:{n:"Milestones",sorts:[["","By date"],["up","Upcoming first"]],x:[]},
+ flow:{n:"Data flow",sorts:[["","Theme (grouped)"],["ctl","Control number"]],x:["plane","bl","sc","fic"]}};
 const DEF={v:"comp",sel:"",q:"",th:"",sort:"",topic:"",lens:"plane",fw:"",cfw:"",ref:"",plane:"",bl:"",sc:"",fic:"",gap:"",p:"",lvl:"M",cl:"2",il:"",nc:"M",ni:"M",na:"L",ial:"2",aal:"2",fal:"2",pfw:""};
 /* your profile (from the Build your profile page): only what applies to it */
 const PRO=Object.fromEntries(PROFILES.map(p=>[p.id,p])),XN={sp80063a:"ial",sp80063b:"aal",sp80063c:"fal"};
@@ -363,7 +378,7 @@ function itemRows(){const q=ql();const out=[];const pf=PF();CATS.forEach(([k,n])
  if(S.sort==="n")rows.sort((a,b)=>b.us.length-a.us.length||nat(a.id,b.id));if(rows.length)out.push({k,n,rows})});return out}
 const TODAY=new Date();TODAY.setHours(0,0,0,0);const todayISO=TODAY.toISOString().slice(0,10);
 function mMS(r){const pf=PF();if(pf&&!pf.ms.has(r.app))return false;if(S.th&&!r.th.includes(S.th))return false;const q=ql();if(q&&!(r.t+" "+r.app+" "+(by[r.doc]?by[r.doc].n:"")+" "+(r.dl||r.d||"")).toLowerCase().includes(q))return false;return true}
-const counts=()=>({docs:D.filter(mDoc).length,comp:C.filter(mComp).length,uc:UIDS.filter(mUC).length,items:itemRows().reduce((a,f)=>a+f.rows.length,0),ms:DL.filter(mMS).length});
+const counts=()=>({docs:D.filter(mDoc).length,comp:C.filter(mComp).length,uc:UIDS.filter(mUC).length,items:itemRows().reduce((a,f)=>a+f.rows.length,0),ms:DL.filter(mMS).length,flow:UIDS.filter(mUC).length});
 
 /* ---------- views ---------- */
 const empty=w=>`<p class="mute">No ${w} match. <button type="button" class="btn" data-reset>Reset filters</button></p>`;
@@ -409,6 +424,45 @@ function ucCard(id){const u=UC[id];return `<button type="button" class="cc${S.se
 function renderUC(){const list=UIDS.filter(mUC);if(!list.length){L.innerHTML=empty("use cases");return}
  if(S.sort){const blR=id=>{const b=blOf(id);return b==="org"?3:b==="none"?4:b.includes("L")?0:b.includes("M")?1:2};const Ls=[...list].sort(S.sort==="ctl"?nat:S.sort==="fw"?(a,b)=>nItems(UC[b])-nItems(UC[a])||nat(a,b):(a,b)=>blR(a)-blR(b)||nat(a,b));L.innerHTML=`<div class="gc flat">${Ls.map(ucCard).join("")}</div>`;return}
  L.innerHTML=THORD.map(t=>{const its=list.filter(id=>UC[id].th===t);return its.length?`<section class="grp"><div class="gh"><h3>${e(THN[t])}</h3><p>${e(THD[t])}</p><p class="n">${its.length} use case${its.length>1?"s":""}</p></div><div class="gc">${its.map(ucCard).join("")}</div></section>`:""}).join("")}
+/* data flow: SP 800-207 Figure 2, with each use case's steps drawn across its components */
+const FSHORT={pe:"Policy engine (PE)",pa:"Policy admin (PA)",sts:"Token service",cae:"Continuous eval (CAE)",pepnet:"Network PEP",pepid:"Identity PEP",dprot:"Data protection",idstore:"Identity store",proof:"Identity proofing",nhi:"NHI and agents",iga:"Governance (IGA)",cred:"Credentials",idp:"Identity provider",fed:"Federation broker",pki:"PKI and trust stores",wid:"Workload identity",kms:"Keys (KMS/HSM)",authz:"Authorization policy",pam:"Privileged access",dclass:"Data classification",cdm:"Asset inventory",uem:"UEM/MDM",edr:"EDR/EPP",vuln:"Vulnerability mgmt",logs:"Logging pipeline",siem:"SIEM and SOAR",itdr:"ITDR",ti:"Threat intelligence"};
+const GN=Object.fromEntries(GROUPS.map(g=>[g[0],g[1]]));
+function flowLayout(){const W=1000,colW=290,pw=136,ph=24,gx=8,gy=6,hd=24,gap=10;const boxes={},pills={};
+ const box=(g,x,y,w,cols,title)=>{const cs=C.filter(c=>c.g===g);const rows=Math.max(1,Math.ceil(cs.length/cols));const h=hd+rows*(ph+gy)+4;boxes[g]={x,y,w,h,t:title||GN[g]||g,n:cs.length};
+  const iw=(w-2*gx-(cols-1)*gx)/cols;cs.forEach((c,i)=>{pills[c.id]={x:x+gx+(i%cols)*(iw+gx),y:y+hd+Math.floor(i/cols)*(ph+gy),w:iw,h:ph}});return y+h+gap};
+ let y=12;["cdm","comp","ti","logs","siem"].forEach(g=>{y=box(g,10,y,colW,2)});const hl=y;
+ y=12;["dap","pki","idn","icam"].forEach(g=>{y=box(g,W-10-colW,y,colW,2)});const hr=y;
+ box("pdp",W/2-150,12,300,2,"Policy decision point: PE and PA");
+ const top=Math.max(hl,hr)+30;box("pep",W/2-150,top,300,2,"Policy enforcement point");
+ const P=boxes.pep;boxes.subj={x:10,y:P.y,w:220,h:P.h,t:"Subject",d:"User, device, workload or agent"};boxes.res={x:W-230,y:P.y,w:220,h:P.h,t:"Enterprise resource",d:"Application, data or service"};
+ return {W,H:P.y+P.h+14,boxes,pills}}
+const FL=flowLayout();
+function renderFlow(){const pf=PF(),list=UIDS.filter(mUC),sel=S.sel.startsWith("u:")&&UC[S.sel.slice(2)]?S.sel.slice(2):"",selC=S.sel.startsWith("c:")?S.sel.slice(2):"";
+ const {W,H,boxes:B,pills:PL}=FL,cx=r=>r.x+r.w/2,cy=r=>r.y+r.h/2;
+ const n={};list.forEach(id=>comps(UC[id]).forEach(c=>n[c]=(n[c]||0)+1));
+ const st=sel?UC[sel].st:[],stepsOf={};st.forEach(([c],i)=>(stepsOf[c]=stepsOf[c]||[]).push(i+1));
+ const line=(x1,y1,x2,y2,cls,lab)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" marker-end="url(#ah0)"/>`+(lab?`<text x="${(x1+x2)/2}" y="${(y1+y2)/2-6}" class="fl-lab" text-anchor="middle">${lab}</text>`:"");
+ const D0=B.pdp,Pp=B.pep;let base="";
+ ["cdm","comp","ti","logs","siem"].forEach(g=>{const b=B[g];base+=line(b.x+b.w,cy(b),D0.x,Math.min(Math.max(cy(b),D0.y+12),D0.y+D0.h-12),"fl-base")});
+ ["dap","pki","idn","icam"].forEach(g=>{const b=B[g];base+=line(b.x,cy(b),D0.x+D0.w,Math.min(Math.max(cy(b),D0.y+12),D0.y+D0.h-12),"fl-base")});
+ base+=`<line x1="${cx(D0)}" y1="${D0.y+D0.h}" x2="${cx(Pp)}" y2="${Pp.y}" class="fl-base" marker-start="url(#ah0r)" marker-end="url(#ah0)"/><text x="${cx(D0)+8}" y="${(D0.y+D0.h+Pp.y)/2}" class="fl-lab">control plane: decision and session</text>`;
+ base+=line(B.subj.x+B.subj.w,cy(B.subj),Pp.x,cy(Pp),"fl-base","request")+line(Pp.x+Pp.w,cy(Pp),B.res.x,cy(B.res),"fl-base","allowed session");
+ const bx=Object.entries(B).map(([g,b])=>`<g class="fl-box${g==="subj"||g==="res"?" fl-end":""}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8"/><text x="${b.x+8}" y="${b.y+16}" class="fl-bt">${e(b.t)}</text>${b.d?`<text x="${b.x+8}" y="${b.y+36}" class="fl-bd">${e(b.d)}</text>`:""}${b.n===0?`<text x="${b.x+8}" y="${b.y+42}" class="fl-bd">No component of its own (site components cite it)</text>`:""}</g>`).join("");
+ const pills=C.map(c=>{const r=PL[c.id];if(!r)return "";const on=sel?!!stepsOf[c.id]:selC?c.id===selC:!!n[c.id];const off=pf&&!pf.comp.has(c.id);
+  const badge=sel?(stepsOf[c.id]||[]).join(","):n[c.id]?String(n[c.id]):"";
+  return `<g class="fl-pill${on?" on":""}${off?" off":""}${sel&&!stepsOf[c.id]?" dim":""}${c.id===selC?" sel":""}" data-open="c:${e(c.id)}" role="button" tabindex="0" aria-label="${e(c.n)}${badge?(sel?", step "+badge:", "+badge+" use cases"):""}"><title>${e(c.n)}</title><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="12"/><text x="${r.x+10}" y="${r.y+16}">${e(FSHORT[c.id]||c.n)}</text>${badge?`<text x="${r.x+r.w-8}" y="${r.y+16}" class="fl-n" text-anchor="end">${e(badge)}</text>`:""}</g>`}).join("");
+ let path="";
+ if(sel){const pts=st.map(([c])=>PL[c]).filter(Boolean);
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(a===b)continue;const x1=cx(a),y1=cy(a),x2=cx(b),y2=cy(b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L2=Math.hypot(dx,dy)||1,k=Math.min(60,L2/4);
+   const qx=mx-dy/L2*k,qy=my+dx/L2*k;const edge=(r,px,py)=>{const ux=px-cx(r),uy=py-cy(r),m=Math.hypot(ux,uy)||1,t=Math.min(Math.abs(ux)>1e-6?r.w/2/Math.abs(ux):1e9,Math.abs(uy)>1e-6?r.h/2/Math.abs(uy):1e9);return [cx(r)+ux*t+ux/m*2,cy(r)+uy*t+uy/m*2]};const [sx,sy]=edge(a,qx,qy),[ex,ey]=edge(b,qx,qy);path+=`<path d="M${sx},${sy} Q${qx},${qy} ${ex},${ey}" class="fl-path" marker-end="url(#ah1)"/><circle cx="${(x1+2*qx+x2)/4}" cy="${(y1+2*qy+y2)/4}" r="10" class="fl-step"/><text x="${(x1+2*qx+x2)/4}" y="${(y1+2*qy+y2)/4+4}" class="fl-stept" text-anchor="middle">${i+1}</text>`}
+  if(pts[0]){const a=pts[0];path=`<circle cx="${a.x}" cy="${a.y}" r="10" class="fl-step"/><text x="${a.x}" y="${a.y+4}" class="fl-stept" text-anchor="middle">1</text>`+path}}
+ const defs=`<defs><marker id="ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fl-ahb"/></marker><marker id="ah0r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fl-ahb"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fl-aha"/></marker></defs>`;
+ const svg=`<svg class="flow-svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="flt"><title id="flt">${sel?`Data flow of ${e(sel)}: ${e(UC[sel].t)}`:"SP 800-207 data flow: data sources feed the policy engine, the enforcement point carries out its decision"}</title>${defs}${base}${bx}${pills}${path}</svg>`;
+ const hint=sel?`<div class="fl-hd"><p class="k">Data flow · ${e(THN[UC[sel].th]||"")}</p><h3><b class="ctl">${e(sel)}</b> ${e(UC[sel].t)}</h3><p class="mute">Numbered arrows follow the use case's steps across the SP 800-207 components (its full steps are in the detail panel). Grey lines are the standard pattern: data sources feed the policy engine, the enforcement point carries out its decision. <span class="pv pv-map">Illustration</span></p><button type="button" class="btn" data-fclear>Show all use cases</button></div>`
+  :`<p class="vhint">SP 800-207 Figure 2 as a map. Data sources feed the <b>policy engine</b>; the <b>enforcement point</b> carries out its decision between the subject and the resource. Numbers show how many${pf?" of your profile's":""} use cases pass through each component. Pick a use case to draw its flow.</p>`;
+ const ord=S.sort==="ctl"?[["",list.slice().sort(nat)]]:THORD.map(t=>[t,list.filter(id=>UC[id].th===t)]).filter(x=>x[1].length);
+ const pick=list.length?`<div class="fl-pick">${ord.map(([t,ids])=>`<section>${t?`<h4>${e(THN[t])} <span class="n">${ids.length}</span></h4>`:""}<div class="fl-ucs">${ids.map(id=>`<button type="button" class="dchip${id===sel?" sel":""}" data-open="u:${e(id)}" aria-pressed="${id===sel}"><b>${e(id)}</b> ${e(UC[id].t)}</button>`).join("")}</div></section>`).join("")}</div>`:empty("use cases");
+ L.innerHTML=`${hint}<div class="fl-wrap">${svg}</div>${pick}`}
 /* framework items */
 function renderItems(){
  if(!S.fw&&!ql()&&!S.gap){const F=itemRows();L.innerHTML=`<p class="vhint">Each framework's identity items (the <i>what</i>) map directly to the use cases that implement them (the <i>how</i>). Pick a framework to see its items, or search across all of them.</p><div class="gc flat">${F.map(({k,n,rows})=>{const cov=rows.filter(r=>r.all.length).length,ucs=new Set(rows.flatMap(r=>r.us)).size;return `<button type="button" class="cc" data-fw="${e(k)}"><b>${e(n)}</b><span class="sum">${rows.length} identity item${rows.length===1?"":"s"}${S.th?" for this theme":""}</span><span class="nuc">${ucs} use case${ucs===1?"":"s"} · ${cov===rows.length?"all covered":(rows.length-cov)+" with no use case"}</span></button>`}).join("")}</div>`;return}
@@ -512,10 +566,10 @@ function sync(push){
  const nx=V.x.filter(k=>S[k]).length;$("xbtn").hidden=!V.x.length;$("xbtn").textContent=nx?`More filters (${nx})`:"More filters";$("xbtn").classList.toggle("on",!!nx);if(nx)xOpen(true);if(!V.x.length)xOpen(false);
  const n=counts();
  $("vtabs").innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button type="button" data-view="${k}" aria-pressed="${S.v===k}">${e(v.n)}<span>${n[k]}</span></button>`).join("");
- const tot={docs:D.length,comp:C.length,uc:UIDS.length,items:CATS.reduce((a,[k])=>a+Object.keys(UCM[k]).length,0),ms:DL.length}[S.v];const pl=profLine();
+ const tot={docs:D.length,comp:C.length,uc:UIDS.length,items:CATS.reduce((a,[k])=>a+Object.keys(UCM[k]).length,0),ms:DL.length,flow:UIDS.length}[S.v];const pl=profLine();
  const act=[S.q&&`search “${S.q}”`,S.th&&"theme: "+THN[S.th],...FILT.filter(k=>!["q","th"].includes(k)&&S[k]&&S[k]!==DEF[k]&&document.querySelector(`[for=${k}]`)&&!$(k).closest("[data-v]")?.hidden).map(k=>$(k).closest(".fld").querySelector("label").textContent+": "+$(k).selectedOptions[0].textContent.replace(/\s*\(\d+\)$/,""))].filter(Boolean);
- $("status").innerHTML=pl+`<b>${n[S.v]}</b> of ${tot} ${e(V.n.toLowerCase())}${act.length?" · "+act.map(e).join(" · "):""}`;
- ({docs:renderDocs,comp:renderComp,uc:renderUC,items:renderItems,ms:renderMS})[S.v]();renderDet();
+ $("status").innerHTML=pl+`<b>${n[S.v]}</b> of ${tot} ${S.v==="flow"?"use cases":e(V.n.toLowerCase())}${act.length?" · "+act.map(e).join(" · "):""}`;
+ ({docs:renderDocs,comp:renderComp,uc:renderUC,items:renderItems,ms:renderMS,flow:renderFlow})[S.v]();renderDet();
  const h=toHash();if(location.hash.slice(1)!==h){const url=h?"#"+h:location.pathname+location.search;if(push)history.pushState(null,"",url);else history.replaceState(null,"",url)}}
 function fromHash(){const p=new URLSearchParams(location.hash.slice(1));Object.assign(S,DEF);
  Object.keys(DEF).forEach(k=>{const v=p.get(k);if(v!==null)S[k]=v});if(!VIEWS[S.v])S.v=DEF.v;
@@ -523,7 +577,7 @@ function fromHash(){const p=new URLSearchParams(location.hash.slice(1));Object.a
  const q=$("q");if(q.value!==S.q)q.value=S.q;sync(false)}
 const VIEW_OF={d:"docs",c:"comp",u:"uc",i:"items"};
 function visible(key){const t=key[0],id=key.slice(2);return t==="d"?mDoc(by[id]):t==="c"?mComp(BY[id]):t==="u"?mUC(id):true}
-function open(key){const t=key[0];if(!VIEW_OF[t])return;const nv=VIEW_OF[t];
+function open(key){const t=key[0];if(!VIEW_OF[t])return;if(S.v==="flow"&&(t==="u"||t==="c")){S.sel=key;sync(true);if(t==="u"){const w=document.querySelector(".fl-hd");if(w&&w.getBoundingClientRect().top<0)w.scrollIntoView({behavior:"smooth",block:"start"})}return}const nv=VIEW_OF[t];
  if(S.v!==nv){S.v=nv;S.sort=""}S.sel=key;
  if(t!=="i"&&!visible(key)){FILT.forEach(k=>{if(k!=="lens")S[k]=DEF[k]})}
  if(t==="i"){const k=key.slice(2).split("|")[0];if(S.fw&&S.fw!==k)S.fw=k;S.gap="";if(!visible(key))S.q=""}
@@ -537,7 +591,9 @@ document.addEventListener("click",ev=>{
  const f=ev.target.closest("[data-fw]");if(f){S.v="items";S.fw=f.dataset.fw;S.sel="";S.sort="";S.q="";sync(true);return}
  const m=ev.target.closest("[data-more]");if(m){const k=m.dataset.more;openT.has(k)?openT.delete(k):openT.add(k);sync(false);return}
  if(ev.target.closest("[data-reset]")){$("reset").click();return}
+ if(ev.target.closest("[data-fclear]")){S.sel="";sync(true);return}
  if(ev.target.closest("[data-noprof]")){Object.assign(S,{p:"",lvl:"M",cl:"2",il:"",nc:"M",ni:"M",na:"L",ial:"2",aal:"2",fal:"2",pfw:""});sync(true);return}});
+document.addEventListener("keydown",ev=>{const g=ev.target.closest&&ev.target.closest("g[data-open]");if(g&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();open(g.dataset.open)}});
 $("q").addEventListener("input",ev=>{S.q=ev.target.value;sync(false)});
 ["th","topic","lens","fw","sort","cfw","ref","plane","bl","sc","fic","gap"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync(false)}));
 $("xbtn").addEventListener("click",()=>xOpen($("xf").hidden));
