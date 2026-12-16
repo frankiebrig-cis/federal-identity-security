@@ -1,0 +1,45 @@
+{
+ "from": "sp80063a",
+ "to": "sp80053",
+ "official": false,
+ "source": {
+  "name": "Site-authored: SP 800-53 controls that apply each SP 800-63-4 level (the site's existing level-to-control mapping; SP 800-53 IA-2, IA-5, IA-8, IA-12 and IA-13 point to SP 800-63 for these levels)"
+ },
+ "pairs": [
+  {
+   "from": "IAL1",
+   "to": "IA-12",
+   "relationship": "applied by"
+  },
+  {
+   "from": "IAL2",
+   "to": "IA-12",
+   "relationship": "applied by"
+  },
+  {
+   "from": "IAL2",
+   "to": "IA-12(2)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "IAL2",
+   "to": "IA-12(3)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "IAL3",
+   "to": "IA-12",
+   "relationship": "applied by"
+  },
+  {
+   "from": "IAL3",
+   "to": "IA-12(2)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "IAL3",
+   "to": "IA-12(3)",
+   "relationship": "applied by"
+  }
+ ]
+}

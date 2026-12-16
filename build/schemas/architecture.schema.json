@@ -190,6 +190,13 @@
       "minLength": 1,
       "description": "The NIST SP 1800-35 component it implements"
      },
+     "sp1835": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "SP 1800-35 reference architecture component ids (data/catalogs/sp1835.json) this component implements; links it to the official SP 1800-35 crosswalks"
+     },
      "plane": {
       "type": "string",
       "minLength": 1,
@@ -344,7 +351,8 @@
      "csf",
      "ztmm",
      "dowCapabilities",
-     "citations"
+     "citations",
+     "sp1835"
     ],
     "additionalProperties": false
    }

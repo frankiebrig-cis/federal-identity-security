@@ -267,6 +267,11 @@ def check_sets(ref):
             errs.append(f"catalogs/{k}.json: edition '{c['edition']}' is not the one {c['document']} cites ({d['n']}, {d['d']})")
         ids = [i["id"] for i in c["items"]]
         for x in sorted({i for i in ids if ids.count(i) > 1}): errs.append(f"catalogs/{k}.json: duplicate id {x}")
+    arch = json.loads((DATA / "architecture.json").read_text())
+    ids35 = {i["id"] for i in cats.get("sp1835", {"items": []})["items"]}
+    for c in arch["components"]:
+        for x in c["sp1835"]:
+            if x not in ids35: errs.append(f"architecture: {c['id']}: unknown SP 1800-35 component {x}")
     for f in sorted((DATA / "crosswalks").glob("*.json")):
         x = json.loads(f.read_text())
         if f.stem != f"{x['from']}--{x['to']}": errs.append(f"crosswalks/{f.name}: name does not match from/to")

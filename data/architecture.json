@@ -233,6 +233,9 @@
    "summary": "Makes the final grant, deny or revoke decision for each request, using a trust algorithm over identity, device, resource and risk inputs.",
    "layer": "core",
    "nistComponent": "Core: policy engine (PE)",
+   "sp1835": [
+    "core-pdp"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "pe"
@@ -319,6 +322,9 @@
    "summary": "Carries out the engine's decision: establishes, refreshes or ends the session and issues the session credential or token the enforcement point checks.",
    "layer": "core",
    "nistComponent": "Core: policy administrator (PA)",
+   "sp1835": [
+    "core-pdp"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -384,6 +390,9 @@
    "summary": "Gateway, ZTNA broker or application connector in front of a resource; the resource stays unreachable until the policy administrator opens the path.",
    "layer": "core",
    "nistComponent": "Core: policy enforcement point (PEP)",
+   "sp1835": [
+    "core-pep"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -456,6 +465,9 @@
    "summary": "API gateway, sidecar proxy or service mesh that authenticates and authorizes every service-to-service and agent call on workload identity, not network location.",
    "layer": "core",
    "nistComponent": "Core: policy enforcement point (PEP), identity tier per SP 800-207A",
+   "sp1835": [
+    "core-pep"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -530,6 +542,9 @@
    "summary": "Creates, maintains, aggregates and deactivates identity records for employees, contractors and partners from authoritative sources; joiner, mover and leaver automation.",
    "layer": "icam",
    "nistComponent": "ICAM: identity management",
+   "sp1835": [
+    "icam-identity-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -639,6 +654,9 @@
    "summary": "Verifies that a claimed identity matches a real person before credentials are issued, at the assurance level the risk assessment sets.",
    "layer": "icam",
    "nistComponent": "ICAM: identity management (proofing per SP 800-63A-4)",
+   "sp1835": [
+    "icam-identity-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -713,6 +731,9 @@
    "summary": "System of record for service accounts, bots, workloads and AI agents: a distinct identity, an accountable human owner, purpose, permitted scope and an expiry, linked to the AI use-case inventory.",
    "layer": "icam",
    "nistComponent": "ICAM: identity management (non-human and agent identities, beyond SP 1800-35)",
+   "sp1835": [
+    "icam-identity-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -833,6 +854,9 @@
    "summary": "Issues short-lived, attested cryptographic identities to services, workloads and agent runtimes (SPIFFE-style), so every hop can authenticate without shared secrets.",
    "layer": "icam",
    "nistComponent": "ICAM: identity management (workload identity per SP 800-207A)",
+   "sp1835": [
+    "icam-identity-management"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -926,6 +950,9 @@
    "summary": "Sponsors, registers, issues, maintains and revokes credentials: PIV and derived PIV, FIDO2 authenticators, and recovery paths that do not fall back to weaker factors.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1025,6 +1052,10 @@
    "summary": "Issues and validates certificates for PIV, devices, servers and workloads; relying parties keep Federal PKI trust anchors and path validation current.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
+   "sp1835": [
+    "icam-access-credential-management",
+    "gen-certificate-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1123,6 +1154,9 @@
    "summary": "Generates, protects, rotates and retires the keys behind certificates, token signing and encryption, with narrowly scoped signing keys and a crypto inventory for the PQC migration.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management (signing keys per IR 8587)",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1227,6 +1261,9 @@
    "summary": "Authenticates people with phishing-resistant MFA (PIV or FIDO2), runs single sign-on and step-up, and supplies authentication strength to the policy engine.",
    "layer": "icam",
    "nistComponent": "ICAM: multi-factor authentication",
+   "sp1835": [
+    "icam-multi-factor-authentication"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1330,6 +1367,9 @@
    "summary": "Establishes trust with partner domains and converts an authentication event into a signed assertion; exchanges attributes so other domains can decide access.",
    "layer": "icam",
    "nistComponent": "ICAM: federated identity",
+   "sp1835": [
+    "icam-federated-identity"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1430,6 +1470,9 @@
    "summary": "Mints, exchanges and verifies short-lived, audience-restricted tokens and assertions, including delegated tokens for agents acting for a person; rejects tokens minted outside approved environments.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management (tokens per IR 8587)",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -1512,6 +1555,9 @@
    "summary": "Holds the attribute- and role-based rules the policy engine evaluates: who or what may reach which resource, under which conditions, with least privilege by default.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -1608,6 +1654,9 @@
    "summary": "Removes standing privilege: eligibility, just-in-time elevation, approval, session brokering and recording for administrative and Tier 0 access.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1690,6 +1739,9 @@
    "summary": "Role and entitlement modeling, access requests and approvals, separation of duties, certifications, and analytics that find and correct access that conflicts with policy, for human and non-human identities.",
    "layer": "icam",
    "nistComponent": "ICAM: identity governance",
+   "sp1835": [
+    "icam-identity-governance"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -1798,6 +1850,7 @@
    "summary": "Discovers and inventories hardware, software and cloud tenants, and delivers asset state to the policy engine; the CDM program feeds agency and CISA dashboards.",
    "layer": "dev",
    "nistComponent": "Endpoint security: continuous diagnostics and mitigation (CDM)",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -1882,6 +1935,9 @@
    "summary": "Manages and secures endpoints from one console and reports device compliance as a signal for access decisions.",
    "layer": "dev",
    "nistComponent": "Endpoint security: UEM/MDM",
+   "sp1835": [
+    "ep-unified-endpoint-management-mobile-device-management"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -1945,6 +2001,9 @@
    "summary": "Protects endpoints against malware and intrusion and reports endpoint risk to analytics and the policy engine.",
    "layer": "dev",
    "nistComponent": "Endpoint security: EDR/EPP",
+   "sp1835": [
+    "ep-endpoint-detection-and-response-endpoint-protection-platform"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -2001,6 +2060,10 @@
    "summary": "Finds vulnerabilities and misconfigurations across endpoints, identity infrastructure and cloud tenants (including SCuBA baselines and cloud entitlements) and drives remediation.",
    "layer": "ana",
    "nistComponent": "Security analytics: vulnerability scanning and assessment; cloud access permission manager",
+   "sp1835": [
+    "sa-vulnerability-scanning-and-assessment",
+    "sa-cloud-access-permission-manager"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2091,6 +2154,7 @@
    "summary": "Collects, normalizes and retains identity, access, token and privileged-session events from every component, to the maturity levels set by M-26-14.",
    "layer": "ana",
    "nistComponent": "Security analytics: centralized log collection (SP 800-207 activity logs)",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2165,6 +2229,10 @@
    "summary": "Correlates events across components, detects threats and runs automated response playbooks, including revoking access and sessions.",
    "layer": "ana",
    "nistComponent": "Security analytics: SIEM and SOAR",
+   "sp1835": [
+    "sa-security-information-and-event-management",
+    "sa-security-orchestration-automation-and-response"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2240,6 +2308,10 @@
    "summary": "Detects compromised or misused identities, tokens and directories (credential theft, token replay, AD abuse, anomalous agent behavior) and feeds risk to the policy engine.",
    "layer": "ana",
    "nistComponent": "Security analytics: identity monitoring and user behavior analytics",
+   "sp1835": [
+    "sa-identity-monitoring",
+    "sa-user-behavior-analytics"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2319,6 +2391,9 @@
    "summary": "Re-evaluates live sessions when risk, device posture or entitlements change, and propagates revocation to token services and enforcement points.",
    "layer": "ana",
    "nistComponent": "Security analytics: security analytics and access monitoring",
+   "sp1835": [
+    "sa-security-analytics-and-access-monitoring"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -2398,6 +2473,7 @@
    "summary": "Brings known and emerging threat information, such as compromised credentials and attacker infrastructure, into detection and policy decisions.",
    "layer": "ana",
    "nistComponent": "Security analytics: threat intelligence",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2454,6 +2530,9 @@
    "summary": "Finds and labels sensitive data, including CUI, so access policy and release controls can act on the label.",
    "layer": "dat",
    "nistComponent": "Data security: data discovery; classification, labeling and sanitization",
+   "sp1835": [
+    "ds-data-discovery"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -2521,6 +2600,10 @@
    "summary": "Enforces attribute-based access at the data layer, prevents exfiltration and encrypts data at rest and in transit, with PQC for data that must stay protected long term.",
    "layer": "dat",
    "nistComponent": "Data security: data access protection and exfiltration; data encryption",
+   "sp1835": [
+    "ds-data-access-protection",
+    "ds-data-encryption"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -2609,6 +2692,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: security controls validation",
+   "sp1835": [
+    "sa-security-controls-validation"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2650,6 +2736,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: network discovery",
+   "sp1835": [
+    "sa-network-discovery"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2695,6 +2784,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: security monitoring",
+   "sp1835": [
+    "sa-security-monitoring"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2736,6 +2828,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: application protection and response",
+   "sp1835": [
+    "sa-application-protection-and-response"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2781,6 +2876,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: network monitoring",
+   "sp1835": [
+    "sa-network-monitoring"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2826,6 +2924,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: traffic inspection",
+   "sp1835": [
+    "sa-traffic-inspection"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2867,6 +2968,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: endpoint monitoring",
+   "sp1835": [
+    "sa-endpoint-monitoring"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2908,6 +3012,7 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: firmware assurance",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2949,6 +3054,7 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: centralized management",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2987,6 +3093,7 @@
    "placeholder": true,
    "layer": "dat",
    "nistComponent": "Data security: data integrity",
+   "sp1835": [],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -3025,6 +3132,7 @@
    "placeholder": true,
    "layer": "dat",
    "nistComponent": "Data security: data availability",
+   "sp1835": [],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -3063,6 +3171,7 @@
    "placeholder": true,
    "layer": "dat",
    "nistComponent": "Data security: auditing and compliance",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -3104,6 +3213,9 @@
    "placeholder": true,
    "layer": "res",
    "nistComponent": "Resource protection: application connector",
+   "sp1835": [
+    "rp-application-connector"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -3146,6 +3258,9 @@
    "placeholder": true,
    "layer": "res",
    "nistComponent": "Resource protection: cloud workload protection",
+   "sp1835": [
+    "rp-cloud-workload-protection"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3187,6 +3302,9 @@
    "placeholder": true,
    "layer": "res",
    "nistComponent": "Resource protection: cloud security posture management",
+   "sp1835": [
+    "rp-cloud-security-posture-management"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -3232,6 +3350,9 @@
    "placeholder": true,
    "layer": "dev",
    "nistComponent": "Endpoint security: endpoint compliance",
+   "sp1835": [
+    "ep-endpoint-compliance"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3275,6 +3396,9 @@
    "placeholder": true,
    "layer": "res",
    "nistComponent": "Resource protection: PaaS/Kubernetes security",
+   "sp1835": [
+    "rp-paas-kubernetes-security"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3316,6 +3440,9 @@
    "placeholder": true,
    "layer": "gen",
    "nistComponent": "General: remote connectivity",
+   "sp1835": [
+    "gen-remote-connectivity"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -3356,6 +3483,9 @@
    "placeholder": true,
    "layer": "gen",
    "nistComponent": "General: configuration management",
+   "sp1835": [
+    "gen-configuration-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -3397,6 +3527,9 @@
    "placeholder": true,
    "layer": "gen",
    "nistComponent": "General: secure admin workstation",
+   "sp1835": [
+    "gen-secure-admin-workstation"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3438,6 +3571,9 @@
    "placeholder": true,
    "layer": "gen",
    "nistComponent": "General: virtual desktop",
+   "sp1835": [
+    "gen-virtual-desktop"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"

@@ -1,0 +1,250 @@
+{
+ "from": "ficam",
+ "to": "sp80053",
+ "official": false,
+ "source": {
+  "name": "Site-authored: SP 800-53 controls each FICAM Architecture service implements"
+ },
+ "pairs": [
+  {
+   "from": "Identity Management - Creation",
+   "to": "IA-4",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Creation",
+   "to": "AC-2",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Identity Proofing",
+   "to": "IA-12",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Identity Proofing",
+   "to": "IA-12(2)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Identity Proofing",
+   "to": "IA-12(3)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Provisioning",
+   "to": "AC-2",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Provisioning",
+   "to": "AC-2(1)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Maintenance",
+   "to": "AC-2",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Maintenance",
+   "to": "IA-4(4)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Identity Aggregation",
+   "to": "IA-4",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Identity Aggregation",
+   "to": "IA-12(1)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Deactivation",
+   "to": "AC-2(3)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Identity Management - Deactivation",
+   "to": "PS-4",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Sponsorship",
+   "to": "PS-3",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Sponsorship",
+   "to": "IA-4",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Registration",
+   "to": "IA-12",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Registration",
+   "to": "IA-5",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Generation & Issuance",
+   "to": "IA-5",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Generation & Issuance",
+   "to": "SC-17",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Maintenance",
+   "to": "IA-5",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Maintenance",
+   "to": "IA-5(1)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Revocation",
+   "to": "IA-5",
+   "relationship": "implements"
+  },
+  {
+   "from": "Credential Management - Revocation",
+   "to": "SC-17",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Digital Policy Administration",
+   "to": "AC-1",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Digital Policy Administration",
+   "to": "AC-3",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Digital Policy Administration",
+   "to": "AC-16",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Authentication",
+   "to": "IA-2",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Authentication",
+   "to": "IA-2(1)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Authentication",
+   "to": "IA-2(2)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Authentication",
+   "to": "IA-8",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Authorization",
+   "to": "AC-3",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Authorization",
+   "to": "AC-24",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Privileged Access Management",
+   "to": "AC-6",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Privileged Access Management",
+   "to": "AC-2(7)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Access Management - Privileged Access Management",
+   "to": "AC-6(5)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Federation - Policy Alignment",
+   "to": "IA-8",
+   "relationship": "implements"
+  },
+  {
+   "from": "Federation - Policy Alignment",
+   "to": "CA-3",
+   "relationship": "implements"
+  },
+  {
+   "from": "Federation - Authentication Broker",
+   "to": "IA-8",
+   "relationship": "implements"
+  },
+  {
+   "from": "Federation - Authentication Broker",
+   "to": "IA-8(2)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Federation - Attribute Exchange",
+   "to": "AC-16",
+   "relationship": "implements"
+  },
+  {
+   "from": "Federation - Attribute Exchange",
+   "to": "AC-21",
+   "relationship": "implements"
+  },
+  {
+   "from": "Governance - Identity Governance",
+   "to": "AC-2",
+   "relationship": "implements"
+  },
+  {
+   "from": "Governance - Identity Governance",
+   "to": "AC-5",
+   "relationship": "implements"
+  },
+  {
+   "from": "Governance - Identity Governance",
+   "to": "AC-6(7)",
+   "relationship": "implements"
+  },
+  {
+   "from": "Governance - Analytics",
+   "to": "AU-6",
+   "relationship": "implements"
+  },
+  {
+   "from": "Governance - Analytics",
+   "to": "SI-4",
+   "relationship": "implements"
+  },
+  {
+   "from": "Governance - Mitigation",
+   "to": "IR-4",
+   "relationship": "implements"
+  },
+  {
+   "from": "Governance - Mitigation",
+   "to": "AC-2(13)",
+   "relationship": "implements"
+  }
+ ]
+}
