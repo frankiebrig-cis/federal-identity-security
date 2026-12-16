@@ -46,7 +46,8 @@ h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 .viewsw button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);cursor:pointer}
 .viewsw button[aria-pressed=true]{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
 .fbar{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
-.fgrid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.fgrid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto auto;gap:10px;align-items:end}
+.fld.x{display:none}.fbar.xopen .fld.x{display:grid}.xbtn[aria-expanded="true"],.xbtn.on{border-color:var(--acc);color:var(--acc)}
 .fld{display:grid;gap:4px}
 .fld label{font-size:13px;font-weight:600;color:var(--mute)}
 .fld input,.fld select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
@@ -194,9 +195,11 @@ footer .wrap{border-top:1px solid var(--line);padding-top:14px}
     <div class="fld"><label for="q">Search</label><input id="q" type="search" placeholder="Component, AC-6, PR.AA-05, PIV…" autocomplete="off"></div>
     <div class="fld"><label for="lens" title="How components are arranged on the map">Group by</label><select id="lens"><option value="plane">Zero trust plane</option><option value="layer">Layer (SP 800-207 component)</option><option value="r207">Role in SP 800-207</option><option value="ztmm">ZTMM 2.0 pillar</option></select></div>
     <div class="fld"><label for="theme" title="The outcome a use case serves; 14 themes bundle the use cases">Identity theme</label><select id="theme"></select></div>
-    <div class="fld"><label for="fw" title="Which framework's items appear on each component card">Show on cards</label><select id="fw"></select></div>
-    <div class="fld"><label for="ref" title="Show only components that cite this document">Reference document</label><select id="ref"></select></div>
+    <div class="fld"><label for="sort" title="The order of the cards within each group">Sort cards</label><select id="sort"><option value="">Architecture order</option><option value="name">Name (A to Z)</option><option value="n">Most items in the shown framework</option></select></div>
+    <button type="button" class="btn xbtn" id="xbtn" aria-expanded="false" aria-controls="fbar">More filters</button>
     <button type="button" class="btn" id="reset">Reset</button>
+    <div class="fld x"><label for="fw" title="Which framework's items appear on each component card">Show on cards</label><select id="fw"></select></div>
+    <div class="fld x"><label for="ref" title="Show only components that cite this document">Reference document</label><select id="ref"></select></div>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
 </div>
@@ -268,7 +271,7 @@ const ON_SITE=location.pathname.includes("/architecture");
 const refHref=id=>ON_SITE?`../reference/#doc=${encodeURIComponent(id)}`:(RB[id]&&RB[id].u)||"#";
 const TIERN=DATA.TIERN;
 const FWN={s53:"SP 800-53",csf:"CSF 2.0",ztmm:"ZTMM 2.0",dow:"DoW ZT capability"};
-const S={sel:"",q:"",lens:"plane",theme:"",fw:"s53",ref:"",view:"map",unref:false,cq:"",cfw:"",cth:"",cpl:""};
+const S={sel:"",q:"",lens:"plane",theme:"",sort:"",fw:"s53",ref:"",view:"map",unref:false,cq:"",cfw:"",cth:"",cpl:""};
 const roleTag=r=>`<i class="r r-${r}">${R207[r]}</i>`;
 const rolesOf=c=>c.r.map(r=>r==="ds"?(c.ds||[]).map(d=>`<i class="r">Data source · ${DS207[d]}</i>`).join(""):roleTag(r)).join("");
 const ficItems=c=>(FIC_OF[c.id]||[]).map(([k,s])=>s);
@@ -291,8 +294,9 @@ function lensGroups(){
 }
 function card(c){const m=match(c),items=fwItems(c,S.fw),none=FWC[S.fw]&&!items.length;
   return `<button type="button" class="cc${c.ph?" ph":""}${m&&!none?"":" dim"}${filtered()&&m?" hit":""}${S.sel===c.id?" sel":""}" data-id="${c.id}" aria-pressed="${S.sel===c.id}">${c.ph?`<span class="phl">Placeholder</span>`:""}<b>${e(c.n)}</b><span class="rs">${rolesOf(c)}</span>${S.fw?`<span class="fx">${items.slice(0,6).map(x=>`<i>${e(x)}</i>`).join("")}</span>`:""}</button>`}
+function sortC(a){if(!S.sort)return a;return [...a].sort(S.sort==="name"?(x,y)=>x.n.localeCompare(y.n):(x,y)=>fwItems(y,S.fw).length-fwItems(x,S.fw).length||x.n.localeCompare(y.n))}
 function renderMap(){
-  $("map").innerHTML=lensGroups().map(g=>`<section class="grp"><div class="gh"><h3>${e(g.n)}</h3><p>${e(g.d)}</p>${g.r?`<p class="g207">SP 800-207 · ${e(g.r)}</p>`:""}</div><div class="gc">${g.items.map(card).join("")}</div></section>`).join("");
+  $("map").innerHTML=lensGroups().map(g=>`<section class="grp"><div class="gh"><h3>${e(g.n)}</h3><p>${e(g.d)}</p>${g.r?`<p class="g207">SP 800-207 · ${e(g.r)}</p>`:""}</div><div class="gc">${sortC(g.items).map(card).join("")}</div></section>`).join("");
   const n=C.filter(match).length;
   $("status").innerHTML=`<b>${filtered()?n:C.length}</b> of ${C.length} components${S.theme?` · theme: ${e(THN[S.theme])}`:""}${S.ref?` · cited by: ${e(RB[S.ref].n)}`:""}${FWC[S.fw]?` · ${C.filter(c=>(FWC[S.fw][c.id]||[]).length).length} carry ${e(FWD[S.fw])}`:""}${S.q?` · search: “${e(S.q)}”`:""}`;
 }
@@ -358,23 +362,26 @@ function tally(){const pool=S.view==="controls"?ixPool():S.view==="map"?C.filter
 $("cq").addEventListener("input",ev=>{S.cq=ev.target.value.trim();renderControls()});
 $("creset").addEventListener("click",()=>{Object.assign(S,{cq:"",cfw:"",cth:"",cpl:""});$("cq").value="";["cfw","cth","cpl"].forEach(k=>$(k).value="");renderControls()});
 $("ref").innerHTML='<option value="">Any reference document</option>'+Object.entries(TIERN).map(([t,tn])=>{const rs=usedRefs.filter(r=>r.t===t);return rs.length?`<optgroup label="${e(tn)}">${rs.map(r=>`<option value="${r.id}">${e(r.n)} (${C.filter(c=>c.refs.includes(r.id)).length})</option>`).join("")}</optgroup>`:""}).join("");
-function sync(){$("q").value=S.q;$("lens").value=S.lens;$("theme").value=S.theme;$("fw").value=S.fw;$("ref").value=S.ref;
-  ["theme","ref"].forEach(k=>$(k).classList.toggle("on",!!S[k]));
+function xOpen(v){$("fbar").classList.toggle("xopen",v);$("xbtn").setAttribute("aria-expanded",String(v))}
+$("xbtn").addEventListener("click",()=>xOpen(!$("fbar").classList.contains("xopen")));
+function sync(){$("q").value=S.q;$("lens").value=S.lens;$("theme").value=S.theme;$("sort").value=S.sort;$("fw").value=S.fw;$("ref").value=S.ref;
+  {const nx=(S.ref?1:0)+(S.fw!=="s53"?1:0);$("xbtn").textContent=nx?`More filters (${nx})`:"More filters";$("xbtn").classList.toggle("on",!!nx);if(nx)xOpen(true)}
+  ["theme","ref","sort"].forEach(k=>$(k).classList.toggle("on",!!S[k]));
   document.querySelectorAll(".viewsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.view));
   ["map","controls","refs"].forEach(v=>$("v-"+v).hidden=S.view!==v);
   $("fbar").hidden=S.view!=="map";
   if(S.view==="map"){renderMap();renderDetail()}if(S.view==="controls")renderControls();if(S.view==="refs")renderRefs();tally();
-  const p=new URLSearchParams();if(S.view!=="map")p.set("view",S.view);if(S.sel)p.set("c",S.sel);if(S.theme)p.set("theme",S.theme);if(S.ref)p.set("ref",S.ref);if(S.lens!=="plane")p.set("lens",S.lens);if(S.fw!=="s53")p.set("fw",S.fw||"none");
+  const p=new URLSearchParams();if(S.view!=="map")p.set("view",S.view);if(S.sel)p.set("c",S.sel);if(S.theme)p.set("theme",S.theme);if(S.ref)p.set("ref",S.ref);if(S.lens!=="plane")p.set("lens",S.lens);if(S.sort)p.set("sort",S.sort);if(S.fw!=="s53")p.set("fw",S.fw||"none");
   const h=p.toString()?"#"+p:"";if(location.hash!==h)history.replaceState(null,"",h||location.pathname+location.search)}
 $("q").addEventListener("input",ev=>{S.q=ev.target.value.trim();sync()});
-["lens","theme","fw","ref"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync()}));
-$("reset").addEventListener("click",()=>{Object.assign(S,{sel:"",q:"",theme:"",ref:"",lens:"plane",fw:"s53"});sync()});
+["lens","theme","sort","fw","ref"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync()}));
+$("reset").addEventListener("click",()=>{Object.assign(S,{sel:"",q:"",theme:"",sort:"",ref:"",lens:"plane",fw:"s53"});sync()});
 $("map").addEventListener("click",ev=>{const b=ev.target.closest(".cc");if(!b)return;S.sel=S.sel===b.dataset.id?"":b.dataset.id;sync();if(innerWidth<=1100&&S.sel)$("det").scrollIntoView({block:"start",behavior:"smooth"})});
 $("det").addEventListener("click",ev=>{const t=ev.target.closest("[data-th]");if(t){S.theme=S.theme===t.dataset.th?"":t.dataset.th;sync()}});
 document.querySelector(".viewsw").addEventListener("click",ev=>{const b=ev.target.closest("[data-view]");if(b){S.view=b.dataset.view;sync()}});
 document.addEventListener("click",ev=>{const g=ev.target.closest("[data-go]");if(g){S.view="map";S.sel=g.dataset.go;sync();$("det").scrollIntoView({block:"nearest"})}});
 $("unref").addEventListener("change",ev=>{S.unref=ev.target.checked;renderRefs()});
-function fromHash(){const p=new URLSearchParams(location.hash.slice(1));S.view=["controls","refs"].includes(p.get("view"))?p.get("view"):"map";S.sel=BY[p.get("c")]?p.get("c"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.ref=RB[p.get("ref")]?p.get("ref"):"";S.lens=["layer","r207","ztmm"].includes(p.get("lens"))?p.get("lens"):"plane";const f=p.get("fw");S.fw=f==="none"?"":[...$("fw").options].some(o=>o.value===f)?f:"s53";sync()}
+function fromHash(){const p=new URLSearchParams(location.hash.slice(1));S.view=["controls","refs"].includes(p.get("view"))?p.get("view"):"map";S.sel=BY[p.get("c")]?p.get("c"):"";S.theme=THN[p.get("theme")]?p.get("theme"):"";S.ref=RB[p.get("ref")]?p.get("ref"):"";S.lens=["layer","r207","ztmm"].includes(p.get("lens"))?p.get("lens"):"plane";S.sort=["name","n"].includes(p.get("sort"))?p.get("sort"):"";const f=p.get("fw");S.fw=f==="none"?"":[...$("fw").options].some(o=>o.value===f)?f:"s53";sync()}
 fromHash();addEventListener("hashchange",fromHash);
 window.__arch={C,S,sync};
 }

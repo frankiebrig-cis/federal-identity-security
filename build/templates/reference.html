@@ -168,7 +168,7 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
 </div>
 <section class="band" style="padding-block:4px 10px">
   <div class="tally" id="tally" aria-label="Counts for the current filter"></div>
-  <details class="lg" open><summary>Legend</summary>
+  <details class="lg"><summary>How to read the map: colors, symbols and lines</summary>
     <div class="legend">
       <span><i style="background:var(--acc)"></i>Binding (law, order, memo, directive)</span>
       <span><i style="background:var(--ink)"></i>Strategy or standard</span>
@@ -269,6 +269,13 @@ details.lg summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:2
 .tbl td:nth-child(3){white-space:nowrap}
 .tbl tr.grp td{background:var(--bg);font-weight:600;font-size:13px;padding-top:14px}
 h2.sec{font-size:24px;letter-spacing:-.01em;margin:0 0 6px;font-weight:600}
+.tblv>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}.tblv>summary::-webkit-details-marker{display:none}
+.tblv>summary::before{content:"▸";font-size:18px;color:var(--mute);transition:transform .15s}.tblv[open]>summary::before{transform:rotate(90deg)}
+.tblv>summary h2{margin:0}#tbln{font-weight:400;color:var(--mute);font-size:18px}
+.tsort{display:flex;align-items:center;gap:8px;margin:12px 0 8px;font-size:14px}.tsort select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-height:36px}
+.tbl .tn{display:block;font-size:12px;color:var(--mute)}
+.card.cap{display:none}
+.more{font:inherit;font-size:13px;font-weight:600;color:var(--acc);background:none;border:1px dashed var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
 .note{font-size:14px;color:var(--mute);margin:0 0 14px;max-width:80ch}
 @media(max-width:600px){.tbl{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 10px;white-space:normal!important}.stack td::before{content:attr(data-l);color:var(--mute)}.stack tr.grp td::before{content:none}}
 </style>
@@ -276,9 +283,11 @@ h2.sec{font-size:24px;letter-spacing:-.01em;margin:0 0 6px;font-weight:600}
 
 <section class="band" style="padding-top:8px">
   <div class="wrap">
-    <h2 class="sec">Every reference, by tier</h2>
+    <details class="tblv" id="tblv"><summary><h2 class="sec">Table of every reference <span id="tbln"></span></h2></summary>
+    <div class="tsort"><label for="tsort">Sort by</label><select id="tsort"><option value="tier">Tier (law first)</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">Name (A to Z)</option><option value="who">Issuer (A to Z)</option></select></div>
     <p class="note">Same filters as the map. Status reflects what's in force for federal civilian agencies as of each document's recheck date. "✓ checked" means the date and status were rechecked against an official source on the date shown; others carry over from the project baseline.</p>
     <div class="scroll"><table class="tbl stack" id="tbl"><thead><tr><th>Document</th><th>Issuer</th><th>Date</th><th>Status</th><th>Why it matters for identity security</th></tr></thead><tbody></tbody></table></div>
+    </details>
   </div>
 </section>
 
@@ -308,7 +317,7 @@ const SL=DATA.SL;
 const by=Object.fromEntries(D.map(o=>[o.id,o]));
 const kids={};D.forEach(o=>o.p.forEach(p=>(kids[p]=kids[p]||[]).push(o.id)));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let sel=null,topic="All",q="",theme="",fw="";
+let sel=null,topic="All",q="",theme="",fw="";const CAP=8,open=new Set();const filtered=()=>!!(q||theme||fw||topic!=="All");
 const $=id=>document.getElementById(id);
 const map=$("map"),wires=$("wires"),det=$("det");
 function vis(o){if(theme&&!(TH[o.id]&&TH[o.id][theme]))return false;if(topic==="Identity-critical"&&!o.k)return false;if(topic!=="All"&&topic!=="Identity-critical"&&!o.tp.includes(topic))return false;if(q){const h=(o.n+" "+o.w+" "+o.x+" "+o.d).toLowerCase();if(!h.includes(q))return false}return true}
@@ -332,8 +341,11 @@ function lineage(id){if(!id)return new Set();const L=new Set([id,...up(id,new Se
 function pickSel(){if(fw){sel=FWS.find(f=>f[0]===fw)[2][0];return}if(sel&&by[sel]&&vis(by[sel]))return;let best=null,n=-1;D.filter(vis).forEach(o=>{const c=[...lineage(o.id)].filter(i=>vis(by[i])).length;if(c>n){n=c;best=o.id}});sel=best}
 function render(){
  const L=lineage(sel);
- $("tiers").innerHTML=TIERS.map(([k,l,s])=>{const cs=D.filter(o=>o.t===k);const shown=cs.filter(o=>vis(o)||L.has(o.id));return `<div class="tier"><div class="tl"><b>${l}</b><span>${s}</span></div><div class="cards">${cs.map(o=>`<button class="card ${o.s}${vis(o)?"":L.has(o.id)?" ghost":" hide"}" data-id="${o.id}" aria-pressed="${o.id===sel}" ${!vis(o)&&L.has(o.id)?'title="Outside the current filter; shown because it is in the selected lineage"':""}>${o.k?'<span class="id" title="Identity-critical">★</span>':""}<span class="t">${esc(o.n)}</span><span class="m">${esc(o.w)} · ${esc(o.d)}${o.v?" ✓":""}${CTRL[o.id]?" · controls":""}</span></button>`).join("")}${shown.length?"":'<div class="empty">Nothing in this tier matches.</div>'}</div></div>`}).join("");
- const rows=[];TIERS.forEach(([k,l])=>{const v=D.filter(o=>o.t===k&&vis(o));if(!v.length)return;rows.push(`<tr class="grp"><td colspan="5">${l}</td></tr>`);v.forEach(o=>rows.push(`<tr><td>${o.u?`<a href="${esc(o.u)}">${esc(o.n)}</a>`:esc(o.n)}${o.k?" ★":""}</td><td>${esc(o.w)}</td><td>${esc(o.d)}</td><td>${SL[o.s]}${o.v?" · ✓ checked "+VD(o.v):""}</td><td>${esc(o.x)}</td></tr>`))});
+ $("tiers").innerHTML=TIERS.map(([k,l,s])=>{const cs=D.filter(o=>o.t===k);const shown=cs.filter(o=>vis(o)||L.has(o.id));const capOn=!filtered()&&!open.has(k)&&shown.length>CAP;let kept=0;const capped=new Set();if(capOn)shown.forEach(o=>{if(L.has(o.id))return;if(kept<CAP)kept++;else capped.add(o.id)});const nc=capped.size;return `<div class="tier"><div class="tl"><b>${l}</b><span>${s}</span><span class="mute">${shown.length} document${shown.length===1?"":"s"}</span></div><div class="cards">${cs.map(o=>`<button class="card ${o.s}${vis(o)?"":L.has(o.id)?" ghost":" hide"}${capped.has(o.id)?" cap":""}" data-id="${o.id}" aria-pressed="${o.id===sel}" ${!vis(o)&&L.has(o.id)?'title="Outside the current filter; shown because it is in the selected lineage"':""}>${o.k?'<span class="id" title="Identity-critical">★</span>':""}<span class="t">${esc(o.n)}</span><span class="m">${esc(o.w)} · ${esc(o.d)}${o.v?" ✓":""}${CTRL[o.id]?" · controls":""}</span></button>`).join("")}${nc?`<button class="more" data-more="${k}">Show all ${shown.length}</button>`:!filtered()&&open.has(k)&&shown.length>CAP?`<button class="more" data-more="${k}">Show fewer</button>`:""}${shown.length?"":'<div class="empty">Nothing in this tier matches.</div>'}</div></div>`}).join("");
+ const rows=[],srt=$("tsort").value,TL=Object.fromEntries(TIERS.map(t=>[t[0],t[1]]));const row=(o,tn)=>`<tr><td>${o.u?`<a href="${esc(o.u)}">${esc(o.n)}</a>`:esc(o.n)}${o.k?" ★":""}${tn?`<span class="tn">${esc(TL[o.t])}</span>`:""}</td><td>${esc(o.w)}</td><td>${esc(o.d)}</td><td>${SL[o.s]}${o.v?" · ✓ checked "+VD(o.v):""}</td><td>${esc(o.x)}</td></tr>`;
+ if(srt==="tier")TIERS.forEach(([k,l])=>{const v=D.filter(o=>o.t===k&&vis(o));if(!v.length)return;rows.push(`<tr class="grp"><td colspan="5">${l}</td></tr>`);v.forEach(o=>rows.push(row(o)))});
+ else{const iso=o=>o.iso||"",cmp={new:(a,b)=>iso(b).localeCompare(iso(a))||a.n.localeCompare(b.n),old:(a,b)=>(iso(a)||"9").localeCompare(iso(b)||"9")||a.n.localeCompare(b.n),name:(a,b)=>a.n.localeCompare(b.n,undefined,{numeric:true}),who:(a,b)=>a.w.localeCompare(b.w)||a.n.localeCompare(b.n)}[srt];D.filter(vis).sort(cmp).forEach(o=>rows.push(row(o,1)))}
+ $("tbln").textContent="("+D.filter(vis).length+")";
  $("tbl").tBodies[0].innerHTML=rows.join("")||'<tr><td colspan="5">No documents match.</td></tr>';
  tally();mark();detail();drill();}
 function mark(){
@@ -344,7 +356,7 @@ function mark(){
  draw(lin);}
 function draw(lin){
  const mr=map.getBoundingClientRect();const R={};
- map.querySelectorAll(".card:not(.hide)").forEach(c=>{const r=c.getBoundingClientRect();R[c.dataset.id]={x:r.left-mr.left+r.width/2,t:r.top-mr.top,b:r.bottom-mr.top,l:r.left-mr.left,r:r.right-mr.left}});
+ map.querySelectorAll(".card:not(.hide):not(.cap)").forEach(c=>{const r=c.getBoundingClientRect();R[c.dataset.id]={x:r.left-mr.left+r.width/2,t:r.top-mr.top,b:r.bottom-mr.top,l:r.left-mr.left,r:r.right-mr.left}});
  let out="";
  lin.forEach(id=>{(by[id].p||[]).forEach(p=>{if(!lin.has(p)||!R[p]||!R[id])return;const a=R[p],b=R[id];let d;
   if(b.t>=a.b-4){const y1=a.b,y2=b.t,m=(y1+y2)/2;d=`M${a.x},${y1} C${a.x},${m} ${b.x},${m} ${b.x},${y2}`}
@@ -375,10 +387,11 @@ function li(ids){return ids.length?`<ul>${ids.map(i=>`<li><button data-go="${i}"
 function detail(){
  const o=by[sel];if(!o){det.innerHTML='<div class="who">How to read it</div><h2>Pick a document</h2><p>Click any card to see what the document requires, what it builds on and what implements it. Its lineage lights up on the map.</p>';return}
  det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="who">${esc(TIERS.find(t=>t[0]===o.t)[1])} · ${esc(o.w)}</div><h2>${esc(o.n)}</h2><div class="who">${esc(o.d)}</div><span class="pill ${o.s}">${SL[o.s]}</span>${o.k?'<span class="pill">★ Identity-critical</span>':""}${o.tp.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}<h3>What it does</h3><p>${esc(o.x)}</p>${TH[o.id]?`<h3>Identity themes</h3><ul>${Object.entries(TH[o.id]).map(([k,v])=>`<li style="font-size:14px;margin:6px 0"><b>${esc(THN[k])}:</b> ${esc(v)}</li>`).join("")}</ul>`:""}${FWKEY[o.id]?`<p><button class="lnk" data-fwopen="${FWKEY[o.id]}">Open framework view: themes to controls →</button></p>`:""}${CTRL[o.id]?`<h3>${esc(FW[o.id])}s${theme?" for "+esc(THN[theme]):" by theme"}</h3>${Object.entries(CTRL[o.id]).filter(([k])=>!theme||k===theme).map(([k,v])=>`${theme?"":`<p style="font-size:13px;color:var(--mute);margin:8px 0 2px">${esc(THN[k])}</p>`}<ul class="c3">${v.map(c=>`<li><code>${esc(c[0])}</code> ${esc(c[1])}</li>`).join("")}</ul>`).join("")}`:""}<h3>Links up: where it comes from</h3>${lk(o.id,"up")}<h3>Links down: what comes from it</h3>${lk(o.id,"down")}<h3>Source check</h3><p style="font-size:14px">${o.v?"✓ Rechecked against an official or primary source on "+VD(o.v)+".":"Carried from the project baseline; not rechecked in this pass."}</p>${o.u?`<a class="src" href="${esc(o.u)}">Open source document ↗</a>`:""}`;}
-map.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id===sel&&window.innerWidth>1100?null:c.dataset.id;render();det.classList.add("open")});
+map.addEventListener("click",e=>{const mb=e.target.closest("[data-more]");if(mb){const k=mb.dataset.more;open.has(k)?open.delete(k):open.add(k);render();return}const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id===sel&&window.innerWidth>1100?null:c.dataset.id;render();det.classList.add("open")});
 det.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}const fo=e.target.closest("[data-fwopen]");if(fo){setFw(fo.dataset.fwopen);return}if(e.target.closest(".x"))det.classList.remove("open")});
 $("drill").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}const tl=e.target.closest("[data-tile]");if(tl){setTheme(tl.dataset.tile===theme?"":tl.dataset.tile);return}const ad=e.target.closest("[data-alldocs]");if(ad){fw="";setTheme(ad.dataset.alldocs);return}const fo=e.target.closest("[data-fwopen]");if(fo){setFw(fo.dataset.fwopen);return}if(e.target.closest("[data-clearfw]")){setFw("");return}if(e.target.closest("[data-clear]"))setTheme("")});
 $("fws").addEventListener("change",e=>setFw(e.target.value));
+$("tsort").addEventListener("change",render);
 $("themes").addEventListener("change",e=>setTheme(e.target.value));
 
 $("topics").addEventListener("change",e=>{topic=e.target.value;fw="";pickSel();chips();render()});
@@ -388,7 +401,7 @@ $("status").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if
 $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();pickSel();chips();render()});
 window.__refmap={D,by,kids,lineage,vis,go,state:()=>({sel,topic,theme,fw})};
 let rq=0;const redraw=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;mark()})};
-const ro=new ResizeObserver(redraw);const watch=()=>{ro.disconnect();ro.observe(map);map.querySelectorAll(".cards,.card:not(.hide)").forEach(el=>ro.observe(el))};
+const ro=new ResizeObserver(redraw);const watch=()=>{ro.disconnect();ro.observe(map);map.querySelectorAll(".cards,.card:not(.hide):not(.cap)").forEach(el=>ro.observe(el))};
 new MutationObserver(watch).observe($("tiers"),{childList:true});
 if(document.fonts)document.fonts.ready.then(redraw);addEventListener("load",redraw);
 chips();render();watch();

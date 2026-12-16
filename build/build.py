@@ -371,7 +371,7 @@ def reference_data(ref):
         parents.setdefault(l["child"], []).append(l["parent"])
     D = []
     for d in docs:
-        d = {k: v for k, v in d.items() if k not in ("themeNotes", "iso")}
+        d = {k: v for k, v in d.items() if k != "themeNotes"}
         # keep the field order the page was written with
         out = {}
         for k in ("id", "t", "n", "w", "d", "s", "k", "v", "tp"):

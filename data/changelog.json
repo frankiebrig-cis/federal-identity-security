@@ -4,6 +4,11 @@
   {
    "date": "2026-12-16",
    "area": "site",
+   "change": "Lighter pages: the reference map shows the first 8 cards of each long tier with a Show all button (all cards appear when a filter is on, and a selected lineage is always shown); the map legend is collapsed under How to read the map; the full reference table is collapsed and can be sorted by tier, newest, oldest, name or issuer. Use cases and Architecture keep search, theme (and Group by) in the main bar, move the rest under More filters (which shows how many are set), and add Sort options (use cases: theme, control number, most framework items, baseline; components: architecture order, name, most items in the shown framework), kept in the link. Reset on the use cases page no longer sets the No baseline filter."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "site",
    "change": "New page: Build your profile (/profile/). Pick Federal civilian agency (impact level, IAL/AAL/FAL) or DoD contractor handling CUI (CMMC Level 2); the frameworks that apply come preselected. The page shows the applicable identity requirements, the architecture components and use cases that meet them, any gaps and the milestones for that scope, with a shareable link and a CSV export. Linked from the home page and every explorer's navigation."
   },
   {
