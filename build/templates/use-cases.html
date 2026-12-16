@@ -257,7 +257,7 @@ const refHref=id=>ON_SITE?`../reference/#doc=${encodeURIComponent(id)}`:(RB[id]&
 const compLink=id=>ON_SITE?`<a href="../architecture/#c=${encodeURIComponent(id)}">${e(BY[id].n)}</a>`:`<b>${e(BY[id].n)}</b>`;
 const SCN={p:"People",n:"Non-human identities",a:"AI agents"};
 const PLN=Object.fromEntries(PLANES.map(p=>[p[0],p[1]]));
-const THORD=["lc","mfa","pam","npe","fed","log","pqc","inv"];
+const THORD=Object.keys(THN);
 const THD=DATA.THD;
 const ids=Object.keys(UC).sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
 const comps=u=>[...new Set(u.st.map(s=>s[0]))];

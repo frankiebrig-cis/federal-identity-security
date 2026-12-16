@@ -63,52 +63,88 @@
  ],
  "themes": [
   {
-   "id": "lc",
-   "name": "Account and identity lifecycle",
-   "description": "Creating, changing and removing identities and accounts, from proofing to deprovisioning.",
-   "useCaseSummary": "Create, change, proof and remove identities and their accounts"
+   "id": "prove",
+   "name": "Establish and prove identity",
+   "description": "Assigning unique identifiers and proving that a person is who they claim, in person or remotely, before any credential is issued.",
+   "useCaseSummary": "Give every person a unique, proven identity before anything is issued to it"
   },
   {
-   "id": "mfa",
-   "name": "Phishing-resistant MFA",
-   "description": "Authenticators that resist phishing and replay: PIV, FIDO2/WebAuthn, device-bound passkeys.",
-   "useCaseSummary": "Authenticate people with phishing-resistant credentials"
+   "id": "govern",
+   "name": "Govern accounts and access over time",
+   "description": "Creating, changing, reviewing and removing accounts and entitlements so access always matches need, from joining to leaving.",
+   "useCaseSummary": "Keep accounts and entitlements matched to need from joining to leaving"
   },
   {
-   "id": "pam",
-   "name": "Least privilege and privileged access",
-   "description": "Scoping every account to need and removing standing administrative rights.",
-   "useCaseSummary": "Grant the least access needed and control privileged access"
+   "id": "authn",
+   "name": "Authenticate with phishing-resistant credentials",
+   "description": "Authenticators and sign-in: PIV, FIDO2 and device-bound passkeys, their lifecycle, and the controls around each sign-in.",
+   "useCaseSummary": "Prove each sign-in with credentials that resist phishing, replay and guessing"
   },
   {
-   "id": "npe",
-   "name": "Non-person identities",
-   "description": "Devices, services, workloads and AI agents treated as governed identities.",
-   "useCaseSummary": "Give services and AI agents their own identities, scope and tokens"
+   "id": "priv",
+   "name": "Control privileged access",
+   "description": "Separate administrative accounts, just-in-time elevation and recording of every privileged action.",
+   "useCaseSummary": "No standing administrative power, and every privileged action attributable"
+  },
+  {
+   "id": "decide",
+   "name": "Decide and enforce every request",
+   "description": "Zero trust access decisions on identity, device and data attributes, enforced at every resource, remote connection and network boundary.",
+   "useCaseSummary": "Each request is decided on identity, device and data, and enforced at the resource"
+  },
+  {
+   "id": "session",
+   "name": "Keep trust current during a session",
+   "description": "Re-authentication, session limits, locks and termination, so access ends when the conditions behind it change.",
+   "useCaseSummary": "A session loses its access as soon as the conditions behind it change"
   },
   {
    "id": "fed",
-   "name": "Federation, tokens and IdP keys",
-   "description": "SSO, assertions, access tokens and the signing keys behind them.",
-   "useCaseSummary": "Trust across domains: assertions, tokens, sessions and signing keys"
+   "name": "Trust across agencies and partners",
+   "description": "Federation, trust agreements, external credentials, and the identity providers and assertions that carry trust across domains.",
+   "useCaseSummary": "Accept outside identities and assertions only under agreed, verified terms"
   },
   {
-   "id": "log",
-   "name": "Identity logging and detection",
-   "description": "IdP, token and privileged-activity telemetry that feeds detection (ITDR).",
-   "useCaseSummary": "Record identity activity, detect misuse and respond"
+   "id": "npe",
+   "name": "Identities for services and AI agents",
+   "description": "Devices, services, workloads and AI agents as governed identities with their own owners, scope and short-lived tokens.",
+   "useCaseSummary": "Every service and agent has its own identity, owner, scope and short-lived tokens"
   },
   {
-   "id": "pqc",
-   "name": "Cryptography, PKI and PQC",
-   "description": "Certificates and keys behind identities, and their move to post-quantum algorithms.",
-   "useCaseSummary": "Keys, certificates and the move to post-quantum cryptography"
+   "id": "crypto",
+   "name": "Protect keys, certificates and the move to PQC",
+   "description": "Certificates, signing keys and approved cryptography behind identities, and their move to post-quantum algorithms.",
+   "useCaseSummary": "The keys behind identities stay protected and move to post-quantum algorithms"
   },
   {
-   "id": "inv",
-   "name": "Asset and software inventory",
-   "description": "Knowing every system, component and cryptographic asset: the discovery step identities depend on.",
-   "useCaseSummary": "Know every asset, configuration, flaw and data location"
+   "id": "detect",
+   "name": "Detect and respond to identity threats",
+   "description": "Identity logging, analytics and threat detection (ITDR), incident response and recovery of identity services.",
+   "useCaseSummary": "Identity activity is recorded, analyzed and acted on, from detection to recovery"
+  },
+  {
+   "id": "assets",
+   "name": "Know every asset and its risk",
+   "description": "Inventories of systems, software and cryptography, vulnerability and risk assessment, and continuous monitoring that feed access decisions.",
+   "useCaseSummary": "A complete, current picture of assets, flaws and risk to feed access decisions"
+  },
+  {
+   "id": "harden",
+   "name": "Harden devices and systems",
+   "description": "Baseline configurations, change control, software restrictions, integrity checks and media controls on the systems identities use.",
+   "useCaseSummary": "Only trusted, well-configured software runs where identities are used"
+  },
+  {
+   "id": "data",
+   "name": "Protect data by who may see it",
+   "description": "Categorizing, finding, marking and encrypting data so access rules can follow it.",
+   "useCaseSummary": "Data is found, labeled and protected so access rules can follow it"
+  },
+  {
+   "id": "rights",
+   "name": "Respect privacy and give recourse",
+   "description": "Limiting identity data to its stated purpose, and giving people a way to dispute and correct identity decisions.",
+   "useCaseSummary": "Identity data serves only its stated purpose, and people can fix errors"
   }
  ],
  "statusLabels": {
@@ -178,8 +214,8 @@
    "summary": "Makes agency heads accountable for information security and gives OMB and DHS/CISA their oversight and directive authority. Root authority for OMB memos, FISMA metrics and CISA BODs.",
    "sourceUrl": "https://www.cisa.gov/topics/cyber-threats-and-advisories/federal-information-security-modernization-act",
    "themeNotes": {
-    "lc": "Makes agency heads accountable for ICAM as part of the security program",
-    "log": "Annual CIO metrics and IG evaluations score identity controls"
+    "govern": "Makes agency heads accountable for ICAM as part of the security program",
+    "detect": "Annual CIO metrics and IG evaluations score identity controls"
    }
   },
   {
@@ -198,8 +234,8 @@
    "summary": "Requires agencies to inventory cryptography and OMB to direct migration to post-quantum algorithms. PIV, PKI and IdP signing keys are in scope.",
    "sourceUrl": "https://www.congress.gov/bill/117th-congress/house-bill/7535",
    "themeNotes": {
-    "pqc": "Statutory duty to inventory cryptography and migrate to PQC",
-    "inv": "Inventory of systems using quantum-vulnerable cryptography"
+    "crypto": "Statutory duty to inventory cryptography and migrate to PQC",
+    "assets": "Inventory of systems using quantum-vulnerable cryptography"
    }
   },
   {
@@ -268,9 +304,9 @@
    "summary": "Six pillars: shape adversary behavior; common-sense regulation; modernize and secure federal networks; secure critical infrastructure; sustain superiority in critical and emerging technologies; build talent and capacity. Pillar 3 names zero trust, post-quantum cryptography and AI-powered defense but never identity. No ONCD action plan published as of Dec 9, 2026.",
    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/03/President-Trumps-Cyber-Strategy-for-America.pdf",
    "themeNotes": {
-    "pqc": "Pillar 3 calls for PQC on federal networks",
+    "govern": "Gap: no pillar names identity",
     "npe": "Pillar 5 adopts agentic AI cyber tools",
-    "lc": "Gap: no pillar names identity"
+    "crypto": "Pillar 3 calls for PQC on federal networks"
    }
   },
   {
@@ -321,9 +357,9 @@
    "summary": "Common identification standard for federal employees and contractors. Basis for PIV, FIPS 201 and the Federal PKI; NIST's 2026 PIV PQC drafts still cite it.",
    "sourceUrl": "https://www.dhs.gov/homeland-security-presidential-directive-12",
    "themeNotes": {
-    "lc": "Common identity proofing and issuance for employees and contractors",
-    "mfa": "Origin of PIV, the federal phishing-resistant credential",
-    "pqc": "PIV certificates are in scope for the PQC migration"
+    "prove": "Common identity proofing and issuance for employees and contractors",
+    "authn": "Origin of PIV, the federal phishing-resistant credential",
+    "crypto": "PIV certificates are in scope for the PQC migration"
    }
   },
   {
@@ -345,8 +381,8 @@
    "summary": "Never revoked. Ordered zero trust adoption, MFA and logging, which produced M-22-09 and the logging memos. Its software-attestation line was narrowed by EO 14306 and M-26-05.",
    "sourceUrl": "https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity",
    "themeNotes": {
-    "mfa": "Ordered MFA across agencies, leading to M-22-09",
-    "log": "Ordered logging maturity, leading to M-21-31 and now M-26-14"
+    "authn": "Ordered MFA across agencies, leading to M-22-09",
+    "detect": "Ordered logging maturity, leading to M-21-31 and now M-26-14"
    }
   },
   {
@@ -366,7 +402,7 @@
    "summary": "Amended, not rescinded, by EO 14306, which struck its digital identity provisions. Still live as amended: CISA PQC product-category list and TLS 1.3 or successor by Jan 2, 2030.",
    "sourceUrl": "https://www.federalregister.gov/documents/2025/01/17/2025-01470/strengthening-and-promoting-innovation-in-the-nations-cybersecurity",
    "themeNotes": {
-    "pqc": "CISA PQC product-category list; TLS 1.3 or successor by Jan 2, 2030 (as amended by EO 14306)"
+    "crypto": "CISA PQC product-category list; TLS 1.3 or successor by Jan 2, 2030 (as amended by EO 14306)"
    }
   },
   {
@@ -388,7 +424,7 @@
    "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2025/06/sustaining-select-efforts-to-strengthen-the-nations-cybersecurity-and-amending-executive-order-13694-and-executive-order-14144/",
    "themeNotes": {
     "fed": "Kept the token and credential protection tasking that produced IR 8587",
-    "pqc": "TLS 1.3 by Jan 2, 2030 and support for PQC"
+    "crypto": "TLS 1.3 by Jan 2, 2030 and support for PQC"
    }
   },
   {
@@ -423,7 +459,7 @@
    "summary": "The order OMB M-26-18 (Aug 31, 2026) cites as the basis for making Login.gov the universal sign-on for public services.",
    "sourceUrl": "https://www.federalregister.gov/documents/2025/08/26/2025-16396/improving-our-nation-through-better-design",
    "themeNotes": {
-    "lc": "Basis for consolidating public identity verification on Login.gov",
+    "prove": "Basis for consolidating public identity verification on Login.gov",
     "fed": "Basis for one federated public sign-on (M-26-18)"
    }
   },
@@ -444,7 +480,7 @@
    "summary": "Issued with the strategy. Targets transnational scam and fraud networks; adds an operational cell at the National Coordination Center. Identity link: stolen-identity fraud and impersonation.",
    "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/03/combating-cybercrime-fraud-and-predatory-schemes-against-american-citizens/",
    "themeNotes": {
-    "lc": "Targets stolen-identity fraud and impersonation schemes"
+    "prove": "Targets stolen-identity fraud and impersonation schemes"
    }
   },
   {
@@ -481,8 +517,8 @@
    "summary": "Sets PQC deadlines: key establishment by Dec 31, 2030, signatures by Dec 31, 2031 for HVAs and high-impact systems. Every PIV certificate and IdP signing key is on the path.",
    "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
    "themeNotes": {
-    "pqc": "PQC key establishment by Dec 31, 2030 and signatures by Dec 31, 2031 for HVAs and high-impact systems",
-    "inv": "Requires knowing where quantum-vulnerable keys live"
+    "crypto": "PQC key establishment by Dec 31, 2030 and signatures by Dec 31, 2031 for HVAs and high-impact systems",
+    "assets": "Requires knowing where quantum-vulnerable keys live"
    }
   },
   {
@@ -517,7 +553,7 @@
    "summary": "Makes the NSA Director National Manager for national security systems, re-establishes CNSS and rescinds NSM-8 and NSD-42; 30 to 120 day deadlines for incident reporting, cloud, policy harmonization and NSS inventory. NSS crypto follows CNSA 2.0, separate from EO 14412.",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202600402/html/DCPD-202600402.htm",
    "themeNotes": {
-    "pqc": "NSA Director governs NSS cryptography, including identity keys"
+    "crypto": "NSA Director governs NSS cryptography, including identity keys"
    }
   },
   {
@@ -586,8 +622,8 @@
    "summary": "Agency ICAM governance, identity lifecycle and federation. No replacement found; GSA FICAM playbooks implement it.",
    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2019/05/M-19-17.pdf",
    "themeNotes": {
-    "lc": "Agency ICAM governance and identity lifecycle",
-    "mfa": "PIV and derived credentials as the authentication baseline",
+    "govern": "Agency ICAM governance and identity lifecycle",
+    "authn": "PIV and derived credentials as the authentication baseline",
     "fed": "Federation and shared ICAM services"
    }
   },
@@ -608,11 +644,11 @@
    "summary": "Enterprise identity, phishing-resistant MFA (PIV or FIDO2), device signals in access decisions. Still the operative zero trust floor; IR 8587 (Sept 2026) builds its token requirements on it.",
    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf",
    "themeNotes": {
-    "lc": "Agency-wide enterprise identity systems",
-    "mfa": "Phishing-resistant MFA (PIV or FIDO2) for staff, contractors and partners",
+    "govern": "Agency-wide enterprise identity systems",
+    "authn": "Phishing-resistant MFA (PIV or FIDO2) for staff, contractors and partners",
+    "decide": "Device inventory and signals in access decisions",
     "fed": "Centralized agency SSO",
-    "npe": "Device inventory and signals in access decisions",
-    "inv": "Complete device inventory"
+    "assets": "Complete device inventory"
    }
   },
   {
@@ -650,7 +686,7 @@
    "summary": "Rescinds M-22-18 and M-23-16. Attestations and SBOMs become agency risk decisions; agencies must still keep full software and hardware inventories.",
    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf",
    "themeNotes": {
-    "inv": "Agencies must keep complete software and hardware inventories"
+    "assets": "Agencies must keep complete software and hardware inventories"
    }
   },
   {
@@ -670,7 +706,7 @@
    "summary": "Rescinds M-21-31. Risk-based logging maturity, with dates tied to CISA's Logging Reference Architecture. IdP and token events are the core ITDR feed.",
    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/05/M-26-14-Ensuring-Effective-and-Efficient-Agency-Logging-and-Network-Visibility-to-Defend-Against-Evolving-Cyber-Threats.pdf",
    "themeNotes": {
-    "log": "Risk-based logging maturity; IdP and token events are core sources"
+    "detect": "Risk-based logging maturity; IdP and token events are core sources"
    }
   },
   {
@@ -690,8 +726,8 @@
    "summary": "Implements EO 14412; NIST aligned IR 8547 to it, and it triggered the FICAM Architecture Modernization Working Group (PQC, non-human identities, automation).",
    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
    "themeNotes": {
-    "pqc": "Executes the PQC migration across agency systems",
-    "inv": "Cryptographic inventory as the starting point"
+    "crypto": "Executes the PQC migration across agency systems",
+    "assets": "Cryptographic inventory as the starting point"
    }
   },
   {
@@ -710,7 +746,7 @@
    "summary": "Makes Login.gov the default sign-on for in-scope public-facing websites: inventory within 60 days, High Impact Service Providers within one year, the rest within two. Other credential providers may still be offered; agencies keep responsibility for enterprise identity controls.",
    "sourceUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/08/M-26-18-Scaling-Use-of-Login.gov-to-Deliver-a-Universal-Sign-on-for-Public-Services_3e1851.pdf",
    "themeNotes": {
-    "lc": "Login.gov identity verification for public-facing services",
+    "prove": "Login.gov identity verification for public-facing services",
     "fed": "Login.gov as the default sign-on for in-scope public websites"
    }
   },
@@ -732,10 +768,10 @@
    "summary": "Required agency reporting. FY27 Q1 data is due Jan 29, 2027. Identity, MFA and logging metrics here are what oversight scores.",
    "sourceUrl": "https://www.cisa.gov/sites/default/files/2026-09/fy26-fy27-fisma-cio-metrics-508.pdf",
    "themeNotes": {
-    "lc": "Account and identity metrics reported to OMB and CISA",
-    "mfa": "MFA coverage is a reported metric",
-    "log": "Logging metrics",
-    "inv": "Enumeration of systems and assets is the denominator for every metric"
+    "govern": "Account and identity metrics reported to OMB and CISA",
+    "authn": "MFA coverage is a reported metric",
+    "detect": "Logging metrics",
+    "assets": "Enumeration of systems and assets is the denominator for every metric"
    }
   },
   {
@@ -754,9 +790,9 @@
    "summary": "Current PIV standard; no FIPS 201-4 draft. PQC changes are arriving through the SP 800-73-6 and 800-78-6 working drafts instead.",
    "sourceUrl": "https://csrc.nist.gov/pubs/fips/201-3/final",
    "themeNotes": {
-    "lc": "PIV identity proofing, issuance and termination",
-    "mfa": "PIV authentication mechanisms",
-    "pqc": "Algorithms set through SP 800-78"
+    "prove": "PIV identity proofing, issuance and termination",
+    "authn": "PIV authentication mechanisms",
+    "crypto": "Algorithms set through SP 800-78"
    }
   },
   {
@@ -776,8 +812,8 @@
    "summary": "Initial working drafts adding ML-DSA and ML-KEM to the PIV card data model, command interface and algorithm tables; open-ended comment period on GitHub.",
    "sourceUrl": "https://csrc.nist.gov/news/2026/pqc-updates-to-piv-standards-working-drafts",
    "themeNotes": {
-    "pqc": "Adds ML-DSA and ML-KEM to the PIV card data model and algorithm tables",
-    "mfa": "Future PIV authentication keys"
+    "authn": "Future PIV authentication keys",
+    "crypto": "Adds ML-DSA and ML-KEM to the PIV card data model and algorithm tables"
    }
   },
   {
@@ -797,7 +833,7 @@
    "summary": "Expands derived PIV to non-PKI phishing-resistant authenticators and defines PIV federation. Still final public drafts; not finalized as of Dec 9, 2026.",
    "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/157/r1/fpd",
    "themeNotes": {
-    "mfa": "Derived PIV, including non-PKI phishing-resistant authenticators",
+    "authn": "Derived PIV, including non-PKI phishing-resistant authenticators",
     "fed": "PIV federation across agencies (SP 800-217)"
    }
   },
@@ -817,8 +853,8 @@
    "summary": "AAL2 must offer a phishing-resistant option; syncable passkeys allowed at AAL2, not AAL3. Proofing (63A) and federation (63C) updated. M-26-18 and FICAM playbooks align to it.",
    "sourceUrl": "https://pages.nist.gov/800-63-4/",
    "themeNotes": {
-    "lc": "Identity proofing levels (63A-4)",
-    "mfa": "AAL2 must offer phishing resistance; syncable passkeys at AAL2, not AAL3",
+    "prove": "Identity proofing levels (63A-4)",
+    "authn": "AAL2 must offer phishing resistance; syncable passkeys at AAL2, not AAL3",
     "fed": "Federation assurance levels (63C-4)"
    }
   },
@@ -838,7 +874,7 @@
    "summary": "Identity assurance levels: how strongly a claimed identity is proofed and enrolled.",
    "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63a.html",
    "themeNotes": {
-    "lc": "IAL1–IAL3"
+    "prove": "IAL1–IAL3"
    }
   },
   {
@@ -857,7 +893,7 @@
    "summary": "Authenticator assurance levels: how strongly a subscriber authenticates. AAL2 must offer a phishing-resistant option; syncable passkeys meet AAL2, not AAL3.",
    "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63b.html",
    "themeNotes": {
-    "mfa": "AAL1–AAL3"
+    "authn": "AAL1–AAL3"
    }
   },
   {
@@ -899,14 +935,20 @@
    "summary": "Current control catalog; 5.2.0 added software update controls (SA-15(13), SA-24, SI-2(7)). IA-13 (identity providers and authorization servers, incl. non-person entities) came in 5.1.1 and anchors IR 8587. Apply AC-2, AC-6 and IA to AI agents until COSIS lands.",
    "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
    "themeNotes": {
-    "lc": "AC-2, IA-4, IA-12, PS-4, PS-5",
-    "mfa": "IA-2(1), (2), (8), (12); IA-5; IA-11 step-up",
-    "pam": "AC-6 enhancements, AC-2(7), AC-5",
+    "prove": "IA-4, IA-12",
+    "govern": "AC-2, AC-5, AC-6, PS-4, PS-5",
+    "authn": "IA-2(1), (2), (8), (12); IA-5",
+    "priv": "AC-6 privileged-account enhancements, AC-2(7)",
+    "decide": "AC-3, AC-4, AC-16, AC-24",
+    "session": "IA-11 re-authentication; AC-12 session termination; SC-23",
+    "fed": "IA-8, IA-13, CA-3",
     "npe": "IA-3, IA-9, IA-13 for devices, services and non-person entities; CM-14 signed agent builds",
-    "fed": "IA-8, IA-13, SC-12, SC-23",
-    "log": "AU-2, AU-6, AU-12, SI-4; IR-4 revocation",
-    "pqc": "SC-12, SC-13, SC-17, IA-5(2)",
-    "inv": "CM-8, PM-5"
+    "crypto": "SC-12, SC-13, SC-17, IA-5(2)",
+    "detect": "AU-2, AU-6, AU-12, SI-4; IR-4 revocation",
+    "assets": "CM-8, PM-5, RA-5",
+    "harden": "CM-2, CM-6, CM-7, SI-7",
+    "data": "RA-2, CM-12, SC-28",
+    "rights": "PT-3; PM-26 redress"
    }
   },
   {
@@ -926,14 +968,14 @@
    "summary": "Framework the FISMA metrics, CISA CPG 2.0 and the Cyber AI Profile (IR 8596) map to. Still version 2.0 as of Dec 2026; NIST adds quick start guides rather than revising it.",
    "sourceUrl": "https://www.nist.gov/cyberframework",
    "themeNotes": {
-    "lc": "PR.AA-01, PR.AA-02",
-    "mfa": "PR.AA-03",
-    "pam": "PR.AA-05",
-    "npe": "PR.AA-01 and PR.AA-03 cover services and hardware",
+    "prove": "PR.AA-02",
+    "govern": "PR.AA-01; PR.AA-05",
+    "authn": "PR.AA-03",
     "fed": "PR.AA-04 identity assertions",
-    "log": "DE.CM-03, DE.CM-09",
-    "pqc": "PR.DS-01, PR.DS-02",
-    "inv": "ID.AM-01, ID.AM-02"
+    "npe": "PR.AA-01 and PR.AA-03 cover services and hardware",
+    "detect": "DE.CM-03, DE.CM-09",
+    "assets": "ID.AM-01, ID.AM-02",
+    "data": "PR.DS-01, PR.DS-02"
    }
   },
   {
@@ -953,7 +995,7 @@
    "summary": "Reference architecture behind M-22-09 and CISA's ZTMM: policy decision and enforcement points fed by identity.",
    "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/207/final",
    "themeNotes": {
-    "pam": "Per-session, least-privilege access through policy decision and enforcement points",
+    "decide": "Per-session, least-privilege access through policy decision and enforcement points",
     "npe": "Devices and services are subjects of access decisions"
    }
   },
@@ -974,10 +1016,10 @@
    "summary": "NCCoE practice guide built with 24 collaborators: 19 example ZTA builds and a general reference architecture of core components (policy engine, policy administrator, enforcement points) plus supporting ICAM, endpoint security, security analytics, data security and resource protection components. The applied counterpart to SP 800-207 and the component basis for the Architecture Explorer.",
    "sourceUrl": "https://doi.org/10.6028/NIST.SP.1800-35",
    "themeNotes": {
-    "lc": "ICAM identity management and identity governance components",
-    "mfa": "Access and credential management with MFA and continuous access evaluation",
-    "pam": "Least privilege through PE, PA and PEP decisions on every session",
-    "log": "Security analytics: SIEM, SOAR, identity monitoring, behavior analytics"
+    "govern": "ICAM identity management and identity governance components",
+    "authn": "Access and credential management with MFA and continuous access evaluation",
+    "decide": "Least privilege through PE, PA and PEP decisions on every session",
+    "detect": "Security analytics: SIEM, SOAR, identity monitoring, behavior analytics"
    }
   },
   {
@@ -998,8 +1040,8 @@
    "summary": "Extends 800-207 to multi-cloud microservices: identity-tier policies based on application and service identities (SPIFFE), enforced through API gateways and sidecar proxies alongside network-tier policies. It is the federal reference for workload and service identity, and the NCCoE agent identity paper builds on the same SPIFFE/SPIRE pattern.",
    "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/207/a/final",
    "themeNotes": {
-    "npe": "Service identity (SPIFFE) and identity-tier policies for microservices",
-    "fed": "Identity-based service-to-service authorization through gateways and sidecars"
+    "fed": "Identity-based service-to-service authorization through gateways and sidecars",
+    "npe": "Service identity (SPIFFE) and identity-tier policies for microservices"
    }
   },
   {
@@ -1055,7 +1097,7 @@
    "summary": "Module-lattice key encapsulation: the PQC replacement for RSA and ECDH key establishment in TLS, VPNs and PIV secure messaging. CNSA 2.0 uses ML-KEM-1024.",
    "sourceUrl": "https://csrc.nist.gov/pubs/fips/203/final",
    "themeNotes": {
-    "pqc": "ML-KEM for TLS and PIV secure-messaging key establishment"
+    "crypto": "ML-KEM for TLS and PIV secure-messaging key establishment"
    }
   },
   {
@@ -1075,7 +1117,7 @@
    "summary": "Module-lattice digital signatures: the main PQC algorithm for certificates, PIV authentication keys, assertion and code signing. CNSA 2.0 uses ML-DSA-87; the FPKI test root uses it.",
    "sourceUrl": "https://csrc.nist.gov/pubs/fips/204/final",
    "themeNotes": {
-    "pqc": "ML-DSA for certificates, PIV authentication and assertion signing"
+    "crypto": "ML-DSA for certificates, PIV authentication and assertion signing"
    }
   },
   {
@@ -1094,7 +1136,7 @@
    "summary": "Stateless hash-based signatures: a conservative backup to ML-DSA with large signatures. Not part of CNSA 2.0, which uses LMS/XMSS for firmware signing instead.",
    "sourceUrl": "https://csrc.nist.gov/pubs/fips/205/final",
    "themeNotes": {
-    "pqc": "SLH-DSA as a hash-based backup signature (not in CNSA 2.0)"
+    "crypto": "SLH-DSA as a hash-based backup signature (not in CNSA 2.0)"
    }
   },
   {
@@ -1113,7 +1155,7 @@
    "summary": "Falcon-based signature standard with the smallest PQC signatures, useful for certificates. Submitted for approval Aug 28, 2025; no draft or final published as of Dec 16, 2026, and NIST proposed fixed-point arithmetic changes on Sept 28, 2026 (CAs will not ship it until final).",
    "sourceUrl": "https://csrc.nist.gov/Presentations/2025/fips-206-fn-dsa-(falcon)",
    "themeNotes": {
-    "pqc": "FN-DSA, smaller signatures for certificates (draft)"
+    "crypto": "FN-DSA, smaller signatures for certificates (draft)"
    }
   },
   {
@@ -1148,10 +1190,10 @@
    "summary": "Voluntary AI risk framework (AI 100-1) organized as Govern, Map, Measure and Manage, with the Generative AI Profile (AI 600-1). Chief AI Officers use it under M-25-21. Identity-relevant outcomes: inventory of AI systems (GOVERN 1.6), safe decommissioning (GOVERN 1.7), human-AI roles (GOVERN 3.2), production monitoring (MEASURE 2.4) and deactivation (MANAGE 2.4). Its draft successor, SI RMF 2.0 (SP 2400-101), was released Dec 9, 2026.",
    "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
    "themeNotes": {
-    "lc": "GOVERN 1.6 inventory and GOVERN 1.7 decommissioning of AI systems",
+    "govern": "GOVERN 1.6 inventory and GOVERN 1.7 decommissioning of AI systems",
     "npe": "GOVERN 3.2 human-AI roles and MANAGE 2.4 deactivation for AI systems and agents",
-    "log": "MEASURE 2.4 and MANAGE 4.1 production monitoring",
-    "inv": "GOVERN 1.6 AI system inventory; GOVERN 6.1 third-party AI risk"
+    "detect": "MEASURE 2.4 and MANAGE 4.1 production monitoring",
+    "assets": "GOVERN 1.6 AI system inventory; GOVERN 6.1 third-party AI risk"
    }
   },
   {
@@ -1170,8 +1212,8 @@
    "summary": "Draft successor to AI RMF 1.0, renamed under EO 14434 and updated in response to the July 2025 AI Action Plan. Backward-compatible: it keeps the four functions (Govern, Map, Measure, Manage) and 72 subcategories, adds a focus on agentic and generative SI architectures, aligns the SI lifecycle with the functions and clarifies organizational roles.",
    "sourceUrl": "https://www.nist.gov/itl/si-risk-management-framework/si-ai-rmf-development",
    "themeNotes": {
-    "npe": "Agentic SI appears only in narrative (scope constraints, traceable logging, permission controls); no agent identity subcategory, so pair it with SP 800-53 and the agent identity guidance",
-    "lc": "Keeps AI RMF 1.0's numbering: GOVERN 1.6 SI inventory and GOVERN 1.7 decommissioning"
+    "govern": "Keeps AI RMF 1.0's numbering: GOVERN 1.6 SI inventory and GOVERN 1.7 decommissioning",
+    "npe": "Agentic SI appears only in narrative (scope constraints, traceable logging, permission controls); no agent identity subcategory, so pair it with SP 800-53 and the agent identity guidance"
    }
   },
   {
@@ -1192,10 +1234,9 @@
    "summary": "Proposed demonstration project applying existing identity standards to agents: OAuth 2.0 token exchange, OpenID Connect, SPIFFE/SPIRE and MCP. Focus areas are identification, authorization, delegation and logging of agent actions. The Oct 2026 design tenets give each agent its own verifiable identity and lifecycle, and bar delegated authority from expanding along a chain. A concept paper and tenets, not a standard.",
    "sourceUrl": "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
    "themeNotes": {
-    "npe": "Each agent gets its own verifiable identity and lifecycle (design tenets); OAuth, OIDC, SPIFFE/SPIRE and MCP as candidate standards",
-    "pam": "Delegated authority cannot expand along an agent chain; human escalation for high-risk actions",
     "fed": "Token exchange and on-behalf-of delegation for agents (proposed)",
-    "log": "Logging and auditing of agent actions is a project focus area"
+    "npe": "Each agent gets its own verifiable identity and lifecycle (design tenets); OAuth, OIDC, SPIFFE/SPIRE and MCP as candidate standards; Delegated authority cannot expand along an agent chain; human escalation for high-risk actions",
+    "detect": "Logging and auditing of agent actions is a project focus area"
    }
   },
   {
@@ -1217,7 +1258,7 @@
    "themeNotes": {
     "fed": "Core document: IdP and authorization-server keys, token verification and lifecycle",
     "npe": "Covers non-human token use",
-    "log": "Detecting token theft and forgery"
+    "detect": "Detecting token theft and forgery"
    }
   },
   {
@@ -1237,7 +1278,7 @@
    "summary": "RSA and ECC deprecated after 2030 at all strengths, disallowed after 2035. Rewritten to align with EO 14412 and M-26-15; Nov 2024 draft withdrawn.",
    "sourceUrl": "https://csrc.nist.gov/news/2026/transition-to-pqc-standards-nist-ir-8547",
    "themeNotes": {
-    "pqc": "RSA and ECC deprecated after 2030, disallowed after 2035"
+    "crypto": "RSA and ECC deprecated after 2030, disallowed after 2035"
    }
   },
   {
@@ -1256,14 +1297,14 @@
    "summary": "CSF 2.0 profile with three focus areas: securing AI systems, AI-enabled defense, thwarting AI-enabled attacks. Over 1,400 comments; working sessions ran through spring 2026. Initial public draft not yet released.",
    "sourceUrl": "https://csrc.nist.gov/pubs/ir/8596/iprd",
    "themeNotes": {
-    "lc": "PR.AA-01, PR.AA-02 applied to AI systems (draft)",
-    "mfa": "PR.AA-03 applied to AI systems (draft)",
-    "pam": "PR.AA-05 applied to AI systems (draft)",
-    "npe": "PR.AA-01, PR.AA-03 for AI services and agents (draft)",
+    "prove": "PR.AA-02 applied to AI systems (draft)",
+    "govern": "PR.AA-01 applied to AI systems (draft); PR.AA-05 applied to AI systems (draft)",
+    "authn": "PR.AA-03 applied to AI systems (draft)",
     "fed": "PR.AA-04 applied to AI systems (draft)",
-    "log": "DE.CM-03, DE.CM-09 applied to AI systems (draft)",
-    "pqc": "PR.DS-01, PR.DS-02 applied to AI systems (draft)",
-    "inv": "ID.AM-01, ID.AM-02 including AI assets (draft)"
+    "npe": "PR.AA-01, PR.AA-03 for AI services and agents (draft)",
+    "detect": "DE.CM-03, DE.CM-09 applied to AI systems (draft)",
+    "assets": "ID.AM-01, ID.AM-02 including AI assets (draft)",
+    "data": "PR.DS-01, PR.DS-02 applied to AI systems (draft)"
    }
   },
   {
@@ -1358,7 +1399,7 @@
    "summary": "Architecture, security and privacy considerations for agencies validating identity attributes; supports proofing and ABAC. Still an initial public draft.",
    "sourceUrl": "https://csrc.nist.gov/pubs/ir/8480/ipd",
    "themeNotes": {
-    "lc": "Attribute validation services for proofing and ABAC"
+    "prove": "Attribute validation services for proofing and ABAC"
    }
   },
   {
@@ -1379,10 +1420,10 @@
    "summary": "Mandatory M365/Google Workspace policies: phishing-resistant MFA for privileged roles, block legacy auth, no standing privileged assignments, block risky AI agents.",
    "sourceUrl": "https://www.cisa.gov/news-events/directives/bod-25-01-implementation-guidance-implementing-secure-practices-cloud-services",
    "themeNotes": {
-    "mfa": "Phishing-resistant MFA for privileged roles; block legacy authentication",
-    "pam": "No permanent active privileged assignments",
+    "authn": "Phishing-resistant MFA for privileged roles; block legacy authentication",
+    "priv": "No permanent active privileged assignments",
     "npe": "Block risky AI agents (MS.AAD.9.1)",
-    "log": "Alerts on privileged role assignment"
+    "detect": "Alerts on privileged role assignment"
    }
   },
   {
@@ -1402,7 +1443,7 @@
    "summary": "Agencies must inventory edge devices and remove end-of-support hardware and software. Identity link: VPNs and gateways that front authentication.",
    "sourceUrl": "https://www.cisa.gov/news-events/news/cisa-orders-federal-agencies-strengthen-edge-device-security-amid-rising-cyber-threats",
    "themeNotes": {
-    "inv": "Inventory edge devices and remove end-of-support hardware"
+    "assets": "Inventory edge devices and remove end-of-support hardware"
    }
   },
   {
@@ -1454,14 +1495,14 @@
    "summary": "Identity pillar: phishing-resistant MFA at Advanced, continuous validation at Optimal. No v3 found.",
    "sourceUrl": "https://www.cisa.gov/zero-trust-maturity-model",
    "themeNotes": {
-    "lc": "Identity Stores; Governance",
-    "mfa": "Authentication: phishing-resistant at Advanced",
-    "pam": "Access Management",
-    "npe": "Applications & Workloads: Application Access; Devices: Asset & Supply Chain Risk Management",
+    "govern": "Identity Stores; Governance",
+    "authn": "Authentication: phishing-resistant at Advanced",
+    "decide": "Access Management",
     "fed": "Authentication; Identity Stores",
-    "log": "Risk Assessments; Visibility & Analytics",
-    "pqc": "Networks: Traffic Encryption; Data: Data Encryption",
-    "inv": "Devices: Asset & Supply Chain Risk Management; Data: Data Inventory Management"
+    "npe": "Applications & Workloads: Application Access; Devices: Asset & Supply Chain Risk Management",
+    "detect": "Risk Assessments; Visibility & Analytics",
+    "assets": "Devices: Asset & Supply Chain Risk Management; Data: Data Inventory Management",
+    "data": "Networks: Traffic Encryption; Data: Data Encryption"
    }
   },
   {
@@ -1481,7 +1522,7 @@
    "summary": "Implementation guidance for M-26-14 and aligned to M-22-09 and ZTMM 2.0. Starts the clock: Agency Logging Plan via CyberScope by Nov 18, 2026; Level 1 maturity by Dec 18, 2026. Make IdP, PAM and token events first-class sources.",
    "sourceUrl": "https://www.cisa.gov/resources-tools/resources/logging-reference-architecture",
    "themeNotes": {
-    "log": "Reference architecture that sets M-26-14 maturity dates"
+    "detect": "Reference architecture that sets M-26-14 maturity dates"
    }
   },
   {
@@ -1501,8 +1542,7 @@
    "summary": "Six-agency Five Eyes guidance (CISA, NSA, ASD ACSC, CCCS, NCSC-NZ, NCSC-UK). Five risk categories led by privilege; each agent gets a distinct, cryptographically secured identity, short-lived credentials and least privilege.",
    "sourceUrl": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/",
    "themeNotes": {
-    "npe": "Distinct, cryptographically secured identity per agent with short-lived credentials",
-    "pam": "Least privilege for agents"
+    "npe": "Distinct, cryptographically secured identity per agent with short-lived credentials; Least privilege for agents"
    }
   },
   {
@@ -1521,9 +1561,9 @@
    "summary": "17 techniques across AD DS, AD CS and AD FS. The Sept 15, 2026 update expands the DCSync detection and Shadow Credentials sections.",
    "sourceUrl": "https://cisa.gov/resources-tools/resources/detecting-and-mitigating-active-directory-compromises",
    "themeNotes": {
-    "pam": "Hardening privileged AD and Entra accounts",
+    "priv": "Hardening privileged AD and Entra accounts",
     "fed": "AD FS, AD CS and Entra Connect token and certificate abuse",
-    "log": "Detections for 17 compromise techniques"
+    "detect": "Detections for 17 compromise techniques"
    }
   },
   {
@@ -1545,12 +1585,12 @@
    "summary": "Hygiene mitigations ranked by effectiveness against AI-enabled intrusion, in maturity tiers: Tier 0 quick wins (network inventory, MFA, patching) building through Tiers 1–3 toward zero trust segmentation and continuous monitoring. Mitigations were checked against AI-generated exploitation plans.",
    "sourceUrl": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4590054/nsa-highlights-cyber-hygiene-best-practices-effective-against-ai-enhanced-targe/",
    "themeNotes": {
-    "lc": "Tier 0 (T0.1): identity and access management, audit accounts",
-    "inv": "Tier 0 (T0.1): inventory the network, accounts and data flows before other controls",
-    "mfa": "Tier 0 (T0.3): MFA as an immediate action; weak MFA listed among common misconfigurations (App. B)",
-    "pam": "Restrict privileged use, enforce time-based access, limit identity-management roles",
+    "govern": "Tier 0 (T0.1): identity and access management, audit accounts",
+    "authn": "Tier 0 (T0.3): MFA as an immediate action; weak MFA listed among common misconfigurations (App. B)",
+    "priv": "Restrict privileged use, enforce time-based access, limit identity-management roles",
     "npe": "App. B misconfigurations include Kerberoasting and poor service-account credential hygiene",
-    "log": "Later tiers: continuous monitoring toward zero trust"
+    "detect": "Later tiers: continuous monitoring toward zero trust",
+    "assets": "Tier 0 (T0.1): inventory the network, accounts and data flows before other controls"
    }
   },
   {
@@ -1570,8 +1610,8 @@
    "summary": "Discovery, Phase One (36 activities, 30 capabilities) and Phase Two (41 activities, 34 capabilities) toward DoW target-level ZT. Activity-level identity pillar playbook: lifecycle, PAM, federation, integrated ICAM.",
    "sourceUrl": "https://media.defense.gov/2026/Jan/30/2003868308/-1/-1/0/CTR_ZIG_PHASE_ONE.PDF",
    "themeNotes": {
-    "lc": "Activity 1.5.1 organizational identity lifecycle management",
-    "pam": "PAM with a secure credential vault",
+    "govern": "Activity 1.5.1 organizational identity lifecycle management",
+    "priv": "PAM with a secure credential vault",
     "fed": "Enterprise federation"
    }
   },
@@ -1592,9 +1632,9 @@
    "summary": "NSA's ICAM maturity recommendations; no newer revision found.",
    "sourceUrl": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3328152/nsa-releases-recommendations-for-maturing-identity-credential-and-access-manage/",
    "themeNotes": {
-    "lc": "ICAM maturity recommendations",
-    "mfa": "Phishing-resistant authentication maturity",
-    "pam": "Privileged access maturity"
+    "govern": "ICAM maturity recommendations",
+    "authn": "Phishing-resistant authentication maturity",
+    "priv": "Privileged access maturity"
    }
   },
   {
@@ -1614,7 +1654,7 @@
    "summary": "Algorithm suite for national security systems, including PKI and identity components. From Jan 1, 2027 new NSS acquisitions must support CNSA 2.0 unless noted; FAQ updated Oct 2026; Dec 2, 2026 advisory urges immediate acceleration.",
    "sourceUrl": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
    "themeNotes": {
-    "pqc": "PQC algorithms and timelines for NSS, including PKI"
+    "crypto": "PQC algorithms and timelines for NSS, including PKI"
    }
   },
   {
@@ -1634,10 +1674,10 @@
    "summary": "Enterprise ICAM capability taxonomy for DoD: core ICAM (identity management for person, non-person and federated entities; internal and external credentials; provisioning, authentication and authorization), access accountability (logs, access review, identity resolution) and contact data. Implements the DoD ICAM Strategy (Mar 2020).",
    "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
    "themeNotes": {
-    "lc": "Provisioning and access review",
-    "npe": "Non-person entity identity management",
+    "govern": "Provisioning and access review",
     "fed": "Federated entity identities and external credential registration",
-    "log": "Log collection, access review and identity resolution"
+    "npe": "Non-person entity identity management",
+    "detect": "Log collection, access review and identity resolution"
    }
   },
   {
@@ -1659,7 +1699,7 @@
    "themeNotes": {
     "fed": "Assertion contents, IAL/AAL/FAL disclosure, entity IDs and trust agreements",
     "npe": "Applies to devices, services and processes as well as people",
-    "log": "Annual audits, tamper-evident logs, quarterly monitoring"
+    "detect": "Annual audits, tamper-evident logs, quarterly monitoring"
    }
   },
   {
@@ -1679,12 +1719,12 @@
    "summary": "Target-level zero trust (91 activities) across DoW by end of FY2027; the NSA ZIGs are its implementation playbooks. Strategy 2.0 (adds OT and weapon systems) was expected in early 2026 but is not on a DoW site as of Dec 16, 2026.",
    "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
    "themeNotes": {
-    "lc": "User pillar 1.1 user inventory, 1.9 integrated ICAM platform",
-    "mfa": "Capability 1.3 multi-factor authentication",
-    "pam": "Capability 1.4 privileged access management; 1.7 least privilege",
+    "govern": "User pillar 1.1 user inventory, 1.9 integrated ICAM platform",
+    "authn": "Capability 1.3 multi-factor authentication",
+    "priv": "Capability 1.4 privileged access management; 1.7 least privilege",
     "fed": "Capability 1.5 identity federation and user credentialing",
-    "log": "Visibility and analytics pillar",
-    "inv": "Device pillar 2.1 device inventory"
+    "detect": "Visibility and analytics pillar",
+    "assets": "Device pillar 2.1 device inventory"
    }
   },
   {
@@ -1704,8 +1744,8 @@
    "summary": "DoD's zero trust reference architecture: seven pillars, a capability taxonomy (CV-2) defined in its Appendix 9.6, use cases such as dynamic continuous authentication and conditional authorization, and linkages to the DoD ICAM Reference Design and NIST SP 800-207.",
    "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
    "themeNotes": {
-    "mfa": "Capability 1 Continuous Authentication; 1.1 Continuous Multifactor Authentication",
-    "pam": "Capability 2 Conditional Authorization; 2.3 Just in Time Authorization; 2.4 Privileged Access Management"
+    "decide": "Capability 2 Conditional Authorization; 2.3 Just in Time Authorization; 2.4 Privileged Access Management",
+    "session": "Capability 1 Continuous Authentication; 1.1 Continuous Multifactor Authentication"
    }
   },
   {
@@ -1726,11 +1766,11 @@
    "summary": "M-26-15 ordered GSA to stand up a FICAM modernization working group within 60 days; it covers PQC, non-human identities and automation, and touches PIV. Playbooks realigned to 800-63-4; the Digital Worker Identity playbook covers bots and AI agents.",
    "sourceUrl": "https://www.idmanagement.gov/ficam/",
    "themeNotes": {
-    "lc": "Lifecycle and governance playbooks aligned to SP 800-63-4",
-    "npe": "Digital Worker Identity playbook; non-human identities in the architecture rewrite",
+    "govern": "Lifecycle and governance playbooks aligned to SP 800-63-4",
+    "authn": "Phishing-resistant authenticator playbook (2024; predates 800-63-4)",
     "fed": "Enterprise SSO playbook",
-    "pqc": "PQC in the architecture rewrite",
-    "mfa": "Phishing-resistant authenticator playbook (2024; predates 800-63-4)"
+    "npe": "Digital Worker Identity playbook; non-human identities in the architecture rewrite",
+    "crypto": "PQC in the architecture rewrite"
    }
   },
   {
@@ -1750,7 +1790,7 @@
    "sourceUrl": "https://www.idmanagement.gov/implement/announcements/FBCAG5/",
    "themeNotes": {
     "fed": "Trust stores and path validation for relying parties (add the G5 chain)",
-    "inv": "Inventory every trust store that holds FPKI anchors"
+    "crypto": "Inventory every trust store that holds FPKI anchors"
    }
   },
   {
@@ -1770,7 +1810,7 @@
    "summary": "Experimental: a draft FBCA certificate and CRL profile with PQC algorithms, and the BRAWL lab's ML-DSA-87 test root for relying-party testing. Test only, not production trust.",
    "sourceUrl": "https://www.idmanagement.gov/pqc/",
    "themeNotes": {
-    "pqc": "Draft PQC certificate profile; ML-DSA-87 test root"
+    "crypto": "Draft PQC certificate profile; ML-DSA-87 test root"
    }
   },
   {
@@ -1804,7 +1844,7 @@
    "summary": "Of 22 civilian CFO Act agencies, only SSA, GSA, DOL, DOT and VA fully addressed the selected OMB and NIST guidance in their ZTA plans; the other 17 made varying progress.",
    "sourceUrl": "https://files.gao.gov/reports/GAO-27-108661/index.html",
    "themeNotes": {
-    "lc": "Agencies not documenting identity-pillar maturity for HVAs"
+    "govern": "Agencies not documenting identity-pillar maturity for HVAs"
    }
   },
   {
@@ -1824,8 +1864,7 @@
    "summary": "None of the 24 CFO Act agencies fully addressed three PQC preparation practices: inventory vulnerable cryptography, identify transition funding, plan testing. The sensitive version made 89 recommendations to 23 agencies.",
    "sourceUrl": "https://files.gao.gov/reports/GAO-27-108740/index.html",
    "themeNotes": {
-    "pqc": "No agency finished initial PQC preparations",
-    "inv": "Inventories omitted PKI-based access control systems"
+    "crypto": "No agency finished initial PQC preparations; Inventories omitted PKI-based access control systems"
    }
   },
   {
@@ -1844,8 +1883,8 @@
    "summary": "88 of 102 FCEB agencies (86%) missed the June 20, 2025 SCuBA deadline; 78 were still short as of Feb 2026. Finds CISA lacks authority to compel compliance with BODs.",
    "sourceUrl": "https://www.oig.dhs.gov/sites/default/files/assets/2026-09/OIG-26-30-Sep26.pdf",
    "themeNotes": {
-    "mfa": "Agencies missing SCuBA phishing-resistant MFA policies",
-    "pam": "Agencies missing SCuBA privileged-role policies"
+    "authn": "Agencies missing SCuBA phishing-resistant MFA policies",
+    "priv": "Agencies missing SCuBA privileged-role policies"
    }
   },
   {
@@ -1864,7 +1903,7 @@
    "summary": "Creates the Federal Acquisition Security Council and exclusion and removal orders, and requires every agency to assess and mitigate supply chain risk. SP 800-161r1 Appendix E covers it. FAR 52.204-29/-30 carry orders into contracts.",
    "sourceUrl": "https://www.acquisition.gov/far/52.204-30",
    "themeNotes": {
-    "inv": "Exclusion and removal orders act on covered articles, so identity products must be in the asset inventory"
+    "assets": "Exclusion and removal orders act on covered articles, so identity products must be in the asset inventory"
    }
   },
   {
@@ -1901,13 +1940,13 @@
    "summary": "Defense contractors must meet SP 800-171 Rev 2 (class deviation 2024-O0013 pins it). CMMC Level 2 requirements are identical to Rev 2; Level 3 draws from SP 800-172 (Feb 2021). DFARS 252.204-7021/-7025 make CMMC status a condition of award.",
    "sourceUrl": "https://dodcio.defense.gov/CMMC/About/",
    "themeNotes": {
-    "lc": "Rev 2 3.1.1, 3.5.5, 3.9.2 for contractor accounts",
-    "mfa": "Rev 2 3.5.3 MFA and 3.5.4 replay resistance for CUI systems",
-    "pam": "Rev 2 3.1.5 to 3.1.7",
-    "npe": "Rev 2 3.5.1 and 3.5.2 cover processes and devices",
-    "log": "Rev 2 3.3.1 and 3.3.5",
-    "pqc": "Rev 2 3.13.11 FIPS-validated cryptography",
-    "inv": "Rev 2 3.4.1 baseline inventory"
+    "govern": "Rev 2 3.1.1, 3.5.5, 3.9.2 for contractor accounts",
+    "authn": "Rev 2 3.5.3 MFA and 3.5.4 replay resistance for CUI systems",
+    "priv": "Rev 2 3.1.5 to 3.1.7",
+    "decide": "Rev 2 3.5.1 and 3.5.2 cover processes and devices",
+    "crypto": "Rev 2 3.13.11 FIPS-validated cryptography",
+    "detect": "Rev 2 3.3.1 and 3.3.5",
+    "assets": "Rev 2 3.4.1 baseline inventory"
    }
   },
   {
@@ -1928,13 +1967,13 @@
    "summary": "Would require all federal contractors handling CUI to meet SP 800-171 Rev 3, with an SF XXX form naming the CUI per contract and CUI incident reporting. Comments closed July 23, 2026; supersedes the Jan 2025 proposal. Not final.",
    "sourceUrl": "https://www.federalregister.gov/documents/2026/06/23/2026-12559/federal-acquisition-regulation-revolutionary-federal-acquisition-regulation-overhaul-parts-1-2-4-33",
    "themeNotes": {
-    "lc": "Would apply Rev 3 03.01.01 and 03.05.05 to all CUI contractors",
-    "mfa": "Would apply Rev 3 03.05.03 and 03.05.04 government-wide",
-    "pam": "Would apply Rev 3 03.01.05 to 03.01.07",
-    "npe": "Would apply Rev 3 03.05.02 device authentication",
-    "log": "Would apply Rev 3 03.03.01 and 03.03.05",
-    "pqc": "Would apply Rev 3 03.13.11",
-    "inv": "Would apply Rev 3 03.04.10"
+    "govern": "Would apply Rev 3 03.01.01 and 03.05.05 to all CUI contractors",
+    "authn": "Would apply Rev 3 03.05.03 and 03.05.04 government-wide",
+    "priv": "Would apply Rev 3 03.01.05 to 03.01.07",
+    "decide": "Would apply Rev 3 03.05.02 device authentication",
+    "crypto": "Would apply Rev 3 03.13.11",
+    "detect": "Would apply Rev 3 03.03.01 and 03.03.05",
+    "assets": "Would apply Rev 3 03.04.10"
    }
   },
   {
@@ -2004,13 +2043,13 @@
    "summary": "CUI on nonfederal systems, now derived only from 800-53 Rev 5 moderate tailoring, with organization-defined parameters and a new 03.17 supply chain family. Rev 2 (110 requirements) is withdrawn by NIST but still governs DFARS 7012 and CMMC; the FAR CUI rule would make Rev 3 the civilian baseline.",
    "sourceUrl": "https://csrc.nist.gov/Projects/protecting-cui",
    "themeNotes": {
-    "lc": "03.01.01, 03.05.05, 03.09.02",
-    "mfa": "03.05.03, 03.05.04",
-    "pam": "03.01.05 to 03.01.07",
-    "npe": "03.05.02",
-    "log": "03.03.01, 03.03.05",
-    "pqc": "03.13.11",
-    "inv": "03.04.10"
+    "govern": "03.01.01, 03.05.05, 03.09.02",
+    "authn": "03.05.03, 03.05.04",
+    "priv": "03.01.05 to 03.01.07",
+    "decide": "03.05.02",
+    "crypto": "03.13.11",
+    "detect": "03.03.01, 03.03.05",
+    "assets": "03.04.10"
    }
   },
   {
@@ -2031,9 +2070,9 @@
    "summary": "Enhanced requirements against advanced persistent threats for CUI tied to critical programs and HVAs, with new mappings to SP 800-160 cyber resiliency. CMMC Level 3 still references the Feb 2021 version.",
    "sourceUrl": "https://csrc.nist.gov/pubs/sp/800/172/r3/final",
    "themeNotes": {
-    "mfa": "Enhanced IA: bidirectional, cryptographically based authentication of systems and components",
-    "pam": "Enhanced AC: restrict privileged functions on CUI tied to critical programs",
-    "inv": "Enhanced CM: automated, authoritative component inventory"
+    "authn": "Enhanced IA: bidirectional, cryptographically based authentication of systems and components",
+    "priv": "Enhanced AC: restrict privileged functions on CUI tied to critical programs",
+    "assets": "Enhanced CM: automated, authoritative component inventory"
    }
   },
   {
@@ -2054,9 +2093,9 @@
    "summary": "Federal C-SCRM practice: enterprise, mission and system levels; Appendix A tailors 800-53 controls (SR family and supplier-related AC, IA, SA); Appendix D templates; Appendix E FASCSA. No Rev 2 draft published.",
    "sourceUrl": "https://www.nist.gov/publications/cybersecurity-supply-chain-risk-management-practices-systems-and-organizations",
    "themeNotes": {
-    "lc": "PS-7 and AC-2 applied to supplier personnel",
+    "govern": "PS-7 and AC-2 applied to supplier personnel",
     "npe": "SA-9 and SR-3 for external services, supplier software and their accounts",
-    "inv": "SR-4 provenance and component inventory"
+    "assets": "SR-4 provenance and component inventory"
    }
   },
   {
@@ -2142,9 +2181,9 @@
    "summary": "Phase 1 (self-assessments) in effect since Nov 10, 2025. Phase 2 third-party assessments, and Phases 3 and 4, suspended July 13, 2026; the Reform Task Force report went to the CIO Sept 11 and is unpublished, with no restart date. DFARS 7012 and Rev 2 obligations unchanged.",
    "sourceUrl": "https://dodcio.defense.gov/CMMC/About/",
    "themeNotes": {
-    "lc": "Rev 2 lifecycle requirements in Phase 1 self-assessments",
-    "mfa": "Rev 2 3.5.3 assessed now",
-    "pam": "Rev 2 3.1.5 to 3.1.7 assessed now"
+    "govern": "Rev 2 lifecycle requirements in Phase 1 self-assessments",
+    "authn": "Rev 2 3.5.3 assessed now",
+    "priv": "Rev 2 3.1.5 to 3.1.7 assessed now"
    }
   },
   {
@@ -2166,7 +2205,7 @@
    "summary": "Voluntary baseline aligned to CSF 2.0; adds a Govern category, merges IT and OT goals, and covers supply chain risk, zero trust and MFA.",
    "sourceUrl": "https://www.cisa.gov/cpg",
    "themeNotes": {
-    "mfa": "MFA goal for critical infrastructure"
+    "authn": "MFA goal for critical infrastructure"
    }
   },
   {
@@ -2298,7 +2337,7 @@
    "summary": "Set the goal of mitigating quantum risk across federal systems by 2035, with cryptographic inventories and NSA's CNSA 2.0 for national security systems. Still cited as the foundation of US PQC policy; EO 14412 turns its planning into 2030 and 2031 deadlines, and M-26-15 replaced its OMB implementation memo, M-23-02.",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202200355/html/DCPD-202200355.htm",
    "themeNotes": {
-    "pqc": "Cryptographic inventories and a 2035 migration goal that cover PIV, PKI and identity signing keys"
+    "crypto": "Cryptographic inventories and a 2035 migration goal that cover PIV, PKI and identity signing keys"
    }
   },
   {
@@ -4443,7 +4482,7 @@
    ],
    "themeNotes": {
     "npe": "Written for human subjects; use SP 800-53 IA-3, IA-9, IA-13.",
-    "pqc": "Algorithm choice is left to FIPS and SP 800-131A."
+    "crypto": "Algorithm choice is left to FIPS and SP 800-131A."
    }
   },
   {
@@ -4474,11 +4513,11 @@
     }
    ],
    "themeNotes": {
-    "pam": "Authorization is out of scope; use SP 800-53 AC-6.",
+    "govern": "Authorization is out of scope; use SP 800-53 AC-6.",
     "npe": "Written for human subjects; use SP 800-53 IA-3, IA-9, IA-13.",
-    "log": "Use the SP 800-53 AU family and M-26-14.",
-    "pqc": "Algorithm choice is left to FIPS and SP 800-131A.",
-    "inv": "Use SP 800-53 CM-8."
+    "crypto": "Algorithm choice is left to FIPS and SP 800-131A.",
+    "detect": "Use the SP 800-53 AU family and M-26-14.",
+    "assets": "Use SP 800-53 CM-8."
    }
   },
   {
@@ -4509,11 +4548,11 @@
     }
    ],
    "themeNotes": {
-    "pam": "Authorization is out of scope; use SP 800-53 AC-6.",
+    "govern": "Authorization is out of scope; use SP 800-53 AC-6.",
     "npe": "Written for human subjects; use SP 800-53 IA-3, IA-9, IA-13.",
-    "log": "Use the SP 800-53 AU family and M-26-14.",
-    "pqc": "Algorithm choice is left to FIPS and SP 800-131A.",
-    "inv": "Use SP 800-53 CM-8."
+    "crypto": "Algorithm choice is left to FIPS and SP 800-131A.",
+    "detect": "Use the SP 800-53 AU family and M-26-14.",
+    "assets": "Use SP 800-53 CM-8."
    }
   },
   {
@@ -4544,11 +4583,11 @@
     }
    ],
    "themeNotes": {
-    "pam": "Authorization is out of scope; use SP 800-53 AC-6.",
+    "govern": "Authorization is out of scope; use SP 800-53 AC-6.",
     "npe": "Written for human subjects; use SP 800-53 IA-3, IA-9, IA-13.",
-    "log": "Use the SP 800-53 AU family and M-26-14.",
-    "pqc": "Algorithm choice is left to FIPS and SP 800-131A.",
-    "inv": "Use SP 800-53 CM-8."
+    "crypto": "Algorithm choice is left to FIPS and SP 800-131A.",
+    "detect": "Use the SP 800-53 AU family and M-26-14.",
+    "assets": "Use SP 800-53 CM-8."
    }
   },
   {
@@ -4864,10 +4903,10 @@
     }
    ],
    "themeNotes": {
-    "mfa": "The AI RMF sets no authentication requirement; use SP 800-63-4 and SP 800-53 IA-2.",
-    "pam": "No least-privilege requirement; use SP 800-53 AC-6 and the Five Eyes agentic AI guidance.",
+    "govern": "No least-privilege requirement; use SP 800-53 AC-6 and the Five Eyes agentic AI guidance.",
+    "authn": "The AI RMF sets no authentication requirement; use SP 800-63-4 and SP 800-53 IA-2.",
     "fed": "No token or federation requirement; use IR 8587 and SP 800-63C-4.",
-    "pqc": "MEASURE 2.7 covers AI system security and resilience in general; cryptography follows FIPS 203/204 and IR 8547."
+    "crypto": "MEASURE 2.7 covers AI system security and resilience in general; cryptography follows FIPS 203/204 and IR 8547."
    }
   },
   {
@@ -4928,10 +4967,10 @@
     }
    ],
    "themeNotes": {
-    "mfa": "The AI RMF sets no authentication requirement; use SP 800-63-4 and SP 800-53 IA-2.",
-    "pam": "No least-privilege requirement; use SP 800-53 AC-6 and the Five Eyes agentic AI guidance.",
+    "govern": "No least-privilege requirement; use SP 800-53 AC-6 and the Five Eyes agentic AI guidance.",
+    "authn": "The AI RMF sets no authentication requirement; use SP 800-63-4 and SP 800-53 IA-2.",
     "fed": "No token or federation requirement; use IR 8587 and SP 800-63C-4.",
-    "pqc": "MEASURE 2.7 covers AI system security and resilience in general; cryptography follows FIPS 203/204 and IR 8547."
+    "crypto": "MEASURE 2.7 covers AI system security and resilience in general; cryptography follows FIPS 203/204 and IR 8547."
    }
   },
   {
@@ -5052,13 +5091,12 @@
     }
    ],
    "themeNotes": {
-    "lc": "Agentic SI volume not yet published; use SP 800-53 AC-2 and IA-4.",
-    "mfa": "Agentic SI volume not yet published; use SP 800-53 IA-2.",
-    "pam": "Agentic SI volume not yet published; interim AC-6 is listed under Non-person identities.",
+    "govern": "Agentic SI volume not yet published; use SP 800-53 AC-2 and IA-4.; Agentic SI volume not yet published; interim AC-6 is listed under Non-person identities.",
+    "authn": "Agentic SI volume not yet published; use SP 800-53 IA-2.",
     "fed": "Agentic SI volume not yet published; use SP 800-53 IA-13 and IR 8587.",
-    "log": "Agentic SI volume not yet published; use SP 800-53 AU-2 and AU-12.",
-    "pqc": "Agentic SI volume not yet published; use SP 800-53 SC-12 and SC-13.",
-    "inv": "Agentic SI volume not yet published; use SP 800-53 CM-8."
+    "crypto": "Agentic SI volume not yet published; use SP 800-53 SC-12 and SC-13.",
+    "detect": "Agentic SI volume not yet published; use SP 800-53 AU-2 and AU-12.",
+    "assets": "Agentic SI volume not yet published; use SP 800-53 CM-8."
    }
   }
  ],
@@ -5069,8 +5107,8 @@
    "document": "bod2501",
    "appliesTo": "FCEB",
    "themes": [
-    "mfa",
-    "pam"
+    "authn",
+    "priv"
    ],
    "dateSource": "map"
   },
@@ -5092,7 +5130,7 @@
    "document": "eo14412",
    "appliesTo": "FCEB",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "calc"
   },
@@ -5103,7 +5141,7 @@
    "document": "nspm12",
    "appliesTo": "NSS",
    "themes": [
-    "inv"
+    "detect"
    ],
    "dateSource": "calc"
   },
@@ -5113,9 +5151,9 @@
    "document": "ficam",
    "appliesTo": "All federal",
    "themes": [
-    "lc",
+    "govern",
     "npe",
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5138,7 +5176,7 @@
    "appliesTo": "Relying parties",
    "themes": [
     "fed",
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5149,7 +5187,7 @@
    "document": "nspm12",
    "appliesTo": "NSS",
    "themes": [
-    "inv"
+    "harden"
    ],
    "dateSource": "calc"
   },
@@ -5159,8 +5197,8 @@
    "document": "m2615",
    "appliesTo": "FCEB",
    "themes": [
-    "pqc",
-    "inv"
+    "crypto",
+    "assets"
    ],
    "dateSource": "calc"
   },
@@ -5182,7 +5220,7 @@
    "document": "lra",
    "appliesTo": "FCEB",
    "themes": [
-    "log"
+    "detect"
    ],
    "dateSource": "map"
   },
@@ -5193,7 +5231,7 @@
    "document": "bod2604",
    "appliesTo": "FCEB",
    "themes": [
-    "inv"
+    "assets"
    ],
    "dateSource": "calc"
   },
@@ -5204,7 +5242,7 @@
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
-    "log"
+    "detect"
    ],
    "dateSource": "calc"
   },
@@ -5214,7 +5252,7 @@
    "document": "eo14412",
    "appliesTo": "Contractors",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "calc"
   },
@@ -5225,7 +5263,7 @@
    "document": "m2618",
    "appliesTo": "NIST",
    "themes": [
-    "lc",
+    "prove",
     "fed"
    ],
    "dateSource": "calc"
@@ -5236,8 +5274,8 @@
    "document": "bod2501",
    "appliesTo": "FCEB",
    "themes": [
-    "mfa",
-    "pam",
+    "authn",
+    "priv",
     "npe"
    ],
    "dateSource": "map"
@@ -5248,7 +5286,7 @@
    "document": "cnsa",
    "appliesTo": "NSS",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5260,7 +5298,7 @@
    "appliesTo": "Relying parties",
    "themes": [
     "fed",
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5270,9 +5308,9 @@
    "document": "fismam",
    "appliesTo": "CFO Act agencies",
    "themes": [
-    "mfa",
-    "log",
-    "lc"
+    "authn",
+    "detect",
+    "govern"
    ],
    "dateSource": "map"
   },
@@ -5303,7 +5341,7 @@
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
-    "log"
+    "detect"
    ],
    "dateSource": "calc"
   },
@@ -5323,7 +5361,7 @@
    "appliesTo": "Relying parties",
    "themes": [
     "fed",
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5333,7 +5371,7 @@
    "document": "cisa15",
    "appliesTo": "Information sharing",
    "themes": [
-    "log"
+    "detect"
    ],
    "dateSource": "sec",
    "watch": true
@@ -5344,7 +5382,7 @@
    "document": "eo14412",
    "appliesTo": "Contractors",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "calc"
   },
@@ -5355,7 +5393,7 @@
    "document": "gaozt",
    "appliesTo": "HHS",
    "themes": [
-    "lc"
+    "govern"
    ],
    "dateSource": "map"
   },
@@ -5366,7 +5404,7 @@
    "document": "m2618",
    "appliesTo": "FCEB",
    "themes": [
-    "lc",
+    "prove",
     "fed"
    ],
    "dateSource": "calc"
@@ -5378,7 +5416,7 @@
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
-    "log"
+    "detect"
    ],
    "dateSource": "calc"
   },
@@ -5400,12 +5438,13 @@
    "document": "dodzt",
    "appliesTo": "DoW",
    "themes": [
-    "lc",
-    "mfa",
-    "pam",
+    "govern",
+    "authn",
+    "priv",
+    "decide",
     "fed",
-    "log",
-    "inv"
+    "detect",
+    "assets"
    ],
    "dateSource": "map"
   },
@@ -5415,8 +5454,8 @@
    "document": "m2615",
    "appliesTo": "FCEB",
    "themes": [
-    "pqc",
-    "inv"
+    "crypto",
+    "assets"
    ],
    "dateSource": "map"
   },
@@ -5438,7 +5477,7 @@
    "document": "m2615",
    "appliesTo": "FCEB",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5448,7 +5487,7 @@
    "document": "eo14144",
    "appliesTo": "FCEB",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5458,7 +5497,7 @@
    "document": "eo14412",
    "appliesTo": "FCEB and contractors",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5469,7 +5508,7 @@
    "document": "ir8547",
    "appliesTo": "All federal",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5479,8 +5518,8 @@
    "document": "eo14412",
    "appliesTo": "FCEB",
    "themes": [
-    "pqc",
-    "fed"
+    "fed",
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5491,7 +5530,7 @@
    "document": "ir8547",
    "appliesTo": "All federal",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map"
   },
@@ -5501,9 +5540,9 @@
    "document": "ficam",
    "appliesTo": "All federal",
    "themes": [
-    "lc",
+    "govern",
     "npe",
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map",
    "watch": true
@@ -5514,7 +5553,7 @@
    "document": "circia",
    "appliesTo": "Critical infrastructure",
    "themes": [
-    "log"
+    "detect"
    ],
    "dateSource": "map",
    "watch": true
@@ -5525,7 +5564,7 @@
    "document": "fips206",
    "appliesTo": "All federal",
    "themes": [
-    "pqc"
+    "crypto"
    ],
    "dateSource": "map",
    "watch": true

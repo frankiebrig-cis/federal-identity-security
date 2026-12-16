@@ -98,11 +98,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fisma",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Makes agency heads accountable for ICAM as part of the security program"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Annual CIO metrics and IG evaluations score identity controls"
     }
    ],
@@ -240,11 +240,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=qccpa",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "Statutory duty to inventory cryptography and migrate to PQC"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Inventory of systems using quantum-vulnerable cryptography"
     }
    ],
@@ -305,7 +305,7 @@
      "milestone": "CIRCIA final rule at OIRA; reporting voluntary until it takes effect",
      "appliesTo": "Critical infrastructure",
      "themes": [
-      "Identity logging and detection"
+      "Detect and respond to identity threats"
      ],
      "dateSource": "Verified"
     }
@@ -354,7 +354,7 @@
      "milestone": "Cybersecurity Information Sharing Act of 2015 expires unless extended again (CR signed Dec 12, 2026)",
      "appliesTo": "Information sharing",
      "themes": [
-      "Identity logging and detection"
+      "Detect and respond to identity threats"
      ],
      "dateSource": "Secondary source"
     }
@@ -411,16 +411,16 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ncs26",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
-     "note": "Pillar 3 calls for PQC on federal networks"
+     "theme": "Govern accounts and access over time",
+     "note": "Gap: no pillar names identity"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "Pillar 5 adopts agentic AI cyber tools"
     },
     {
-     "theme": "Account and identity lifecycle",
-     "note": "Gap: no pillar names identity"
+     "theme": "Protect keys, certificates and the move to PQC",
+     "note": "Pillar 3 calls for PQC on federal networks"
     }
    ],
    "parents": [
@@ -566,15 +566,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=hspd12",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Establish and prove identity",
      "note": "Common identity proofing and issuance for employees and contractors"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Origin of PIV, the federal phishing-resistant credential"
     },
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "PIV certificates are in scope for the PQC migration"
     }
    ],
@@ -670,11 +670,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=eo14028",
    "identityThemes": [
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Ordered MFA across agencies, leading to M-22-09"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Ordered logging maturity, leading to M-21-31 and now M-26-14"
     }
    ],
@@ -780,7 +780,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=eo14144",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "CISA PQC product-category list; TLS 1.3 or successor by Jan 2, 2030 (as amended by EO 14306)"
     }
    ],
@@ -809,7 +809,7 @@
      "milestone": "TLS 1.3 or a successor supported (EO 14144 as amended)",
      "appliesTo": "FCEB",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     }
@@ -835,11 +835,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=eo14306",
    "identityThemes": [
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Kept the token and credential protection tasking that produced IR 8587"
     },
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "TLS 1.3 by Jan 2, 2030 and support for PQC"
     }
    ],
@@ -938,11 +938,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=eo14338",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Establish and prove identity",
      "note": "Basis for consolidating public identity verification on Login.gov"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Basis for one federated public sign-on (M-26-18)"
     }
    ],
@@ -979,7 +979,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=eo14390",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Establish and prove identity",
      "note": "Targets stolen-identity fraud and impersonation schemes"
     }
    ],
@@ -1067,11 +1067,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=eo14412",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "PQC key establishment by Dec 31, 2030 and signatures by Dec 31, 2031 for HVAs and high-impact systems"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Requires knowing where quantum-vulnerable keys live"
     }
    ],
@@ -1140,7 +1140,7 @@
      "milestone": "EO 14412: each agency designates a PQC Migration Lead",
      "appliesTo": "FCEB",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Computed"
     },
@@ -1149,7 +1149,7 @@
      "milestone": "EO 14412: FAR Council proposed rule due (covered contractors to comply with FIPS, incl. PQC, by Dec 31, 2030)",
      "appliesTo": "Contractors",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Computed"
     },
@@ -1158,7 +1158,7 @@
      "milestone": "EO 14412: FAR Council proposed rule due (contractor vulnerability disclosure programs covering cryptographic vulnerabilities)",
      "appliesTo": "Contractors",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Computed"
     },
@@ -1167,7 +1167,7 @@
      "milestone": "EO 14412 / M-26-15 Phase 3: PQC key establishment for high-value assets and high-impact systems; covered contractors on NIST PQC algorithms",
      "appliesTo": "FCEB and contractors",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     },
@@ -1176,8 +1176,8 @@
      "milestone": "EO 14412 / M-26-15 Phase 4: PQC digital signatures for high-value assets and high-impact systems",
      "appliesTo": "FCEB",
      "themes": [
-      "Cryptography, PKI and PQC",
-      "Federation, tokens and IdP keys"
+      "Trust across agencies and partners",
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     }
@@ -1218,7 +1218,7 @@
      "milestone": "NSPM-11: CNSS and OMB issue an AI governance policy for national security systems",
      "appliesTo": "NSS",
      "themes": [
-      "Non-person identities"
+      "Identities for services and AI agents"
      ],
      "dateSource": "Computed"
     }
@@ -1242,7 +1242,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=nspm12",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "NSA Director governs NSS cryptography, including identity keys"
     }
    ],
@@ -1273,7 +1273,7 @@
      "milestone": "NSPM-12: National Manager recommends new NSS incident reporting standards; CNSS forms a working group to reconcile NSS and non-NSS inventory",
      "appliesTo": "NSS",
      "themes": [
-      "Asset and software inventory"
+      "Detect and respond to identity threats"
      ],
      "dateSource": "Computed"
     },
@@ -1282,7 +1282,7 @@
      "milestone": "NSPM-12: CNSS requests secure configuration baselines from cloud providers that host NSS",
      "appliesTo": "NSS",
      "themes": [
-      "Asset and software inventory"
+      "Harden devices and systems"
      ],
      "dateSource": "Computed"
     }
@@ -1431,15 +1431,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=m1917",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Agency ICAM governance and identity lifecycle"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "PIV and derived credentials as the authentication baseline"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Federation and shared ICAM services"
     }
    ],
@@ -1577,23 +1577,23 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=m2209",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Agency-wide enterprise identity systems"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Phishing-resistant MFA (PIV or FIDO2) for staff, contractors and partners"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
-     "note": "Centralized agency SSO"
-    },
-    {
-     "theme": "Non-person identities",
+     "theme": "Decide and enforce every request",
      "note": "Device inventory and signals in access decisions"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Trust across agencies and partners",
+     "note": "Centralized agency SSO"
+    },
+    {
+     "theme": "Know every asset and its risk",
      "note": "Complete device inventory"
     }
    ],
@@ -1781,7 +1781,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=m2521",
    "identityThemes": [
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "AI use-case inventory to link to agent identity records"
     }
    ],
@@ -1818,7 +1818,7 @@
      "milestone": "M-25-21: agencies document the minimum risk management practices for each high-impact AI use, or stop using it",
      "appliesTo": "FCEB",
      "themes": [
-      "Non-person identities"
+      "Identities for services and AI agents"
      ],
      "dateSource": "Computed"
     }
@@ -1842,7 +1842,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=m2605",
    "identityThemes": [
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Agencies must keep complete software and hardware inventories"
     }
    ],
@@ -1879,7 +1879,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=m2614",
    "identityThemes": [
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Risk-based logging maturity; IdP and token events are core sources"
     }
    ],
@@ -1981,7 +1981,7 @@
      "milestone": "M-26-14: Level 1 (Basic) logging maturity across all elements",
      "appliesTo": "FCEB",
      "themes": [
-      "Identity logging and detection"
+      "Detect and respond to identity threats"
      ],
      "dateSource": "Computed"
     },
@@ -1990,7 +1990,7 @@
      "milestone": "M-26-14: Level 2 (Intermediate) logging maturity across all elements",
      "appliesTo": "FCEB",
      "themes": [
-      "Identity logging and detection"
+      "Detect and respond to identity threats"
      ],
      "dateSource": "Computed"
     },
@@ -1999,7 +1999,7 @@
      "milestone": "M-26-14: Level 3 (Advanced) logging maturity across all elements",
      "appliesTo": "FCEB",
      "themes": [
-      "Identity logging and detection"
+      "Detect and respond to identity threats"
      ],
      "dateSource": "Computed"
     }
@@ -2024,11 +2024,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=m2615",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "Executes the PQC migration across agency systems"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Cryptographic inventory as the starting point"
     }
    ],
@@ -2102,8 +2102,8 @@
      "milestone": "M-26-15: agency PQC migration plans to OMB and ONCD",
      "appliesTo": "FCEB",
      "themes": [
-      "Cryptography, PKI and PQC",
-      "Asset and software inventory"
+      "Protect keys, certificates and the move to PQC",
+      "Know every asset and its risk"
      ],
      "dateSource": "Computed"
     },
@@ -2112,8 +2112,8 @@
      "milestone": "M-26-15 Phase 1 ends: strategy, planning and discovery, incl. a cryptographic inventory covering HVAs and high-impact systems (PKI among the systems in scope)",
      "appliesTo": "FCEB",
      "themes": [
-      "Cryptography, PKI and PQC",
-      "Asset and software inventory"
+      "Protect keys, certificates and the move to PQC",
+      "Know every asset and its risk"
      ],
      "dateSource": "Verified"
     },
@@ -2122,7 +2122,7 @@
      "milestone": "M-26-15 Phase 2: pilots and early migration",
      "appliesTo": "FCEB",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     }
@@ -2146,11 +2146,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=m2618",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Establish and prove identity",
      "note": "Login.gov identity verification for public-facing services"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Login.gov as the default sign-on for in-scope public websites"
     }
    ],
@@ -2205,7 +2205,7 @@
      "milestone": "M-26-18: inventory in-scope public-facing sign-on",
      "appliesTo": "FCEB",
      "themes": [
-      "Federation, tokens and IdP keys"
+      "Trust across agencies and partners"
      ],
      "dateSource": "Computed"
     },
@@ -2214,8 +2214,8 @@
      "milestone": "M-26-18: NIST publishes a Digital Identity Risk Management resource for SP 800-63-4",
      "appliesTo": "NIST",
      "themes": [
-      "Account and identity lifecycle",
-      "Federation, tokens and IdP keys"
+      "Establish and prove identity",
+      "Trust across agencies and partners"
      ],
      "dateSource": "Computed"
     },
@@ -2224,8 +2224,8 @@
      "milestone": "M-26-18: agencies complete Digital Identity Risk Management for in-scope public services",
      "appliesTo": "FCEB",
      "themes": [
-      "Account and identity lifecycle",
-      "Federation, tokens and IdP keys"
+      "Establish and prove identity",
+      "Trust across agencies and partners"
      ],
      "dateSource": "Computed"
     },
@@ -2234,7 +2234,7 @@
      "milestone": "M-26-18: High Impact Service Providers on Login.gov",
      "appliesTo": "FCEB",
      "themes": [
-      "Federation, tokens and IdP keys"
+      "Trust across agencies and partners"
      ],
      "dateSource": "Computed"
     },
@@ -2243,7 +2243,7 @@
      "milestone": "M-26-18: remaining in-scope public sites on Login.gov",
      "appliesTo": "FCEB",
      "themes": [
-      "Federation, tokens and IdP keys"
+      "Trust across agencies and partners"
      ],
      "dateSource": "Computed"
     }
@@ -2269,19 +2269,19 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fismam",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Account and identity metrics reported to OMB and CISA"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "MFA coverage is a reported metric"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Logging metrics"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Enumeration of systems and assets is the denominator for every metric"
     }
    ],
@@ -2365,9 +2365,9 @@
      "milestone": "FY27 Q1 FISMA CIO metrics due",
      "appliesTo": "CFO Act agencies",
      "themes": [
-      "Phishing-resistant MFA",
-      "Identity logging and detection",
-      "Account and identity lifecycle"
+      "Authenticate with phishing-resistant credentials",
+      "Detect and respond to identity threats",
+      "Govern accounts and access over time"
      ],
      "dateSource": "Verified"
     }
@@ -2391,15 +2391,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fips201",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Establish and prove identity",
      "note": "PIV identity proofing, issuance and termination"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "PIV authentication mechanisms"
     },
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "Algorithms set through SP 800-78"
     }
    ],
@@ -2524,12 +2524,12 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=pivpqc",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
-     "note": "Adds ML-DSA and ML-KEM to the PIV card data model and algorithm tables"
+     "theme": "Authenticate with phishing-resistant credentials",
+     "note": "Future PIV authentication keys"
     },
     {
-     "theme": "Phishing-resistant MFA",
-     "note": "Future PIV authentication keys"
+     "theme": "Protect keys, certificates and the move to PQC",
+     "note": "Adds ML-DSA and ML-KEM to the PIV card data model and algorithm tables"
     }
    ],
    "parents": [
@@ -2586,11 +2586,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp157",
    "identityThemes": [
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Derived PIV, including non-PKI phishing-resistant authenticators"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "PIV federation across agencies (SP 800-217)"
     }
    ],
@@ -2654,15 +2654,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp80063",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Establish and prove identity",
      "note": "Identity proofing levels (63A-4)"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "AAL2 must offer phishing resistance; syncable passkeys at AAL2, not AAL3"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Federation assurance levels (63C-4)"
     }
    ],
@@ -2715,7 +2715,7 @@
    "framework": {
     "label": "DIRM step",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "DIRM 1",
        "title": "Define the online service"
@@ -2733,25 +2733,25 @@
        "title": "Tailor and document assurance level determinations"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "DIRM 3",
        "title": "Select initial assurance levels"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "DIRM 3",
        "title": "Select initial assurance levels"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "DIRM 5",
        "title": "Continuously evaluate and improve"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "DIRM 1",
        "title": "Define the online service"
@@ -2928,7 +2928,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp80063a",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Establish and prove identity",
      "note": "IAL1–IAL3"
     }
    ],
@@ -2944,7 +2944,7 @@
    "framework": {
     "label": "SP 800-63-4 IAL",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "IAL1",
        "title": "Claimed identity exists; core attributes validated against authoritative or credible sources"
@@ -2982,7 +2982,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp80063b",
    "identityThemes": [
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "AAL1–AAL3"
     }
    ],
@@ -2998,7 +2998,7 @@
    "framework": {
     "label": "SP 800-63-4 AAL",
     "byTheme": {
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "AAL1",
        "title": "Single- or multi-factor; basic confidence the claimant controls a bound authenticator"
@@ -3056,7 +3056,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp80063c",
    "identityThemes": [
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "FAL1–FAL3"
     }
    ],
@@ -3072,7 +3072,7 @@
    "framework": {
     "label": "SP 800-63-4 FAL",
     "byTheme": {
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "FAL1",
        "title": "Basic protection for federation transactions, including against forged assertions"
@@ -3114,36 +3114,60 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp80053",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
-     "note": "AC-2, IA-4, IA-12, PS-4, PS-5"
+     "theme": "Establish and prove identity",
+     "note": "IA-4, IA-12"
     },
     {
-     "theme": "Phishing-resistant MFA",
-     "note": "IA-2(1), (2), (8), (12); IA-5; IA-11 step-up"
+     "theme": "Govern accounts and access over time",
+     "note": "AC-2, AC-5, AC-6, PS-4, PS-5"
     },
     {
-     "theme": "Least privilege and privileged access",
-     "note": "AC-6 enhancements, AC-2(7), AC-5"
+     "theme": "Authenticate with phishing-resistant credentials",
+     "note": "IA-2(1), (2), (8), (12); IA-5"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Control privileged access",
+     "note": "AC-6 privileged-account enhancements, AC-2(7)"
+    },
+    {
+     "theme": "Decide and enforce every request",
+     "note": "AC-3, AC-4, AC-16, AC-24"
+    },
+    {
+     "theme": "Keep trust current during a session",
+     "note": "IA-11 re-authentication; AC-12 session termination; SC-23"
+    },
+    {
+     "theme": "Trust across agencies and partners",
+     "note": "IA-8, IA-13, CA-3"
+    },
+    {
+     "theme": "Identities for services and AI agents",
      "note": "IA-3, IA-9, IA-13 for devices, services and non-person entities; CM-14 signed agent builds"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
-     "note": "IA-8, IA-13, SC-12, SC-23"
-    },
-    {
-     "theme": "Identity logging and detection",
-     "note": "AU-2, AU-6, AU-12, SI-4; IR-4 revocation"
-    },
-    {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "SC-12, SC-13, SC-17, IA-5(2)"
     },
     {
-     "theme": "Asset and software inventory",
-     "note": "CM-8, PM-5"
+     "theme": "Detect and respond to identity threats",
+     "note": "AU-2, AU-6, AU-12, SI-4; IR-4 revocation"
+    },
+    {
+     "theme": "Know every asset and its risk",
+     "note": "CM-8, PM-5, RA-5"
+    },
+    {
+     "theme": "Harden devices and systems",
+     "note": "CM-2, CM-6, CM-7, SI-7"
+    },
+    {
+     "theme": "Protect data by who may see it",
+     "note": "RA-2, CM-12, SC-28"
+    },
+    {
+     "theme": "Respect privacy and give recourse",
+     "note": "PT-3; PM-26 redress"
     }
    ],
    "parents": [
@@ -3213,7 +3237,7 @@
    "framework": {
     "label": "SP 800-53 Rev. 5 control",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "AC-2",
        "title": "Account Management"
@@ -3235,7 +3259,7 @@
        "title": "Personnel Transfer"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "IA-2(1)",
        "title": "Multi-factor Authentication to Privileged Accounts"
@@ -3261,7 +3285,7 @@
        "title": "Re-authentication"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "AC-6(1)",
        "title": "Authorize Access to Security Functions"
@@ -3291,7 +3315,7 @@
        "title": "Separation of Duties"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "IA-3",
        "title": "Device Identification and Authentication"
@@ -3309,7 +3333,7 @@
        "title": "Signed Components"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "IA-8",
        "title": "Identification and Authentication (Non-organizational Users)"
@@ -3327,7 +3351,7 @@
        "title": "Session Authenticity"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "AU-2",
        "title": "Event Logging"
@@ -3349,7 +3373,7 @@
        "title": "Incident Handling"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "SC-12",
        "title": "Cryptographic Key Establishment and Management"
@@ -3367,7 +3391,7 @@
        "title": "Public Key-based Authentication"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "CM-8",
        "title": "System Component Inventory"
@@ -3440,36 +3464,36 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=csf",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
-     "note": "PR.AA-01, PR.AA-02"
+     "theme": "Establish and prove identity",
+     "note": "PR.AA-02"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Govern accounts and access over time",
+     "note": "PR.AA-01; PR.AA-05"
+    },
+    {
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "PR.AA-03"
     },
     {
-     "theme": "Least privilege and privileged access",
-     "note": "PR.AA-05"
-    },
-    {
-     "theme": "Non-person identities",
-     "note": "PR.AA-01 and PR.AA-03 cover services and hardware"
-    },
-    {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "PR.AA-04 identity assertions"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Identities for services and AI agents",
+     "note": "PR.AA-01 and PR.AA-03 cover services and hardware"
+    },
+    {
+     "theme": "Detect and respond to identity threats",
      "note": "DE.CM-03, DE.CM-09"
     },
     {
-     "theme": "Cryptography, PKI and PQC",
-     "note": "PR.DS-01, PR.DS-02"
+     "theme": "Know every asset and its risk",
+     "note": "ID.AM-01, ID.AM-02"
     },
     {
-     "theme": "Asset and software inventory",
-     "note": "ID.AM-01, ID.AM-02"
+     "theme": "Protect data by who may see it",
+     "note": "PR.DS-01, PR.DS-02"
     }
    ],
    "parents": [
@@ -3497,7 +3521,7 @@
    "framework": {
     "label": "CSF 2.0 subcategory",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "PR.AA-01",
        "title": "Identities and credentials for authorized users, services and hardware are managed"
@@ -3507,19 +3531,19 @@
        "title": "Identities are proofed and bound to credentials based on the context of interactions"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "PR.AA-03",
        "title": "Users, services and hardware are authenticated"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "PR.AA-05",
        "title": "Access permissions, entitlements and authorizations follow least privilege and separation of duties"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "PR.AA-01",
        "title": "Identities and credentials for authorized users, services and hardware are managed"
@@ -3529,13 +3553,13 @@
        "title": "Users, services and hardware are authenticated"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "PR.AA-04",
        "title": "Identity assertions are protected, conveyed and verified"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "DE.CM-03",
        "title": "Personnel activity and technology usage are monitored"
@@ -3545,7 +3569,7 @@
        "title": "Computing hardware, software and runtime environments are monitored"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "PR.DS-01",
        "title": "Data-at-rest is protected"
@@ -3555,7 +3579,7 @@
        "title": "Data-in-transit is protected"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "ID.AM-01",
        "title": "Inventories of hardware are maintained"
@@ -3647,11 +3671,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp800207",
    "identityThemes": [
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Decide and enforce every request",
      "note": "Per-session, least-privilege access through policy decision and enforcement points"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "Devices and services are subjects of access decisions"
     }
    ],
@@ -3698,13 +3722,13 @@
    "framework": {
     "label": "SP 800-207 tenet or role",
     "byTheme": {
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "Tenet 6",
        "title": "Authentication and authorization are dynamic and strictly enforced before access"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "Tenet 3",
        "title": "Access is granted per session"
@@ -3726,7 +3750,7 @@
        "title": "Policy enforcement point"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "Tenet 1",
        "title": "All data sources and computing services are resources"
@@ -3736,7 +3760,7 @@
        "title": "Access is set by dynamic policy, incl. client identity, application or service and asset state"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "Tenet 5",
        "title": "The enterprise monitors the integrity and security posture of all assets"
@@ -3746,13 +3770,13 @@
        "title": "The enterprise collects as much state information as possible to improve its security posture"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "Tenet 2",
        "title": "All communication is secured regardless of network location"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "Tenet 1",
        "title": "All data sources and computing services are resources"
@@ -3856,19 +3880,19 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp1835",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "ICAM identity management and identity governance components"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Access and credential management with MFA and continuous access evaluation"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Decide and enforce every request",
      "note": "Least privilege through PE, PA and PEP decisions on every session"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Security analytics: SIEM, SOAR, identity monitoring, behavior analytics"
     }
    ],
@@ -3884,7 +3908,7 @@
    "framework": {
     "label": "Reference architecture component",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "ICAM: identity management",
        "title": "Create, maintain and retire enterprise identities and their attributes"
@@ -3894,7 +3918,7 @@
        "title": "Policy-based access certification, separation of duties and lifecycle reviews"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "ICAM: multi-factor authentication",
        "title": "Authenticate subjects with more than one factor before access"
@@ -3904,7 +3928,7 @@
        "title": "Issue and manage credentials and the least-privilege access they convey"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "Core: policy engine (PE)",
        "title": "Decide per-session access from policy and trust inputs"
@@ -3922,7 +3946,7 @@
        "title": "Issue and manage credentials and the least-privilege access they convey"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "Endpoint security: EDR/EPP",
        "title": "Endpoint detection, response and protection for devices running workloads"
@@ -3936,13 +3960,13 @@
        "title": "Inventory of enterprise devices and their posture, fed to the policy engine"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "ICAM: federated identity",
        "title": "Trust and accept identities and assertions from other domains"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "Security analytics: SIEM",
        "title": "Collect and correlate security events across the enterprise"
@@ -3968,13 +3992,13 @@
        "title": "Feed external threat information into policy decisions"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "Data security: data encryption",
        "title": "Encrypt data at rest and in transit"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "Endpoint security: continuous diagnostics and mitigation (CDM)",
        "title": "Inventory of enterprise devices and their posture, fed to the policy engine"
@@ -4428,12 +4452,12 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp800207a",
    "identityThemes": [
     {
-     "theme": "Non-person identities",
-     "note": "Service identity (SPIFFE) and identity-tier policies for microservices"
+     "theme": "Trust across agencies and partners",
+     "note": "Identity-based service-to-service authorization through gateways and sidecars"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
-     "note": "Identity-based service-to-service authorization through gateways and sidecars"
+     "theme": "Identities for services and AI agents",
+     "note": "Service identity (SPIFFE) and identity-tier policies for microservices"
     }
    ],
    "parents": [
@@ -4455,13 +4479,13 @@
    "framework": {
     "label": "Identity-based segmentation recommendation",
     "byTheme": {
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "ID-SEG-REC-4",
        "title": "End user authentication (phishing-resistant MFA, verifiable runtime token)"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "ID-SEG-REC-3",
        "title": "Service-to-service authorization"
@@ -4471,7 +4495,7 @@
        "title": "End user-to-resource authorization"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "ID-SEG-REC-2",
        "title": "Service authentication with short-lived, per-connection credentials (mTLS)"
@@ -4481,7 +4505,7 @@
        "title": "Service-to-service authorization"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "ID-SEG-REC-1",
        "title": "Encrypted connections between service endpoints"
@@ -4566,7 +4590,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=caissi",
    "identityThemes": [
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "Agent security and identity research pillar"
     }
    ],
@@ -4670,7 +4694,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fips203",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "ML-KEM for TLS and PIV secure-messaging key establishment"
     }
    ],
@@ -4735,7 +4759,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fips204",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "ML-DSA for certificates, PIV authentication and assertion signing"
     }
    ],
@@ -4813,7 +4837,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fips205",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "SLH-DSA as a hash-based backup signature (not in CNSA 2.0)"
     }
    ],
@@ -4865,7 +4889,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fips206",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "FN-DSA, smaller signatures for certificates (draft)"
     }
    ],
@@ -4896,7 +4920,7 @@
      "milestone": "FIPS 206 (FN-DSA) final standard",
      "appliesTo": "All federal",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     }
@@ -4972,19 +4996,19 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=airmf",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "GOVERN 1.6 inventory and GOVERN 1.7 decommissioning of AI systems"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "GOVERN 3.2 human-AI roles and MANAGE 2.4 deactivation for AI systems and agents"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "MEASURE 2.4 and MANAGE 4.1 production monitoring"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "GOVERN 1.6 AI system inventory; GOVERN 6.1 third-party AI risk"
     }
    ],
@@ -5013,7 +5037,7 @@
    "framework": {
     "label": "AI RMF subcategory",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "GOVERN 1.6",
        "title": "Mechanisms are in place to inventory AI systems"
@@ -5023,7 +5047,7 @@
        "title": "Processes are in place to decommission and phase out AI systems safely"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "GOVERN 1.6",
        "title": "Mechanisms are in place to inventory AI systems"
@@ -5037,7 +5061,7 @@
        "title": "Mechanisms exist to supersede, disengage or deactivate AI systems that act outside intended use"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "MEASURE 2.4",
        "title": "AI system functionality and behavior are monitored in production"
@@ -5047,7 +5071,7 @@
        "title": "Post-deployment monitoring plans are implemented"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "GOVERN 1.6",
        "title": "Mechanisms are in place to inventory AI systems"
@@ -5090,12 +5114,12 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sirmf2",
    "identityThemes": [
     {
-     "theme": "Non-person identities",
-     "note": "Agentic SI appears only in narrative (scope constraints, traceable logging, permission controls); no agent identity subcategory, so pair it with SP 800-53 and the agent identity guidance"
+     "theme": "Govern accounts and access over time",
+     "note": "Keeps AI RMF 1.0's numbering: GOVERN 1.6 SI inventory and GOVERN 1.7 decommissioning"
     },
     {
-     "theme": "Account and identity lifecycle",
-     "note": "Keeps AI RMF 1.0's numbering: GOVERN 1.6 SI inventory and GOVERN 1.7 decommissioning"
+     "theme": "Identities for services and AI agents",
+     "note": "Agentic SI appears only in narrative (scope constraints, traceable logging, permission controls); no agent identity subcategory, so pair it with SP 800-53 and the agent identity guidance"
     }
    ],
    "parents": [
@@ -5122,7 +5146,7 @@
    "framework": {
     "label": "SI RMF subcategory (draft)",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "GOVERN 1.6",
        "title": "An inventory of SI systems is maintained, resourced by risk priority"
@@ -5132,7 +5156,7 @@
        "title": "Processes exist to retire or take SI systems offline within risk tolerance"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "GOVERN 1.6",
        "title": "An inventory of SI systems is maintained, resourced by risk priority"
@@ -5146,7 +5170,7 @@
        "title": "Mechanisms exist to supersede, disengage or deactivate SI systems that exceed risk tolerance or act outside intended use"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "MEASURE 2.4",
        "title": "SI system functionality and behavior are monitored in production"
@@ -5156,7 +5180,7 @@
        "title": "Post-deployment monitoring plans cover override, decommissioning, incident response and change management"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "GOVERN 1.6",
        "title": "An inventory of SI systems is maintained, resourced by risk priority"
@@ -5185,7 +5209,7 @@
      "milestone": "SI RMF 2.0 (SP 2400-101) initial public draft: comments due",
      "appliesTo": "All federal (voluntary framework)",
      "themes": [
-      "Non-person identities"
+      "Identities for services and AI agents"
      ],
      "dateSource": "Verified"
     }
@@ -5211,19 +5235,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=nccoeagent",
    "identityThemes": [
     {
-     "theme": "Non-person identities",
-     "note": "Each agent gets its own verifiable identity and lifecycle (design tenets); OAuth, OIDC, SPIFFE/SPIRE and MCP as candidate standards"
-    },
-    {
-     "theme": "Least privilege and privileged access",
-     "note": "Delegated authority cannot expand along an agent chain; human escalation for high-risk actions"
-    },
-    {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Token exchange and on-behalf-of delegation for agents (proposed)"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Identities for services and AI agents",
+     "note": "Each agent gets its own verifiable identity and lifecycle (design tenets); OAuth, OIDC, SPIFFE/SPIRE and MCP as candidate standards; Delegated authority cannot expand along an agent chain; human escalation for high-risk actions"
+    },
+    {
+     "theme": "Detect and respond to identity threats",
      "note": "Logging and auditing of agent actions is a project focus area"
     }
    ],
@@ -5330,15 +5350,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ir8587",
    "identityThemes": [
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Core document: IdP and authorization-server keys, token verification and lifecycle"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "Covers non-human token use"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Detecting token theft and forgery"
     }
    ],
@@ -5487,7 +5507,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ir8547",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "RSA and ECC deprecated after 2030, disallowed after 2035"
     }
    ],
@@ -5569,7 +5589,7 @@
      "milestone": "IR 8547: RSA and ECC deprecated at all strengths",
      "appliesTo": "All federal",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     },
@@ -5578,7 +5598,7 @@
      "milestone": "M-26-15 Phase 5 and IR 8547: full migration; RSA and ECC disallowed",
      "appliesTo": "All federal",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     }
@@ -5602,36 +5622,36 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ir8596",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
-     "note": "PR.AA-01, PR.AA-02 applied to AI systems (draft)"
+     "theme": "Establish and prove identity",
+     "note": "PR.AA-02 applied to AI systems (draft)"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Govern accounts and access over time",
+     "note": "PR.AA-01 applied to AI systems (draft); PR.AA-05 applied to AI systems (draft)"
+    },
+    {
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "PR.AA-03 applied to AI systems (draft)"
     },
     {
-     "theme": "Least privilege and privileged access",
-     "note": "PR.AA-05 applied to AI systems (draft)"
-    },
-    {
-     "theme": "Non-person identities",
-     "note": "PR.AA-01, PR.AA-03 for AI services and agents (draft)"
-    },
-    {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "PR.AA-04 applied to AI systems (draft)"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Identities for services and AI agents",
+     "note": "PR.AA-01, PR.AA-03 for AI services and agents (draft)"
+    },
+    {
+     "theme": "Detect and respond to identity threats",
      "note": "DE.CM-03, DE.CM-09 applied to AI systems (draft)"
     },
     {
-     "theme": "Cryptography, PKI and PQC",
-     "note": "PR.DS-01, PR.DS-02 applied to AI systems (draft)"
+     "theme": "Know every asset and its risk",
+     "note": "ID.AM-01, ID.AM-02 including AI assets (draft)"
     },
     {
-     "theme": "Asset and software inventory",
-     "note": "ID.AM-01, ID.AM-02 including AI assets (draft)"
+     "theme": "Protect data by who may see it",
+     "note": "PR.DS-01, PR.DS-02 applied to AI systems (draft)"
     }
    ],
    "parents": [
@@ -5652,7 +5672,7 @@
    "framework": {
     "label": "Cyber AI Profile outcome (draft)",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "PR.AA-01",
        "title": "Identities and credentials for authorized users, services and hardware are managed (applied to AI systems)"
@@ -5662,19 +5682,19 @@
        "title": "Identities are proofed and bound to credentials based on the context of interactions (applied to AI systems)"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "PR.AA-03",
        "title": "Users, services and hardware are authenticated (applied to AI systems)"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "PR.AA-05",
        "title": "Access permissions, entitlements and authorizations follow least privilege and separation of duties (applied to AI systems)"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "PR.AA-01",
        "title": "Identities and credentials for authorized users, services and hardware are managed (applied to AI systems)"
@@ -5684,13 +5704,13 @@
        "title": "Users, services and hardware are authenticated (applied to AI systems)"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "PR.AA-04",
        "title": "Identity assertions are protected, conveyed and verified (applied to AI systems)"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "DE.CM-03",
        "title": "Personnel activity and technology usage are monitored (applied to AI systems)"
@@ -5700,7 +5720,7 @@
        "title": "Computing hardware, software and runtime environments are monitored (applied to AI systems)"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "PR.DS-01",
        "title": "Data-at-rest is protected (applied to AI systems)"
@@ -5710,7 +5730,7 @@
        "title": "Data-in-transit is protected (applied to AI systems)"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "ID.AM-01",
        "title": "Inventories of hardware are maintained (applied to AI systems)"
@@ -5754,7 +5774,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ir8605",
    "identityThemes": [
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "The agentic SI volume is planned for 2027; until then apply SP 800-53 AC-2, AC-6, IA-9 and IA-13 to agents"
     }
    ],
@@ -5783,7 +5803,7 @@
    "framework": {
     "label": "Interim SP 800-53 control",
     "byTheme": {
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "AC-2",
        "title": "Account Management (interim, until the agentic SI volume publishes)"
@@ -5820,7 +5840,7 @@
      "milestone": "IR 8605 and IR 8605A (COSIS) initial public drafts: comments due",
      "appliesTo": "All federal",
      "themes": [
-      "Non-person identities"
+      "Identities for services and AI agents"
      ],
      "dateSource": "Verified"
     },
@@ -5829,7 +5849,7 @@
      "milestone": "COSIS volumes for generative and agentic SI systems: planned for 2027",
      "appliesTo": "All federal",
      "themes": [
-      "Non-person identities"
+      "Identities for services and AI agents"
      ],
      "dateSource": "Verified"
     }
@@ -5891,7 +5911,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ir8613",
    "identityThemes": [
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Identity across multiple clouds (confirm coverage when reading)"
     }
    ],
@@ -5946,7 +5966,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ir8320e",
    "identityThemes": [
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "Workload attestation through confidential computing"
     }
    ],
@@ -5984,7 +6004,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ir8480",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Establish and prove identity",
      "note": "Attribute validation services for proofing and ABAC"
     }
    ],
@@ -6045,19 +6065,19 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=bod2501",
    "identityThemes": [
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Phishing-resistant MFA for privileged roles; block legacy authentication"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "No permanent active privileged assignments"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "Block risky AI agents (MS.AAD.9.1)"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Alerts on privileged role assignment"
     }
    ],
@@ -6150,8 +6170,8 @@
      "milestone": "BOD 25-01: earlier deadline for all mandatory SCuBA policies (88 of 102 agencies missed it)",
      "appliesTo": "FCEB",
      "themes": [
-      "Phishing-resistant MFA",
-      "Least privilege and privileged access"
+      "Authenticate with phishing-resistant credentials",
+      "Control privileged access"
      ],
      "dateSource": "Verified"
     },
@@ -6160,9 +6180,9 @@
      "milestone": "BOD 25-01: all mandatory SCuBA policies, incl. phishing-resistant MFA for privileged roles, no permanent privileged assignments, block risky AI agents",
      "appliesTo": "FCEB",
      "themes": [
-      "Phishing-resistant MFA",
-      "Least privilege and privileged access",
-      "Non-person identities"
+      "Authenticate with phishing-resistant credentials",
+      "Control privileged access",
+      "Identities for services and AI agents"
      ],
      "dateSource": "Verified"
     }
@@ -6187,7 +6207,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=bod2602",
    "identityThemes": [
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Inventory edge devices and remove end-of-support hardware"
     }
    ],
@@ -6281,7 +6301,7 @@
      "milestone": "BOD 26-04: risk-tiered patch timelines take effect (top tier 3 days)",
      "appliesTo": "FCEB",
      "themes": [
-      "Asset and software inventory"
+      "Know every asset and its risk"
      ],
      "dateSource": "Computed"
     }
@@ -6337,36 +6357,36 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ztmm",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Identity Stores; Governance"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Authentication: phishing-resistant at Advanced"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Decide and enforce every request",
      "note": "Access Management"
     },
     {
-     "theme": "Non-person identities",
-     "note": "Applications & Workloads: Application Access; Devices: Asset & Supply Chain Risk Management"
-    },
-    {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Authentication; Identity Stores"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Identities for services and AI agents",
+     "note": "Applications & Workloads: Application Access; Devices: Asset & Supply Chain Risk Management"
+    },
+    {
+     "theme": "Detect and respond to identity threats",
      "note": "Risk Assessments; Visibility & Analytics"
     },
     {
-     "theme": "Cryptography, PKI and PQC",
-     "note": "Networks: Traffic Encryption; Data: Data Encryption"
+     "theme": "Know every asset and its risk",
+     "note": "Devices: Asset & Supply Chain Risk Management; Data: Data Inventory Management"
     },
     {
-     "theme": "Asset and software inventory",
-     "note": "Devices: Asset & Supply Chain Risk Management; Data: Data Inventory Management"
+     "theme": "Protect data by who may see it",
+     "note": "Networks: Traffic Encryption; Data: Data Encryption"
     }
    ],
    "parents": [
@@ -6387,7 +6407,7 @@
    "framework": {
     "label": "ZTMM v2 function",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "Identity",
        "title": "Identity Stores"
@@ -6397,19 +6417,19 @@
        "title": "Governance"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "Identity",
        "title": "Authentication"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "Identity",
        "title": "Access Management"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "Applications & Workloads",
        "title": "Application Access"
@@ -6419,7 +6439,7 @@
        "title": "Asset & Supply Chain Risk Management"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "Identity",
        "title": "Authentication"
@@ -6429,7 +6449,7 @@
        "title": "Identity Stores"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "Identity",
        "title": "Risk Assessments"
@@ -6439,7 +6459,7 @@
        "title": "Visibility & Analytics"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "Networks",
        "title": "Traffic Encryption"
@@ -6449,7 +6469,7 @@
        "title": "Data Encryption"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "Devices",
        "title": "Asset & Supply Chain Risk Management"
@@ -6533,7 +6553,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=lra",
    "identityThemes": [
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Reference architecture that sets M-26-14 maturity dates"
     }
    ],
@@ -6593,7 +6613,7 @@
      "milestone": "M-26-14: first Agency Logging Plan due to OMB and CISA",
      "appliesTo": "FCEB",
      "themes": [
-      "Identity logging and detection"
+      "Detect and respond to identity threats"
      ],
      "dateSource": "Verified"
     }
@@ -6618,12 +6638,8 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=agentic",
    "identityThemes": [
     {
-     "theme": "Non-person identities",
-     "note": "Distinct, cryptographically secured identity per agent with short-lived credentials"
-    },
-    {
-     "theme": "Least privilege and privileged access",
-     "note": "Least privilege for agents"
+     "theme": "Identities for services and AI agents",
+     "note": "Distinct, cryptographically secured identity per agent with short-lived credentials; Least privilege for agents"
     }
    ],
    "parents": [
@@ -6715,15 +6731,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=adcomp",
    "identityThemes": [
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Hardening privileged AD and Entra accounts"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "AD FS, AD CS and Entra Connect token and certificate abuse"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Detections for 17 compromise techniques"
     }
    ],
@@ -6819,28 +6835,28 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=nsahyg",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Tier 0 (T0.1): identity and access management, audit accounts"
     },
     {
-     "theme": "Asset and software inventory",
-     "note": "Tier 0 (T0.1): inventory the network, accounts and data flows before other controls"
-    },
-    {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Tier 0 (T0.3): MFA as an immediate action; weak MFA listed among common misconfigurations (App. B)"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Restrict privileged use, enforce time-based access, limit identity-management roles"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "App. B misconfigurations include Kerberoasting and poor service-account credential hygiene"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Later tiers: continuous monitoring toward zero trust"
+    },
+    {
+     "theme": "Know every asset and its risk",
+     "note": "Tier 0 (T0.1): inventory the network, accounts and data flows before other controls"
     }
    ],
    "parents": [
@@ -6876,15 +6892,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=zig",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Activity 1.5.1 organizational identity lifecycle management"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "PAM with a secure credential vault"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Enterprise federation"
     }
    ],
@@ -7034,15 +7050,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=nsauser",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "ICAM maturity recommendations"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Phishing-resistant authentication maturity"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Privileged access maturity"
     }
    ],
@@ -7115,7 +7131,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=cnsa",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "PQC algorithms and timelines for NSS, including PKI"
     }
    ],
@@ -7164,7 +7180,7 @@
      "milestone": "CNSA 2.0: new national security system acquisitions must comply",
      "appliesTo": "NSS",
      "themes": [
-      "Cryptography, PKI and PQC"
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     }
@@ -7189,19 +7205,19 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=dodicamrd",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Provisioning and access review"
     },
     {
-     "theme": "Non-person identities",
-     "note": "Non-person entity identity management"
-    },
-    {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Federated entity identities and external credential registration"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Identities for services and AI agents",
+     "note": "Non-person entity identity management"
+    },
+    {
+     "theme": "Detect and respond to identity threats",
      "note": "Log collection, access review and identity resolution"
     }
    ],
@@ -7236,7 +7252,7 @@
    "framework": {
     "label": "ICAM capability",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "Identity Management",
        "title": "Person Entity"
@@ -7250,7 +7266,7 @@
        "title": "Access Review"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "Access Management",
        "title": "Authentication"
@@ -7260,7 +7276,7 @@
        "title": "Internal Credential Management"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "Access Management",
        "title": "Authorization"
@@ -7274,13 +7290,13 @@
        "title": "Access Review"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "Identity Management",
        "title": "Non-Person Entity"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "Identity Management",
        "title": "Federated Entity"
@@ -7290,7 +7306,7 @@
        "title": "External Credential Registration"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "Access Accountability",
        "title": "Log Collection and Consolidation"
@@ -7325,15 +7341,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=dodicamff",
    "identityThemes": [
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Assertion contents, IAL/AAL/FAL disclosure, entity IDs and trust agreements"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "Applies to devices, services and processes as well as people"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Annual audits, tamper-evident logs, quarterly monitoring"
     }
    ],
@@ -7349,19 +7365,19 @@
    "framework": {
     "label": "Federation requirement area",
     "byTheme": {
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "IdP authentication",
        "title": "IdPs authenticate only with DoD-approved methods"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "Scope",
        "title": "Person and non-person entities (devices, services, processes)"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "Assertions",
        "title": "Signed assertions carry subject, issuer, audience, timestamps and a unique ID"
@@ -7387,7 +7403,7 @@
        "title": "Mission partners join through an ICAM Federation Trust Agreement"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "Audit and monitoring",
        "title": "Annual third-party audit, tamper-evident logs, quarterly monitoring reports"
@@ -7433,27 +7449,27 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=dodzt",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "User pillar 1.1 user inventory, 1.9 integrated ICAM platform"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Capability 1.3 multi-factor authentication"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Capability 1.4 privileged access management; 1.7 least privilege"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Capability 1.5 identity federation and user credentialing"
     },
     {
-     "theme": "Identity logging and detection",
+     "theme": "Detect and respond to identity threats",
      "note": "Visibility and analytics pillar"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Device pillar 2.1 device inventory"
     }
    ],
@@ -7488,7 +7504,7 @@
    "framework": {
     "label": "DoW zero trust capability",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "1.1",
        "title": "User Inventory"
@@ -7498,7 +7514,7 @@
        "title": "Integrated ICAM Platform"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "1.3",
        "title": "Multi-Factor Authentication (MFA)"
@@ -7508,7 +7524,7 @@
        "title": "Continuous Authentication"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "1.2",
        "title": "Conditional User Access"
@@ -7526,7 +7542,7 @@
        "title": "Data Access Control"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "2.1",
        "title": "Device Inventory"
@@ -7540,13 +7556,13 @@
        "title": "Resource Authorization & Integration"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "1.5",
        "title": "Identity Federation & User Credentialing"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "7.1",
        "title": "Log All Traffic (Network, Data, Apps, Users)"
@@ -7560,13 +7576,13 @@
        "title": "User and Entity Behavior Analytics"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "4.5",
        "title": "Data Encryption & Rights Management"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "1.1",
        "title": "User Inventory"
@@ -7621,12 +7637,13 @@
      "milestone": "DoW zero trust Target level (91 activities)",
      "appliesTo": "DoW",
      "themes": [
-      "Account and identity lifecycle",
-      "Phishing-resistant MFA",
-      "Least privilege and privileged access",
-      "Federation, tokens and IdP keys",
-      "Identity logging and detection",
-      "Asset and software inventory"
+      "Govern accounts and access over time",
+      "Authenticate with phishing-resistant credentials",
+      "Control privileged access",
+      "Decide and enforce every request",
+      "Trust across agencies and partners",
+      "Detect and respond to identity threats",
+      "Know every asset and its risk"
      ],
      "dateSource": "Verified"
     }
@@ -7651,12 +7668,12 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=dodztra",
    "identityThemes": [
     {
-     "theme": "Phishing-resistant MFA",
-     "note": "Capability 1 Continuous Authentication; 1.1 Continuous Multifactor Authentication"
+     "theme": "Decide and enforce every request",
+     "note": "Capability 2 Conditional Authorization; 2.3 Just in Time Authorization; 2.4 Privileged Access Management"
     },
     {
-     "theme": "Least privilege and privileged access",
-     "note": "Capability 2 Conditional Authorization; 2.3 Just in Time Authorization; 2.4 Privileged Access Management"
+     "theme": "Keep trust current during a session",
+     "note": "Capability 1 Continuous Authentication; 1.1 Continuous Multifactor Authentication"
     }
    ],
    "parents": [
@@ -7699,24 +7716,24 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=ficam",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Lifecycle and governance playbooks aligned to SP 800-63-4"
     },
     {
-     "theme": "Non-person identities",
-     "note": "Digital Worker Identity playbook; non-human identities in the architecture rewrite"
+     "theme": "Authenticate with phishing-resistant credentials",
+     "note": "Phishing-resistant authenticator playbook (2024; predates 800-63-4)"
     },
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Enterprise SSO playbook"
     },
     {
-     "theme": "Cryptography, PKI and PQC",
-     "note": "PQC in the architecture rewrite"
+     "theme": "Identities for services and AI agents",
+     "note": "Digital Worker Identity playbook; non-human identities in the architecture rewrite"
     },
     {
-     "theme": "Phishing-resistant MFA",
-     "note": "Phishing-resistant authenticator playbook (2024; predates 800-63-4)"
+     "theme": "Protect keys, certificates and the move to PQC",
+     "note": "PQC in the architecture rewrite"
     }
    ],
    "parents": [
@@ -7743,7 +7760,7 @@
    "framework": {
     "label": "FICAM service",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "Identity Management",
        "title": "Creation"
@@ -7773,7 +7790,7 @@
        "title": "Revocation"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "Access Management",
        "title": "Authentication"
@@ -7787,7 +7804,7 @@
        "title": "Generation & Issuance"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "Access Management",
        "title": "Privileged Access Management"
@@ -7801,7 +7818,7 @@
        "title": "Digital Policy Administration"
       }
      ],
-     "Federation, tokens and IdP keys": [
+     "Trust across agencies and partners": [
       {
        "id": "Federation",
        "title": "Policy Alignment"
@@ -7815,7 +7832,7 @@
        "title": "Attribute Exchange"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "Governance",
        "title": "Analytics"
@@ -7825,7 +7842,7 @@
        "title": "Mitigation"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "Credential Management",
        "title": "Generation & Issuance"
@@ -7835,7 +7852,7 @@
        "title": "Revocation"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "Identity Management",
        "title": "Identity Aggregation"
@@ -7932,9 +7949,9 @@
      "milestone": "GSA's interagency FICAM modernization working group first meets (M-26-15 required GSA to form it within 60 days)",
      "appliesTo": "All federal",
      "themes": [
-      "Account and identity lifecycle",
-      "Non-person identities",
-      "Cryptography, PKI and PQC"
+      "Govern accounts and access over time",
+      "Identities for services and AI agents",
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     },
@@ -7943,9 +7960,9 @@
      "milestone": "FICAM architecture rewrite (PQC, non-human identities, automation): no delivery date published",
      "appliesTo": "All federal",
      "themes": [
-      "Account and identity lifecycle",
-      "Non-person identities",
-      "Cryptography, PKI and PQC"
+      "Govern accounts and access over time",
+      "Identities for services and AI agents",
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     }
@@ -7969,11 +7986,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fpki",
    "identityThemes": [
     {
-     "theme": "Federation, tokens and IdP keys",
+     "theme": "Trust across agencies and partners",
      "note": "Trust stores and path validation for relying parties (add the G5 chain)"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "Inventory every trust store that holds FPKI anchors"
     }
    ],
@@ -8045,8 +8062,8 @@
      "milestone": "Federal Bridge CA G5 published and cross-certified by FCPCA G2 (Phase 1), then 11 affiliate cross-certificates reissued; relying parties update trust stores (Phase 2)",
      "appliesTo": "Relying parties",
      "themes": [
-      "Federation, tokens and IdP keys",
-      "Cryptography, PKI and PQC"
+      "Trust across agencies and partners",
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     },
@@ -8055,8 +8072,8 @@
      "milestone": "Federal Bridge CA G4: affiliate cross-certificates revoked (G5 Phase 3)",
      "appliesTo": "Relying parties",
      "themes": [
-      "Federation, tokens and IdP keys",
-      "Cryptography, PKI and PQC"
+      "Trust across agencies and partners",
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     },
@@ -8065,8 +8082,8 @@
      "milestone": "Federal Bridge CA G4 certificate revoked by FCPCA G2 (G5 Phase 4, tentative)",
      "appliesTo": "Relying parties",
      "themes": [
-      "Federation, tokens and IdP keys",
-      "Cryptography, PKI and PQC"
+      "Trust across agencies and partners",
+      "Protect keys, certificates and the move to PQC"
      ],
      "dateSource": "Verified"
     }
@@ -8091,7 +8108,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fpkipqc",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "Draft PQC certificate profile; ML-DSA-87 test root"
     }
    ],
@@ -8172,7 +8189,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=gaozt",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Agencies not documenting identity-pillar maturity for HVAs"
     }
    ],
@@ -8194,7 +8211,7 @@
      "milestone": "Example agency commitment: HHS enterprise-wide zero trust plan, with an inventory of actors and assets (GAO-27-108661)",
      "appliesTo": "HHS",
      "themes": [
-      "Account and identity lifecycle"
+      "Govern accounts and access over time"
      ],
      "dateSource": "Verified"
     }
@@ -8219,12 +8236,8 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=gaopqc",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
-     "note": "No agency finished initial PQC preparations"
-    },
-    {
-     "theme": "Asset and software inventory",
-     "note": "Inventories omitted PKI-based access control systems"
+     "theme": "Protect keys, certificates and the move to PQC",
+     "note": "No agency finished initial PQC preparations; Inventories omitted PKI-based access control systems"
     }
    ],
    "parents": [
@@ -8268,11 +8281,11 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=oigbod",
    "identityThemes": [
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Agencies missing SCuBA phishing-resistant MFA policies"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Agencies missing SCuBA privileged-role policies"
     }
    ],
@@ -8323,7 +8336,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=fascsa",
    "identityThemes": [
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Exclusion and removal orders act on covered articles, so identity products must be in the asset inventory"
     }
    ],
@@ -8460,31 +8473,31 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=dfars",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Rev 2 3.1.1, 3.5.5, 3.9.2 for contractor accounts"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Rev 2 3.5.3 MFA and 3.5.4 replay resistance for CUI systems"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Rev 2 3.1.5 to 3.1.7"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Decide and enforce every request",
      "note": "Rev 2 3.5.1 and 3.5.2 cover processes and devices"
     },
     {
-     "theme": "Identity logging and detection",
-     "note": "Rev 2 3.3.1 and 3.3.5"
-    },
-    {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "Rev 2 3.13.11 FIPS-validated cryptography"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Detect and respond to identity threats",
+     "note": "Rev 2 3.3.1 and 3.3.5"
+    },
+    {
+     "theme": "Know every asset and its risk",
      "note": "Rev 2 3.4.1 baseline inventory"
     }
    ],
@@ -8512,7 +8525,7 @@
    "framework": {
     "label": "SP 800-171 Rev 2 requirement",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "3.1.1",
        "title": "Limit system access to authorized users, processes and devices"
@@ -8526,7 +8539,7 @@
        "title": "Protect CUI during and after personnel actions"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "3.5.3",
        "title": "Use MFA for privileged accounts and for network access to non-privileged accounts"
@@ -8536,7 +8549,7 @@
        "title": "Use replay-resistant authentication"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "3.1.5",
        "title": "Employ least privilege, including for privileged accounts"
@@ -8550,7 +8563,7 @@
        "title": "Prevent non-privileged users from executing privileged functions"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "3.5.1",
        "title": "Identify users, processes and devices"
@@ -8560,7 +8573,7 @@
        "title": "Authenticate users, processes and devices"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "3.3.1",
        "title": "Create and retain audit logs"
@@ -8570,13 +8583,13 @@
        "title": "Correlate audit review, analysis and reporting"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "3.13.11",
        "title": "Use FIPS-validated cryptography for CUI"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "3.4.1",
        "title": "Establish baseline configurations and inventories"
@@ -8617,31 +8630,31 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=farcui",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Would apply Rev 3 03.01.01 and 03.05.05 to all CUI contractors"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Would apply Rev 3 03.05.03 and 03.05.04 government-wide"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Would apply Rev 3 03.01.05 to 03.01.07"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Decide and enforce every request",
      "note": "Would apply Rev 3 03.05.02 device authentication"
     },
     {
-     "theme": "Identity logging and detection",
-     "note": "Would apply Rev 3 03.03.01 and 03.03.05"
-    },
-    {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "Would apply Rev 3 03.13.11"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Detect and respond to identity threats",
+     "note": "Would apply Rev 3 03.03.01 and 03.03.05"
+    },
+    {
+     "theme": "Know every asset and its risk",
      "note": "Would apply Rev 3 03.04.10"
     }
    ],
@@ -8670,7 +8683,7 @@
    "framework": {
     "label": "SP 800-171 Rev 3 requirement (as proposed)",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "03.01.01",
        "title": "Account Management"
@@ -8684,7 +8697,7 @@
        "title": "Personnel Termination and Transfer"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "03.05.03",
        "title": "Multi-Factor Authentication"
@@ -8694,7 +8707,7 @@
        "title": "Replay-Resistant Authentication"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "03.01.05",
        "title": "Least Privilege"
@@ -8708,7 +8721,7 @@
        "title": "Least Privilege – Privileged Functions"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "03.05.01",
        "title": "User Identification, Authentication, and Re-authentication"
@@ -8718,7 +8731,7 @@
        "title": "Device Identification and Authentication"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "03.03.01",
        "title": "Event Logging"
@@ -8728,13 +8741,13 @@
        "title": "Audit Record Review, Analysis, and Reporting"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "03.13.11",
        "title": "Cryptographic Protection"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "03.04.10",
        "title": "System Component Inventory"
@@ -8884,31 +8897,31 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp171",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "03.01.01, 03.05.05, 03.09.02"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "03.05.03, 03.05.04"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "03.01.05 to 03.01.07"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Decide and enforce every request",
      "note": "03.05.02"
     },
     {
-     "theme": "Identity logging and detection",
-     "note": "03.03.01, 03.03.05"
-    },
-    {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "03.13.11"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Detect and respond to identity threats",
+     "note": "03.03.01, 03.03.05"
+    },
+    {
+     "theme": "Know every asset and its risk",
      "note": "03.04.10"
     }
    ],
@@ -8949,7 +8962,7 @@
    "framework": {
     "label": "SP 800-171 Rev 3 requirement",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "03.01.01",
        "title": "Account Management"
@@ -8963,7 +8976,7 @@
        "title": "Personnel Termination and Transfer"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "03.05.03",
        "title": "Multi-Factor Authentication"
@@ -8973,7 +8986,7 @@
        "title": "Replay-Resistant Authentication"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "03.01.05",
        "title": "Least Privilege"
@@ -8987,7 +9000,7 @@
        "title": "Least Privilege – Privileged Functions"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "03.05.01",
        "title": "User Identification, Authentication, and Re-authentication"
@@ -8997,7 +9010,7 @@
        "title": "Device Identification and Authentication"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "03.03.01",
        "title": "Event Logging"
@@ -9007,13 +9020,13 @@
        "title": "Audit Record Review, Analysis, and Reporting"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "03.13.11",
        "title": "Cryptographic Protection"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "03.04.10",
        "title": "System Component Inventory"
@@ -9119,15 +9132,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp172",
    "identityThemes": [
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Enhanced IA: bidirectional, cryptographically based authentication of systems and components"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Enhanced AC: restrict privileged functions on CUI tied to critical programs"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "Enhanced CM: automated, authoritative component inventory"
     }
    ],
@@ -9180,15 +9193,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=sp161",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "PS-7 and AC-2 applied to supplier personnel"
     },
     {
-     "theme": "Non-person identities",
+     "theme": "Identities for services and AI agents",
      "note": "SA-9 and SR-3 for external services, supplier software and their accounts"
     },
     {
-     "theme": "Asset and software inventory",
+     "theme": "Know every asset and its risk",
      "note": "SR-4 provenance and component inventory"
     }
    ],
@@ -9410,15 +9423,15 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=cmmc",
    "identityThemes": [
     {
-     "theme": "Account and identity lifecycle",
+     "theme": "Govern accounts and access over time",
      "note": "Rev 2 lifecycle requirements in Phase 1 self-assessments"
     },
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "Rev 2 3.5.3 assessed now"
     },
     {
-     "theme": "Least privilege and privileged access",
+     "theme": "Control privileged access",
      "note": "Rev 2 3.1.5 to 3.1.7 assessed now"
     }
    ],
@@ -9434,7 +9447,7 @@
    "framework": {
     "label": "CMMC Level 2 (SP 800-171 Rev 2)",
     "byTheme": {
-     "Account and identity lifecycle": [
+     "lc": [
       {
        "id": "3.1.1",
        "title": "Limit system access to authorized users, processes and devices"
@@ -9448,7 +9461,7 @@
        "title": "Protect CUI during and after personnel actions"
       }
      ],
-     "Phishing-resistant MFA": [
+     "mfa": [
       {
        "id": "3.5.3",
        "title": "Use MFA for privileged accounts and for network access to non-privileged accounts"
@@ -9458,7 +9471,7 @@
        "title": "Use replay-resistant authentication"
       }
      ],
-     "Least privilege and privileged access": [
+     "pam": [
       {
        "id": "3.1.5",
        "title": "Employ least privilege, including for privileged accounts"
@@ -9472,7 +9485,7 @@
        "title": "Prevent non-privileged users from executing privileged functions"
       }
      ],
-     "Non-person identities": [
+     "Identities for services and AI agents": [
       {
        "id": "3.5.1",
        "title": "Identify users, processes and devices"
@@ -9482,7 +9495,7 @@
        "title": "Authenticate users, processes and devices"
       }
      ],
-     "Identity logging and detection": [
+     "log": [
       {
        "id": "3.3.1",
        "title": "Create and retain audit logs"
@@ -9492,13 +9505,13 @@
        "title": "Correlate audit review, analysis and reporting"
       }
      ],
-     "Cryptography, PKI and PQC": [
+     "pqc": [
       {
        "id": "3.13.11",
        "title": "Use FIPS-validated cryptography for CUI"
       }
      ],
-     "Asset and software inventory": [
+     "inv": [
       {
        "id": "3.4.1",
        "title": "Establish baseline configurations and inventories"
@@ -9540,7 +9553,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=cpg",
    "identityThemes": [
     {
-     "theme": "Phishing-resistant MFA",
+     "theme": "Authenticate with phishing-resistant credentials",
      "note": "MFA goal for critical infrastructure"
     }
    ],
@@ -9841,7 +9854,7 @@
    "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/reference/#doc=nsm10",
    "identityThemes": [
     {
-     "theme": "Cryptography, PKI and PQC",
+     "theme": "Protect keys, certificates and the move to PQC",
      "note": "Cryptographic inventories and a 2035 migration goal that cover PIV, PKI and identity signing keys"
     }
    ],

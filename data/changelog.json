@@ -4,6 +4,11 @@
   {
    "date": "2026-12-16",
    "area": "use-cases",
+   "change": "Replaced the 8 hand-made identity themes with 14 outcome themes built from the 126 use cases: establish and prove identity; govern accounts and access over time; authenticate with phishing-resistant credentials; control privileged access; decide and enforce every request; keep trust current during a session; trust across agencies and partners; identities for services and AI agents; protect keys, certificates and the move to PQC; detect and respond to identity threats; know every asset and its risk; harden devices and systems; protect data by who may see it; respect privacy and give recourse. Each use case sits in one theme. Component themes are now derived from the use cases each component takes part in. Reference, framework and milestone theme notes were moved to the new themes."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "use-cases",
    "change": "Use cases now map directly to each framework's identity items (framework → control or subcategory → use case), with no crosswalk to SP 800-53 in between. Every identity-flagged item of every catalog links to at least one use case; SP 800-53 is one framework among them. SP 800-63-4 catalogs flag only normative sections. Added 14 use cases where none fit (including AC-7, AC-9, AC-10, AC-14, CA-3, IA-12(4), IA-12(5), PM-26 redress and PT-3 purpose limits), for 126 in all."
   },
   {
