@@ -1204,7 +1204,7 @@
    "milestones": [
     {
      "date": "2026-09-03",
-     "milestone": "NSPM-11: CNSS and OMB implementing guidance due",
+     "milestone": "NSPM-11: CNSS and OMB issue an AI governance policy for national security systems",
      "appliesTo": "NSS",
      "themes": [
       "Non-person identities"
@@ -1258,8 +1258,17 @@
    "useCases": [],
    "milestones": [
     {
+     "date": "2026-08-11",
+     "milestone": "NSPM-12: National Manager recommends new NSS incident reporting standards; CNSS forms a working group to reconcile NSS and non-NSS inventory",
+     "appliesTo": "NSS",
+     "themes": [
+      "Asset and software inventory"
+     ],
+     "dateSource": "Computed"
+    },
+    {
      "date": "2026-10-10",
-     "milestone": "NSPM-12: incident reporting, cloud, policy harmonization and NSS inventory actions",
+     "milestone": "NSPM-12: CNSS requests secure configuration baselines from cloud providers that host NSS",
      "appliesTo": "NSS",
      "themes": [
       "Asset and software inventory"
@@ -1733,13 +1742,13 @@
    "useCases": [],
    "milestones": [
     {
-     "date": "2026-04-15",
-     "milestone": "M-25-21: minimum practices for high-impact AI in place",
+     "date": "2026-04-03",
+     "milestone": "M-25-21: agencies document the minimum risk management practices for each high-impact AI use, or stop using it",
      "appliesTo": "FCEB",
      "themes": [
       "Non-person identities"
      ],
-     "dateSource": "Verified"
+     "dateSource": "Computed"
     }
    ]
   },
@@ -1892,7 +1901,7 @@
      "themes": [
       "Identity logging and detection"
      ],
-     "dateSource": "Verified"
+     "dateSource": "Computed"
     },
     {
      "date": "2027-02-16",
@@ -1901,7 +1910,7 @@
      "themes": [
       "Identity logging and detection"
      ],
-     "dateSource": "Verified"
+     "dateSource": "Computed"
     },
     {
      "date": "2027-07-06",
@@ -1910,7 +1919,7 @@
      "themes": [
       "Identity logging and detection"
      ],
-     "dateSource": "Verified"
+     "dateSource": "Computed"
     }
    ]
   },
@@ -2167,7 +2176,7 @@
    "issued": "2026-08-03",
    "status": "Binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity",
     "Logging",
@@ -2272,7 +2281,7 @@
     {
      "date": "2027-01-29",
      "milestone": "FY27 Q1 FISMA CIO metrics due",
-     "appliesTo": "FCEB",
+     "appliesTo": "CFO Act agencies",
      "themes": [
       "Phishing-resistant MFA",
       "Identity logging and detection",
@@ -5158,7 +5167,7 @@
      "themes": [
       "Asset and software inventory"
      ],
-     "dateSource": "Verified"
+     "dateSource": "Computed"
     }
    ]
   },
@@ -5465,7 +5474,7 @@
    "milestones": [
     {
      "date": "2026-11-18",
-     "milestone": "M-26-14: Agency Logging Plan submitted through CyberScope",
+     "milestone": "M-26-14: first Agency Logging Plan due to OMB and CISA",
      "appliesTo": "FCEB",
      "themes": [
       "Identity logging and detection"
@@ -6305,7 +6314,7 @@
    "milestones": [
     {
      "date": "2026-08-12",
-     "milestone": "FICAM Architecture Modernization Working Group first meets (M-26-15 required it within 60 days)",
+     "milestone": "GSA's interagency FICAM modernization working group first meets (M-26-15 required GSA to form it within 60 days)",
      "appliesTo": "All federal",
      "themes": [
       "Account and identity lifecycle",
@@ -6407,8 +6416,8 @@
    ],
    "milestones": [
     {
-     "date": "2026-08-27",
-     "milestone": "Federal Bridge CA G5 migration Phase 1: relying parties update trust stores",
+     "date": "2026-09-04",
+     "milestone": "Federal Bridge CA G5 published and cross-certified by FCPCA G2 (Phase 1), then 11 affiliate cross-certificates reissued; relying parties update trust stores (Phase 2)",
      "appliesTo": "Relying parties",
      "themes": [
       "Federation, tokens and IdP keys",
@@ -6557,7 +6566,7 @@
    "milestones": [
     {
      "date": "2027-03-31",
-     "milestone": "Example agency commitment: HHS department-wide zero trust strategy (GAO-27-108661)",
+     "milestone": "Example agency commitment: HHS enterprise-wide zero trust plan, with an inventory of actors and assets (GAO-27-108661)",
      "appliesTo": "HHS",
      "themes": [
       "Account and identity lifecycle"

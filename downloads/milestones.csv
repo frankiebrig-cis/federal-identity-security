@@ -1,32 +1,33 @@
 Date,Milestone,Document ID,Document,Applies to,Identity themes,Date source
 2025-06-20,BOD 25-01: earlier deadline for all mandatory SCuBA policies (88 of 102 agencies missed it),bod2501,"BOD 25-01, SCuBA",FCEB,Phishing-resistant MFA; Least privilege and privileged access,Verified
-2026-04-15,M-25-21: minimum practices for high-impact AI in place,m2521,"M-25-21 / M-25-22, AI use and acquisition (+ M-26-04)",FCEB,Non-person identities,Verified
+2026-04-03,"M-25-21: agencies document the minimum risk management practices for each high-impact AI use, or stop using it",m2521,"M-25-21 / M-25-22, AI use and acquisition (+ M-26-04)",FCEB,Non-person identities,Computed
 2026-07-22,EO 14412: each agency designates a PQC Migration Lead,eo14412,"EO 14412, Advanced Cryptographic Attacks",FCEB,"Cryptography, PKI and PQC",Computed
-2026-08-12,FICAM Architecture Modernization Working Group first meets (M-26-15 required it within 60 days),ficam,FICAM Architecture Modernization + playbooks,All federal,"Account and identity lifecycle; Non-person identities; Cryptography, PKI and PQC",Verified
-2026-08-27,Federal Bridge CA G5 migration Phase 1: relying parties update trust stores,fpki,Federal PKI trust infrastructure (FBCA G5),Relying parties,"Federation, tokens and IdP keys; Cryptography, PKI and PQC",Verified
-2026-09-03,NSPM-11: CNSS and OMB implementing guidance due,nspm11,"NSPM-11, AI in the National Security Enterprise",NSS,Non-person identities,Computed
-2026-10-10,"NSPM-12: incident reporting, cloud, policy harmonization and NSS inventory actions",nspm12,"NSPM-12, National Manager for NSS",NSS,Asset and software inventory,Computed
+2026-08-11,NSPM-12: National Manager recommends new NSS incident reporting standards; CNSS forms a working group to reconcile NSS and non-NSS inventory,nspm12,"NSPM-12, National Manager for NSS",NSS,Asset and software inventory,Computed
+2026-08-12,GSA's interagency FICAM modernization working group first meets (M-26-15 required GSA to form it within 60 days),ficam,FICAM Architecture Modernization + playbooks,All federal,"Account and identity lifecycle; Non-person identities; Cryptography, PKI and PQC",Verified
+2026-09-03,NSPM-11: CNSS and OMB issue an AI governance policy for national security systems,nspm11,"NSPM-11, AI in the National Security Enterprise",NSS,Non-person identities,Computed
+2026-09-04,"Federal Bridge CA G5 published and cross-certified by FCPCA G2 (Phase 1), then 11 affiliate cross-certificates reissued; relying parties update trust stores (Phase 2)",fpki,Federal PKI trust infrastructure (FBCA G5),Relying parties,"Federation, tokens and IdP keys; Cryptography, PKI and PQC",Verified
+2026-10-10,NSPM-12: CNSS requests secure configuration baselines from cloud providers that host NSS,nspm12,"NSPM-12, National Manager for NSS",NSS,Asset and software inventory,Computed
 2026-10-22,M-26-15: agency PQC migration plans to OMB and ONCD,m2615,"M-26-15, Execution of the Migration to PQC",FCEB,"Cryptography, PKI and PQC; Asset and software inventory",Computed
 2026-10-30,M-26-18: inventory in-scope public-facing sign-on,m2618,"M-26-18, Login.gov Universal Sign-on",FCEB,"Federation, tokens and IdP keys",Computed
-2026-11-18,M-26-14: Agency Logging Plan submitted through CyberScope,lra,Logging Reference Architecture,FCEB,Identity logging and detection,Verified
-2026-12-07,BOD 26-04: risk-tiered patch timelines take effect (top tier 3 days),bod2604,"BOD 26-04, Prioritizing Security Updates Based on Risk",FCEB,Asset and software inventory,Verified
-2026-12-18,M-26-14: Level 1 (Basic) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Verified
+2026-11-18,M-26-14: first Agency Logging Plan due to OMB and CISA,lra,Logging Reference Architecture,FCEB,Identity logging and detection,Verified
+2026-12-07,BOD 26-04: risk-tiered patch timelines take effect (top tier 3 days),bod2604,"BOD 26-04, Prioritizing Security Updates Based on Risk",FCEB,Asset and software inventory,Computed
+2026-12-18,M-26-14: Level 1 (Basic) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Computed
 2026-12-19,"EO 14412: FAR Council proposed rule due (covered contractors to comply with FIPS, incl. PQC, by Dec 31, 2030)",eo14412,"EO 14412, Advanced Cryptographic Attacks",Contractors,"Cryptography, PKI and PQC",Computed
 2026-12-29,M-26-18: NIST publishes a Digital Identity Risk Management resource for SP 800-63-4,m2618,"M-26-18, Login.gov Universal Sign-on",NIST,"Account and identity lifecycle; Federation, tokens and IdP keys",Computed
 2026-12-31,"BOD 25-01: all mandatory SCuBA policies, incl. phishing-resistant MFA for privileged roles, no permanent privileged assignments, block risky AI agents",bod2501,"BOD 25-01, SCuBA",FCEB,Phishing-resistant MFA; Least privilege and privileged access; Non-person identities,Verified
 2027-01-01,CNSA 2.0: new national security system acquisitions must comply,cnsa,"CNSA 2.0 (FAQ Oct 2026; PQC CSA Dec 2, 2026)",NSS,"Cryptography, PKI and PQC",Verified
 2027-01-11,Federal Bridge CA G4: affiliate cross-certificates revoked (G5 Phase 3),fpki,Federal PKI trust infrastructure (FBCA G5),Relying parties,"Federation, tokens and IdP keys; Cryptography, PKI and PQC",Verified
-2027-01-29,FY27 Q1 FISMA CIO metrics due,fismam,FY 2026–2027 CIO FISMA Metrics,FCEB,Phishing-resistant MFA; Identity logging and detection; Account and identity lifecycle,Verified
+2027-01-29,FY27 Q1 FISMA CIO metrics due,fismam,FY 2026–2027 CIO FISMA Metrics,CFO Act agencies,Phishing-resistant MFA; Identity logging and detection; Account and identity lifecycle,Verified
 2027-02-08,SI RMF 2.0 (SP 2400-101) initial public draft: comments due,sirmf2,"SI RMF 2.0, Super Intelligence Risk Management Framework (SP 2400-101)",All federal (voluntary framework),Non-person identities,Verified
 2027-02-12,IR 8605 and IR 8605A (COSIS) initial public drafts: comments due,ir8605,"IR 8605, Control Overlays for SI Systems: Overview and Methodology",All federal,Non-person identities,Verified
-2027-02-16,M-26-14: Level 2 (Intermediate) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Verified
+2027-02-16,M-26-14: Level 2 (Intermediate) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Computed
 2027-02-22,SP 2400-801 (Practices for Evaluating SI-Driven Uplift) initial public draft: comments due,sp2400,"SP 2400-801 (draft), Practices for Evaluating SI-Driven Uplift",All federal (voluntary),,Verified
 2027-02-24,"Federal Bridge CA G4 certificate revoked by FCPCA G2 (G5 Phase 4, tentative)",fpki,Federal PKI trust infrastructure (FBCA G5),Relying parties,"Federation, tokens and IdP keys; Cryptography, PKI and PQC",Verified
 2027-03-19,"Cybersecurity Information Sharing Act of 2015 expires unless extended again (CR signed Dec 12, 2026)",cisa15,Cybersecurity Information Sharing Act of 2015,Information sharing,Identity logging and detection,Secondary source
 2027-03-19,EO 14412: FAR Council proposed rule due (contractor vulnerability disclosure programs covering cryptographic vulnerabilities),eo14412,"EO 14412, Advanced Cryptographic Attacks",Contractors,"Cryptography, PKI and PQC",Computed
-2027-03-31,Example agency commitment: HHS department-wide zero trust strategy (GAO-27-108661),gaozt,"GAO-27-108661, Zero Trust Architecture",HHS,Account and identity lifecycle,Verified
+2027-03-31,"Example agency commitment: HHS enterprise-wide zero trust plan, with an inventory of actors and assets (GAO-27-108661)",gaozt,"GAO-27-108661, Zero Trust Architecture",HHS,Account and identity lifecycle,Verified
 2027-04-28,M-26-18: agencies complete Digital Identity Risk Management for in-scope public services,m2618,"M-26-18, Login.gov Universal Sign-on",FCEB,"Account and identity lifecycle; Federation, tokens and IdP keys",Computed
-2027-07-06,M-26-14: Level 3 (Advanced) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Verified
+2027-07-06,M-26-14: Level 3 (Advanced) logging maturity across all elements,m2614,"M-26-14, Logging and Network Visibility",FCEB,Identity logging and detection,Computed
 2027-08-31,M-26-18: High Impact Service Providers on Login.gov,m2618,"M-26-18, Login.gov Universal Sign-on",FCEB,"Federation, tokens and IdP keys",Computed
 2027-09-30,DoW zero trust Target level (91 activities),dodzt,DoW Zero Trust Strategy,DoW,"Account and identity lifecycle; Phishing-resistant MFA; Least privilege and privileged access; Federation, tokens and IdP keys; Identity logging and detection; Asset and software inventory",Verified
 2027-12-31,"M-26-15 Phase 1 ends: strategy, planning and discovery, incl. a cryptographic inventory covering HVAs and high-impact systems (PKI among the systems in scope)",m2615,"M-26-15, Execution of the Migration to PQC",FCEB,"Cryptography, PKI and PQC; Asset and software inventory",Verified
