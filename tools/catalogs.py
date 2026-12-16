@@ -39,6 +39,8 @@ SRC = {
     "cmmcag": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
     "dodztra": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
     "dodicamrd": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
+    "cnssi1253": "https://www.cnss.gov/CNSS/issuances/Instructions.cfm",
+    "srgxw": "https://dl.dod.cyber.mil/wp-content/uploads/cloud/xls/DoD%20SRG%20Control%20Crosswalk_v1.0.xlsx",
     "far204": "https://raw.githubusercontent.com/GSA/GSA-Acquisition-FAR/master/dita/52.204-21.dita",
     "sp172v1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-172.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
@@ -48,11 +50,14 @@ OFFLINE = "--offline" in sys.argv
 # Hosts that refuse automated downloads: save the official file to .cache/<key><suffix> by hand.
 MANUAL = {"ztmm": "cisa.gov refuses automated downloads", "dowzt": "dodcio.defense.gov refuses automated downloads",
           "dodfed": "dodcio.defense.gov refuses automated downloads", "cmmcag": "dodcio.defense.gov refuses automated downloads",
-          "dodztra": "dodcio.defense.gov refuses automated downloads", "dodicamrd": "dodcio.defense.gov refuses automated downloads"}
+          "dodztra": "dodcio.defense.gov refuses automated downloads", "dodicamrd": "dodcio.defense.gov refuses automated downloads",
+          "cnssi1253": "cnss.gov serves CNSSI 1253 through a per-session link (Instructions page, CNSSI 1253, 29 July 2022); it presents a DoD PKI certificate"}
+
+SUFFIX = {"cnssi1253": ".pdf"}  # cached file type where the source URL is an index page
 
 
 def fetch(key):
-    p = CACHE / (key + (Path(SRC[key].split("?")[0]).suffix or ".xlsx"))
+    p = CACHE / (key + (SUFFIX.get(key) or Path(SRC[key].split("?")[0]).suffix or ".xlsx"))
     if not p.exists():
         if OFFLINE or key in MANUAL: sys.exit(f"missing cached {p}" + (f" ({MANUAL[key]}; download {SRC[key]} there)" if key in MANUAL else ""))
         CACHE.mkdir(exist_ok=True)
@@ -109,6 +114,59 @@ def oscal_statement(ctl, params):
     return "\n".join(walk(st, 0)) if st else ""
 
 
+def cnssi1253():
+    """CNSSI 1253 (29 July 2022) Appendix D, Tables D-1 to D-20: which confidentiality, integrity and availability
+    baselines (low, moderate, high) select each SP 800-53 Rev 5 control. X (NIST baseline kept) and + (CNSS added)
+    both select the control. Read by column position with pdfplumber."""
+    import io, collections, pdfplumber
+    b, src = fetch("cnssi1253")
+    idre = re.compile(r"^[A-Z]{2}-\d+(\(\d+\))?$")
+    out = {}
+    with pdfplumber.open(io.BytesIO(b)) as pdf:
+        for page in pdf.pages:
+            ws = page.extract_words()
+            if not any(w["text"] == "Baselines" for w in ws): continue
+            rows = collections.defaultdict(list)
+            for w in ws:
+                if w["text"] in ("L", "M", "H"): rows[round(w["top"])].append(w)
+            hdr = next((v for v in rows.values() if len(v) == 9), None)
+            if not hdr: continue
+            hdr.sort(key=lambda w: w["x0"])
+            cols = [((w["x0"] + w["x1"]) / 2, k) for w, k in zip(hdr, ["CL", "CM", "CH", "IL", "IM", "IH", "AL", "AM", "AH"])]
+            htop, xmin, xmax = hdr[0]["bottom"], hdr[0]["x0"] - 8, hdr[-1]["x1"] + 8
+            ids = sorted([w for w in ws if idre.match(w["text"]) and w["x0"] < 80 and w["top"] > htop], key=lambda w: w["top"])
+            for i, w in enumerate(ids):
+                top = (w["top"] + ids[i - 1]["bottom"]) / 2 if i else htop
+                bot = (w["bottom"] + ids[i + 1]["top"]) / 2 if i + 1 < len(ids) else page.height - 40
+                got = set()
+                for m in ws:
+                    if m["text"] in ("X", "+") and xmin < m["x0"] < xmax and top <= m["top"] < bot:
+                        cx = (m["x0"] + m["x1"]) / 2
+                        c = min(cols, key=lambda c: abs(c[0] - cx))
+                        if abs(c[0] - cx) > 8: sys.exit(f"CNSSI 1253 {w['text']}: mark off the baseline columns")
+                        got.add(c[1])
+                out[w["text"]] = [k for _, k in cols if k in got]
+    if len(out) < 1100: sys.exit(f"CNSSI 1253: only {len(out)} controls read from Appendix D")
+    return out, src | {"name": "CNSSI No. 1253, Categorization and Control Selection for National Security Systems (29 July 2022), Appendix D security control baselines"}
+
+
+def dod_cloud():
+    """DISA DoD SRG Control Crosswalk v1.0 (DCCS library, Apr 2026), sheet DoD Cloud Baseline Mapping: the SP 800-53
+    Rev 5 controls each DoD cloud Impact Level requires. IL2 is FedRAMP Moderate (CSP SRG Table 3-1); IL4 (Mod),
+    IL4 (High), IL5 (NSS) and IL6 are DISA's own columns. "X - CDS Only" rows (cross domain solutions) are left out."""
+    rows, src = xlsx_rows("srgxw", "DoD Cloud Baseline Mapping")
+    h = rows[1]
+    col = {"IL2": h.index("FedRAMP Mod Baseline"), "IL4M": h.index("Impact Level 4 (Mod)"), "IL4H": h.index("Impact Level 4 (High)"),
+           "IL5": h.index("Impact Level 5 (NSS)"), "IL6": h.index("Impact Level 6")}
+    out = {}
+    for r in rows[2:]:
+        if not r[0]: continue
+        ils = [k for k, c in col.items() if r[c] == "X"]
+        if ils: out[re.sub(r"\s+", "", r[0])] = ils
+    if len(out) < 500: sys.exit(f"DoD SRG Control Crosswalk: only {len(out)} controls read")
+    return out, src | {"name": "DISA DoD SRG Control Crosswalk v1.0 (DoD Cloud Baseline Mapping): Impact Level 4, 5 and 6 control requirements per the Cloud Service Provider SRG; IL2 = FedRAMP Moderate"}
+
+
 def sp80053(identity_extra):
     b, src = fetch("sp80053")
     c = json.loads(b)["catalog"]
@@ -124,6 +182,8 @@ def sp80053(identity_extra):
             for inc in imp.get("include-controls", []):
                 for i in inc.get("with-ids", []):
                     base.setdefault(norm53(i), []).append(lvl)
+    nss, nsrc = cnssi1253()
+    il, isrc = dod_cloud()
     items = []
     for g in c["groups"]:
         for x in g.get("controls", []):
@@ -134,13 +194,15 @@ def sp80053(identity_extra):
                 if withdrawn(y): it["withdrawn"] = True
                 elif oscal_statement(y, params): it["statement"] = oscal_statement(y, params)
                 if base.get(cid): it["baselines"] = base[cid]
+                if nss.get(cid): it["cnssi1253"] = nss[cid]
+                if il.get(cid): it["dodCloud"] = il[cid]
                 if not withdrawn(y) and (cid[:2] in ("IA", "AC") or cid in identity_extra or cid.split("(")[0] in identity_extra):
                     it["identity"] = True
                 items.append(it)
     return {"framework": "sp80053", "document": "sp80053", "release": c["metadata"]["version"], "edition": "Release " + c["metadata"]["version"],
             "released": "2025-08-27", "source": src | {"name": "NIST SP 800-53 Rev 5 OSCAL catalog and SP 800-53B baseline profiles"},
             "identityRule": "AC and IA families, plus controls the architecture components or use cases carry",
-            "items": items}
+            "cnssi1253Source": nsrc, "dodCloudSource": isrc, "items": items}
 
 
 # ---------- CSF 2.0 ----------

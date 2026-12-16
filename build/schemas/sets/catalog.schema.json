@@ -131,10 +131,48 @@
      "normative": {
       "type": "boolean",
       "description": "SP 800-63-4 sections: true where the volume marks the section normative, false where informative"
+     },
+     "cnssi1253": {
+      "type": "array",
+      "description": "SP 800-53 only: the CNSSI 1253 Appendix D baselines that select the control, as impact objective and level (CL = confidentiality low ... AH = availability high)",
+      "items": {
+       "enum": [
+        "CL",
+        "CM",
+        "CH",
+        "IL",
+        "IM",
+        "IH",
+        "AL",
+        "AM",
+        "AH"
+       ]
+      }
+     },
+     "dodCloud": {
+      "type": "array",
+      "description": "SP 800-53 only: the DoD cloud Impact Levels that require the control (IL2 = FedRAMP Moderate; IL4M, IL4H = Impact Level 4 on FedRAMP Moderate or High; IL5 NSS; IL6)",
+      "items": {
+       "enum": [
+        "IL2",
+        "IL4M",
+        "IL4H",
+        "IL5",
+        "IL6"
+       ]
+      }
      }
     },
     "additionalProperties": false
    }
+  },
+  "cnssi1253Source": {
+   "$ref": "#/$defs/source",
+   "description": "SP 800-53 only: the CNSSI 1253 edition its NSS baselines were read from"
+  },
+  "dodCloudSource": {
+   "$ref": "#/$defs/source",
+   "description": "SP 800-53 only: the DISA crosswalk its DoD cloud Impact Level selections were read from"
   }
  },
  "$defs": {
