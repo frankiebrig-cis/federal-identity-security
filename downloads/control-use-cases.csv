@@ -333,7 +333,6 @@ SP 800-171 Rev 2 / CMMC L2,3.4.1,Establish baseline configurations and inventori
 "SP 800-63-4 (IAL, AAL, FAL)",FAL3,"Very high protection, including against identity provider compromise",IA-13(2),Verify every assertion and token received,Via the controls that apply the level
 "SP 800-63-4 (IAL, AAL, FAL)",FAL3,"Very high protection, including against identity provider compromise",IA-13(3),"Issue delegated, short-lived tokens to agents",Via the controls that apply the level
 "SP 800-63-4 (IAL, AAL, FAL)",FAL3,"Very high protection, including against identity provider compromise",SC-23,Protect session authenticity,Via the controls that apply the level
-ZTMM 2.0,Applications & Workloads: Accessible Applications,,,No use case yet,
 ZTMM 2.0,Applications & Workloads: Application Access,,AC-2,Manage every account from request to removal,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Access,,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Access,,AC-2(9),End shared accounts for services and agents,Through a component in the flow
@@ -358,17 +357,14 @@ ZTMM 2.0,Applications & Workloads: Application Access,,SC-23,Protect session aut
 ZTMM 2.0,Applications & Workloads: Application Access,,SC-32,Partition systems by the access each part needs,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Access,,SC-41,Disable unneeded ports and I/O devices,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Access,,SC-43,Set usage restrictions for components that could be misused,Through a component in the flow
-ZTMM 2.0,Applications & Workloads: Application Security Testing,,SI-8,Block spam and phishing that targets credentials,Through a component in the flow
-ZTMM 2.0,Applications & Workloads: Application Threat Protections,,AU-13,Watch for agency information disclosed outside the agency,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Threat Protections,,CA-2,Assess whether zero trust controls work as intended,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Threat Protections,,CA-7,Monitor controls continuously,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Threat Protections,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
-ZTMM 2.0,Applications & Workloads: Application Threat Protections,,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Threat Protections,,PL-9,Manage security settings centrally across clouds,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Threat Protections,,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
-ZTMM 2.0,Applications & Workloads: Application Threat Protections,,SC-3,Isolate security functions from everything else,Through a component in the flow
-ZTMM 2.0,Applications & Workloads: Application Threat Protections,,SC-39,Keep each process in its own execution domain,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Threat Protections,,SI-2,Remediate flaws in risk order,Through a component in the flow
 ZTMM 2.0,Applications & Workloads: Application Threat Protections,,SI-2(7),Find the root cause of recurring flaws,Through a component in the flow
-ZTMM 2.0,Applications & Workloads: Application Threat Protections,,SI-8,Block spam and phishing that targets credentials,Through a component in the flow
+ZTMM 2.0,Applications & Workloads: Application Threat Protections,,SI-10,Validate inputs to identity and access functions,Through a component in the flow
 ZTMM 2.0,Data: Data Access,,AC-3,Enforce access decisions at every resource,Through a component in the flow
 ZTMM 2.0,Data: Data Access,,AC-4,Control where information can flow,Through a component in the flow
 ZTMM 2.0,Data: Data Access,,AC-6,Grant only the access each identity needs,Through a component in the flow
@@ -380,7 +376,6 @@ ZTMM 2.0,Data: Data Access,,SC-4,Prevent leftover data in shared resources,Throu
 ZTMM 2.0,Data: Data Access,,SC-8,Protect data in transit,Through a component in the flow
 ZTMM 2.0,Data: Data Access,,SC-28,Protect data at rest,Through a component in the flow
 ZTMM 2.0,Data: Data Access,,SC-28(1),Encrypt stored data that must stay confidential,Through a component in the flow
-ZTMM 2.0,Data: Data Availability,,,No use case yet,
 ZTMM 2.0,Data: Data Categorization,,AC-16,Attach attributes that access rules can use,Through a component in the flow
 ZTMM 2.0,Data: Data Categorization,,CM-12,Know where sensitive information lives,Through a component in the flow
 ZTMM 2.0,Data: Data Categorization,,MP-3,Mark controlled unclassified information,Through a component in the flow
@@ -402,24 +397,30 @@ ZTMM 2.0,Data: Data Inventory Management,,CM-12,Know where sensitive information
 ZTMM 2.0,Data: Data Inventory Management,,MP-3,Mark controlled unclassified information,Through a component in the flow
 ZTMM 2.0,Data: Data Inventory Management,,RA-2,Categorize information and systems by impact,Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,AU-13,Watch for agency information disclosed outside the agency,Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,CA-2,Assess whether zero trust controls work as intended,Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,CA-7,Monitor controls continuously,Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,CM-8,"Inventory every component, agents included",Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,PL-9,Manage security settings centrally across clouds,Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,PM-5,Keep an agency-wide system inventory,Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,RA-3,Assess identity and access risk across the enterprise,Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,SI-2,Remediate flaws in risk order,Through a component in the flow
 ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,SI-2(7),Find the root cause of recurring flaws,Through a component in the flow
+ZTMM 2.0,Devices: Asset & Supply Chain Risk Management,,SI-10,Validate inputs to identity and access functions,Through a component in the flow
+ZTMM 2.0,Devices: Device Threat Protection,,AU-13,Watch for agency information disclosed outside the agency,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,CM-11,Control what users can install,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,MP-2,Limit access to removable media to authorized users,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,MP-6,Sanitize media before reuse or disposal,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,MP-7,Restrict which media types can be used,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,RA-3,Assess identity and access risk across the enterprise,Through a component in the flow
+ZTMM 2.0,Devices: Device Threat Protection,,SC-3,Isolate security functions from everything else,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,SC-10,End network connections at session end or after inactivity,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,SC-11,Give users a trusted path for authentication,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,SC-15,Control collaboration devices such as cameras and microphones,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,SC-18,Control mobile code,Through a component in the flow
+ZTMM 2.0,Devices: Device Threat Protection,,SC-39,Keep each process in its own execution domain,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,SI-3,Block malicious code on endpoints,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
 ZTMM 2.0,Devices: Device Threat Protection,,SI-7,"Detect unauthorized changes to software, firmware and identity data",Through a component in the flow
@@ -430,12 +431,12 @@ ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-2,Maintain base
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-4,Analyze the security impact of a change before it is made,Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-5,"Limit who can change systems, and record every change",Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-10,Restrict software to what the agency is licensed and permitted to use,Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-11,Control what users can install,Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,CM-14,Run only software and firmware with a valid signature,Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,MP-6,Sanitize media before reuse or disposal,Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,MP-7,Restrict which media types can be used,Through a component in the flow
-ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,PL-9,Manage security settings centrally across clouds,Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,RA-3,Assess identity and access risk across the enterprise,Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,SC-3,Isolate security functions from everything else,Through a component in the flow
 ZTMM 2.0,Devices: Policy Enforcement & Compliance Monitoring,,SC-18,Control mobile code,Through a component in the flow
@@ -446,6 +447,7 @@ ZTMM 2.0,Devices: Resource Access,,CM-2,Maintain baseline configurations,Through
 ZTMM 2.0,Devices: Resource Access,,CM-4,Analyze the security impact of a change before it is made,Through a component in the flow
 ZTMM 2.0,Devices: Resource Access,,CM-5,"Limit who can change systems, and record every change",Through a component in the flow
 ZTMM 2.0,Devices: Resource Access,,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+ZTMM 2.0,Devices: Resource Access,,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 ZTMM 2.0,Devices: Resource Access,,CM-10,Restrict software to what the agency is licensed and permitted to use,Through a component in the flow
 ZTMM 2.0,Devices: Resource Access,,CM-11,Control what users can install,Through a component in the flow
 ZTMM 2.0,Devices: Resource Access,,CM-14,Run only software and firmware with a valid signature,Through a component in the flow
@@ -476,6 +478,7 @@ ZTMM 2.0,Identity: Access Management,,AC-24,"Decide each agent tool call, not ju
 ZTMM 2.0,Identity: Access Management,,AU-12,Generate audit records in every component,Through a component in the flow
 ZTMM 2.0,Identity: Access Management,,CM-4,Analyze the security impact of a change before it is made,Through a component in the flow
 ZTMM 2.0,Identity: Access Management,,CM-5,"Limit who can change systems, and record every change",Through a component in the flow
+ZTMM 2.0,Identity: Access Management,,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 ZTMM 2.0,Identity: Access Management,,IA-1,Set the identification and authentication policy,Through a component in the flow
 ZTMM 2.0,Identity: Access Management,,IA-2,Authenticate every user before access,Through a component in the flow
 ZTMM 2.0,Identity: Access Management,,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
@@ -551,6 +554,7 @@ ZTMM 2.0,Identity: Risk Assessments,,SI-4,Monitor systems for attacks and misuse
 ZTMM 2.0,Networks: Network Segmentation,,AC-4,Control where information can flow,Through a component in the flow
 ZTMM 2.0,Networks: Network Segmentation,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
 ZTMM 2.0,Networks: Network Segmentation,,AC-18,"Allow wireless connections only for authenticated, authorized devices and users",Through a component in the flow
+ZTMM 2.0,Networks: Network Segmentation,,AC-20,Govern access from systems the agency does not own or manage,Through a component in the flow
 ZTMM 2.0,Networks: Network Segmentation,,IA-3,Identify and authenticate devices before they connect,Through a component in the flow
 ZTMM 2.0,Networks: Network Segmentation,,SC-7,Protect boundaries around each resource,Through a component in the flow
 ZTMM 2.0,Networks: Network Segmentation,,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
@@ -561,7 +565,6 @@ ZTMM 2.0,Networks: Network Traffic Management,,AC-4,Control where information ca
 ZTMM 2.0,Networks: Network Traffic Management,,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
 ZTMM 2.0,Networks: Network Traffic Management,,AC-18,"Allow wireless connections only for authenticated, authorized devices and users",Through a component in the flow
 ZTMM 2.0,Networks: Network Traffic Management,,AC-20,Govern access from systems the agency does not own or manage,Through a component in the flow
-ZTMM 2.0,Networks: Network Traffic Management,,AU-13,Watch for agency information disclosed outside the agency,Through a component in the flow
 ZTMM 2.0,Networks: Network Traffic Management,,IA-3,Identify and authenticate devices before they connect,Through a component in the flow
 ZTMM 2.0,Networks: Network Traffic Management,,SC-7,Protect boundaries around each resource,Through a component in the flow
 ZTMM 2.0,Networks: Network Traffic Management,,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
@@ -614,11 +617,8 @@ ZTMM 2.0,Cross-cutting: Governance,,AC-2(3),"Disable accounts that expire, go un
 ZTMM 2.0,Cross-cutting: Governance,,AC-5,Separate duties that should not sit with one person,Through a component in the flow
 ZTMM 2.0,Cross-cutting: Governance,,AC-6,Grant only the access each identity needs,Through a component in the flow
 ZTMM 2.0,Cross-cutting: Governance,,AC-6(7),Review user privileges on a schedule,Through a component in the flow
-ZTMM 2.0,Cross-cutting: Governance,,CA-2,Assess whether zero trust controls work as intended,Through a component in the flow
-ZTMM 2.0,Cross-cutting: Governance,,PL-9,Manage security settings centrally across clouds,Through a component in the flow
 ZTMM 2.0,Cross-cutting: Governance,,PS-4,Remove access when a person leaves,Through a component in the flow
 ZTMM 2.0,Cross-cutting: Governance,,PS-5,Adjust access when a person changes roles,Through a component in the flow
-ZTMM 2.0,Cross-cutting: Governance,,SI-10,Validate inputs to identity and access functions,Through a component in the flow
 ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
 ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AC-2(12),Monitor accounts for atypical use,Through a component in the flow
 ZTMM 2.0,Cross-cutting: Visibility & Analytics,,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
@@ -642,6 +642,7 @@ ZTMM 2.0,Cross-cutting: Visibility & Analytics,,RA-3,Assess identity and access 
 ZTMM 2.0,Cross-cutting: Visibility & Analytics,,SA-15(13),Use a defined logging format,Through a component in the flow
 ZTMM 2.0,Cross-cutting: Visibility & Analytics,,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
 ZTMM 2.0,Cross-cutting: Visibility & Analytics,,SI-5,Act on security alerts and directives,Through a component in the flow
+ZTMM 2.0,Cross-cutting: Visibility & Analytics,,SI-8,Block spam and phishing that targets credentials,Through a component in the flow
 DoW ZT capabilities,1.1,User Inventory,AC-2,Manage every account from request to removal,Through a component in the flow
 DoW ZT capabilities,1.1,User Inventory,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
 DoW ZT capabilities,1.1,User Inventory,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Through a component in the flow
@@ -701,6 +702,7 @@ DoW ZT capabilities,1.4,Privileged Access Management (PAM),AC-6(5),Limit privile
 DoW ZT capabilities,1.4,Privileged Access Management (PAM),AC-6(9),Log every use of privileged functions,Through a component in the flow
 DoW ZT capabilities,1.4,Privileged Access Management (PAM),AU-12,Generate audit records in every component,Through a component in the flow
 DoW ZT capabilities,1.4,Privileged Access Management (PAM),CM-5,"Limit who can change systems, and record every change",Through a component in the flow
+DoW ZT capabilities,1.4,Privileged Access Management (PAM),CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 DoW ZT capabilities,1.4,Privileged Access Management (PAM),IA-2(1),Require MFA for privileged accounts,Through a component in the flow
 DoW ZT capabilities,1.5,Identity Federation & User Credentialing,AC-2,Manage every account from request to removal,Through a component in the flow
 DoW ZT capabilities,1.5,Identity Federation & User Credentialing,AC-2(1),"Automate joiner, mover and leaver changes",Through a component in the flow
@@ -749,6 +751,7 @@ DoW ZT capabilities,1.7,Least Privileged Access,AC-6(9),Log every use of privile
 DoW ZT capabilities,1.7,Least Privileged Access,AC-16,Attach attributes that access rules can use,Through a component in the flow
 DoW ZT capabilities,1.7,Least Privileged Access,AU-12,Generate audit records in every component,Through a component in the flow
 DoW ZT capabilities,1.7,Least Privileged Access,CM-5,"Limit who can change systems, and record every change",Through a component in the flow
+DoW ZT capabilities,1.7,Least Privileged Access,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 DoW ZT capabilities,1.7,Least Privileged Access,IA-1,Set the identification and authentication policy,Through a component in the flow
 DoW ZT capabilities,1.7,Least Privileged Access,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
 DoW ZT capabilities,1.7,Least Privileged Access,IA-4(4),"Mark each person's status: employee, contractor, partner",Through a component in the flow
@@ -797,9 +800,11 @@ DoW ZT capabilities,1.9,Integrated ICAM Platform,PS-5,Adjust access when a perso
 DoW ZT capabilities,1.9,Integrated ICAM Platform,SC-16,Send identity attributes with integrity across systems,Through a component in the flow
 DoW ZT capabilities,1.9,Integrated ICAM Platform,SC-17,Issue certificates under an approved policy,Through a component in the flow
 DoW ZT capabilities,1.9,Integrated ICAM Platform,SI-7,"Detect unauthorized changes to software, firmware and identity data",Through a component in the flow
+DoW ZT capabilities,2.1,Device Inventory,AU-13,Watch for agency information disclosed outside the agency,Through a component in the flow
 DoW ZT capabilities,2.1,Device Inventory,CA-7,Monitor controls continuously,Through a component in the flow
 DoW ZT capabilities,2.1,Device Inventory,CM-8,"Inventory every component, agents included",Through a component in the flow
 DoW ZT capabilities,2.1,Device Inventory,PM-5,Keep an agency-wide system inventory,Through a component in the flow
+DoW ZT capabilities,2.1,Device Inventory,RA-3,Assess identity and access risk across the enterprise,Through a component in the flow
 DoW ZT capabilities,2.1,Device Inventory,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
 DoW ZT capabilities,2.2,Device Detection and Compliance,AC-1,Set the access control policy the policy engine enforces,Through a component in the flow
 DoW ZT capabilities,2.2,Device Detection and Compliance,AC-18,"Allow wireless connections only for authenticated, authorized devices and users",Through a component in the flow
@@ -808,6 +813,7 @@ DoW ZT capabilities,2.2,Device Detection and Compliance,CM-2,Maintain baseline c
 DoW ZT capabilities,2.2,Device Detection and Compliance,CM-4,Analyze the security impact of a change before it is made,Through a component in the flow
 DoW ZT capabilities,2.2,Device Detection and Compliance,CM-5,"Limit who can change systems, and record every change",Through a component in the flow
 DoW ZT capabilities,2.2,Device Detection and Compliance,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,2.2,Device Detection and Compliance,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 DoW ZT capabilities,2.2,Device Detection and Compliance,CM-10,Restrict software to what the agency is licensed and permitted to use,Through a component in the flow
 DoW ZT capabilities,2.2,Device Detection and Compliance,CM-11,Control what users can install,Through a component in the flow
 DoW ZT capabilities,2.2,Device Detection and Compliance,CM-14,Run only software and firmware with a valid signature,Through a component in the flow
@@ -823,6 +829,7 @@ DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-2,Mainta
 DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-4,Analyze the security impact of a change before it is made,Through a component in the flow
 DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-5,"Limit who can change systems, and record every change",Through a component in the flow
 DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-10,Restrict software to what the agency is licensed and permitted to use,Through a component in the flow
 DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-11,Control what users can install,Through a component in the flow
 DoW ZT capabilities,2.3,Device Authorization w/ Real Time Inspection,CM-14,Run only software and firmware with a valid signature,Through a component in the flow
@@ -841,11 +848,14 @@ DoW ZT capabilities,2.4,Remote Access,SC-8(1),Encrypt traffic with approved cryp
 DoW ZT capabilities,2.4,Remote Access,SC-32,Partition systems by the access each part needs,Through a component in the flow
 DoW ZT capabilities,2.4,Remote Access,SC-41,Disable unneeded ports and I/O devices,Through a component in the flow
 DoW ZT capabilities,2.4,Remote Access,SC-43,Set usage restrictions for components that could be misused,Through a component in the flow
+DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",CA-2,Assess whether zero trust controls work as intended,Through a component in the flow
 DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",CA-7,Monitor controls continuously,Through a component in the flow
 DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",PL-9,Manage security settings centrally across clouds,Through a component in the flow
 DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
 DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",SI-2,Remediate flaws in risk order,Through a component in the flow
 DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",SI-2(7),Find the root cause of recurring flaws,Through a component in the flow
+DoW ZT capabilities,2.5,"Partially & Fully Automated Asset, Vulnerability and Patch Management",SI-10,Validate inputs to identity and access functions,Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),AC-1,Set the access control policy the policy engine enforces,Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),AC-18,"Allow wireless connections only for authenticated, authorized devices and users",Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),AC-19,Allow mobile devices only when they meet policy,Through a component in the flow
@@ -853,6 +863,7 @@ DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Manage
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-4,Analyze the security impact of a change before it is made,Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-5,"Limit who can change systems, and record every change",Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-10,Restrict software to what the agency is licensed and permitted to use,Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-11,Control what users can install,Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),CM-14,Run only software and firmware with a valid signature,Through a component in the flow
@@ -861,28 +872,36 @@ DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Manage
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),RA-3,Assess identity and access risk across the enterprise,Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),SC-3,Isolate security functions from everything else,Through a component in the flow
 DoW ZT capabilities,2.6,Unified Endpoint Management (UEM) & Mobile Device Management (MDM),SC-18,Control mobile code,Through a component in the flow
+DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),AU-13,Watch for agency information disclosed outside the agency,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),CM-11,Control what users can install,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),MP-2,Limit access to removable media to authorized users,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),MP-6,Sanitize media before reuse or disposal,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),MP-7,Restrict which media types can be used,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),RA-3,Assess identity and access risk across the enterprise,Through a component in the flow
+DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SC-3,Isolate security functions from everything else,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SC-10,End network connections at session end or after inactivity,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SC-11,Give users a trusted path for authentication,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SC-15,Control collaboration devices such as cameras and microphones,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SC-18,Control mobile code,Through a component in the flow
+DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SC-39,Keep each process in its own execution domain,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SI-3,Block malicious code on endpoints,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SI-4,Monitor systems for attacks and misuse,Through a component in the flow
 DoW ZT capabilities,2.7,Endpoint & Extended Detection & Response (EDR & XDR),SI-7,"Detect unauthorized changes to software, firmware and identity data",Through a component in the flow
+DoW ZT capabilities,3.1,Application Inventory,AU-13,Watch for agency information disclosed outside the agency,Through a component in the flow
 DoW ZT capabilities,3.1,Application Inventory,CA-7,Monitor controls continuously,Through a component in the flow
 DoW ZT capabilities,3.1,Application Inventory,CM-8,"Inventory every component, agents included",Through a component in the flow
 DoW ZT capabilities,3.1,Application Inventory,PM-5,Keep an agency-wide system inventory,Through a component in the flow
+DoW ZT capabilities,3.1,Application Inventory,RA-3,Assess identity and access risk across the enterprise,Through a component in the flow
 DoW ZT capabilities,3.1,Application Inventory,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
+DoW ZT capabilities,3.3,Software Risk Management,CA-2,Assess whether zero trust controls work as intended,Through a component in the flow
 DoW ZT capabilities,3.3,Software Risk Management,CA-7,Monitor controls continuously,Through a component in the flow
 DoW ZT capabilities,3.3,Software Risk Management,CM-6,"Enforce secure configuration settings, identity systems included",Through a component in the flow
+DoW ZT capabilities,3.3,Software Risk Management,PL-9,Manage security settings centrally across clouds,Through a component in the flow
 DoW ZT capabilities,3.3,Software Risk Management,RA-5,"Scan for vulnerabilities, identity infrastructure included",Through a component in the flow
 DoW ZT capabilities,3.3,Software Risk Management,SI-2,Remediate flaws in risk order,Through a component in the flow
 DoW ZT capabilities,3.3,Software Risk Management,SI-2(7),Find the root cause of recurring flaws,Through a component in the flow
+DoW ZT capabilities,3.3,Software Risk Management,SI-10,Validate inputs to identity and access functions,Through a component in the flow
 DoW ZT capabilities,3.4,Resource Authorization & Integration,AC-3,Enforce access decisions at every resource,Through a component in the flow
 DoW ZT capabilities,3.4,Resource Authorization & Integration,AC-12,End sessions when conditions are no longer met,Through a component in the flow
 DoW ZT capabilities,3.4,Resource Authorization & Integration,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
@@ -942,6 +961,7 @@ DoW ZT capabilities,4.7,Data Access Control,SC-28(1),Encrypt stored data that mu
 DoW ZT capabilities,5.3,Macro Segmentation,AC-4,Control where information can flow,Through a component in the flow
 DoW ZT capabilities,5.3,Macro Segmentation,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
 DoW ZT capabilities,5.3,Macro Segmentation,AC-18,"Allow wireless connections only for authenticated, authorized devices and users",Through a component in the flow
+DoW ZT capabilities,5.3,Macro Segmentation,AC-20,Govern access from systems the agency does not own or manage,Through a component in the flow
 DoW ZT capabilities,5.3,Macro Segmentation,IA-3,Identify and authenticate devices before they connect,Through a component in the flow
 DoW ZT capabilities,5.3,Macro Segmentation,SC-7,Protect boundaries around each resource,Through a component in the flow
 DoW ZT capabilities,5.3,Macro Segmentation,SC-8(1),Encrypt traffic with approved cryptography,Through a component in the flow
@@ -952,6 +972,7 @@ DoW ZT capabilities,5.4,Micro Segmentation,AC-3,Enforce access decisions at ever
 DoW ZT capabilities,5.4,Micro Segmentation,AC-4,Control where information can flow,Through a component in the flow
 DoW ZT capabilities,5.4,Micro Segmentation,AC-17,Control remote access without a VPN-only perimeter,Through a component in the flow
 DoW ZT capabilities,5.4,Micro Segmentation,AC-18,"Allow wireless connections only for authenticated, authorized devices and users",Through a component in the flow
+DoW ZT capabilities,5.4,Micro Segmentation,AC-20,Govern access from systems the agency does not own or manage,Through a component in the flow
 DoW ZT capabilities,5.4,Micro Segmentation,AC-24,"Decide each agent tool call, not just the session",Through a component in the flow
 DoW ZT capabilities,5.4,Micro Segmentation,IA-3,Identify and authenticate devices before they connect,Through a component in the flow
 DoW ZT capabilities,5.4,Micro Segmentation,IA-9,Authenticate every service before it connects,Through a component in the flow
@@ -1009,6 +1030,7 @@ DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-3,"Mak
 DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-7,Reduce audit records into reports investigators can use,Through a component in the flow
 DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-11,Retain logs as long as policy requires,Through a component in the flow
 DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-12,Generate audit records in every component,Through a component in the flow
+DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",AU-13,Watch for agency information disclosed outside the agency,Through a component in the flow
 DoW ZT capabilities,7.1,"Log All Traffic (Network, Data, Apps, Users)",SA-15(13),Use a defined logging format,Through a component in the flow
 DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),AC-2(12),Monitor accounts for atypical use,Through a component in the flow
 DoW ZT capabilities,7.2,Security Information and Event Management (SIEM),AU-6,Review and analyze identity activity,Through a component in the flow
@@ -1036,6 +1058,7 @@ DoW ZT capabilities,7.4,User and Entity Behavior Analytics,IR-5,Track identity i
 DoW ZT capabilities,7.4,User and Entity Behavior Analytics,SI-4,Monitor systems for attacks and misuse,Through a component in the flow
 DoW ZT capabilities,7.5,Threat Intelligence Integration,PM-16,Run a threat awareness program,Through a component in the flow
 DoW ZT capabilities,7.5,Threat Intelligence Integration,SI-5,Act on security alerts and directives,Through a component in the flow
+DoW ZT capabilities,7.5,Threat Intelligence Integration,SI-8,Block spam and phishing that targets credentials,Through a component in the flow
 DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-1,Set the access control policy the policy engine enforces,Through a component in the flow
 DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-2(13),Disable accounts that pose high risk,Through a component in the flow
 DoW ZT capabilities,7.6,Automated Dynamic Policies,AC-3,Enforce access decisions at every resource,Through a component in the flow
@@ -1109,6 +1132,7 @@ FICAM v3.3 services,Access Management: Privileged Access Management,,AC-6(5),Lim
 FICAM v3.3 services,Access Management: Privileged Access Management,,AC-6(9),Log every use of privileged functions,Through a component in the flow
 FICAM v3.3 services,Access Management: Privileged Access Management,,AU-12,Generate audit records in every component,Through a component in the flow
 FICAM v3.3 services,Access Management: Privileged Access Management,,CM-5,"Limit who can change systems, and record every change",Through a component in the flow
+FICAM v3.3 services,Access Management: Privileged Access Management,,CM-7,"Run only the functions, ports and services each system needs",Through a component in the flow
 FICAM v3.3 services,Access Management: Privileged Access Management,,IA-2(1),Require MFA for privileged accounts,Through a component in the flow
 FICAM v3.3 services,Credential Management: Generation & Issuance,,IA-1,Set the identification and authentication policy,Through a component in the flow
 FICAM v3.3 services,Credential Management: Generation & Issuance,,IA-2(12),Accept PIV credentials,Through a component in the flow

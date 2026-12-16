@@ -15,8 +15,8 @@ SP 800-53 Rel. 5.2.0,AC-2,Account Management,iga,Identity governance,Direct,
 SP 800-53 Rel. 5.2.0,AC-2,Account Management,uem,Device management and compliance (UEM/MDM),Direct,
 SP 800-53 Rel. 5.2.0,AC-2,Account Management,edr,Endpoint detection and protection (EDR/EPP),Direct,
 SP 800-53 Rel. 5.2.0,AC-2,Account Management,vuln,Vulnerability and posture management,Direct,
+SP 800-53 Rel. 5.2.0,AC-2,Account Management,logs,Logging pipeline,Direct,
 SP 800-53 Rel. 5.2.0,AC-2,Account Management,itdr,Identity threat detection and behavior analytics,Direct,
-SP 800-53 Rel. 5.2.0,AC-2,Account Management,secmon,Security monitoring,Direct,
 SP 800-53 Rel. 5.2.0,IA-4,Identifier Management,idstore,Authoritative identity store and lifecycle,Direct,
 SP 800-53 Rel. 5.2.0,IA-4,Identifier Management,nhi,Non-human identity and agent registry,Direct,
 SP 800-53 Rel. 5.2.0,IA-4,Identifier Management,itdr,Identity threat detection and behavior analytics,Direct,
@@ -166,8 +166,8 @@ SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,iga,Identity governance,Ba
 SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,uem,Device management and compliance (UEM/MDM),Base control only,
 SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,edr,Endpoint detection and protection (EDR/EPP),Base control only,
 SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,vuln,Vulnerability and posture management,Base control only,
+SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,logs,Logging pipeline,Base control only,
 SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,itdr,Identity threat detection and behavior analytics,Base control only,
-SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,secmon,Security monitoring,Base control only,
 SP 800-53 Rel. 5.2.0,AC-5,Separation of Duties,idstore,Authoritative identity store and lifecycle,Direct,
 SP 800-53 Rel. 5.2.0,AC-5,Separation of Duties,proof,Identity proofing,Direct,
 SP 800-53 Rel. 5.2.0,AC-5,Separation of Duties,nhi,Non-human identity and agent registry,Direct,
@@ -227,17 +227,14 @@ SP 800-53 Rel. 5.2.0,AU-12,Audit Record Generation,iga,Identity governance,Direc
 SP 800-53 Rel. 5.2.0,AU-12,Audit Record Generation,logs,Logging pipeline,Direct,
 SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,pepnet,Network-tier enforcement point,Direct,
 SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,pepid,Identity-tier enforcement point,Direct,
+SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,cdm,Asset inventory and CDM,Direct,
 SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,uem,Device management and compliance (UEM/MDM),Direct,
 SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,edr,Endpoint detection and protection (EDR/EPP),Direct,
+SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,vuln,Vulnerability and posture management,Direct,
+SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,logs,Logging pipeline,Direct,
 SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,siem,SIEM and SOAR,Direct,
 SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,itdr,Identity threat detection and behavior analytics,Direct,
 SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,cae,Continuous access evaluation,Direct,
-SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,sctlv,Security controls validation,Direct,
-SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,netdisc,Network discovery,Direct,
-SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,secmon,Security monitoring,Direct,
-SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,netmon,Network monitoring,Direct,
-SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,cwp,Cloud workload protection,Direct,
-SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,cspm,Cloud security posture management,Direct,
 SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,pepnet,Network-tier enforcement point,Direct,
 SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,pepid,Identity-tier enforcement point,Direct,
 SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,cred,Credential and authenticator management,Direct,
@@ -249,11 +246,10 @@ SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,pam,Privileged access management,Dir
 SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,uem,Device management and compliance (UEM/MDM),Direct,
 SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,edr,Endpoint detection and protection (EDR/EPP),Direct,
 SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,siem,SIEM and SOAR,Direct,
-SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,cwp,Cloud workload protection,Direct,
+SP 800-53 Rel. 5.2.0,SC-13,Cryptographic Protection,pepnet,Network-tier enforcement point,Direct,
 SP 800-53 Rel. 5.2.0,SC-13,Cryptographic Protection,kms,Key management and HSM,Direct,
 SP 800-53 Rel. 5.2.0,SC-13,Cryptographic Protection,uem,Device management and compliance (UEM/MDM),Direct,
 SP 800-53 Rel. 5.2.0,SC-13,Cryptographic Protection,edr,Endpoint detection and protection (EDR/EPP),Direct,
-SP 800-53 Rel. 5.2.0,SC-13,Cryptographic Protection,remcon,Remote connectivity,Direct,
 SP 800-53 Rel. 5.2.0,SC-17,Public Key Infrastructure Certificates,pki,Public key infrastructure and trust stores,Direct,
 SP 800-53 Rel. 5.2.0,IA-5(2),Public Key-based Authentication,pki,Public key infrastructure and trust stores,Direct,
 SP 800-53 Rel. 5.2.0,IA-5(2),Public Key-based Authentication,idstore,Authoritative identity store and lifecycle,Base control only,
@@ -272,7 +268,7 @@ SP 800-53 Rel. 5.2.0,CM-8,System Component Inventory,edr,Endpoint detection and 
 SP 800-53 Rel. 5.2.0,PM-5,System Inventory,cdm,Asset inventory and CDM,Direct,
 SP 800-53 Rel. 5.2.0,PM-5,System Inventory,uem,Device management and compliance (UEM/MDM),Direct,
 SP 800-53 Rel. 5.2.0,PM-5,System Inventory,edr,Endpoint detection and protection (EDR/EPP),Direct,
-SP 800-53 Rel. 5.2.0,PM-5,System Inventory,cspm,Cloud security posture management,Direct,
+SP 800-53 Rel. 5.2.0,PM-5,System Inventory,vuln,Vulnerability and posture management,Direct,
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services and hardware are managed",idstore,Authoritative identity store and lifecycle,Direct,
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services and hardware are managed",proof,Identity proofing,Direct,
 CSF 2.0,PR.AA-01,"Identities and credentials for authorized users, services and hardware are managed",nhi,Non-human identity and agent registry,Direct,
@@ -335,16 +331,16 @@ CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,kms,Key m
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,sts,Token and authorization service,Direct,
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,authz,Authorization policy,Direct,
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,pam,Privileged access management,Direct,
+CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,cdm,Asset inventory and CDM,Direct,
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,uem,Device management and compliance (UEM/MDM),Direct,
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,edr,Endpoint detection and protection (EDR/EPP),Direct,
+CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,logs,Logging pipeline,Direct,
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,itdr,Identity threat detection and behavior analytics,Direct,
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,cae,Continuous access evaluation,Direct,
-CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,netdisc,Network discovery,Direct,
-CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,secmon,Security monitoring,Direct,
+CSF 2.0,DE.CM-09,"Computing hardware, software and runtime environments are monitored",cdm,Asset inventory and CDM,Direct,
 CSF 2.0,DE.CM-09,"Computing hardware, software and runtime environments are monitored",uem,Device management and compliance (UEM/MDM),Direct,
 CSF 2.0,DE.CM-09,"Computing hardware, software and runtime environments are monitored",edr,Endpoint detection and protection (EDR/EPP),Direct,
-CSF 2.0,DE.CM-09,"Computing hardware, software and runtime environments are monitored",apr,Application protection and response,Direct,
-CSF 2.0,DE.CM-09,"Computing hardware, software and runtime environments are monitored",epmon,Endpoint monitoring,Direct,
+CSF 2.0,DE.CM-09,"Computing hardware, software and runtime environments are monitored",ti,Threat intelligence,Direct,
 CSF 2.0,PR.DS-01,Data-at-rest is protected,pepnet,Network-tier enforcement point,Direct,
 CSF 2.0,PR.DS-01,Data-at-rest is protected,pepid,Identity-tier enforcement point,Direct,
 CSF 2.0,PR.DS-01,Data-at-rest is protected,pki,Public key infrastructure and trust stores,Direct,
@@ -359,28 +355,20 @@ CSF 2.0,PR.DS-02,Data-in-transit is protected,kms,Key management and HSM,Direct,
 CSF 2.0,PR.DS-02,Data-in-transit is protected,uem,Device management and compliance (UEM/MDM),Direct,
 CSF 2.0,PR.DS-02,Data-in-transit is protected,edr,Endpoint detection and protection (EDR/EPP),Direct,
 CSF 2.0,PR.DS-02,Data-in-transit is protected,dprot,Data access protection and encryption,Direct,
-CSF 2.0,PR.DS-02,Data-in-transit is protected,cwp,Cloud workload protection,Direct,
-CSF 2.0,PR.DS-02,Data-in-transit is protected,remcon,Remote connectivity,Direct,
-CSF 2.0,PR.DS-02,Data-in-transit is protected,vdi,Virtual desktop,Direct,
 CSF 2.0,ID.AM-01,Inventories of hardware are maintained,cdm,Asset inventory and CDM,Direct,
 CSF 2.0,ID.AM-01,Inventories of hardware are maintained,uem,Device management and compliance (UEM/MDM),Direct,
 CSF 2.0,ID.AM-01,Inventories of hardware are maintained,edr,Endpoint detection and protection (EDR/EPP),Direct,
-CSF 2.0,ID.AM-01,Inventories of hardware are maintained,epcomp,Endpoint compliance,Direct,
 CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",nhi,Non-human identity and agent registry,Direct,
 CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",pki,Public key infrastructure and trust stores,Direct,
 CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",cdm,Asset inventory and CDM,Direct,
 CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",uem,Device management and compliance (UEM/MDM),Direct,
 CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",edr,Endpoint detection and protection (EDR/EPP),Direct,
-CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",cspm,Cloud security posture management,Direct,
-CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",epcomp,Endpoint compliance,Direct,
+CSF 2.0,ID.AM-02,"Inventories of software, services and systems are maintained",vuln,Vulnerability and posture management,Direct,
 CISA ZTMM v2,Identity: Identity Stores,,idstore,Authoritative identity store and lifecycle,Direct,
 CISA ZTMM v2,Identity: Identity Stores,,proof,Identity proofing,Direct,
 CISA ZTMM v2,Identity: Identity Stores,,nhi,Non-human identity and agent registry,Direct,
 CISA ZTMM v2,Identity: Identity Stores,,fed,Federation and authentication broker,Direct,
 CISA ZTMM v2,Cross-cutting: Governance,,iga,Identity governance,Direct,
-CISA ZTMM v2,Cross-cutting: Governance,,sctlv,Security controls validation,Direct,
-CISA ZTMM v2,Cross-cutting: Governance,,daudit,Data auditing and compliance,Direct,
-CISA ZTMM v2,Cross-cutting: Governance,,cspm,Cloud security posture management,Direct,
 CISA ZTMM v2,Identity: Authentication,,wid,Workload identity,Direct,
 CISA ZTMM v2,Identity: Authentication,,cred,Credential and authenticator management,Direct,
 CISA ZTMM v2,Identity: Authentication,,pki,Public key infrastructure and trust stores,Direct,
@@ -396,20 +384,14 @@ CISA ZTMM v2,Applications & Workloads: Application Access,,pepid,Identity-tier e
 CISA ZTMM v2,Applications & Workloads: Application Access,,nhi,Non-human identity and agent registry,Direct,
 CISA ZTMM v2,Applications & Workloads: Application Access,,wid,Workload identity,Direct,
 CISA ZTMM v2,Applications & Workloads: Application Access,,sts,Token and authorization service,Direct,
-CISA ZTMM v2,Applications & Workloads: Application Access,,appcon,Application connector,Direct,
-CISA ZTMM v2,Applications & Workloads: Application Access,,vdi,Virtual desktop,Direct,
 CISA ZTMM v2,Devices: Asset & Supply Chain Risk Management,,cdm,Asset inventory and CDM,Direct,
 CISA ZTMM v2,Devices: Asset & Supply Chain Risk Management,,vuln,Vulnerability and posture management,Direct,
-CISA ZTMM v2,Devices: Asset & Supply Chain Risk Management,,netdisc,Network discovery,Direct,
 CISA ZTMM v2,Identity: Risk Assessments,,itdr,Identity threat detection and behavior analytics,Direct,
 CISA ZTMM v2,Identity: Risk Assessments,,cae,Continuous access evaluation,Direct,
 CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,logs,Logging pipeline,Direct,
 CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,siem,SIEM and SOAR,Direct,
 CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,itdr,Identity threat detection and behavior analytics,Direct,
 CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,ti,Threat intelligence,Direct,
-CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,netdisc,Network discovery,Direct,
-CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,secmon,Security monitoring,Direct,
-CISA ZTMM v2,Cross-cutting: Visibility & Analytics,,netmon,Network monitoring,Direct,
 CISA ZTMM v2,Networks: Traffic Encryption,,pki,Public key infrastructure and trust stores,Direct,
 CISA ZTMM v2,Networks: Traffic Encryption,,kms,Key management and HSM,Direct,
 CISA ZTMM v2,Data: Data Encryption,,kms,Key management and HSM,Direct,
@@ -431,8 +413,8 @@ SP 800-171 Rev 3,03.01.01,Account Management,iga,Identity governance,Direct,AC-2
 SP 800-171 Rev 3,03.01.01,Account Management,uem,Device management and compliance (UEM/MDM),Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
 SP 800-171 Rev 3,03.01.01,Account Management,edr,Endpoint detection and protection (EDR/EPP),Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
 SP 800-171 Rev 3,03.01.01,Account Management,vuln,Vulnerability and posture management,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 3,03.01.01,Account Management,logs,Logging pipeline,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
 SP 800-171 Rev 3,03.01.01,Account Management,itdr,Identity threat detection and behavior analytics,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
-SP 800-171 Rev 3,03.01.01,Account Management,secmon,Security monitoring,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
 SP 800-171 Rev 3,03.05.05,Identifier Management,idstore,Authoritative identity store and lifecycle,Direct,IA-4; IA-4(4)
 SP 800-171 Rev 3,03.05.05,Identifier Management,nhi,Non-human identity and agent registry,Direct,IA-4; IA-4(4)
 SP 800-171 Rev 3,03.05.05,Identifier Management,itdr,Identity threat detection and behavior analytics,Direct,IA-4; IA-4(4)
@@ -524,10 +506,10 @@ SP 800-171 Rev 3,03.03.01,Event Logging,logs,Logging pipeline,Direct,AU-2
 SP 800-171 Rev 3,03.03.01,Event Logging,siem,SIEM and SOAR,Direct,AU-2
 SP 800-171 Rev 3,03.03.05,"Audit Record Review, Analysis, and Reporting",siem,SIEM and SOAR,Direct,AU-6; AU-6(3)
 SP 800-171 Rev 3,03.03.05,"Audit Record Review, Analysis, and Reporting",itdr,Identity threat detection and behavior analytics,Direct,AU-6; AU-6(3)
+SP 800-171 Rev 3,03.13.11,Cryptographic Protection,pepnet,Network-tier enforcement point,Direct,SC-13
 SP 800-171 Rev 3,03.13.11,Cryptographic Protection,kms,Key management and HSM,Direct,SC-13
 SP 800-171 Rev 3,03.13.11,Cryptographic Protection,uem,Device management and compliance (UEM/MDM),Direct,SC-13
 SP 800-171 Rev 3,03.13.11,Cryptographic Protection,edr,Endpoint detection and protection (EDR/EPP),Direct,SC-13
-SP 800-171 Rev 3,03.13.11,Cryptographic Protection,remcon,Remote connectivity,Direct,SC-13
 SP 800-171 Rev 3,03.04.10,System Component Inventory,nhi,Non-human identity and agent registry,Direct,CM-8; CM-8(1)
 SP 800-171 Rev 3,03.04.10,System Component Inventory,cdm,Asset inventory and CDM,Direct,CM-8; CM-8(1)
 SP 800-171 Rev 3,03.04.10,System Component Inventory,edr,Endpoint detection and protection (EDR/EPP),Direct,CM-8; CM-8(1)
@@ -547,8 +529,8 @@ SP 800-171 Rev 2 (DFARS 7012),3.1.1,"Limit system access to authorized users, pr
 SP 800-171 Rev 2 (DFARS 7012),3.1.1,"Limit system access to authorized users, processes and devices",uem,Device management and compliance (UEM/MDM),Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
 SP 800-171 Rev 2 (DFARS 7012),3.1.1,"Limit system access to authorized users, processes and devices",edr,Endpoint detection and protection (EDR/EPP),Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
 SP 800-171 Rev 2 (DFARS 7012),3.1.1,"Limit system access to authorized users, processes and devices",vuln,Vulnerability and posture management,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
+SP 800-171 Rev 2 (DFARS 7012),3.1.1,"Limit system access to authorized users, processes and devices",logs,Logging pipeline,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
 SP 800-171 Rev 2 (DFARS 7012),3.1.1,"Limit system access to authorized users, processes and devices",itdr,Identity threat detection and behavior analytics,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
-SP 800-171 Rev 2 (DFARS 7012),3.1.1,"Limit system access to authorized users, processes and devices",secmon,Security monitoring,Direct,AC-2; AC-2(3); AC-2(5); AC-2(13)
 SP 800-171 Rev 2 (DFARS 7012),3.5.5,Prevent reuse of identifiers for a defined period,idstore,Authoritative identity store and lifecycle,Direct,IA-4; IA-4(4)
 SP 800-171 Rev 2 (DFARS 7012),3.5.5,Prevent reuse of identifiers for a defined period,nhi,Non-human identity and agent registry,Direct,IA-4; IA-4(4)
 SP 800-171 Rev 2 (DFARS 7012),3.5.5,Prevent reuse of identifiers for a defined period,itdr,Identity threat detection and behavior analytics,Direct,IA-4; IA-4(4)
@@ -647,15 +629,14 @@ SP 800-171 Rev 2 (DFARS 7012),3.3.1,Create and retain audit logs,logs,Logging pi
 SP 800-171 Rev 2 (DFARS 7012),3.3.1,Create and retain audit logs,siem,SIEM and SOAR,Direct,AU-2
 SP 800-171 Rev 2 (DFARS 7012),3.3.5,"Correlate audit review, analysis and reporting",siem,SIEM and SOAR,Direct,AU-6; AU-6(3)
 SP 800-171 Rev 2 (DFARS 7012),3.3.5,"Correlate audit review, analysis and reporting",itdr,Identity threat detection and behavior analytics,Direct,AU-6; AU-6(3)
+SP 800-171 Rev 2 (DFARS 7012),3.13.11,Use FIPS-validated cryptography for CUI,pepnet,Network-tier enforcement point,Direct,SC-13
 SP 800-171 Rev 2 (DFARS 7012),3.13.11,Use FIPS-validated cryptography for CUI,kms,Key management and HSM,Direct,SC-13
 SP 800-171 Rev 2 (DFARS 7012),3.13.11,Use FIPS-validated cryptography for CUI,uem,Device management and compliance (UEM/MDM),Direct,SC-13
 SP 800-171 Rev 2 (DFARS 7012),3.13.11,Use FIPS-validated cryptography for CUI,edr,Endpoint detection and protection (EDR/EPP),Direct,SC-13
-SP 800-171 Rev 2 (DFARS 7012),3.13.11,Use FIPS-validated cryptography for CUI,remcon,Remote connectivity,Direct,SC-13
 SP 800-171 Rev 2 (DFARS 7012),3.4.1,Establish baseline configurations and inventories,nhi,Non-human identity and agent registry,Direct,CM-2; CM-8; CM-8(1)
 SP 800-171 Rev 2 (DFARS 7012),3.4.1,Establish baseline configurations and inventories,cdm,Asset inventory and CDM,Direct,CM-2; CM-8; CM-8(1)
 SP 800-171 Rev 2 (DFARS 7012),3.4.1,Establish baseline configurations and inventories,uem,Device management and compliance (UEM/MDM),Direct,CM-2; CM-8; CM-8(1)
 SP 800-171 Rev 2 (DFARS 7012),3.4.1,Establish baseline configurations and inventories,edr,Endpoint detection and protection (EDR/EPP),Direct,CM-2; CM-8; CM-8(1)
-SP 800-171 Rev 2 (DFARS 7012),3.4.1,Establish baseline configurations and inventories,cfgmgmt,Configuration management,Direct,CM-2; CM-8; CM-8(1)
 "SP 800-63-4 (IAL, AAL, FAL)",IAL1,Claimed identity exists; core attributes validated against authoritative or credible sources,proof,Identity proofing,Direct,
 "SP 800-63-4 (IAL, AAL, FAL)",IAL2,More evidence and a more rigorous validation and verification process,proof,Identity proofing,Direct,
 "SP 800-63-4 (IAL, AAL, FAL)",IAL3,"Adds an on-site, attended proofing session with a trained agent and at least one biometric",proof,Identity proofing,Direct,
@@ -753,10 +734,6 @@ SP 800-207 Zero Trust Architecture,PA,Policy administrator,cae,Continuous access
 SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,pepnet,Network-tier enforcement point,Direct,
 SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,pepid,Identity-tier enforcement point,Direct,
 SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,dprot,Data access protection and encryption,Direct,
-SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,dinteg,Data integrity,Direct,
-SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,davail,Data availability,Direct,
-SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,appcon,Application connector,Direct,
-SP 800-207 Zero Trust Architecture,PEP,Policy enforcement point,remcon,Remote connectivity,Direct,
 SP 1800-35 Implementing a ZTA,ICAM: identity management,"Create, maintain and retire enterprise identities and their attributes",idstore,Authoritative identity store and lifecycle,Direct,
 SP 1800-35 Implementing a ZTA,ICAM: identity management,"Create, maintain and retire enterprise identities and their attributes",proof,Identity proofing,Direct,
 SP 1800-35 Implementing a ZTA,ICAM: identity management,"Create, maintain and retire enterprise identities and their attributes",nhi,Non-human identity and agent registry,Direct,
@@ -786,4 +763,4 @@ SP 1800-35 Implementing a ZTA,Security analytics: threat intelligence,Feed exter
 SP 1800-35 Implementing a ZTA,Data security: data encryption,Encrypt data at rest and in transit,dprot,Data access protection and encryption,Direct,
 SP 1800-35 Implementing a ZTA,Data security: data discovery,Locate and inventory enterprise data,dclass,Data discovery and classification,Direct,
 SP 1800-35 Implementing a ZTA,Security analytics: vulnerability scanning and assessment,Find and assess vulnerabilities in enterprise assets,vuln,Vulnerability and posture management,Direct,
-SP 1800-35 Implementing a ZTA,Security analytics: network discovery,Discover assets and connections on enterprise networks,netdisc,Network discovery,Direct,
+SP 1800-35 Implementing a ZTA,Security analytics: network discovery,Discover assets and connections on enterprise networks,,No component yet,,

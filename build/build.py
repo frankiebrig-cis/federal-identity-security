@@ -457,7 +457,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
          "p": f"The policy map from statutes to oversight, with typed lineage, identity themes, every dated milestone, and {len(ref['frameworkSets'])} control frameworks mapped to the architecture.",
          "nums": [[len(ref["documents"]), "documents"], [len(ref["links"]), "typed links"], [len(ref["milestones"]), "milestones"]]},
         {"n": "Architecture Explorer", "h": "architecture/", "asOf": arch.get("asOf", ""),
-         "p": "A zero trust identity architecture from SP 1800-35 and FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
+         "p": "A zero trust identity architecture on the SP 800-207 logical components, refined by FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
          "nums": [[len(arch["components"]), "components"], [n_ctl, "SP 800-53 controls"], [len(M or {}) or 8, "frameworks indexed"]]},
         {"n": "Use Case Explorer", "h": "use-cases/", "asOf": uc.get("asOf", ""),
          "p": "One use case for every SP 800-53 control in the architecture, each with four links: its references, its components, its controls in every framework and how each identity resolves.",

@@ -3,10 +3,10 @@
   "uuid": "dade8820-8b16-5c42-a0ae-baf422bf3122",
   "metadata": {
    "title": "Federal Identity Security: zero trust identity architecture components",
-   "last-modified": "2026-12-16T18:37:08+00:00",
+   "last-modified": "2026-12-16T19:00:25+00:00",
    "version": "2026-12-16",
    "oscal-version": "1.1.3",
-   "remarks": "Vendor-neutral logical components from NIST SP 1800-35 and the FICAM Architecture, placed in their SP 800-207 roles. Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case Explorer, not statements about any product or system. Review before use in an authorization package."
+   "remarks": "Vendor-neutral logical components organized by the NIST SP 800-207 logical components, refined by the FICAM Architecture and mapped to SP 1800-35. Control mappings are analyst alignments by control intent; implementation descriptions are illustrations from the Use Case Explorer, not statements about any product or system. Review before use in an authorization package."
   },
   "components": [
    {
@@ -545,7 +545,7 @@
        {
         "uuid": "a2e22874-8a73-5b9d-a504-04eb90d64ac1",
         "control-id": "ac-20",
-        "description": "Supports: Govern access from systems the agency does not own or manage. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
+        "description": "Brokers the session without extending the network to the external system. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
         "links": [
          {
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
@@ -659,6 +659,30 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
           "rel": "reference",
           "text": "Use case for SI-4"
+         }
+        ]
+       },
+       {
+        "uuid": "d0accd66-dae9-5677-8efa-c652d642d6d7",
+        "control-id": "sc-8",
+        "description": "Supports: Protect data in transit. Use case: Protect data in transit. Evidence: Protocols and cipher settings per interface.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-8",
+          "rel": "reference",
+          "text": "Use case for SC-8"
+         }
+        ]
+       },
+       {
+        "uuid": "17783b76-9be7-5643-b407-026084f55fb8",
+        "control-id": "sc-13",
+        "description": "Supports: Use approved cryptography, including post-quantum. Use case: Use approved cryptography, including post-quantum. Evidence: Algorithms in use; migration plan.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-13",
+          "rel": "reference",
+          "text": "Use case for SC-13"
          }
         ]
        },
@@ -4854,6 +4878,36 @@
       "value": "ID.AM-02"
      },
      {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.RA-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-09"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.RA-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.PS-01"
+     },
+     {
       "name": "ztmm-2.0",
       "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
       "value": "Devices: Asset & Supply Chain Risk Management"
@@ -4913,14 +4967,26 @@
       "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
       "implemented-requirements": [
        {
-        "uuid": "e02e68e3-9224-5f76-ad5b-5f5de5826331",
-        "control-id": "cm-8",
-        "description": "Discovers hardware, software and cloud tenants. Use case: Inventory every component, agents included. Evidence: Inventory completeness against discovery.",
+        "uuid": "94bcd930-bcdb-55f0-83c5-06afc333e447",
+        "control-id": "si-3",
+        "description": "Supports: Block malicious code on endpoints. Use case: Block malicious code on endpoints. Evidence: Endpoint coverage; detections; risk-based denials.",
         "links": [
          {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-8",
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-3",
           "rel": "reference",
-          "text": "Use case for CM-8"
+          "text": "Use case for SI-3"
+         }
+        ]
+       },
+       {
+        "uuid": "fd9ff9b9-f7b1-5b05-a042-4e1d6eb33452",
+        "control-id": "ra-5",
+        "description": "Ties findings to inventory. Use case: Scan for vulnerabilities, identity infrastructure included. Evidence: Scan coverage and results.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-5",
+          "rel": "reference",
+          "text": "Use case for RA-5"
          }
         ]
        },
@@ -4933,6 +4999,90 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
           "rel": "reference",
           "text": "Use case for CA-7"
+         }
+        ]
+       },
+       {
+        "uuid": "8e397f2e-d708-58e9-a5de-3d521dcce0ce",
+        "control-id": "au-13",
+        "description": "Finds exposed services and stores that should not be public. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
+          "rel": "reference",
+          "text": "Use case for AU-13"
+         }
+        ]
+       },
+       {
+        "uuid": "30b0c16e-2926-51b6-8e7f-01c72eb754cf",
+        "control-id": "ra-3",
+        "description": "Finds the assets and services in scope. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
+          "rel": "reference",
+          "text": "Use case for RA-3"
+         }
+        ]
+       },
+       {
+        "uuid": "c0365ead-2e83-51a6-aede-d33c6881bfe4",
+        "control-id": "sc-7",
+        "description": "Supports: Protect boundaries around each resource. Use case: Protect boundaries around each resource. Evidence: Enforcement point placement; exposed services.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7",
+          "rel": "reference",
+          "text": "Use case for SC-7"
+         }
+        ]
+       },
+       {
+        "uuid": "94c89d57-9457-561b-942b-03e8c22d2173",
+        "control-id": "si-4",
+        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
+          "rel": "reference",
+          "text": "Use case for SI-4"
+         }
+        ]
+       },
+       {
+        "uuid": "94edcc9d-6348-5a06-9399-7410608de3be",
+        "control-id": "cm-2",
+        "description": "Supports: Maintain baseline configurations. Use case: Maintain baseline configurations. Evidence: Baselines; drift reports.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-2",
+          "rel": "reference",
+          "text": "Use case for CM-2"
+         }
+        ]
+       },
+       {
+        "uuid": "e31f63f1-024c-572a-825c-74b2b985946e",
+        "control-id": "cm-6",
+        "description": "Supports: Enforce secure configuration settings, identity systems included. Use case: Enforce secure configuration settings, identity systems included. Evidence: Configuration scans; SCuBA results.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-6",
+          "rel": "reference",
+          "text": "Use case for CM-6"
+         }
+        ]
+       },
+       {
+        "uuid": "e02e68e3-9224-5f76-ad5b-5f5de5826331",
+        "control-id": "cm-8",
+        "description": "Discovers hardware, software and cloud tenants. Use case: Inventory every component, agents included. Evidence: Inventory completeness against discovery.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-8",
+          "rel": "reference",
+          "text": "Use case for CM-8"
          }
         ]
        },
@@ -5548,6 +5698,21 @@
       "value": "RS.MI-02"
      },
      {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "PR.IR-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.AM-03"
+     },
+     {
       "name": "ztmm-2.0",
       "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
       "value": "Devices: Device Threat Protection"
@@ -5904,6 +6069,42 @@
           "text": "Use case for SI-7"
          }
         ]
+       },
+       {
+        "uuid": "cf41db74-8290-5260-8fab-12db332cc97d",
+        "control-id": "au-13",
+        "description": "Flags cloud workloads exposing data or secrets. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
+          "rel": "reference",
+          "text": "Use case for AU-13"
+         }
+        ]
+       },
+       {
+        "uuid": "fc0a2c23-5a08-501c-9760-efaac9af6c46",
+        "control-id": "sc-3",
+        "description": "Isolates security agents from the workloads they protect. Use case: Isolate security functions from everything else. Evidence: Isolation configuration; integrity test results.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-3",
+          "rel": "reference",
+          "text": "Use case for SC-3"
+         }
+        ]
+       },
+       {
+        "uuid": "69e5783b-4501-537f-b0df-a2f8bd0c49e8",
+        "control-id": "sc-39",
+        "description": "Enforces process and container isolation on endpoints and workloads. Use case: Keep each process in its own execution domain. Evidence: Isolation settings; runtime findings.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-39",
+          "rel": "reference",
+          "text": "Use case for SC-39"
+         }
+        ]
        }
       ]
      }
@@ -5940,6 +6141,31 @@
       "name": "csf-2.0",
       "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
       "value": "ID.RA-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.AM-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.IM-02"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.IM-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.AM-02"
      },
      {
       "name": "csf-2.0",
@@ -6016,6 +6242,66 @@
       "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
       "implemented-requirements": [
        {
+        "uuid": "03c87912-4861-5929-bb7b-032a54278bed",
+        "control-id": "ac-4",
+        "description": "Supports: Control where information can flow. Use case: Control where information can flow. Evidence: Flow policies; blocked flows.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-4",
+          "rel": "reference",
+          "text": "Use case for AC-4"
+         }
+        ]
+       },
+       {
+        "uuid": "dc4d6853-4b7e-5d3d-9baa-c2bbe19f50e7",
+        "control-id": "ca-2",
+        "description": "Assesses the controls the architecture relies on, including access enforcement paths. Use case: Assess whether zero trust controls work as intended. Evidence: Assessment plan and report; control validation test results; POA&M entries.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-2",
+          "rel": "reference",
+          "text": "Use case for CA-2"
+         }
+        ]
+       },
+       {
+        "uuid": "5de004c1-ba93-5896-996c-14b29b940b37",
+        "control-id": "ca-7",
+        "description": "Adds vulnerability and configuration findings. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
+          "rel": "reference",
+          "text": "Use case for CA-7"
+         }
+        ]
+       },
+       {
+        "uuid": "1eee039b-52fe-56f7-8bae-6052eb6c7d91",
+        "control-id": "si-4",
+        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
+          "rel": "reference",
+          "text": "Use case for SI-4"
+         }
+        ]
+       },
+       {
+        "uuid": "468111b9-18d6-5de2-a3c6-0a8a8d618076",
+        "control-id": "si-10",
+        "description": "Tests that identity functions reject malformed or malicious input. Use case: Validate inputs to identity and access functions. Evidence: Validation tests; rejected-input logs.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-10",
+          "rel": "reference",
+          "text": "Use case for SI-10"
+         }
+        ]
+       },
+       {
         "uuid": "4e2dd9b0-105f-56b8-9a18-46839d57d1a0",
         "control-id": "ac-2",
         "description": "Supports: Manage every account from request to removal. Use case: Manage every account from request to removal. Evidence: Account inventory with owners; approval records; review results; removed-account log.",
@@ -6072,6 +6358,30 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-5",
           "rel": "reference",
           "text": "Use case for RA-5"
+         }
+        ]
+       },
+       {
+        "uuid": "2cd3e4c4-17c2-5188-bae3-231aa20f9118",
+        "control-id": "pl-9",
+        "description": "Checks one central configuration baseline across cloud accounts. Use case: Manage security settings centrally across clouds. Evidence: Central policy baseline; drift findings.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PL-9",
+          "rel": "reference",
+          "text": "Use case for PL-9"
+         }
+        ]
+       },
+       {
+        "uuid": "48d2bdcb-3b23-5848-a41e-b0e74ab26618",
+        "control-id": "pm-5",
+        "description": "Supports: Keep an agency-wide system inventory. Use case: Keep an agency-wide system inventory. Evidence: System inventory; reconciliation with CDM.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PM-5",
+          "rel": "reference",
+          "text": "Use case for PM-5"
          }
         ]
        },
@@ -6140,6 +6450,21 @@
      {
       "name": "csf-2.0",
       "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "ID.AM-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-03"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-01"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
       "value": "PR.PS-04"
      },
      {
@@ -6191,6 +6516,90 @@
       "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
       "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
       "implemented-requirements": [
+       {
+        "uuid": "2b11d415-1491-588b-b903-793b2e99d56d",
+        "control-id": "ac-2",
+        "description": "Supports: Manage every account from request to removal. Use case: Manage every account from request to removal. Evidence: Account inventory with owners; approval records; review results; removed-account log.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2",
+          "rel": "reference",
+          "text": "Use case for AC-2"
+         }
+        ]
+       },
+       {
+        "uuid": "0d5596a0-84f2-59c8-b6e2-13352d310cb0",
+        "control-id": "ac-4",
+        "description": "Supports: Control where information can flow. Use case: Control where information can flow. Evidence: Flow policies; blocked flows.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-4",
+          "rel": "reference",
+          "text": "Use case for AC-4"
+         }
+        ]
+       },
+       {
+        "uuid": "7fdb8528-6a07-5a29-aeab-203a5adaa828",
+        "control-id": "ca-7",
+        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
+          "rel": "reference",
+          "text": "Use case for CA-7"
+         }
+        ]
+       },
+       {
+        "uuid": "93c4691d-c6f1-591e-9ce1-0fba0a31bcaa",
+        "control-id": "si-4",
+        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
+          "rel": "reference",
+          "text": "Use case for SI-4"
+         }
+        ]
+       },
+       {
+        "uuid": "bf334f57-9899-5615-8e24-db267c073209",
+        "control-id": "au-13",
+        "description": "Collects traffic and access records that show information leaving through unauthorized paths. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
+          "rel": "reference",
+          "text": "Use case for AU-13"
+         }
+        ]
+       },
+       {
+        "uuid": "6296ee5e-3c4a-5a81-919e-c690c44b5708",
+        "control-id": "ra-3",
+        "description": "Supports: Assess identity and access risk across the enterprise. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
+          "rel": "reference",
+          "text": "Use case for RA-3"
+         }
+        ]
+       },
+       {
+        "uuid": "59ed8e34-f3bf-5d4b-902d-6d7cef5d175e",
+        "control-id": "sc-7",
+        "description": "Supports: Protect boundaries around each resource. Use case: Protect boundaries around each resource. Evidence: Enforcement point placement; exposed services.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7",
+          "rel": "reference",
+          "text": "Use case for SC-7"
+         }
+        ]
+       },
        {
         "uuid": "256aed77-2727-5084-9b6a-7e2693b7fb73",
         "control-id": "au-2",
@@ -6946,6 +7355,11 @@
      {
       "name": "csf-2.0",
       "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
+      "value": "DE.CM-09"
+     },
+     {
+      "name": "csf-2.0",
+      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
       "value": "ID.RA-02"
      },
      {
@@ -6982,6 +7396,30 @@
       "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
       "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
       "implemented-requirements": [
+       {
+        "uuid": "04dbbb4c-b73b-55bd-8762-51d8c7d21017",
+        "control-id": "si-3",
+        "description": "Supports: Block malicious code on endpoints. Use case: Block malicious code on endpoints. Evidence: Endpoint coverage; detections; risk-based denials.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-3",
+          "rel": "reference",
+          "text": "Use case for SI-3"
+         }
+        ]
+       },
+       {
+        "uuid": "bdae198d-857f-5eb7-95d2-846cac3276f0",
+        "control-id": "si-8",
+        "description": "Supplies phishing and spam indicators so unsolicited messages are filtered at entry and exit. Use case: Block spam and phishing that targets credentials. Evidence: Filtering configuration; blocked message reports.",
+        "links": [
+         {
+          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-8",
+          "rel": "reference",
+          "text": "Use case for SI-8"
+         }
+        ]
+       },
        {
         "uuid": "b5daf398-953b-5b51-b5ca-bd4100d75ae6",
         "control-id": "pm-16",
@@ -7361,1910 +7799,6 @@
           "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-28(1)",
           "rel": "reference",
           "text": "Use case for SC-28(1)"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "0099eed0-780a-5b77-80d6-5b7a78d4d597",
-    "type": "service",
-    "title": "Security controls validation",
-    "description": "Tests that deployed controls work as intended, for example through breach and attack simulation.",
-    "purpose": "Defined in: SP 1800-35 security analytics: security controls validation",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-01"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.AM-03"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.IM-02"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.IM-03"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Cross-cutting: Governance"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=sctlv",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "a264ef77-def2-5262-ab7b-17da1d392154",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "85eb0e95-9c59-5aad-9d7a-70e8b5e909bf",
-        "control-id": "ac-4",
-        "description": "Supports: Control where information can flow. Use case: Control where information can flow. Evidence: Flow policies; blocked flows.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-4",
-          "rel": "reference",
-          "text": "Use case for AC-4"
-         }
-        ]
-       },
-       {
-        "uuid": "5a6fbaf0-15e2-5475-a927-36e6f8f618f1",
-        "control-id": "ca-2",
-        "description": "Tests the controls the architecture relies on, including access enforcement paths. Use case: Assess whether zero trust controls work as intended. Evidence: Assessment plan and report; control validation test results; POA&M entries.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-2",
-          "rel": "reference",
-          "text": "Use case for CA-2"
-         }
-        ]
-       },
-       {
-        "uuid": "aa2d5a3a-1101-5264-9195-50d62a4e27fe",
-        "control-id": "ca-7",
-        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
-          "rel": "reference",
-          "text": "Use case for CA-7"
-         }
-        ]
-       },
-       {
-        "uuid": "1cfc576a-5d8c-5e66-b6db-42b047429bb3",
-        "control-id": "si-4",
-        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
-          "rel": "reference",
-          "text": "Use case for SI-4"
-         }
-        ]
-       },
-       {
-        "uuid": "ac5a9e17-80c6-507c-8542-de93b039ad51",
-        "control-id": "si-10",
-        "description": "Tests that identity functions reject malformed or malicious input. Use case: Validate inputs to identity and access functions. Evidence: Validation tests; rejected-input logs.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-10",
-          "rel": "reference",
-          "text": "Use case for SI-10"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "238e2eca-b0ac-5476-bb5a-5ddf150bda7c",
-    "type": "service",
-    "title": "Network discovery",
-    "description": "Finds the assets and connections on enterprise networks so the inventory stays complete.",
-    "purpose": "Defined in: SP 1800-35 security analytics: network discovery",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.RA-03"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-01"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-03"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Devices: Asset & Supply Chain Risk Management"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Cross-cutting: Visibility & Analytics"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=netdisc",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "c0b0f1ca-aac7-5eaf-bfc1-a5421bce2ae0",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "3e6cae4d-f912-536c-a637-c1ce567787ef",
-        "control-id": "au-13",
-        "description": "Finds exposed services and stores that should not be public. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
-          "rel": "reference",
-          "text": "Use case for AU-13"
-         }
-        ]
-       },
-       {
-        "uuid": "3faadc3c-cab9-506b-87ce-b942b1ee085b",
-        "control-id": "ca-7",
-        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
-          "rel": "reference",
-          "text": "Use case for CA-7"
-         }
-        ]
-       },
-       {
-        "uuid": "e505d03f-52e3-540a-b21c-cca0afe309ee",
-        "control-id": "ra-3",
-        "description": "Finds the assets and services in scope. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
-          "rel": "reference",
-          "text": "Use case for RA-3"
-         }
-        ]
-       },
-       {
-        "uuid": "5d3ac1f1-5eb8-5d94-8563-026c87f59752",
-        "control-id": "sc-7",
-        "description": "Supports: Protect boundaries around each resource. Use case: Protect boundaries around each resource. Evidence: Enforcement point placement; exposed services.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7",
-          "rel": "reference",
-          "text": "Use case for SC-7"
-         }
-        ]
-       },
-       {
-        "uuid": "1fab8b53-9f01-5492-8dbf-fba3b24fcca6",
-        "control-id": "si-4",
-        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
-          "rel": "reference",
-          "text": "Use case for SI-4"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "b939c992-41f3-5a33-a0c8-13617f3767fa",
-    "type": "service",
-    "title": "Security monitoring",
-    "description": "Monitors the enterprise for security events outside the identity systems.",
-    "purpose": "Defined in: SP 1800-35 security analytics: security monitoring",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.AM-03"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-03"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Cross-cutting: Visibility & Analytics"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=secmon",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "e0531929-f11a-5838-a88d-3fc4b33b54de",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "4b281d81-1723-5f05-9af4-98d9b2245dda",
-        "control-id": "ac-2",
-        "description": "Supports: Manage every account from request to removal. Use case: Manage every account from request to removal. Evidence: Account inventory with owners; approval records; review results; removed-account log.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-2",
-          "rel": "reference",
-          "text": "Use case for AC-2"
-         }
-        ]
-       },
-       {
-        "uuid": "d77e52ef-3f89-5391-9e1c-b74e8b3d8f65",
-        "control-id": "ac-4",
-        "description": "Supports: Control where information can flow. Use case: Control where information can flow. Evidence: Flow policies; blocked flows.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-4",
-          "rel": "reference",
-          "text": "Use case for AC-4"
-         }
-        ]
-       },
-       {
-        "uuid": "d8053f3b-4181-5406-bb72-5d08180f8722",
-        "control-id": "ca-7",
-        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
-          "rel": "reference",
-          "text": "Use case for CA-7"
-         }
-        ]
-       },
-       {
-        "uuid": "f69baec7-6465-521d-a045-8cb742765c2e",
-        "control-id": "si-4",
-        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
-          "rel": "reference",
-          "text": "Use case for SI-4"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "53daefb9-7271-5594-bdb0-be0ad884d3ab",
-    "type": "service",
-    "title": "Application protection and response",
-    "description": "Detects and responds to attacks on running applications.",
-    "purpose": "Defined in: SP 1800-35 security analytics: application protection and response",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-09"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Applications & Workloads: Application Threat Protections"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Applications & Workloads: Application Security Testing"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=apr",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "f5f3c108-be08-5dee-b970-9007d65137d0",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "99dd0e0d-35e9-5f63-9b84-f59fee8d8fe1",
-        "control-id": "si-3",
-        "description": "Supports: Block malicious code on endpoints. Use case: Block malicious code on endpoints. Evidence: Endpoint coverage; detections; risk-based denials.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-3",
-          "rel": "reference",
-          "text": "Use case for SI-3"
-         }
-        ]
-       },
-       {
-        "uuid": "f9577317-2ab0-5b03-b9e2-9a3d649b6b12",
-        "control-id": "si-8",
-        "description": "Filters unsolicited and phishing messages at entry and exit. Use case: Block spam and phishing that targets credentials. Evidence: Filtering configuration; blocked message reports.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-8",
-          "rel": "reference",
-          "text": "Use case for SI-8"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "56a60261-611d-525f-934c-0c63cc9f3a5e",
-    "type": "service",
-    "title": "Network monitoring",
-    "description": "Watches network traffic and flows for anomalies.",
-    "purpose": "Defined in: SP 1800-35 security analytics: network monitoring",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Networks: Network Traffic Management"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Cross-cutting: Visibility & Analytics"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=netmon",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "c40c4990-e325-571b-af5b-4d031b7fa112",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "911f15da-f726-51d4-b586-20e28bbcbeed",
-        "control-id": "au-13",
-        "description": "Watches traffic for information leaving through unauthorized paths. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
-          "rel": "reference",
-          "text": "Use case for AU-13"
-         }
-        ]
-       },
-       {
-        "uuid": "b3b6281b-b443-57b9-9462-2121f747f740",
-        "control-id": "ca-7",
-        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
-          "rel": "reference",
-          "text": "Use case for CA-7"
-         }
-        ]
-       },
-       {
-        "uuid": "116b7163-74f0-55a8-8b3e-7f7b285e07ff",
-        "control-id": "ra-3",
-        "description": "Supports: Assess identity and access risk across the enterprise. Use case: Assess identity and access risk across the enterprise. Evidence: Risk assessment report; risk register entries.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-3",
-          "rel": "reference",
-          "text": "Use case for RA-3"
-         }
-        ]
-       },
-       {
-        "uuid": "23264571-92ee-5e05-bd5f-4b995e7b2d8c",
-        "control-id": "sc-7",
-        "description": "Supports: Protect boundaries around each resource. Use case: Protect boundaries around each resource. Evidence: Enforcement point placement; exposed services.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7",
-          "rel": "reference",
-          "text": "Use case for SC-7"
-         }
-        ]
-       },
-       {
-        "uuid": "0fe84bf1-ecd0-5666-a374-c63fadceea9f",
-        "control-id": "si-4",
-        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
-          "rel": "reference",
-          "text": "Use case for SI-4"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "dc4ecc12-1334-5e67-92a7-d1930f353389",
-    "type": "service",
-    "title": "Traffic inspection",
-    "description": "Inspects traffic content, including decrypted sessions, for threats and policy violations.",
-    "purpose": "Defined in: SP 1800-35 security analytics: traffic inspection",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Networks: Network Traffic Management"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=tinsp",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "9d85c17f-9c37-55e4-be9a-1e146f3541c7",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "71898356-e206-5867-a061-9f73ad617bb0",
-        "control-id": "ca-7",
-        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
-          "rel": "reference",
-          "text": "Use case for CA-7"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "6a3664b1-dec6-53ea-87bd-ca49c50d5846",
-    "type": "service",
-    "title": "Endpoint monitoring",
-    "description": "Collects endpoint telemetry for analytics, beyond what EDR acts on locally.",
-    "purpose": "Defined in: SP 1800-35 security analytics: endpoint monitoring",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-09"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Devices: Policy Enforcement & Compliance Monitoring"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epmon",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "c7f6466b-bb14-5b00-b752-d6b779b2b50d",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "36a8ac2c-19ee-55f7-a843-195d555d9905",
-        "control-id": "ca-7",
-        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
-          "rel": "reference",
-          "text": "Use case for CA-7"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "308ccf74-e4a2-5af3-b28e-faf8350d1025",
-    "type": "service",
-    "title": "Firmware assurance",
-    "description": "Verifies device firmware integrity as an input to device trust.",
-    "purpose": "Defined in: SP 1800-35 security analytics: firmware assurance",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Devices: Device Threat Protection"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=fwa",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "02e0b97c-219f-593f-93c3-9fe25b44f0b0",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": []
-     }
-    ]
-   },
-   {
-    "uuid": "a947936c-cac1-54fe-bbbd-773c8945500b",
-    "type": "service",
-    "title": "Centralized management",
-    "description": "Manages the configuration of the security tools themselves from one place.",
-    "purpose": "Defined in: SP 1800-35 security analytics: centralized management",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Cross-cutting: Automation & Orchestration"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cmgmt",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "035ae90e-c4d4-50c4-9643-58bf7856b410",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": []
-     }
-    ]
-   },
-   {
-    "uuid": "f1a90542-96d2-5a88-b3c5-91748e8afc6e",
-    "type": "service",
-    "title": "Data integrity",
-    "description": "Detects and prevents unauthorized change to data.",
-    "purpose": "Defined in: SP 1800-35 data security: data integrity",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Data and protection"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "pep"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Data: Data Access"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=dinteg",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "769e1cf7-32e2-5e3f-93ff-93c9e0d1aa81",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": []
-     }
-    ]
-   },
-   {
-    "uuid": "2c18c1e8-3c69-531c-b7bd-2e577619a90c",
-    "type": "service",
-    "title": "Data availability",
-    "description": "Keeps data available through backup, replication and recovery.",
-    "purpose": "Defined in: SP 1800-35 data security: data availability",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Data and protection"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "pep"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Data: Data Availability"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=davail",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "5b2f250f-56a9-5efc-ba69-e48c8ea3fb8b",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": []
-     }
-    ]
-   },
-   {
-    "uuid": "abd385b7-a587-59f7-bbc7-8d6b4e08273f",
-    "type": "service",
-    "title": "Data auditing and compliance",
-    "description": "Audits data access and checks it against compliance requirements.",
-    "purpose": "Defined in: SP 1800-35 data security: auditing and compliance",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Cross-cutting: Governance"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=daudit",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "59c971f8-2c76-5b5f-b630-4d5c38ea6705",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": []
-     }
-    ]
-   },
-   {
-    "uuid": "1336f07e-0689-55d4-9e8a-4ae66fd7e07f",
-    "type": "service",
-    "title": "Application connector",
-    "description": "Connects private applications to the enforcement point without exposing them to the network.",
-    "purpose": "Defined in: SP 1800-35 resource protection: application connector",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Data and protection"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "pep"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.IR-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Applications & Workloads: Accessible Applications"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Applications & Workloads: Application Access"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=appcon",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "37310670-7fd4-556e-aedf-efc8b1282014",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "1957bd18-e3d2-52ea-99fc-b5546bd7909c",
-        "control-id": "sc-7",
-        "description": "Supports: Protect boundaries around each resource. Use case: Protect boundaries around each resource. Evidence: Enforcement point placement; exposed services.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7",
-          "rel": "reference",
-          "text": "Use case for SC-7"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "ffb547ae-a427-5b31-b69b-f243c065a5b7",
-    "type": "service",
-    "title": "Cloud workload protection",
-    "description": "Protects cloud workloads at runtime and reports their state.",
-    "purpose": "Defined in: SP 1800-35 resource protection: cloud workload protection",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Execution"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-01"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.IR-01"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.DS-02"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.AM-03"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "RS.MI-01"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "RS.MI-02"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.PS-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Applications & Workloads: Application Threat Protections"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cwp",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "9224b955-b8a5-586b-a726-11881306b1f4",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "c18ddf6c-1155-58d5-b261-642afe70ada1",
-        "control-id": "au-13",
-        "description": "Flags cloud workloads exposing data or secrets. Use case: Watch for agency information disclosed outside the agency. Evidence: Monitoring schedule and sources; disclosure findings and response tickets.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AU-13",
-          "rel": "reference",
-          "text": "Use case for AU-13"
-         }
-        ]
-       },
-       {
-        "uuid": "657d46a2-6cb0-5e37-bf5f-d3a8977f558e",
-        "control-id": "cm-7",
-        "description": "Removes unneeded functions from cloud workloads. Use case: Run only the functions, ports and services each system needs. Evidence: Approved function lists; scan results; allowlist policy.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-7",
-          "rel": "reference",
-          "text": "Use case for CM-7"
-         }
-        ]
-       },
-       {
-        "uuid": "4129d9f2-8aff-5b8f-9fc4-e72657089e9c",
-        "control-id": "ir-4",
-        "description": "Supports: Handle identity incidents end to end. Use case: Handle identity incidents end to end. Evidence: Playbooks; incident records with containment steps.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=IR-4",
-          "rel": "reference",
-          "text": "Use case for IR-4"
-         }
-        ]
-       },
-       {
-        "uuid": "6d126979-e17a-530a-992d-d905cbe9b1dc",
-        "control-id": "sc-3",
-        "description": "Isolates security agents from the workloads they protect. Use case: Isolate security functions from everything else. Evidence: Isolation configuration; integrity test results.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-3",
-          "rel": "reference",
-          "text": "Use case for SC-3"
-         }
-        ]
-       },
-       {
-        "uuid": "b5edb43d-c215-5d3b-9083-421046d32125",
-        "control-id": "sc-39",
-        "description": "Enforces process and container isolation. Use case: Keep each process in its own execution domain. Evidence: Isolation settings; runtime findings.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-39",
-          "rel": "reference",
-          "text": "Use case for SC-39"
-         }
-        ]
-       },
-       {
-        "uuid": "69b2e0b2-f030-58f1-a504-4b8c3375cc2d",
-        "control-id": "si-4",
-        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
-          "rel": "reference",
-          "text": "Use case for SI-4"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "d52a01cd-e590-53aa-9d72-7ffc892fc4d8",
-    "type": "service",
-    "title": "Cloud security posture management",
-    "description": "Finds misconfiguration in cloud accounts and services.",
-    "purpose": "Defined in: SP 1800-35 resource protection: cloud security posture management",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Observability"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.AM-02"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.RA-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Devices: Policy Enforcement & Compliance Monitoring"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Cross-cutting: Governance"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cspm",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 general ZTA reference architecture; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "b37299af-b807-5ebb-b61b-69a6e34b0c75",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "b8083374-93b1-57e9-a255-afb61f87d701",
-        "control-id": "pl-9",
-        "description": "Applies and checks one central baseline across cloud accounts. Use case: Manage security settings centrally across clouds. Evidence: Central policy baseline; drift findings.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PL-9",
-          "rel": "reference",
-          "text": "Use case for PL-9"
-         }
-        ]
-       },
-       {
-        "uuid": "f8e58f01-c711-57a3-9c5b-1a52d62d409a",
-        "control-id": "ca-7",
-        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
-          "rel": "reference",
-          "text": "Use case for CA-7"
-         }
-        ]
-       },
-       {
-        "uuid": "b97b153c-2d84-5e19-865f-d85135166af0",
-        "control-id": "pm-5",
-        "description": "Supports: Keep an agency-wide system inventory. Use case: Keep an agency-wide system inventory. Evidence: System inventory; reconciliation with CDM.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=PM-5",
-          "rel": "reference",
-          "text": "Use case for PM-5"
-         }
-        ]
-       },
-       {
-        "uuid": "95adc9a3-7672-579a-9ee5-b67cfb6643d8",
-        "control-id": "ra-5",
-        "description": "Supports: Scan for vulnerabilities, identity infrastructure included. Use case: Scan for vulnerabilities, identity infrastructure included. Evidence: Scan coverage and results.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-5",
-          "rel": "reference",
-          "text": "Use case for RA-5"
-         }
-        ]
-       },
-       {
-        "uuid": "bf900c24-53e8-55be-a700-061360191e77",
-        "control-id": "si-4",
-        "description": "Supports: Monitor systems for attacks and misuse. Use case: Monitor systems for attacks and misuse. Evidence: Monitoring coverage; signals used in access policy.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-4",
-          "rel": "reference",
-          "text": "Use case for SI-4"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "362218e1-3451-5f27-ad09-147be7f42be4",
-    "type": "service",
-    "title": "Endpoint compliance",
-    "description": "Checks that devices meet configuration and security policy before and during access.",
-    "purpose": "Defined in: SP 1800-35 Volume E mappings: Endpoint security: endpoint compliance",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Execution"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.AM-01"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.AM-02"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ID.RA-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Devices: Policy Enforcement & Compliance Monitoring"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=epcomp",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "d39bf4a7-a282-5071-ad59-3b30e572a717",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "3d22642d-0ea3-5ea5-a0b4-1ebae6aeadc8",
-        "control-id": "si-3",
-        "description": "Supports: Block malicious code on endpoints. Use case: Block malicious code on endpoints. Evidence: Endpoint coverage; detections; risk-based denials.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SI-3",
-          "rel": "reference",
-          "text": "Use case for SI-3"
-         }
-        ]
-       },
-       {
-        "uuid": "7acefe11-8d4f-5c1c-be11-82cbf3322317",
-        "control-id": "ra-5",
-        "description": "Supports: Scan for vulnerabilities, identity infrastructure included. Use case: Scan for vulnerabilities, identity infrastructure included. Evidence: Scan coverage and results.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=RA-5",
-          "rel": "reference",
-          "text": "Use case for RA-5"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "43240510-71f1-5c53-a880-7842b87c56b9",
-    "type": "service",
-    "title": "PaaS and Kubernetes security",
-    "description": "Secures platform services and container orchestration that host workloads.",
-    "purpose": "Defined in: SP 1800-35 Volume E mappings: Resource protection: PaaS/Kubernetes security",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Execution"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.IR-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Applications & Workloads: Application Threat Protections"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=paas",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "1aadf6ae-b73d-5d68-bb6a-637063d2f06a",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "6bbf2640-7999-55b9-8b55-c7a994ac78e5",
-        "control-id": "sc-7",
-        "description": "Supports: Protect boundaries around each resource. Use case: Protect boundaries around each resource. Evidence: Enforcement point placement; exposed services.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-7",
-          "rel": "reference",
-          "text": "Use case for SC-7"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "ad36d915-4a57-5815-93ff-a25af0676f11",
-    "type": "service",
-    "title": "Remote connectivity",
-    "description": "Provides the remote access path (VPN or ZTNA client) that the enforcement point controls.",
-    "purpose": "Defined in: SP 1800-35 Volume E mappings: General: remote connectivity",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Data and protection"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "pep"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.IR-01"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.DS-02"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "DE.CM-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Networks: Network Traffic Management"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=remcon",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "318d28f8-c267-56fb-a557-8c6320761c47",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "0088c704-30da-5e7a-8185-46b9d4d81395",
-        "control-id": "ac-17",
-        "description": "Supports: Control remote access without a VPN-only perimeter. Use case: Control remote access without a VPN-only perimeter. Evidence: Remote access methods; enforcement point policies; connection logs.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-17",
-          "rel": "reference",
-          "text": "Use case for AC-17"
-         }
-        ]
-       },
-       {
-        "uuid": "1f300fcc-996a-553a-9e42-28f847464c53",
-        "control-id": "ac-20",
-        "description": "Brokers the session without extending the network to the external system. Use case: Govern access from systems the agency does not own or manage. Evidence: Terms of use or agreements for external systems; session policies for unmanaged devices; access logs.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=AC-20",
-          "rel": "reference",
-          "text": "Use case for AC-20"
-         }
-        ]
-       },
-       {
-        "uuid": "64e5a512-a49b-58f8-bf2e-9e6dda6af370",
-        "control-id": "ca-7",
-        "description": "Supports: Monitor controls continuously. Use case: Monitor controls continuously. Evidence: Continuous monitoring strategy; dashboards; ongoing authorization decisions.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CA-7",
-          "rel": "reference",
-          "text": "Use case for CA-7"
-         }
-        ]
-       },
-       {
-        "uuid": "0d7546d0-5874-57c5-927b-4c52fcb5309b",
-        "control-id": "sc-8",
-        "description": "Supports: Protect data in transit. Use case: Protect data in transit. Evidence: Protocols and cipher settings per interface.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-8",
-          "rel": "reference",
-          "text": "Use case for SC-8"
-         }
-        ]
-       },
-       {
-        "uuid": "1316def7-ddfa-558e-ac6d-a2a6a8788355",
-        "control-id": "sc-13",
-        "description": "Supports: Use approved cryptography, including post-quantum. Use case: Use approved cryptography, including post-quantum. Evidence: Algorithms in use; migration plan.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-13",
-          "rel": "reference",
-          "text": "Use case for SC-13"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "fcd3e8a2-ec28-5a7f-a5e6-1a96ea1bba7d",
-    "type": "service",
-    "title": "Configuration management",
-    "description": "Holds and enforces approved configurations for systems and devices.",
-    "purpose": "Defined in: SP 1800-35 Volume E mappings: General: configuration management",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Governance"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.PS-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Devices: Policy Enforcement & Compliance Monitoring"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=cfgmgmt",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "d1cc1d19-019f-5f43-a19c-4f4fd6b0f63a",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "0e20b303-2206-5f83-8f22-838944396566",
-        "control-id": "cm-2",
-        "description": "Supports: Maintain baseline configurations. Use case: Maintain baseline configurations. Evidence: Baselines; drift reports.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-2",
-          "rel": "reference",
-          "text": "Use case for CM-2"
-         }
-        ]
-       },
-       {
-        "uuid": "27d6db90-b0e5-56e2-8d3b-ba90a9be30a4",
-        "control-id": "cm-6",
-        "description": "Supports: Enforce secure configuration settings, identity systems included. Use case: Enforce secure configuration settings, identity systems included. Evidence: Configuration scans; SCuBA results.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-6",
-          "rel": "reference",
-          "text": "Use case for CM-6"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "6b31bddd-c692-5399-b968-495542647c27",
-    "type": "service",
-    "title": "Secure admin workstation",
-    "description": "Hardened workstation used only for administrative tasks.",
-    "purpose": "Defined in: SP 1800-35 Volume E mappings: General: secure admin workstation",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Execution"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.PS-01"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Devices: Device Threat Protection"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=saw",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "51bd906e-18e6-50ad-b48c-b2651df6ed26",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "b65f6d4c-67c6-514f-b444-a8ff2742acd1",
-        "control-id": "cm-7",
-        "description": "Gives administrators a locked-down workstation that runs only admin tools. Use case: Run only the functions, ports and services each system needs. Evidence: Approved function lists; scan results; allowlist policy.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=CM-7",
-          "rel": "reference",
-          "text": "Use case for CM-7"
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "uuid": "e9381866-5f6f-5839-8013-f4dcf133cd52",
-    "type": "service",
-    "title": "Virtual desktop",
-    "description": "Hosted desktop that keeps data and sessions off the user's device.",
-    "purpose": "Defined in: SP 1800-35 Volume E mappings: General: virtual desktop",
-    "props": [
-     {
-      "name": "plane",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Execution"
-     },
-     {
-      "name": "sp800-207-role",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "ds"
-     },
-     {
-      "name": "ficam-scope",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "outside"
-     },
-     {
-      "name": "csf-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "PR.DS-02"
-     },
-     {
-      "name": "ztmm-2.0",
-      "ns": "https://frankiebrig-cis.github.io/federal-identity-security/ns",
-      "value": "Applications & Workloads: Application Access"
-     }
-    ],
-    "links": [
-     {
-      "href": "https://frankiebrig-cis.github.io/federal-identity-security/architecture/#c=vdi",
-      "rel": "reference",
-      "text": "Architecture Explorer"
-     },
-     {
-      "href": "https://doi.org/10.6028/NIST.SP.1800-35",
-      "rel": "reference",
-      "text": "Defines it: SP 1800-35, Implementing a Zero Trust Architecture. Listed in the SP 1800-35 Volume E reference architecture mappings; placeholder until mapped"
-     },
-     {
-      "href": "https://www.cisa.gov/zero-trust-maturity-model",
-      "rel": "reference",
-      "text": "Measures it: Zero Trust Maturity Model v2.0. ZTMM 2.0 function(s) this component would carry"
-     }
-    ],
-    "control-implementations": [
-     {
-      "uuid": "72b0c53d-efde-5a19-9fbe-de33fe6f6c94",
-      "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
-      "description": "NIST SP 800-53 Rev. 5 (Release 5.2.0) controls this architecture component carries.",
-      "implemented-requirements": [
-       {
-        "uuid": "db1eb45f-8726-5752-aee7-fcb33869fcd3",
-        "control-id": "sc-8",
-        "description": "Supports: Protect data in transit. Use case: Protect data in transit. Evidence: Protocols and cipher settings per interface.",
-        "links": [
-         {
-          "href": "https://frankiebrig-cis.github.io/federal-identity-security/use-cases/#uc=SC-8",
-          "rel": "reference",
-          "text": "Use case for SC-8"
          }
         ]
        }

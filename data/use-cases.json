@@ -2478,7 +2478,7 @@
      "action": "Treats the external system as untrusted and weighs its posture in the decision"
     },
     {
-     "component": "remcon",
+     "component": "pepnet",
      "action": "Brokers the session without extending the network to the external system"
     },
     {
@@ -2509,15 +2509,15 @@
    "trigger": "A scheduled scan or a tip suggests agency data or credentials appeared outside the agency",
    "steps": [
     {
-     "component": "netmon",
-     "action": "Watches traffic for information leaving through unauthorized paths"
+     "component": "logs",
+     "action": "Collects traffic and access records that show information leaving through unauthorized paths"
     },
     {
-     "component": "netdisc",
+     "component": "cdm",
      "action": "Finds exposed services and stores that should not be public"
     },
     {
-     "component": "cwp",
+     "component": "edr",
      "action": "Flags cloud workloads exposing data or secrets"
     }
    ],
@@ -2574,8 +2574,8 @@
    "trigger": "An assessment is due, or a component or policy changes",
    "steps": [
     {
-     "component": "sctlv",
-     "action": "Tests the controls the architecture relies on, including access enforcement paths"
+     "component": "vuln",
+     "action": "Assesses the controls the architecture relies on, including access enforcement paths"
     },
     {
      "component": "siem",
@@ -2742,12 +2742,12 @@
      "action": "Blocks unauthorized programs and services on endpoints"
     },
     {
-     "component": "cwp",
-     "action": "Removes unneeded functions from cloud workloads"
+     "component": "uem",
+     "action": "Removes unneeded functions from managed endpoints and workloads"
     },
     {
-     "component": "saw",
-     "action": "Gives administrators a locked-down workstation that runs only admin tools"
+     "component": "pam",
+     "action": "Requires administration from a locked-down workstation that runs only admin tools"
     }
    ],
    "outcome": "The attack surface shrinks to what the mission needs",
@@ -3008,8 +3008,8 @@
    "trigger": "A cloud account or service is created or changed",
    "steps": [
     {
-     "component": "cspm",
-     "action": "Applies and checks one central baseline across cloud accounts"
+     "component": "vuln",
+     "action": "Checks one central configuration baseline across cloud accounts"
     }
    ],
    "outcome": "Cloud identity and access settings are consistent and centrally governed",
@@ -3034,7 +3034,7 @@
    "trigger": "A periodic assessment, a new threat or a major change",
    "steps": [
     {
-     "component": "netdisc",
+     "component": "cdm",
      "action": "Finds the assets and services in scope"
     },
     {
@@ -3210,7 +3210,7 @@
      "action": "Configures hardware-backed isolation for security functions on devices"
     },
     {
-     "component": "cwp",
+     "component": "edr",
      "action": "Isolates security agents from the workloads they protect"
     }
    ],
@@ -3263,8 +3263,8 @@
    "trigger": "Workloads run on shared infrastructure",
    "steps": [
     {
-     "component": "cwp",
-     "action": "Enforces process and container isolation"
+     "component": "edr",
+     "action": "Enforces process and container isolation on endpoints and workloads"
     }
    ],
    "outcome": "One workload cannot read another's memory or credentials",
@@ -3373,7 +3373,7 @@
    "trigger": "A request, token or attribute arrives at an identity function",
    "steps": [
     {
-     "component": "sctlv",
+     "component": "vuln",
      "action": "Tests that identity functions reject malformed or malicious input"
     }
    ],
@@ -3426,8 +3426,8 @@
    "trigger": "A message arrives at or leaves the agency",
    "steps": [
     {
-     "component": "apr",
-     "action": "Filters unsolicited and phishing messages at entry and exit"
+     "component": "ti",
+     "action": "Supplies phishing and spam indicators so unsolicited messages are filtered at entry and exit"
     }
    ],
    "outcome": "Fewer credential-theft messages reach users",
