@@ -1,7 +1,9 @@
 Framework,Item,Title,Use case control,Use case,How it maps
+SP 800-53 Rev. 5,AC-1,Policy and Procedures,,No use case yet,
 SP 800-53 Rev. 5,AC-12,Session Termination,AC-12,End sessions when conditions are no longer met,Use case for the control
 SP 800-53 Rev. 5,AC-16,Security and Privacy Attributes,AC-16,Attach attributes that access rules can use,Use case for the control
 SP 800-53 Rev. 5,AC-17,Remote Access,AC-17,Control remote access without a VPN-only perimeter,Use case for the control
+SP 800-53 Rev. 5,AC-18,Wireless Access,,No use case yet,
 SP 800-53 Rev. 5,AC-19,Access Control for Mobile Devices,AC-19,Allow mobile devices only when they meet policy,Use case for the control
 SP 800-53 Rev. 5,AC-2,Account Management,AC-2,Manage every account from request to removal,Use case for the control
 SP 800-53 Rev. 5,AC-2(1),Automated System Account Management,AC-2(1),"Automate joiner, mover and leaver changes",Use case for the control
@@ -10,6 +12,7 @@ SP 800-53 Rev. 5,AC-2(13),Disable Accounts for High-risk Individuals,AC-2(13),Di
 SP 800-53 Rev. 5,AC-2(3),Disable Accounts,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Use case for the control
 SP 800-53 Rev. 5,AC-2(7),Privileged User Accounts,AC-2(7),Manage privileged accounts by role,Use case for the control
 SP 800-53 Rev. 5,AC-2(9),Restrictions on Use of Shared and Group Accounts,AC-2(9),End shared accounts for services and agents,Use case for the control
+SP 800-53 Rev. 5,AC-20,Use of External Systems,,No use case yet,
 SP 800-53 Rev. 5,AC-24,Access Control Decisions,AC-24,"Decide each agent tool call, not just the session",Use case for the control
 SP 800-53 Rev. 5,AC-3,Access Enforcement,AC-3,Enforce access decisions at every resource,Use case for the control
 SP 800-53 Rev. 5,AC-4,Information Flow Enforcement,AC-4,Control where information can flow,Use case for the control
@@ -21,15 +24,26 @@ SP 800-53 Rev. 5,AC-6(7),Review of User Privileges,AC-6(7),Review user privilege
 SP 800-53 Rev. 5,AC-6(9),Log Use of Privileged Functions,AC-6(9),Log every use of privileged functions,Use case for the control
 SP 800-53 Rev. 5,AU-11,Audit Record Retention,AU-11,Retain logs as long as policy requires,Use case for the control
 SP 800-53 Rev. 5,AU-12,Audit Record Generation,AU-12,Generate audit records in every component,Use case for the control
+SP 800-53 Rev. 5,AU-13,Monitoring for Information Disclosure,,No use case yet,
 SP 800-53 Rev. 5,AU-2,Event Logging,AU-2,Decide which identity events to log,Use case for the control
 SP 800-53 Rev. 5,AU-3,Content of Audit Records,AU-3,"Make every log record answer who, what, when and where",Use case for the control
 SP 800-53 Rev. 5,AU-6,"Audit Record Review, Analysis, and Reporting",AU-6,Review and analyze identity activity,Use case for the control
 SP 800-53 Rev. 5,AU-6(3),Correlate Audit Record Repositories,AU-6(3),Correlate logs across repositories,Use case for the control
+SP 800-53 Rev. 5,AU-7,Audit Record Reduction and Report Generation,,No use case yet,
+SP 800-53 Rev. 5,CA-2,Control Assessments,,No use case yet,
 SP 800-53 Rev. 5,CA-7,Continuous Monitoring,CA-7,Monitor controls continuously,Use case for the control
+SP 800-53 Rev. 5,CM-10,Software Usage Restrictions,,No use case yet,
+SP 800-53 Rev. 5,CM-11,User-installed Software,,No use case yet,
 SP 800-53 Rev. 5,CM-12,Information Location,CM-12,Know where sensitive information lives,Use case for the control
+SP 800-53 Rev. 5,CM-14,Signed Components,,No use case yet,
 SP 800-53 Rev. 5,CM-2,Baseline Configuration,CM-2,Maintain baseline configurations,Use case for the control
+SP 800-53 Rev. 5,CM-4,Impact Analyses,,No use case yet,
+SP 800-53 Rev. 5,CM-5,Access Restrictions for Change,,No use case yet,
 SP 800-53 Rev. 5,CM-6,Configuration Settings,CM-6,"Enforce secure configuration settings, identity systems included",Use case for the control
+SP 800-53 Rev. 5,CM-7,Least Functionality,,No use case yet,
 SP 800-53 Rev. 5,CM-8,System Component Inventory,CM-8,"Inventory every component, agents included",Use case for the control
+SP 800-53 Rev. 5,CP-10,System Recovery and Reconstitution,,No use case yet,
+SP 800-53 Rev. 5,IA-1,Policy and Procedures,,No use case yet,
 SP 800-53 Rev. 5,IA-11,Re-authentication,IA-11,Re-authenticate when risk or context changes,Use case for the control
 SP 800-53 Rev. 5,IA-12,Identity Proofing,IA-12,Proof a person's identity before issuing credentials,Use case for the control
 SP 800-53 Rev. 5,IA-12(2),Identity Evidence,IA-12(2),Collect identity evidence at the right strength,Use case for the control
@@ -43,6 +57,7 @@ SP 800-53 Rev. 5,IA-2(1),Multi-factor Authentication to Privileged Accounts,IA-2
 SP 800-53 Rev. 5,IA-2(12),Acceptance of PIV Credentials,IA-2(12),Accept PIV credentials,Use case for the control
 SP 800-53 Rev. 5,IA-2(2),Multi-factor Authentication to Non-privileged Accounts,IA-2(2),Require MFA for every user,Use case for the control
 SP 800-53 Rev. 5,IA-2(8),Access to Accounts — Replay Resistant,IA-2(8),Use replay-resistant authentication,Use case for the control
+SP 800-53 Rev. 5,IA-3,Device Identification and Authentication,,No use case yet,
 SP 800-53 Rev. 5,IA-4,Identifier Management,IA-4,Assign each identity a unique identifier that is never reused,Use case for the control
 SP 800-53 Rev. 5,IA-4(4),Identify User Status,IA-4(4),"Mark each person's status: employee, contractor, partner",Use case for the control
 SP 800-53 Rev. 5,IA-5,Authenticator Management,IA-5,Manage authenticators through their whole life,Use case for the control
@@ -53,48 +68,82 @@ SP 800-53 Rev. 5,IA-8(2),Acceptance of External Authenticators,IA-8(2),Accept ap
 SP 800-53 Rev. 5,IA-8(4),Use of Defined Profiles,IA-8(4),Use defined federation profiles,Use case for the control
 SP 800-53 Rev. 5,IA-9,Service Identification and Authentication,IA-9,Authenticate every service before it connects,Use case for the control
 SP 800-53 Rev. 5,IR-4,Incident Handling,IR-4,Handle identity incidents end to end,Use case for the control
+SP 800-53 Rev. 5,IR-5,Incident Monitoring,,No use case yet,
+SP 800-53 Rev. 5,MP-2,Media Access,,No use case yet,
 SP 800-53 Rev. 5,MP-3,Media Marking,MP-3,Mark controlled unclassified information,Use case for the control
+SP 800-53 Rev. 5,MP-6,Media Sanitization,,No use case yet,
+SP 800-53 Rev. 5,MP-7,Media Use,,No use case yet,
+SP 800-53 Rev. 5,PE-2,Physical Access Authorizations,,No use case yet,
+SP 800-53 Rev. 5,PL-9,Central Management,,No use case yet,
 SP 800-53 Rev. 5,PM-16,Threat Awareness Program,PM-16,Run a threat awareness program,Use case for the control
 SP 800-53 Rev. 5,PM-5,System Inventory,PM-5,Keep an agency-wide system inventory,Use case for the control
 SP 800-53 Rev. 5,PS-4,Personnel Termination,PS-4,Remove access when a person leaves,Use case for the control
 SP 800-53 Rev. 5,PS-5,Personnel Transfer,PS-5,Adjust access when a person changes roles,Use case for the control
 SP 800-53 Rev. 5,RA-2,Security Categorization,RA-2,Categorize information and systems by impact,Use case for the control
+SP 800-53 Rev. 5,RA-3,Risk Assessment,,No use case yet,
 SP 800-53 Rev. 5,RA-5,Vulnerability Monitoring and Scanning,RA-5,"Scan for vulnerabilities, identity infrastructure included",Use case for the control
 SP 800-53 Rev. 5,SA-15(13),Logging Syntax,SA-15(13),Use a defined logging format,Use case for the control
+SP 800-53 Rev. 5,SC-10,Network Disconnect,,No use case yet,
+SP 800-53 Rev. 5,SC-11,Trusted Path,,No use case yet,
 SP 800-53 Rev. 5,SC-12,Cryptographic Key Establishment and Management,SC-12,Manage cryptographic keys through their life,Use case for the control
 SP 800-53 Rev. 5,SC-13,Cryptographic Protection,SC-13,"Use approved cryptography, including post-quantum",Use case for the control
+SP 800-53 Rev. 5,SC-15,Collaborative Computing Devices and Applications,,No use case yet,
+SP 800-53 Rev. 5,SC-16,Transmission of Security and Privacy Attributes,,No use case yet,
 SP 800-53 Rev. 5,SC-17,Public Key Infrastructure Certificates,SC-17,Issue certificates under an approved policy,Use case for the control
+SP 800-53 Rev. 5,SC-18,Mobile Code,,No use case yet,
 SP 800-53 Rev. 5,SC-23,Session Authenticity,SC-23,Protect session authenticity,Use case for the control
 SP 800-53 Rev. 5,SC-28,Protection of Information at Rest,SC-28,Protect data at rest,Use case for the control
 SP 800-53 Rev. 5,SC-28(1),Cryptographic Protection,SC-28(1),Encrypt stored data that must stay confidential,Use case for the control
+SP 800-53 Rev. 5,SC-3,Security Function Isolation,,No use case yet,
+SP 800-53 Rev. 5,SC-32,System Partitioning,,No use case yet,
+SP 800-53 Rev. 5,SC-39,Process Isolation,,No use case yet,
+SP 800-53 Rev. 5,SC-4,Information in Shared System Resources,,No use case yet,
+SP 800-53 Rev. 5,SC-41,Port and I/O Device Access,,No use case yet,
+SP 800-53 Rev. 5,SC-43,Usage Restrictions,,No use case yet,
 SP 800-53 Rev. 5,SC-7,Boundary Protection,SC-7,Protect boundaries around each resource,Use case for the control
 SP 800-53 Rev. 5,SC-8,Transmission Confidentiality and Integrity,SC-8,Protect data in transit,Use case for the control
 SP 800-53 Rev. 5,SC-8(1),Cryptographic Protection,SC-8(1),Encrypt traffic with approved cryptography,Use case for the control
+SP 800-53 Rev. 5,SI-10,Information Input Validation,,No use case yet,
 SP 800-53 Rev. 5,SI-2,Flaw Remediation,SI-2,Remediate flaws in risk order,Use case for the control
 SP 800-53 Rev. 5,SI-2(7),Root Cause Analysis,SI-2(7),Find the root cause of recurring flaws,Use case for the control
 SP 800-53 Rev. 5,SI-3,Malicious Code Protection,SI-3,Block malicious code on endpoints,Use case for the control
 SP 800-53 Rev. 5,SI-4,System Monitoring,SI-4,Monitor systems for attacks and misuse,Use case for the control
 SP 800-53 Rev. 5,SI-5,"Security Alerts, Advisories, and Directives",SI-5,Act on security alerts and directives,Use case for the control
+SP 800-53 Rev. 5,SI-7,"Software, Firmware, and Information Integrity",,No use case yet,
+SP 800-53 Rev. 5,SI-8,Spam Protection,,No use case yet,
 CSF 2.0,DE.AE-02,Potentially adverse events are analyzed,AU-6,Review and analyze identity activity,Listed by the use case
 CSF 2.0,DE.AE-03,Information is correlated from multiple sources,AU-6(3),Correlate logs across repositories,Listed by the use case
+CSF 2.0,DE.AE-04,The estimated impact and scope of adverse events are understood,,No use case yet,
+CSF 2.0,DE.CM-01,Networks and network services are monitored to find potentially adverse events,,No use case yet,
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,AC-2(12),Monitor accounts for atypical use,Listed by the use case
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,AC-2(13),Disable accounts that pose high risk,Listed by the use case
 CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,SI-4,Monitor systems for attacks and misuse,Listed by the use case
 CSF 2.0,DE.CM-09,"Hardware, software and runtime environments are monitored",CA-7,Monitor controls continuously,Listed by the use case
 CSF 2.0,DE.CM-09,"Hardware, software and runtime environments are monitored",SI-3,Block malicious code on endpoints,Listed by the use case
 CSF 2.0,DE.CM-09,"Hardware, software and runtime environments are monitored",SI-4,Monitor systems for attacks and misuse,Listed by the use case
+CSF 2.0,GV.OC-03,"Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",,No use case yet,
+CSF 2.0,GV.PO,Policy,,No use case yet,
+CSF 2.0,GV.RM-03,Cybersecurity risk management activities and outcomes are included in enterprise risk management processes,,No use case yet,
+CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,No use case yet,
+CSF 2.0,GV.SC-02,"Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",,No use case yet,
 CSF 2.0,ID.AM-01,Hardware inventories are maintained,CM-8,"Inventory every component, agents included",Listed by the use case
 CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",CM-8,"Inventory every component, agents included",Listed by the use case
 CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",PM-5,Keep an agency-wide system inventory,Listed by the use case
+CSF 2.0,ID.AM-03,Representations of the organization's authorized network communication and internal and external network data flows are maintained,,No use case yet,
 CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,AC-16,Attach attributes that access rules can use,Listed by the use case
 CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,CM-12,Know where sensitive information lives,Listed by the use case
 CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,MP-3,Mark controlled unclassified information,Listed by the use case
 CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,RA-2,Categorize information and systems by impact,Listed by the use case
+CSF 2.0,ID.AM-08,"Systems, hardware, software, services, and data are managed throughout their life cycles",,No use case yet,
+CSF 2.0,ID.IM-02,"Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",,No use case yet,
+CSF 2.0,ID.IM-03,"Improvements are identified from execution of operational processes, procedures, and activities",,No use case yet,
 CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,RA-5,"Scan for vulnerabilities, identity infrastructure included",Listed by the use case
 CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,SI-2,Remediate flaws in risk order,Listed by the use case
 CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,SI-2(7),Find the root cause of recurring flaws,Listed by the use case
 CSF 2.0,ID.RA-02,Threat intelligence is received,PM-16,Run a threat awareness program,Listed by the use case
 CSF 2.0,ID.RA-02,Threat intelligence is received,SI-5,Act on security alerts and directives,Listed by the use case
+CSF 2.0,ID.RA-03,Internal and external threats to the organization are identified and recorded,,No use case yet,
+CSF 2.0,ID.RA-09,The authenticity and integrity of hardware and software are assessed prior to acquisition and use,,No use case yet,
 CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",AC-2,Manage every account from request to removal,Listed by the use case
 CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",AC-2(1),"Automate joiner, mover and leaver changes",Listed by the use case
 CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Listed by the use case
@@ -144,6 +193,7 @@ CSF 2.0,PR.DS-02,Data in transit is protected,AC-4,Control where information can
 CSF 2.0,PR.DS-02,Data in transit is protected,SC-8,Protect data in transit,Listed by the use case
 CSF 2.0,PR.DS-02,Data in transit is protected,SC-8(1),Encrypt traffic with approved cryptography,Listed by the use case
 CSF 2.0,PR.DS-02,Data in transit is protected,SC-13,"Use approved cryptography, including post-quantum",Listed by the use case
+CSF 2.0,PR.DS-10,"The confidentiality, integrity, and availability of data-in-use are protected",,No use case yet,
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,AC-4,Control where information can flow,Listed by the use case
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,AC-17,Control remote access without a VPN-only perimeter,Listed by the use case
 CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,SC-7,Protect boundaries around each resource,Listed by the use case
@@ -157,8 +207,12 @@ CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,AU-3,"Make 
 CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,AU-11,Retain logs as long as policy requires,Listed by the use case
 CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,AU-12,Generate audit records in every component,Listed by the use case
 CSF 2.0,PR.PS-04,Log records are generated for continuous monitoring,SA-15(13),Use a defined logging format,Listed by the use case
+CSF 2.0,RS.AN-03,Analysis is performed to establish what has taken place during an incident and the root cause of the incident,,No use case yet,
+CSF 2.0,RS.MA-01,The incident response plan is executed in coordination with relevant third parties once an incident is declared,,No use case yet,
+CSF 2.0,RS.MA-03,Incidents are categorized and prioritized,,No use case yet,
 CSF 2.0,RS.MI-01,Incidents are contained,AC-2(13),Disable accounts that pose high risk,Listed by the use case
 CSF 2.0,RS.MI-01,Incidents are contained,IR-4,Handle identity incidents end to end,Listed by the use case
+CSF 2.0,RS.MI-02,Incidents are eradicated,,No use case yet,
 SP 800-171 Rev 3,03.01.01,Account Management,AC-2,Manage every account from request to removal,Via SP 800-53 source controls
 SP 800-171 Rev 3,03.01.01,Account Management,AC-2(3),"Disable accounts that expire, go unused or are no longer needed",Via SP 800-53 source controls
 SP 800-171 Rev 3,03.01.01,Account Management,AC-2(13),Disable accounts that pose high risk,Via SP 800-53 source controls

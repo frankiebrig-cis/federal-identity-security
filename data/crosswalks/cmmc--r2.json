@@ -1,0 +1,561 @@
+{
+ "from": "cmmc",
+ "to": "r2",
+ "official": true,
+ "source": {
+  "name": "32 CFR 170.14(c)(3): CMMC Level 2 is the 110 security requirements of NIST SP 800-171 Rev 2",
+  "url": "https://dodcio.defense.gov/CMMC/About/"
+ },
+ "pairs": [
+  {
+   "from": "AC.L2-3.1.1",
+   "to": "3.1.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.2",
+   "to": "3.1.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.3",
+   "to": "3.1.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.4",
+   "to": "3.1.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.5",
+   "to": "3.1.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.6",
+   "to": "3.1.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.7",
+   "to": "3.1.7",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.8",
+   "to": "3.1.8",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.9",
+   "to": "3.1.9",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.10",
+   "to": "3.1.10",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.11",
+   "to": "3.1.11",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.12",
+   "to": "3.1.12",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.13",
+   "to": "3.1.13",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.14",
+   "to": "3.1.14",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.15",
+   "to": "3.1.15",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.16",
+   "to": "3.1.16",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.17",
+   "to": "3.1.17",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.18",
+   "to": "3.1.18",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.19",
+   "to": "3.1.19",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.20",
+   "to": "3.1.20",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.21",
+   "to": "3.1.21",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AC.L2-3.1.22",
+   "to": "3.1.22",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AT.L2-3.2.1",
+   "to": "3.2.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AT.L2-3.2.2",
+   "to": "3.2.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AT.L2-3.2.3",
+   "to": "3.2.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.1",
+   "to": "3.3.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.2",
+   "to": "3.3.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.3",
+   "to": "3.3.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.4",
+   "to": "3.3.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.5",
+   "to": "3.3.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.6",
+   "to": "3.3.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.7",
+   "to": "3.3.7",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.8",
+   "to": "3.3.8",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "AU.L2-3.3.9",
+   "to": "3.3.9",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.1",
+   "to": "3.4.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.2",
+   "to": "3.4.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.3",
+   "to": "3.4.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.4",
+   "to": "3.4.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.5",
+   "to": "3.4.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.6",
+   "to": "3.4.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.7",
+   "to": "3.4.7",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.8",
+   "to": "3.4.8",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CM.L2-3.4.9",
+   "to": "3.4.9",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.1",
+   "to": "3.5.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.2",
+   "to": "3.5.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.3",
+   "to": "3.5.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.4",
+   "to": "3.5.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.5",
+   "to": "3.5.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.6",
+   "to": "3.5.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.7",
+   "to": "3.5.7",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.8",
+   "to": "3.5.8",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.9",
+   "to": "3.5.9",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.10",
+   "to": "3.5.10",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IA.L2-3.5.11",
+   "to": "3.5.11",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IR.L2-3.6.1",
+   "to": "3.6.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IR.L2-3.6.2",
+   "to": "3.6.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "IR.L2-3.6.3",
+   "to": "3.6.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MA.L2-3.7.1",
+   "to": "3.7.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MA.L2-3.7.2",
+   "to": "3.7.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MA.L2-3.7.3",
+   "to": "3.7.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MA.L2-3.7.4",
+   "to": "3.7.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MA.L2-3.7.5",
+   "to": "3.7.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MA.L2-3.7.6",
+   "to": "3.7.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.1",
+   "to": "3.8.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.2",
+   "to": "3.8.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.3",
+   "to": "3.8.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.4",
+   "to": "3.8.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.5",
+   "to": "3.8.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.6",
+   "to": "3.8.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.7",
+   "to": "3.8.7",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.8",
+   "to": "3.8.8",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "MP.L2-3.8.9",
+   "to": "3.8.9",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "PS.L2-3.9.1",
+   "to": "3.9.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "PS.L2-3.9.2",
+   "to": "3.9.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "PE.L2-3.10.1",
+   "to": "3.10.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "PE.L2-3.10.2",
+   "to": "3.10.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "PE.L2-3.10.3",
+   "to": "3.10.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "PE.L2-3.10.4",
+   "to": "3.10.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "PE.L2-3.10.5",
+   "to": "3.10.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "PE.L2-3.10.6",
+   "to": "3.10.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "RA.L2-3.11.1",
+   "to": "3.11.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "RA.L2-3.11.2",
+   "to": "3.11.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "RA.L2-3.11.3",
+   "to": "3.11.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CA.L2-3.12.1",
+   "to": "3.12.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CA.L2-3.12.2",
+   "to": "3.12.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CA.L2-3.12.3",
+   "to": "3.12.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "CA.L2-3.12.4",
+   "to": "3.12.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.1",
+   "to": "3.13.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.2",
+   "to": "3.13.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.3",
+   "to": "3.13.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.4",
+   "to": "3.13.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.5",
+   "to": "3.13.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.6",
+   "to": "3.13.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.7",
+   "to": "3.13.7",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.8",
+   "to": "3.13.8",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.9",
+   "to": "3.13.9",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.10",
+   "to": "3.13.10",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.11",
+   "to": "3.13.11",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.12",
+   "to": "3.13.12",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.13",
+   "to": "3.13.13",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.14",
+   "to": "3.13.14",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.15",
+   "to": "3.13.15",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SC.L2-3.13.16",
+   "to": "3.13.16",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SI.L2-3.14.1",
+   "to": "3.14.1",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SI.L2-3.14.2",
+   "to": "3.14.2",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SI.L2-3.14.3",
+   "to": "3.14.3",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SI.L2-3.14.4",
+   "to": "3.14.4",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SI.L2-3.14.5",
+   "to": "3.14.5",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SI.L2-3.14.6",
+   "to": "3.14.6",
+   "relationship": "equivalent"
+  },
+  {
+   "from": "SI.L2-3.14.7",
+   "to": "3.14.7",
+   "relationship": "equivalent"
+  }
+ ]
+}

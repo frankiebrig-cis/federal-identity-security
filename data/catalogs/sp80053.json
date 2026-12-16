@@ -1,0 +1,9155 @@
+{
+ "framework": "sp80053",
+ "document": "sp80053",
+ "release": "5.2.0",
+ "edition": "Release 5.2.0",
+ "released": "2025-08-27",
+ "source": {
+  "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+  "sha256": "64ca6b4161de51ab6af098a7d101d326f14c95e1abf721396cd8a049e8115eeb",
+  "name": "NIST SP 800-53 Rev 5 OSCAL catalog and SP 800-53B baseline profiles"
+ },
+ "identityRule": "AC and IA families, plus controls the architecture components or use cases carry",
+ "items": [
+  {
+   "id": "AC-1",
+   "title": "Policy and Procedures",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2",
+   "title": "Account Management",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2(1)",
+   "title": "Automated System Account Management",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2(2)",
+   "title": "Automated Temporary and Emergency Account Management",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2(3)",
+   "title": "Disable Accounts",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2(4)",
+   "title": "Automated Audit Actions",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2(5)",
+   "title": "Inactivity Logout",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2(6)",
+   "title": "Dynamic Privilege Management",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "identity": true
+  },
+  {
+   "id": "AC-2(7)",
+   "title": "Privileged User Accounts",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "identity": true
+  },
+  {
+   "id": "AC-2(8)",
+   "title": "Dynamic Account Management",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "identity": true
+  },
+  {
+   "id": "AC-2(9)",
+   "title": "Restrictions on Use of Shared and Group Accounts",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "identity": true
+  },
+  {
+   "id": "AC-2(10)",
+   "title": "Shared and Group Account Credential Change",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-2(11)",
+   "title": "Usage Conditions",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2(12)",
+   "title": "Account Monitoring for Atypical Usage",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-2(13)",
+   "title": "Disable Accounts for High-risk Individuals",
+   "group": "Access Control",
+   "parent": "AC-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-3",
+   "title": "Access Enforcement",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-3(1)",
+   "title": "Restricted Access to Privileged Functions",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-3(2)",
+   "title": "Dual Authorization",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(3)",
+   "title": "Mandatory Access Control",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(4)",
+   "title": "Discretionary Access Control",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(5)",
+   "title": "Security-relevant Information",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(6)",
+   "title": "Protection of User and System Information",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-3(7)",
+   "title": "Role-based Access Control",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(8)",
+   "title": "Revocation of Access Authorizations",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(9)",
+   "title": "Controlled Release",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(10)",
+   "title": "Audited Override of Access Control Mechanisms",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(11)",
+   "title": "Restrict Access to Specific Information Types",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(12)",
+   "title": "Assert and Enforce Application Access",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(13)",
+   "title": "Attribute-based Access Control",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-3(14)",
+   "title": "Individual Access",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "baselines": [
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-3(15)",
+   "title": "Discretionary and Mandatory Access Control",
+   "group": "Access Control",
+   "parent": "AC-3",
+   "identity": true
+  },
+  {
+   "id": "AC-4",
+   "title": "Information Flow Enforcement",
+   "group": "Access Control",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-4(1)",
+   "title": "Object Security and Privacy Attributes",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(2)",
+   "title": "Processing Domains",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(3)",
+   "title": "Dynamic Information Flow Control",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(4)",
+   "title": "Flow Control of Encrypted Information",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-4(5)",
+   "title": "Embedded Data Types",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(6)",
+   "title": "Metadata",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(7)",
+   "title": "One-way Flow Mechanisms",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(8)",
+   "title": "Security and Privacy Policy Filters",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(9)",
+   "title": "Human Reviews",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(10)",
+   "title": "Enable and Disable Security or Privacy Policy Filters",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(11)",
+   "title": "Configuration of Security or Privacy Policy Filters",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(12)",
+   "title": "Data Type Identifiers",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(13)",
+   "title": "Decomposition into Policy-relevant Subcomponents",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(14)",
+   "title": "Security or Privacy Policy Filter Constraints",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(15)",
+   "title": "Detection of Unsanctioned Information",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(16)",
+   "title": "Information Transfers on Interconnected Systems",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-4(17)",
+   "title": "Domain Authentication",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(18)",
+   "title": "Security Attribute Binding",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-4(19)",
+   "title": "Validation of Metadata",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(20)",
+   "title": "Approved Solutions",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(21)",
+   "title": "Physical or Logical Separation of Information Flows",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(22)",
+   "title": "Access Only",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(23)",
+   "title": "Modify Non-releasable Information",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(24)",
+   "title": "Internal Normalized Format",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(25)",
+   "title": "Data Sanitization",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(26)",
+   "title": "Audit Filtering Actions",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(27)",
+   "title": "Redundant/Independent Filtering Mechanisms",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(28)",
+   "title": "Linear Filter Pipelines",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(29)",
+   "title": "Filter Orchestration Engines",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(30)",
+   "title": "Filter Mechanisms Using Multiple Processes",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(31)",
+   "title": "Failed Content Transfer Prevention",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-4(32)",
+   "title": "Process Requirements for Information Transfer",
+   "group": "Access Control",
+   "parent": "AC-4",
+   "identity": true
+  },
+  {
+   "id": "AC-5",
+   "title": "Separation of Duties",
+   "group": "Access Control",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-6",
+   "title": "Least Privilege",
+   "group": "Access Control",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-6(1)",
+   "title": "Authorize Access to Security Functions",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-6(2)",
+   "title": "Non-privileged Access for Nonsecurity Functions",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-6(3)",
+   "title": "Network Access to Privileged Commands",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-6(4)",
+   "title": "Separate Processing Domains",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "identity": true
+  },
+  {
+   "id": "AC-6(5)",
+   "title": "Privileged Accounts",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-6(6)",
+   "title": "Privileged Access by Non-organizational Users",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "identity": true
+  },
+  {
+   "id": "AC-6(7)",
+   "title": "Review of User Privileges",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-6(8)",
+   "title": "Privilege Levels for Code Execution",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "identity": true
+  },
+  {
+   "id": "AC-6(9)",
+   "title": "Log Use of Privileged Functions",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-6(10)",
+   "title": "Prohibit Non-privileged Users from Executing Privileged Functions",
+   "group": "Access Control",
+   "parent": "AC-6",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-7",
+   "title": "Unsuccessful Logon Attempts",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-7(1)",
+   "title": "Automatic Account Lock",
+   "group": "Access Control",
+   "parent": "AC-7",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-7(2)",
+   "title": "Purge or Wipe Mobile Device",
+   "group": "Access Control",
+   "parent": "AC-7",
+   "identity": true
+  },
+  {
+   "id": "AC-7(3)",
+   "title": "Biometric Attempt Limiting",
+   "group": "Access Control",
+   "parent": "AC-7",
+   "identity": true
+  },
+  {
+   "id": "AC-7(4)",
+   "title": "Use of Alternate Authentication Factor",
+   "group": "Access Control",
+   "parent": "AC-7",
+   "identity": true
+  },
+  {
+   "id": "AC-8",
+   "title": "System Use Notification",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-9",
+   "title": "Previous Logon Notification",
+   "group": "Access Control",
+   "identity": true
+  },
+  {
+   "id": "AC-9(1)",
+   "title": "Unsuccessful Logons",
+   "group": "Access Control",
+   "parent": "AC-9",
+   "identity": true
+  },
+  {
+   "id": "AC-9(2)",
+   "title": "Successful and Unsuccessful Logons",
+   "group": "Access Control",
+   "parent": "AC-9",
+   "identity": true
+  },
+  {
+   "id": "AC-9(3)",
+   "title": "Notification of Account Changes",
+   "group": "Access Control",
+   "parent": "AC-9",
+   "identity": true
+  },
+  {
+   "id": "AC-9(4)",
+   "title": "Additional Logon Information",
+   "group": "Access Control",
+   "parent": "AC-9",
+   "identity": true
+  },
+  {
+   "id": "AC-10",
+   "title": "Concurrent Session Control",
+   "group": "Access Control",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-11",
+   "title": "Device Lock",
+   "group": "Access Control",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-11(1)",
+   "title": "Pattern-hiding Displays",
+   "group": "Access Control",
+   "parent": "AC-11",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-12",
+   "title": "Session Termination",
+   "group": "Access Control",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-12(1)",
+   "title": "User-initiated Logouts",
+   "group": "Access Control",
+   "parent": "AC-12",
+   "identity": true
+  },
+  {
+   "id": "AC-12(2)",
+   "title": "Termination Message",
+   "group": "Access Control",
+   "parent": "AC-12",
+   "identity": true
+  },
+  {
+   "id": "AC-12(3)",
+   "title": "Timeout Warning Message",
+   "group": "Access Control",
+   "parent": "AC-12",
+   "identity": true
+  },
+  {
+   "id": "AC-13",
+   "title": "Supervision and Review — Access Control",
+   "group": "Access Control",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-14",
+   "title": "Permitted Actions Without Identification or Authentication",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-14(1)",
+   "title": "Necessary Uses",
+   "group": "Access Control",
+   "parent": "AC-14",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-15",
+   "title": "Automated Marking",
+   "group": "Access Control",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-16",
+   "title": "Security and Privacy Attributes",
+   "group": "Access Control",
+   "identity": true
+  },
+  {
+   "id": "AC-16(1)",
+   "title": "Dynamic Attribute Association",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(2)",
+   "title": "Attribute Value Changes by Authorized Individuals",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(3)",
+   "title": "Maintenance of Attribute Associations by System",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(4)",
+   "title": "Association of Attributes by Authorized Individuals",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(5)",
+   "title": "Attribute Displays on Objects to Be Output",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(6)",
+   "title": "Maintenance of Attribute Association",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(7)",
+   "title": "Consistent Attribute Interpretation",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(8)",
+   "title": "Association Techniques and Technologies",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(9)",
+   "title": "Attribute Reassignment — Regrading Mechanisms",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-16(10)",
+   "title": "Attribute Configuration by Authorized Individuals",
+   "group": "Access Control",
+   "parent": "AC-16",
+   "identity": true
+  },
+  {
+   "id": "AC-17",
+   "title": "Remote Access",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-17(1)",
+   "title": "Monitoring and Control",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-17(2)",
+   "title": "Protection of Confidentiality and Integrity Using Encryption",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-17(3)",
+   "title": "Managed Access Control Points",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-17(4)",
+   "title": "Privileged Commands and Access",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-17(5)",
+   "title": "Monitoring for Unauthorized Connections",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-17(6)",
+   "title": "Protection of Mechanism Information",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "identity": true
+  },
+  {
+   "id": "AC-17(7)",
+   "title": "Additional Protection for Security Function Access",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-17(8)",
+   "title": "Disable Nonsecure Network Protocols",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-17(9)",
+   "title": "Disconnect or Disable Access",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "identity": true
+  },
+  {
+   "id": "AC-17(10)",
+   "title": "Authenticate Remote Commands",
+   "group": "Access Control",
+   "parent": "AC-17",
+   "identity": true
+  },
+  {
+   "id": "AC-18",
+   "title": "Wireless Access",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-18(1)",
+   "title": "Authentication and Encryption",
+   "group": "Access Control",
+   "parent": "AC-18",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-18(2)",
+   "title": "Monitoring Unauthorized Connections",
+   "group": "Access Control",
+   "parent": "AC-18",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-18(3)",
+   "title": "Disable Wireless Networking",
+   "group": "Access Control",
+   "parent": "AC-18",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-18(4)",
+   "title": "Restrict Configurations by Users",
+   "group": "Access Control",
+   "parent": "AC-18",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-18(5)",
+   "title": "Antennas and Transmission Power Levels",
+   "group": "Access Control",
+   "parent": "AC-18",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-19",
+   "title": "Access Control for Mobile Devices",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-19(1)",
+   "title": "Use of Writable and Portable Storage Devices",
+   "group": "Access Control",
+   "parent": "AC-19",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-19(2)",
+   "title": "Use of Personally Owned Portable Storage Devices",
+   "group": "Access Control",
+   "parent": "AC-19",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-19(3)",
+   "title": "Use of Portable Storage Devices with No Identifiable Owner",
+   "group": "Access Control",
+   "parent": "AC-19",
+   "withdrawn": true
+  },
+  {
+   "id": "AC-19(4)",
+   "title": "Restrictions for Classified Information",
+   "group": "Access Control",
+   "parent": "AC-19",
+   "identity": true
+  },
+  {
+   "id": "AC-19(5)",
+   "title": "Full Device or Container-based Encryption",
+   "group": "Access Control",
+   "parent": "AC-19",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-20",
+   "title": "Use of External Systems",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-20(1)",
+   "title": "Limits on Authorized Use",
+   "group": "Access Control",
+   "parent": "AC-20",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-20(2)",
+   "title": "Portable Storage Devices — Restricted Use",
+   "group": "Access Control",
+   "parent": "AC-20",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-20(3)",
+   "title": "Non-organizationally Owned Systems — Restricted Use",
+   "group": "Access Control",
+   "parent": "AC-20",
+   "identity": true
+  },
+  {
+   "id": "AC-20(4)",
+   "title": "Network Accessible Storage Devices — Prohibited Use",
+   "group": "Access Control",
+   "parent": "AC-20",
+   "identity": true
+  },
+  {
+   "id": "AC-20(5)",
+   "title": "Portable Storage Devices — Prohibited Use",
+   "group": "Access Control",
+   "parent": "AC-20",
+   "identity": true
+  },
+  {
+   "id": "AC-21",
+   "title": "Information Sharing",
+   "group": "Access Control",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-21(1)",
+   "title": "Automated Decision Support",
+   "group": "Access Control",
+   "parent": "AC-21",
+   "identity": true
+  },
+  {
+   "id": "AC-21(2)",
+   "title": "Information Search and Retrieval",
+   "group": "Access Control",
+   "parent": "AC-21",
+   "identity": true
+  },
+  {
+   "id": "AC-22",
+   "title": "Publicly Accessible Content",
+   "group": "Access Control",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AC-23",
+   "title": "Data Mining Protection",
+   "group": "Access Control",
+   "identity": true
+  },
+  {
+   "id": "AC-24",
+   "title": "Access Control Decisions",
+   "group": "Access Control",
+   "identity": true
+  },
+  {
+   "id": "AC-24(1)",
+   "title": "Transmit Access Authorization Information",
+   "group": "Access Control",
+   "parent": "AC-24",
+   "identity": true
+  },
+  {
+   "id": "AC-24(2)",
+   "title": "No User or Process Identity",
+   "group": "Access Control",
+   "parent": "AC-24",
+   "identity": true
+  },
+  {
+   "id": "AC-25",
+   "title": "Reference Monitor",
+   "group": "Access Control",
+   "identity": true
+  },
+  {
+   "id": "AT-1",
+   "title": "Policy and Procedures",
+   "group": "Awareness and Training",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "AT-2",
+   "title": "Literacy Training and Awareness",
+   "group": "Awareness and Training",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "AT-2(1)",
+   "title": "Practical Exercises",
+   "group": "Awareness and Training",
+   "parent": "AT-2"
+  },
+  {
+   "id": "AT-2(2)",
+   "title": "Insider Threat",
+   "group": "Awareness and Training",
+   "parent": "AT-2",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AT-2(3)",
+   "title": "Social Engineering and Mining",
+   "group": "Awareness and Training",
+   "parent": "AT-2",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AT-2(4)",
+   "title": "Suspicious Communications and Anomalous System Behavior",
+   "group": "Awareness and Training",
+   "parent": "AT-2"
+  },
+  {
+   "id": "AT-2(5)",
+   "title": "Advanced Persistent Threat",
+   "group": "Awareness and Training",
+   "parent": "AT-2"
+  },
+  {
+   "id": "AT-2(6)",
+   "title": "Cyber Threat Environment",
+   "group": "Awareness and Training",
+   "parent": "AT-2"
+  },
+  {
+   "id": "AT-3",
+   "title": "Role-based Training",
+   "group": "Awareness and Training",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "AT-3(1)",
+   "title": "Environmental Controls",
+   "group": "Awareness and Training",
+   "parent": "AT-3"
+  },
+  {
+   "id": "AT-3(2)",
+   "title": "Physical Security Controls",
+   "group": "Awareness and Training",
+   "parent": "AT-3"
+  },
+  {
+   "id": "AT-3(3)",
+   "title": "Practical Exercises",
+   "group": "Awareness and Training",
+   "parent": "AT-3"
+  },
+  {
+   "id": "AT-3(4)",
+   "title": "Suspicious Communications and Anomalous System Behavior",
+   "group": "Awareness and Training",
+   "parent": "AT-3",
+   "withdrawn": true
+  },
+  {
+   "id": "AT-3(5)",
+   "title": "Processing Personally Identifiable Information",
+   "group": "Awareness and Training",
+   "parent": "AT-3",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "AT-4",
+   "title": "Training Records",
+   "group": "Awareness and Training",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "AT-5",
+   "title": "Contacts with Security Groups and Associations",
+   "group": "Awareness and Training",
+   "withdrawn": true
+  },
+  {
+   "id": "AT-6",
+   "title": "Training Feedback",
+   "group": "Awareness and Training"
+  },
+  {
+   "id": "AU-1",
+   "title": "Policy and Procedures",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "AU-2",
+   "title": "Event Logging",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-2(1)",
+   "title": "Compilation of Audit Records from Multiple Sources",
+   "group": "Audit and Accountability",
+   "parent": "AU-2",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-2(2)",
+   "title": "Selection of Audit Events by Component",
+   "group": "Audit and Accountability",
+   "parent": "AU-2",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-2(3)",
+   "title": "Reviews and Updates",
+   "group": "Audit and Accountability",
+   "parent": "AU-2",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-2(4)",
+   "title": "Privileged Functions",
+   "group": "Audit and Accountability",
+   "parent": "AU-2",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-3",
+   "title": "Content of Audit Records",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-3(1)",
+   "title": "Additional Audit Information",
+   "group": "Audit and Accountability",
+   "parent": "AU-3",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-3(2)",
+   "title": "Centralized Management of Planned Audit Record Content",
+   "group": "Audit and Accountability",
+   "parent": "AU-3",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-3(3)",
+   "title": "Limit Personally Identifiable Information Elements",
+   "group": "Audit and Accountability",
+   "parent": "AU-3",
+   "baselines": [
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-4",
+   "title": "Audit Log Storage Capacity",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AU-4(1)",
+   "title": "Transfer to Alternate Storage",
+   "group": "Audit and Accountability",
+   "parent": "AU-4"
+  },
+  {
+   "id": "AU-5",
+   "title": "Response to Audit Logging Process Failures",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AU-5(1)",
+   "title": "Storage Capacity Warning",
+   "group": "Audit and Accountability",
+   "parent": "AU-5",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "AU-5(2)",
+   "title": "Real-time Alerts",
+   "group": "Audit and Accountability",
+   "parent": "AU-5",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "AU-5(3)",
+   "title": "Configurable Traffic Volume Thresholds",
+   "group": "Audit and Accountability",
+   "parent": "AU-5"
+  },
+  {
+   "id": "AU-5(4)",
+   "title": "Shutdown on Failure",
+   "group": "Audit and Accountability",
+   "parent": "AU-5"
+  },
+  {
+   "id": "AU-5(5)",
+   "title": "Alternate Audit Logging Capability",
+   "group": "Audit and Accountability",
+   "parent": "AU-5"
+  },
+  {
+   "id": "AU-6",
+   "title": "Audit Record Review, Analysis, and Reporting",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-6(1)",
+   "title": "Automated Process Integration",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-6(2)",
+   "title": "Automated Security Alerts",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-6(3)",
+   "title": "Correlate Audit Record Repositories",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-6(4)",
+   "title": "Central Review and Analysis",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "identity": true
+  },
+  {
+   "id": "AU-6(5)",
+   "title": "Integrated Analysis of Audit Records",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-6(6)",
+   "title": "Correlation with Physical Monitoring",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-6(7)",
+   "title": "Permitted Actions",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "identity": true
+  },
+  {
+   "id": "AU-6(8)",
+   "title": "Full Text Analysis of Privileged Commands",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "identity": true
+  },
+  {
+   "id": "AU-6(9)",
+   "title": "Correlation with Information from Nontechnical Sources",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "identity": true
+  },
+  {
+   "id": "AU-6(10)",
+   "title": "Audit Level Adjustment",
+   "group": "Audit and Accountability",
+   "parent": "AU-6",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-7",
+   "title": "Audit Record Reduction and Report Generation",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AU-7(1)",
+   "title": "Automatic Processing",
+   "group": "Audit and Accountability",
+   "parent": "AU-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AU-7(2)",
+   "title": "Automatic Sort and Search",
+   "group": "Audit and Accountability",
+   "parent": "AU-7",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-8",
+   "title": "Time Stamps",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AU-8(1)",
+   "title": "Synchronization with Authoritative Time Source",
+   "group": "Audit and Accountability",
+   "parent": "AU-8",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-8(2)",
+   "title": "Secondary Authoritative Time Source",
+   "group": "Audit and Accountability",
+   "parent": "AU-8",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-9",
+   "title": "Protection of Audit Information",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AU-9(1)",
+   "title": "Hardware Write-once Media",
+   "group": "Audit and Accountability",
+   "parent": "AU-9"
+  },
+  {
+   "id": "AU-9(2)",
+   "title": "Store on Separate Physical Systems or Components",
+   "group": "Audit and Accountability",
+   "parent": "AU-9",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "AU-9(3)",
+   "title": "Cryptographic Protection",
+   "group": "Audit and Accountability",
+   "parent": "AU-9",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "AU-9(4)",
+   "title": "Access by Subset of Privileged Users",
+   "group": "Audit and Accountability",
+   "parent": "AU-9",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "AU-9(5)",
+   "title": "Dual Authorization",
+   "group": "Audit and Accountability",
+   "parent": "AU-9"
+  },
+  {
+   "id": "AU-9(6)",
+   "title": "Read-only Access",
+   "group": "Audit and Accountability",
+   "parent": "AU-9"
+  },
+  {
+   "id": "AU-9(7)",
+   "title": "Store on Component with Different Operating System",
+   "group": "Audit and Accountability",
+   "parent": "AU-9"
+  },
+  {
+   "id": "AU-10",
+   "title": "Non-repudiation",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "AU-10(1)",
+   "title": "Association of Identities",
+   "group": "Audit and Accountability",
+   "parent": "AU-10"
+  },
+  {
+   "id": "AU-10(2)",
+   "title": "Validate Binding of Information Producer Identity",
+   "group": "Audit and Accountability",
+   "parent": "AU-10"
+  },
+  {
+   "id": "AU-10(3)",
+   "title": "Chain of Custody",
+   "group": "Audit and Accountability",
+   "parent": "AU-10"
+  },
+  {
+   "id": "AU-10(4)",
+   "title": "Validate Binding of Information Reviewer Identity",
+   "group": "Audit and Accountability",
+   "parent": "AU-10"
+  },
+  {
+   "id": "AU-10(5)",
+   "title": "Digital Signatures",
+   "group": "Audit and Accountability",
+   "parent": "AU-10",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-11",
+   "title": "Audit Record Retention",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-11(1)",
+   "title": "Long-term Retrieval Capability",
+   "group": "Audit and Accountability",
+   "parent": "AU-11",
+   "identity": true
+  },
+  {
+   "id": "AU-12",
+   "title": "Audit Record Generation",
+   "group": "Audit and Accountability",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-12(1)",
+   "title": "System-wide and Time-correlated Audit Trail",
+   "group": "Audit and Accountability",
+   "parent": "AU-12",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-12(2)",
+   "title": "Standardized Formats",
+   "group": "Audit and Accountability",
+   "parent": "AU-12",
+   "identity": true
+  },
+  {
+   "id": "AU-12(3)",
+   "title": "Changes by Authorized Individuals",
+   "group": "Audit and Accountability",
+   "parent": "AU-12",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "AU-12(4)",
+   "title": "Query Parameter Audits of Personally Identifiable Information",
+   "group": "Audit and Accountability",
+   "parent": "AU-12",
+   "identity": true
+  },
+  {
+   "id": "AU-13",
+   "title": "Monitoring for Information Disclosure",
+   "group": "Audit and Accountability"
+  },
+  {
+   "id": "AU-13(1)",
+   "title": "Use of Automated Tools",
+   "group": "Audit and Accountability",
+   "parent": "AU-13"
+  },
+  {
+   "id": "AU-13(2)",
+   "title": "Review of Monitored Sites",
+   "group": "Audit and Accountability",
+   "parent": "AU-13"
+  },
+  {
+   "id": "AU-13(3)",
+   "title": "Unauthorized Replication of Information",
+   "group": "Audit and Accountability",
+   "parent": "AU-13"
+  },
+  {
+   "id": "AU-14",
+   "title": "Session Audit",
+   "group": "Audit and Accountability"
+  },
+  {
+   "id": "AU-14(1)",
+   "title": "System Start-up",
+   "group": "Audit and Accountability",
+   "parent": "AU-14"
+  },
+  {
+   "id": "AU-14(2)",
+   "title": "Capture and Record Content",
+   "group": "Audit and Accountability",
+   "parent": "AU-14",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-14(3)",
+   "title": "Remote Viewing and Listening",
+   "group": "Audit and Accountability",
+   "parent": "AU-14"
+  },
+  {
+   "id": "AU-15",
+   "title": "Alternate Audit Logging Capability",
+   "group": "Audit and Accountability",
+   "withdrawn": true
+  },
+  {
+   "id": "AU-16",
+   "title": "Cross-organizational Audit Logging",
+   "group": "Audit and Accountability"
+  },
+  {
+   "id": "AU-16(1)",
+   "title": "Identity Preservation",
+   "group": "Audit and Accountability",
+   "parent": "AU-16"
+  },
+  {
+   "id": "AU-16(2)",
+   "title": "Sharing of Audit Information",
+   "group": "Audit and Accountability",
+   "parent": "AU-16"
+  },
+  {
+   "id": "AU-16(3)",
+   "title": "Disassociability",
+   "group": "Audit and Accountability",
+   "parent": "AU-16"
+  },
+  {
+   "id": "CA-1",
+   "title": "Policy and Procedures",
+   "group": "Assessment, Authorization, and Monitoring",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "CA-2",
+   "title": "Control Assessments",
+   "group": "Assessment, Authorization, and Monitoring",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "CA-2(1)",
+   "title": "Independent Assessors",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-2",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CA-2(2)",
+   "title": "Specialized Assessments",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-2",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CA-2(3)",
+   "title": "Leveraging Results from External Organizations",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-2"
+  },
+  {
+   "id": "CA-3",
+   "title": "Information Exchange",
+   "group": "Assessment, Authorization, and Monitoring",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CA-3(1)",
+   "title": "Unclassified National Security System Connections",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-3",
+   "withdrawn": true
+  },
+  {
+   "id": "CA-3(2)",
+   "title": "Classified National Security System Connections",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-3",
+   "withdrawn": true
+  },
+  {
+   "id": "CA-3(3)",
+   "title": "Unclassified Non-national Security System Connections",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-3",
+   "withdrawn": true
+  },
+  {
+   "id": "CA-3(4)",
+   "title": "Connections to Public Networks",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-3",
+   "withdrawn": true
+  },
+  {
+   "id": "CA-3(5)",
+   "title": "Restrictions on External System Connections",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-3",
+   "withdrawn": true
+  },
+  {
+   "id": "CA-3(6)",
+   "title": "Transfer Authorizations",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-3",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CA-3(7)",
+   "title": "Transitive Information Exchanges",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-3"
+  },
+  {
+   "id": "CA-4",
+   "title": "Security Certification",
+   "group": "Assessment, Authorization, and Monitoring",
+   "withdrawn": true
+  },
+  {
+   "id": "CA-5",
+   "title": "Plan of Action and Milestones",
+   "group": "Assessment, Authorization, and Monitoring",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "CA-5(1)",
+   "title": "Automation Support for Accuracy and Currency",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-5"
+  },
+  {
+   "id": "CA-6",
+   "title": "Authorization",
+   "group": "Assessment, Authorization, and Monitoring",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "CA-6(1)",
+   "title": "Joint Authorization — Intra-organization",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-6"
+  },
+  {
+   "id": "CA-6(2)",
+   "title": "Joint Authorization — Inter-organization",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-6"
+  },
+  {
+   "id": "CA-7",
+   "title": "Continuous Monitoring",
+   "group": "Assessment, Authorization, and Monitoring",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CA-7(1)",
+   "title": "Independent Assessment",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-7",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CA-7(2)",
+   "title": "Types of Assessments",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-7",
+   "withdrawn": true
+  },
+  {
+   "id": "CA-7(3)",
+   "title": "Trend Analyses",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-7",
+   "identity": true
+  },
+  {
+   "id": "CA-7(4)",
+   "title": "Risk Monitoring",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-7",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CA-7(5)",
+   "title": "Consistency Analysis",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-7",
+   "identity": true
+  },
+  {
+   "id": "CA-7(6)",
+   "title": "Automation Support for Monitoring",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-7",
+   "identity": true
+  },
+  {
+   "id": "CA-8",
+   "title": "Penetration Testing",
+   "group": "Assessment, Authorization, and Monitoring",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CA-8(1)",
+   "title": "Independent Penetration Testing Agent or Team",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-8",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CA-8(2)",
+   "title": "Red Team Exercises",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-8"
+  },
+  {
+   "id": "CA-8(3)",
+   "title": "Facility Penetration Testing",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-8"
+  },
+  {
+   "id": "CA-9",
+   "title": "Internal System Connections",
+   "group": "Assessment, Authorization, and Monitoring",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CA-9(1)",
+   "title": "Compliance Checks",
+   "group": "Assessment, Authorization, and Monitoring",
+   "parent": "CA-9"
+  },
+  {
+   "id": "CM-1",
+   "title": "Policy and Procedures",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "CM-2",
+   "title": "Baseline Configuration",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-2(1)",
+   "title": "Reviews and Updates",
+   "group": "Configuration Management",
+   "parent": "CM-2",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-2(2)",
+   "title": "Automation Support for Accuracy and Currency",
+   "group": "Configuration Management",
+   "parent": "CM-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-2(3)",
+   "title": "Retention of Previous Configurations",
+   "group": "Configuration Management",
+   "parent": "CM-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-2(4)",
+   "title": "Unauthorized Software",
+   "group": "Configuration Management",
+   "parent": "CM-2",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-2(5)",
+   "title": "Authorized Software",
+   "group": "Configuration Management",
+   "parent": "CM-2",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-2(6)",
+   "title": "Development and Test Environments",
+   "group": "Configuration Management",
+   "parent": "CM-2",
+   "identity": true
+  },
+  {
+   "id": "CM-2(7)",
+   "title": "Configure Systems and Components for High-risk Areas",
+   "group": "Configuration Management",
+   "parent": "CM-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-3",
+   "title": "Configuration Change Control",
+   "group": "Configuration Management",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-3(1)",
+   "title": "Automated Documentation, Notification, and Prohibition of Changes",
+   "group": "Configuration Management",
+   "parent": "CM-3",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CM-3(2)",
+   "title": "Testing, Validation, and Documentation of Changes",
+   "group": "Configuration Management",
+   "parent": "CM-3",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-3(3)",
+   "title": "Automated Change Implementation",
+   "group": "Configuration Management",
+   "parent": "CM-3"
+  },
+  {
+   "id": "CM-3(4)",
+   "title": "Security and Privacy Representatives",
+   "group": "Configuration Management",
+   "parent": "CM-3",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-3(5)",
+   "title": "Automated Security Response",
+   "group": "Configuration Management",
+   "parent": "CM-3"
+  },
+  {
+   "id": "CM-3(6)",
+   "title": "Cryptography Management",
+   "group": "Configuration Management",
+   "parent": "CM-3",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CM-3(7)",
+   "title": "Review System Changes",
+   "group": "Configuration Management",
+   "parent": "CM-3"
+  },
+  {
+   "id": "CM-3(8)",
+   "title": "Prevent or Restrict Configuration Changes",
+   "group": "Configuration Management",
+   "parent": "CM-3"
+  },
+  {
+   "id": "CM-4",
+   "title": "Impact Analyses",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "CM-4(1)",
+   "title": "Separate Test Environments",
+   "group": "Configuration Management",
+   "parent": "CM-4",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CM-4(2)",
+   "title": "Verification of Controls",
+   "group": "Configuration Management",
+   "parent": "CM-4",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-5",
+   "title": "Access Restrictions for Change",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-5(1)",
+   "title": "Automated Access Enforcement and Audit Records",
+   "group": "Configuration Management",
+   "parent": "CM-5",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CM-5(2)",
+   "title": "Review System Changes",
+   "group": "Configuration Management",
+   "parent": "CM-5",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-5(3)",
+   "title": "Signed Components",
+   "group": "Configuration Management",
+   "parent": "CM-5",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-5(4)",
+   "title": "Dual Authorization",
+   "group": "Configuration Management",
+   "parent": "CM-5"
+  },
+  {
+   "id": "CM-5(5)",
+   "title": "Privilege Limitation for Production and Operation",
+   "group": "Configuration Management",
+   "parent": "CM-5"
+  },
+  {
+   "id": "CM-5(6)",
+   "title": "Limit Library Privileges",
+   "group": "Configuration Management",
+   "parent": "CM-5"
+  },
+  {
+   "id": "CM-5(7)",
+   "title": "Automatic Implementation of Security Safeguards",
+   "group": "Configuration Management",
+   "parent": "CM-5",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-6",
+   "title": "Configuration Settings",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-6(1)",
+   "title": "Automated Management, Application, and Verification",
+   "group": "Configuration Management",
+   "parent": "CM-6",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-6(2)",
+   "title": "Respond to Unauthorized Changes",
+   "group": "Configuration Management",
+   "parent": "CM-6",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-6(3)",
+   "title": "Unauthorized Change Detection",
+   "group": "Configuration Management",
+   "parent": "CM-6",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-6(4)",
+   "title": "Conformance Demonstration",
+   "group": "Configuration Management",
+   "parent": "CM-6",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-7",
+   "title": "Least Functionality",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-7(1)",
+   "title": "Periodic Review",
+   "group": "Configuration Management",
+   "parent": "CM-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-7(2)",
+   "title": "Prevent Program Execution",
+   "group": "Configuration Management",
+   "parent": "CM-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-7(3)",
+   "title": "Registration Compliance",
+   "group": "Configuration Management",
+   "parent": "CM-7"
+  },
+  {
+   "id": "CM-7(4)",
+   "title": "Unauthorized Software — Deny-by-exception",
+   "group": "Configuration Management",
+   "parent": "CM-7"
+  },
+  {
+   "id": "CM-7(5)",
+   "title": "Authorized Software — Allow-by-exception",
+   "group": "Configuration Management",
+   "parent": "CM-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-7(6)",
+   "title": "Confined Environments with Limited Privileges",
+   "group": "Configuration Management",
+   "parent": "CM-7"
+  },
+  {
+   "id": "CM-7(7)",
+   "title": "Code Execution in Protected Environments",
+   "group": "Configuration Management",
+   "parent": "CM-7"
+  },
+  {
+   "id": "CM-7(8)",
+   "title": "Binary or Machine Executable Code",
+   "group": "Configuration Management",
+   "parent": "CM-7"
+  },
+  {
+   "id": "CM-7(9)",
+   "title": "Prohibiting The Use of Unauthorized Hardware",
+   "group": "Configuration Management",
+   "parent": "CM-7"
+  },
+  {
+   "id": "CM-8",
+   "title": "System Component Inventory",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-8(1)",
+   "title": "Updates During Installation and Removal",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-8(2)",
+   "title": "Automated Maintenance",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-8(3)",
+   "title": "Automated Unauthorized Component Detection",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-8(4)",
+   "title": "Accountability Information",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-8(5)",
+   "title": "No Duplicate Accounting of Components",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-8(6)",
+   "title": "Assessed Configurations and Approved Deviations",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "identity": true
+  },
+  {
+   "id": "CM-8(7)",
+   "title": "Centralized Repository",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "identity": true
+  },
+  {
+   "id": "CM-8(8)",
+   "title": "Automated Location Tracking",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "identity": true
+  },
+  {
+   "id": "CM-8(9)",
+   "title": "Assignment of Components to Systems",
+   "group": "Configuration Management",
+   "parent": "CM-8",
+   "identity": true
+  },
+  {
+   "id": "CM-9",
+   "title": "Configuration Management Plan",
+   "group": "Configuration Management",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-9(1)",
+   "title": "Assignment of Responsibility",
+   "group": "Configuration Management",
+   "parent": "CM-9"
+  },
+  {
+   "id": "CM-10",
+   "title": "Software Usage Restrictions",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-10(1)",
+   "title": "Open-source Software",
+   "group": "Configuration Management",
+   "parent": "CM-10"
+  },
+  {
+   "id": "CM-11",
+   "title": "User-installed Software",
+   "group": "Configuration Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CM-11(1)",
+   "title": "Alerts for Unauthorized Installations",
+   "group": "Configuration Management",
+   "parent": "CM-11",
+   "withdrawn": true
+  },
+  {
+   "id": "CM-11(2)",
+   "title": "Software Installation with Privileged Status",
+   "group": "Configuration Management",
+   "parent": "CM-11"
+  },
+  {
+   "id": "CM-11(3)",
+   "title": "Automated Enforcement and Monitoring",
+   "group": "Configuration Management",
+   "parent": "CM-11"
+  },
+  {
+   "id": "CM-12",
+   "title": "Information Location",
+   "group": "Configuration Management",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-12(1)",
+   "title": "Automated Tools to Support Information Location",
+   "group": "Configuration Management",
+   "parent": "CM-12",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "CM-13",
+   "title": "Data Action Mapping",
+   "group": "Configuration Management"
+  },
+  {
+   "id": "CM-14",
+   "title": "Signed Components",
+   "group": "Configuration Management"
+  },
+  {
+   "id": "CP-1",
+   "title": "Policy and Procedures",
+   "group": "Contingency Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-2",
+   "title": "Contingency Plan",
+   "group": "Contingency Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-2(1)",
+   "title": "Coordinate with Related Plans",
+   "group": "Contingency Planning",
+   "parent": "CP-2",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-2(2)",
+   "title": "Capacity Planning",
+   "group": "Contingency Planning",
+   "parent": "CP-2",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-2(3)",
+   "title": "Resume Mission and Business Functions",
+   "group": "Contingency Planning",
+   "parent": "CP-2",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-2(4)",
+   "title": "Resume All Mission and Business Functions",
+   "group": "Contingency Planning",
+   "parent": "CP-2",
+   "withdrawn": true
+  },
+  {
+   "id": "CP-2(5)",
+   "title": "Continue Mission and Business Functions",
+   "group": "Contingency Planning",
+   "parent": "CP-2",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-2(6)",
+   "title": "Alternate Processing and Storage Sites",
+   "group": "Contingency Planning",
+   "parent": "CP-2"
+  },
+  {
+   "id": "CP-2(7)",
+   "title": "Coordinate with External Service Providers",
+   "group": "Contingency Planning",
+   "parent": "CP-2"
+  },
+  {
+   "id": "CP-2(8)",
+   "title": "Identify Critical Assets",
+   "group": "Contingency Planning",
+   "parent": "CP-2",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-3",
+   "title": "Contingency Training",
+   "group": "Contingency Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-3(1)",
+   "title": "Simulated Events",
+   "group": "Contingency Planning",
+   "parent": "CP-3",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-3(2)",
+   "title": "Mechanisms Used in Training Environments",
+   "group": "Contingency Planning",
+   "parent": "CP-3"
+  },
+  {
+   "id": "CP-4",
+   "title": "Contingency Plan Testing",
+   "group": "Contingency Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-4(1)",
+   "title": "Coordinate with Related Plans",
+   "group": "Contingency Planning",
+   "parent": "CP-4",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-4(2)",
+   "title": "Alternate Processing Site",
+   "group": "Contingency Planning",
+   "parent": "CP-4",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-4(3)",
+   "title": "Automated Testing",
+   "group": "Contingency Planning",
+   "parent": "CP-4"
+  },
+  {
+   "id": "CP-4(4)",
+   "title": "Full Recovery and Reconstitution",
+   "group": "Contingency Planning",
+   "parent": "CP-4"
+  },
+  {
+   "id": "CP-4(5)",
+   "title": "Self-challenge",
+   "group": "Contingency Planning",
+   "parent": "CP-4"
+  },
+  {
+   "id": "CP-5",
+   "title": "Contingency Plan Update",
+   "group": "Contingency Planning",
+   "withdrawn": true
+  },
+  {
+   "id": "CP-6",
+   "title": "Alternate Storage Site",
+   "group": "Contingency Planning",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-6(1)",
+   "title": "Separation from Primary Site",
+   "group": "Contingency Planning",
+   "parent": "CP-6",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-6(2)",
+   "title": "Recovery Time and Recovery Point Objectives",
+   "group": "Contingency Planning",
+   "parent": "CP-6",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-6(3)",
+   "title": "Accessibility",
+   "group": "Contingency Planning",
+   "parent": "CP-6",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-7",
+   "title": "Alternate Processing Site",
+   "group": "Contingency Planning",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-7(1)",
+   "title": "Separation from Primary Site",
+   "group": "Contingency Planning",
+   "parent": "CP-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-7(2)",
+   "title": "Accessibility",
+   "group": "Contingency Planning",
+   "parent": "CP-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-7(3)",
+   "title": "Priority of Service",
+   "group": "Contingency Planning",
+   "parent": "CP-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-7(4)",
+   "title": "Preparation for Use",
+   "group": "Contingency Planning",
+   "parent": "CP-7",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-7(5)",
+   "title": "Equivalent Information Security Safeguards",
+   "group": "Contingency Planning",
+   "parent": "CP-7",
+   "withdrawn": true
+  },
+  {
+   "id": "CP-7(6)",
+   "title": "Inability to Return to Primary Site",
+   "group": "Contingency Planning",
+   "parent": "CP-7"
+  },
+  {
+   "id": "CP-8",
+   "title": "Telecommunications Services",
+   "group": "Contingency Planning",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-8(1)",
+   "title": "Priority of Service Provisions",
+   "group": "Contingency Planning",
+   "parent": "CP-8",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-8(2)",
+   "title": "Single Points of Failure",
+   "group": "Contingency Planning",
+   "parent": "CP-8",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-8(3)",
+   "title": "Separation of Primary and Alternate Providers",
+   "group": "Contingency Planning",
+   "parent": "CP-8",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-8(4)",
+   "title": "Provider Contingency Plan",
+   "group": "Contingency Planning",
+   "parent": "CP-8",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-8(5)",
+   "title": "Alternate Telecommunication Service Testing",
+   "group": "Contingency Planning",
+   "parent": "CP-8"
+  },
+  {
+   "id": "CP-9",
+   "title": "System Backup",
+   "group": "Contingency Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-9(1)",
+   "title": "Testing for Reliability and Integrity",
+   "group": "Contingency Planning",
+   "parent": "CP-9",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-9(2)",
+   "title": "Test Restoration Using Sampling",
+   "group": "Contingency Planning",
+   "parent": "CP-9",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-9(3)",
+   "title": "Separate Storage for Critical Information",
+   "group": "Contingency Planning",
+   "parent": "CP-9",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-9(4)",
+   "title": "Protection from Unauthorized Modification",
+   "group": "Contingency Planning",
+   "parent": "CP-9",
+   "withdrawn": true
+  },
+  {
+   "id": "CP-9(5)",
+   "title": "Transfer to Alternate Storage Site",
+   "group": "Contingency Planning",
+   "parent": "CP-9",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-9(6)",
+   "title": "Redundant Secondary System",
+   "group": "Contingency Planning",
+   "parent": "CP-9"
+  },
+  {
+   "id": "CP-9(7)",
+   "title": "Dual Authorization for Deletion or Destruction",
+   "group": "Contingency Planning",
+   "parent": "CP-9"
+  },
+  {
+   "id": "CP-9(8)",
+   "title": "Cryptographic Protection",
+   "group": "Contingency Planning",
+   "parent": "CP-9",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-10",
+   "title": "System Recovery and Reconstitution",
+   "group": "Contingency Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-10(1)",
+   "title": "Contingency Plan Testing",
+   "group": "Contingency Planning",
+   "parent": "CP-10",
+   "withdrawn": true
+  },
+  {
+   "id": "CP-10(2)",
+   "title": "Transaction Recovery",
+   "group": "Contingency Planning",
+   "parent": "CP-10",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "CP-10(3)",
+   "title": "Compensating Security Controls",
+   "group": "Contingency Planning",
+   "parent": "CP-10",
+   "withdrawn": true
+  },
+  {
+   "id": "CP-10(4)",
+   "title": "Restore Within Time Period",
+   "group": "Contingency Planning",
+   "parent": "CP-10",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "CP-10(5)",
+   "title": "Failover Capability",
+   "group": "Contingency Planning",
+   "parent": "CP-10",
+   "withdrawn": true
+  },
+  {
+   "id": "CP-10(6)",
+   "title": "Component Protection",
+   "group": "Contingency Planning",
+   "parent": "CP-10"
+  },
+  {
+   "id": "CP-11",
+   "title": "Alternate Communications Protocols",
+   "group": "Contingency Planning"
+  },
+  {
+   "id": "CP-12",
+   "title": "Safe Mode",
+   "group": "Contingency Planning"
+  },
+  {
+   "id": "CP-13",
+   "title": "Alternative Security Mechanisms",
+   "group": "Contingency Planning"
+  },
+  {
+   "id": "IA-1",
+   "title": "Policy and Procedures",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-2",
+   "title": "Identification and Authentication (Organizational Users)",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-2(1)",
+   "title": "Multi-factor Authentication to Privileged Accounts",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-2(2)",
+   "title": "Multi-factor Authentication to Non-privileged Accounts",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-2(3)",
+   "title": "Local Access to Privileged Accounts",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-2(4)",
+   "title": "Local Access to Non-privileged Accounts",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-2(5)",
+   "title": "Individual Authentication with Group Authentication",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-2(6)",
+   "title": "Access to Accounts —separate Device",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "identity": true
+  },
+  {
+   "id": "IA-2(7)",
+   "title": "Network Access to Non-privileged Accounts — Separate Device",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-2(8)",
+   "title": "Access to Accounts — Replay Resistant",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-2(9)",
+   "title": "Network Access to Non-privileged Accounts — Replay Resistant",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-2(10)",
+   "title": "Single Sign-on",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "identity": true
+  },
+  {
+   "id": "IA-2(11)",
+   "title": "Remote Access — Separate Device",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-2(12)",
+   "title": "Acceptance of PIV Credentials",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-2(13)",
+   "title": "Out-of-band Authentication",
+   "group": "Identification and Authentication",
+   "parent": "IA-2",
+   "identity": true
+  },
+  {
+   "id": "IA-3",
+   "title": "Device Identification and Authentication",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-3(1)",
+   "title": "Cryptographic Bidirectional Authentication",
+   "group": "Identification and Authentication",
+   "parent": "IA-3",
+   "identity": true
+  },
+  {
+   "id": "IA-3(2)",
+   "title": "Cryptographic Bidirectional Network Authentication",
+   "group": "Identification and Authentication",
+   "parent": "IA-3",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-3(3)",
+   "title": "Dynamic Address Allocation",
+   "group": "Identification and Authentication",
+   "parent": "IA-3",
+   "identity": true
+  },
+  {
+   "id": "IA-3(4)",
+   "title": "Device Attestation",
+   "group": "Identification and Authentication",
+   "parent": "IA-3",
+   "identity": true
+  },
+  {
+   "id": "IA-4",
+   "title": "Identifier Management",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-4(1)",
+   "title": "Prohibit Account Identifiers as Public Identifiers",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "identity": true
+  },
+  {
+   "id": "IA-4(2)",
+   "title": "Supervisor Authorization",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-4(3)",
+   "title": "Multiple Forms of Certification",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-4(4)",
+   "title": "Identify User Status",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-4(5)",
+   "title": "Dynamic Management",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "identity": true
+  },
+  {
+   "id": "IA-4(6)",
+   "title": "Cross-organization Management",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "identity": true
+  },
+  {
+   "id": "IA-4(7)",
+   "title": "In-person Registration",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-4(8)",
+   "title": "Pairwise Pseudonymous Identifiers",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "identity": true
+  },
+  {
+   "id": "IA-4(9)",
+   "title": "Attribute Maintenance and Protection",
+   "group": "Identification and Authentication",
+   "parent": "IA-4",
+   "identity": true
+  },
+  {
+   "id": "IA-5",
+   "title": "Authenticator Management",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-5(1)",
+   "title": "Password-based Authentication",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-5(2)",
+   "title": "Public Key-based Authentication",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-5(3)",
+   "title": "In-person or Trusted External Party Registration",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-5(4)",
+   "title": "Automated Support for Password Strength Determination",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-5(5)",
+   "title": "Change Authenticators Prior to Delivery",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(6)",
+   "title": "Protection of Authenticators",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-5(7)",
+   "title": "No Embedded Unencrypted Static Authenticators",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(8)",
+   "title": "Multiple System Accounts",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(9)",
+   "title": "Federated Credential Management",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(10)",
+   "title": "Dynamic Credential Binding",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(11)",
+   "title": "Hardware Token-based Authentication",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-5(12)",
+   "title": "Biometric Authentication Performance",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(13)",
+   "title": "Expiration of Cached Authenticators",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(14)",
+   "title": "Managing Content of PKI Trust Stores",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(15)",
+   "title": "GSA-approved Products and Services",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(16)",
+   "title": "In-person or Trusted External Party Authenticator Issuance",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(17)",
+   "title": "Presentation Attack Detection for Biometric Authenticators",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-5(18)",
+   "title": "Password Managers",
+   "group": "Identification and Authentication",
+   "parent": "IA-5",
+   "identity": true
+  },
+  {
+   "id": "IA-6",
+   "title": "Authentication Feedback",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-7",
+   "title": "Cryptographic Module Authentication",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-8",
+   "title": "Identification and Authentication (Non-organizational Users)",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-8(1)",
+   "title": "Acceptance of PIV Credentials from Other Agencies",
+   "group": "Identification and Authentication",
+   "parent": "IA-8",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-8(2)",
+   "title": "Acceptance of External Authenticators",
+   "group": "Identification and Authentication",
+   "parent": "IA-8",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-8(3)",
+   "title": "Use of FICAM-approved Products",
+   "group": "Identification and Authentication",
+   "parent": "IA-8",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-8(4)",
+   "title": "Use of Defined Profiles",
+   "group": "Identification and Authentication",
+   "parent": "IA-8",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-8(5)",
+   "title": "Acceptance of PIV-I Credentials",
+   "group": "Identification and Authentication",
+   "parent": "IA-8",
+   "identity": true
+  },
+  {
+   "id": "IA-8(6)",
+   "title": "Disassociability",
+   "group": "Identification and Authentication",
+   "parent": "IA-8",
+   "identity": true
+  },
+  {
+   "id": "IA-9",
+   "title": "Service Identification and Authentication",
+   "group": "Identification and Authentication",
+   "identity": true
+  },
+  {
+   "id": "IA-9(1)",
+   "title": "Information Exchange",
+   "group": "Identification and Authentication",
+   "parent": "IA-9",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-9(2)",
+   "title": "Transmission of Decisions",
+   "group": "Identification and Authentication",
+   "parent": "IA-9",
+   "withdrawn": true
+  },
+  {
+   "id": "IA-10",
+   "title": "Adaptive Authentication",
+   "group": "Identification and Authentication",
+   "identity": true
+  },
+  {
+   "id": "IA-11",
+   "title": "Re-authentication",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-12",
+   "title": "Identity Proofing",
+   "group": "Identification and Authentication",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-12(1)",
+   "title": "Supervisor Authorization",
+   "group": "Identification and Authentication",
+   "parent": "IA-12",
+   "identity": true
+  },
+  {
+   "id": "IA-12(2)",
+   "title": "Identity Evidence",
+   "group": "Identification and Authentication",
+   "parent": "IA-12",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-12(3)",
+   "title": "Identity Evidence Validation and Verification",
+   "group": "Identification and Authentication",
+   "parent": "IA-12",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-12(4)",
+   "title": "In-person Validation and Verification",
+   "group": "Identification and Authentication",
+   "parent": "IA-12",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-12(5)",
+   "title": "Address Confirmation",
+   "group": "Identification and Authentication",
+   "parent": "IA-12",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IA-12(6)",
+   "title": "Accept Externally-proofed Identities",
+   "group": "Identification and Authentication",
+   "parent": "IA-12",
+   "identity": true
+  },
+  {
+   "id": "IA-13",
+   "title": "Identity Providers and Authorization Servers",
+   "group": "Identification and Authentication",
+   "identity": true
+  },
+  {
+   "id": "IA-13(1)",
+   "title": "Protection of Cryptographic Keys",
+   "group": "Identification and Authentication",
+   "parent": "IA-13",
+   "identity": true
+  },
+  {
+   "id": "IA-13(2)",
+   "title": "Verification of Identity Assertions and Access Tokens",
+   "group": "Identification and Authentication",
+   "parent": "IA-13",
+   "identity": true
+  },
+  {
+   "id": "IA-13(3)",
+   "title": "Token Management",
+   "group": "Identification and Authentication",
+   "parent": "IA-13",
+   "identity": true
+  },
+  {
+   "id": "IR-1",
+   "title": "Policy and Procedures",
+   "group": "Incident Response",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "IR-2",
+   "title": "Incident Response Training",
+   "group": "Incident Response",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "IR-2(1)",
+   "title": "Simulated Events",
+   "group": "Incident Response",
+   "parent": "IR-2",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "IR-2(2)",
+   "title": "Automated Training Environments",
+   "group": "Incident Response",
+   "parent": "IR-2",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "IR-2(3)",
+   "title": "Breach",
+   "group": "Incident Response",
+   "parent": "IR-2",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "IR-3",
+   "title": "Incident Response Testing",
+   "group": "Incident Response",
+   "baselines": [
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "IR-3(1)",
+   "title": "Automated Testing",
+   "group": "Incident Response",
+   "parent": "IR-3"
+  },
+  {
+   "id": "IR-3(2)",
+   "title": "Coordination with Related Plans",
+   "group": "Incident Response",
+   "parent": "IR-3",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "IR-3(3)",
+   "title": "Continuous Improvement",
+   "group": "Incident Response",
+   "parent": "IR-3"
+  },
+  {
+   "id": "IR-4",
+   "title": "Incident Handling",
+   "group": "Incident Response",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IR-4(1)",
+   "title": "Automated Incident Handling Processes",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IR-4(2)",
+   "title": "Dynamic Reconfiguration",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(3)",
+   "title": "Continuity of Operations",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(4)",
+   "title": "Information Correlation",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IR-4(5)",
+   "title": "Automatic Disabling of System",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(6)",
+   "title": "Insider Threats",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(7)",
+   "title": "Insider Threats — Intra-organization Coordination",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(8)",
+   "title": "Correlation with External Organizations",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(9)",
+   "title": "Dynamic Response Capability",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(10)",
+   "title": "Supply Chain Coordination",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(11)",
+   "title": "Integrated Incident Response Team",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "IR-4(12)",
+   "title": "Malicious Code and Forensic Analysis",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(13)",
+   "title": "Behavior Analysis",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(14)",
+   "title": "Security Operations Center",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-4(15)",
+   "title": "Public Relations and Reputation Repair",
+   "group": "Incident Response",
+   "parent": "IR-4",
+   "identity": true
+  },
+  {
+   "id": "IR-5",
+   "title": "Incident Monitoring",
+   "group": "Incident Response",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "IR-5(1)",
+   "title": "Automated Tracking, Data Collection, and Analysis",
+   "group": "Incident Response",
+   "parent": "IR-5",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "IR-6",
+   "title": "Incident Reporting",
+   "group": "Incident Response",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "IR-6(1)",
+   "title": "Automated Reporting",
+   "group": "Incident Response",
+   "parent": "IR-6",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "IR-6(2)",
+   "title": "Vulnerabilities Related to Incidents",
+   "group": "Incident Response",
+   "parent": "IR-6"
+  },
+  {
+   "id": "IR-6(3)",
+   "title": "Supply Chain Coordination",
+   "group": "Incident Response",
+   "parent": "IR-6",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "IR-7",
+   "title": "Incident Response Assistance",
+   "group": "Incident Response",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "IR-7(1)",
+   "title": "Automation Support for Availability of Information and Support",
+   "group": "Incident Response",
+   "parent": "IR-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "IR-7(2)",
+   "title": "Coordination with External Providers",
+   "group": "Incident Response",
+   "parent": "IR-7"
+  },
+  {
+   "id": "IR-8",
+   "title": "Incident Response Plan",
+   "group": "Incident Response",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "IR-8(1)",
+   "title": "Breaches",
+   "group": "Incident Response",
+   "parent": "IR-8",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "IR-9",
+   "title": "Information Spillage Response",
+   "group": "Incident Response"
+  },
+  {
+   "id": "IR-9(1)",
+   "title": "Responsible Personnel",
+   "group": "Incident Response",
+   "parent": "IR-9",
+   "withdrawn": true
+  },
+  {
+   "id": "IR-9(2)",
+   "title": "Training",
+   "group": "Incident Response",
+   "parent": "IR-9"
+  },
+  {
+   "id": "IR-9(3)",
+   "title": "Post-spill Operations",
+   "group": "Incident Response",
+   "parent": "IR-9"
+  },
+  {
+   "id": "IR-9(4)",
+   "title": "Exposure to Unauthorized Personnel",
+   "group": "Incident Response",
+   "parent": "IR-9"
+  },
+  {
+   "id": "IR-10",
+   "title": "Integrated Information Security Analysis Team",
+   "group": "Incident Response",
+   "withdrawn": true
+  },
+  {
+   "id": "MA-1",
+   "title": "Policy and Procedures",
+   "group": "Maintenance",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-2",
+   "title": "Controlled Maintenance",
+   "group": "Maintenance",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-2(1)",
+   "title": "Record Content",
+   "group": "Maintenance",
+   "parent": "MA-2",
+   "withdrawn": true
+  },
+  {
+   "id": "MA-2(2)",
+   "title": "Automated Maintenance Activities",
+   "group": "Maintenance",
+   "parent": "MA-2",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "MA-3",
+   "title": "Maintenance Tools",
+   "group": "Maintenance",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-3(1)",
+   "title": "Inspect Tools",
+   "group": "Maintenance",
+   "parent": "MA-3",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-3(2)",
+   "title": "Inspect Media",
+   "group": "Maintenance",
+   "parent": "MA-3",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-3(3)",
+   "title": "Prevent Unauthorized Removal",
+   "group": "Maintenance",
+   "parent": "MA-3",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-3(4)",
+   "title": "Restricted Tool Use",
+   "group": "Maintenance",
+   "parent": "MA-3"
+  },
+  {
+   "id": "MA-3(5)",
+   "title": "Execution with Privilege",
+   "group": "Maintenance",
+   "parent": "MA-3"
+  },
+  {
+   "id": "MA-3(6)",
+   "title": "Software Updates and Patches",
+   "group": "Maintenance",
+   "parent": "MA-3"
+  },
+  {
+   "id": "MA-4",
+   "title": "Nonlocal Maintenance",
+   "group": "Maintenance",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-4(1)",
+   "title": "Logging and Review",
+   "group": "Maintenance",
+   "parent": "MA-4"
+  },
+  {
+   "id": "MA-4(2)",
+   "title": "Document Nonlocal Maintenance",
+   "group": "Maintenance",
+   "parent": "MA-4",
+   "withdrawn": true
+  },
+  {
+   "id": "MA-4(3)",
+   "title": "Comparable Security and Sanitization",
+   "group": "Maintenance",
+   "parent": "MA-4",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "MA-4(4)",
+   "title": "Authentication and Separation of Maintenance Sessions",
+   "group": "Maintenance",
+   "parent": "MA-4"
+  },
+  {
+   "id": "MA-4(5)",
+   "title": "Approvals and Notifications",
+   "group": "Maintenance",
+   "parent": "MA-4"
+  },
+  {
+   "id": "MA-4(6)",
+   "title": "Cryptographic Protection",
+   "group": "Maintenance",
+   "parent": "MA-4"
+  },
+  {
+   "id": "MA-4(7)",
+   "title": "Disconnect Verification",
+   "group": "Maintenance",
+   "parent": "MA-4"
+  },
+  {
+   "id": "MA-5",
+   "title": "Maintenance Personnel",
+   "group": "Maintenance",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-5(1)",
+   "title": "Individuals Without Appropriate Access",
+   "group": "Maintenance",
+   "parent": "MA-5",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "MA-5(2)",
+   "title": "Security Clearances for Classified Systems",
+   "group": "Maintenance",
+   "parent": "MA-5"
+  },
+  {
+   "id": "MA-5(3)",
+   "title": "Citizenship Requirements for Classified Systems",
+   "group": "Maintenance",
+   "parent": "MA-5"
+  },
+  {
+   "id": "MA-5(4)",
+   "title": "Foreign Nationals",
+   "group": "Maintenance",
+   "parent": "MA-5"
+  },
+  {
+   "id": "MA-5(5)",
+   "title": "Non-system Maintenance",
+   "group": "Maintenance",
+   "parent": "MA-5"
+  },
+  {
+   "id": "MA-6",
+   "title": "Timely Maintenance",
+   "group": "Maintenance",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MA-6(1)",
+   "title": "Preventive Maintenance",
+   "group": "Maintenance",
+   "parent": "MA-6"
+  },
+  {
+   "id": "MA-6(2)",
+   "title": "Predictive Maintenance",
+   "group": "Maintenance",
+   "parent": "MA-6"
+  },
+  {
+   "id": "MA-6(3)",
+   "title": "Automated Support for Predictive Maintenance",
+   "group": "Maintenance",
+   "parent": "MA-6"
+  },
+  {
+   "id": "MA-7",
+   "title": "Field Maintenance",
+   "group": "Maintenance"
+  },
+  {
+   "id": "MP-1",
+   "title": "Policy and Procedures",
+   "group": "Media Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "MP-2",
+   "title": "Media Access",
+   "group": "Media Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MP-2(1)",
+   "title": "Automated Restricted Access",
+   "group": "Media Protection",
+   "parent": "MP-2",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-2(2)",
+   "title": "Cryptographic Protection",
+   "group": "Media Protection",
+   "parent": "MP-2",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-3",
+   "title": "Media Marking",
+   "group": "Media Protection",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "MP-4",
+   "title": "Media Storage",
+   "group": "Media Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MP-4(1)",
+   "title": "Cryptographic Protection",
+   "group": "Media Protection",
+   "parent": "MP-4",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-4(2)",
+   "title": "Automated Restricted Access",
+   "group": "Media Protection",
+   "parent": "MP-4"
+  },
+  {
+   "id": "MP-5",
+   "title": "Media Transport",
+   "group": "Media Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MP-5(1)",
+   "title": "Protection Outside of Controlled Areas",
+   "group": "Media Protection",
+   "parent": "MP-5",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-5(2)",
+   "title": "Documentation of Activities",
+   "group": "Media Protection",
+   "parent": "MP-5",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-5(3)",
+   "title": "Custodians",
+   "group": "Media Protection",
+   "parent": "MP-5"
+  },
+  {
+   "id": "MP-5(4)",
+   "title": "Cryptographic Protection",
+   "group": "Media Protection",
+   "parent": "MP-5",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-6",
+   "title": "Media Sanitization",
+   "group": "Media Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "MP-6(1)",
+   "title": "Review, Approve, Track, Document, and Verify",
+   "group": "Media Protection",
+   "parent": "MP-6",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "MP-6(2)",
+   "title": "Equipment Testing",
+   "group": "Media Protection",
+   "parent": "MP-6",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "MP-6(3)",
+   "title": "Nondestructive Techniques",
+   "group": "Media Protection",
+   "parent": "MP-6",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "MP-6(4)",
+   "title": "Controlled Unclassified Information",
+   "group": "Media Protection",
+   "parent": "MP-6",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-6(5)",
+   "title": "Classified Information",
+   "group": "Media Protection",
+   "parent": "MP-6",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-6(6)",
+   "title": "Media Destruction",
+   "group": "Media Protection",
+   "parent": "MP-6",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-6(7)",
+   "title": "Dual Authorization",
+   "group": "Media Protection",
+   "parent": "MP-6"
+  },
+  {
+   "id": "MP-6(8)",
+   "title": "Remote Purging or Wiping of Information",
+   "group": "Media Protection",
+   "parent": "MP-6"
+  },
+  {
+   "id": "MP-7",
+   "title": "Media Use",
+   "group": "Media Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "MP-7(1)",
+   "title": "Prohibit Use Without Owner",
+   "group": "Media Protection",
+   "parent": "MP-7",
+   "withdrawn": true
+  },
+  {
+   "id": "MP-7(2)",
+   "title": "Prohibit Use of Sanitization-resistant Media",
+   "group": "Media Protection",
+   "parent": "MP-7"
+  },
+  {
+   "id": "MP-8",
+   "title": "Media Downgrading",
+   "group": "Media Protection"
+  },
+  {
+   "id": "MP-8(1)",
+   "title": "Documentation of Process",
+   "group": "Media Protection",
+   "parent": "MP-8"
+  },
+  {
+   "id": "MP-8(2)",
+   "title": "Equipment Testing",
+   "group": "Media Protection",
+   "parent": "MP-8"
+  },
+  {
+   "id": "MP-8(3)",
+   "title": "Controlled Unclassified Information",
+   "group": "Media Protection",
+   "parent": "MP-8"
+  },
+  {
+   "id": "MP-8(4)",
+   "title": "Classified Information",
+   "group": "Media Protection",
+   "parent": "MP-8"
+  },
+  {
+   "id": "PE-1",
+   "title": "Policy and Procedures",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-2",
+   "title": "Physical Access Authorizations",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-2(1)",
+   "title": "Access by Position or Role",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-2"
+  },
+  {
+   "id": "PE-2(2)",
+   "title": "Two Forms of Identification",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-2"
+  },
+  {
+   "id": "PE-2(3)",
+   "title": "Restrict Unescorted Access",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-2"
+  },
+  {
+   "id": "PE-3",
+   "title": "Physical Access Control",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-3(1)",
+   "title": "System Access",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-3",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "PE-3(2)",
+   "title": "Facility and Systems",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-3"
+  },
+  {
+   "id": "PE-3(3)",
+   "title": "Continuous Guards",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-3"
+  },
+  {
+   "id": "PE-3(4)",
+   "title": "Lockable Casings",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-3"
+  },
+  {
+   "id": "PE-3(5)",
+   "title": "Tamper Protection",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-3"
+  },
+  {
+   "id": "PE-3(6)",
+   "title": "Facility Penetration Testing",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-3",
+   "withdrawn": true
+  },
+  {
+   "id": "PE-3(7)",
+   "title": "Physical Barriers",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-3"
+  },
+  {
+   "id": "PE-3(8)",
+   "title": "Access Control Vestibules",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-3"
+  },
+  {
+   "id": "PE-4",
+   "title": "Access Control for Transmission",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-5",
+   "title": "Access Control for Output Devices",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-5(1)",
+   "title": "Access to Output by Authorized Individuals",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-5",
+   "withdrawn": true
+  },
+  {
+   "id": "PE-5(2)",
+   "title": "Link to Individual Identity",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-5"
+  },
+  {
+   "id": "PE-5(3)",
+   "title": "Marking Output Devices",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-5",
+   "withdrawn": true
+  },
+  {
+   "id": "PE-6",
+   "title": "Monitoring Physical Access",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-6(1)",
+   "title": "Intrusion Alarms and Surveillance Equipment",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-6",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-6(2)",
+   "title": "Automated Intrusion Recognition and Responses",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-6"
+  },
+  {
+   "id": "PE-6(3)",
+   "title": "Video Surveillance",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-6"
+  },
+  {
+   "id": "PE-6(4)",
+   "title": "Monitoring Physical Access to Systems",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-6",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "PE-7",
+   "title": "Visitor Control",
+   "group": "Physical and Environmental Protection",
+   "withdrawn": true
+  },
+  {
+   "id": "PE-8",
+   "title": "Visitor Access Records",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-8(1)",
+   "title": "Automated Records Maintenance and Review",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-8",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "PE-8(2)",
+   "title": "Physical Access Records",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-8",
+   "withdrawn": true
+  },
+  {
+   "id": "PE-8(3)",
+   "title": "Limit Personally Identifiable Information Elements",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-8",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PE-9",
+   "title": "Power Equipment and Cabling",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-9(1)",
+   "title": "Redundant Cabling",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-9"
+  },
+  {
+   "id": "PE-9(2)",
+   "title": "Automatic Voltage Controls",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-9"
+  },
+  {
+   "id": "PE-10",
+   "title": "Emergency Shutoff",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-10(1)",
+   "title": "Accidental and Unauthorized Activation",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-10",
+   "withdrawn": true
+  },
+  {
+   "id": "PE-11",
+   "title": "Emergency Power",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-11(1)",
+   "title": "Alternate Power Supply — Minimal Operational Capability",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-11",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "PE-11(2)",
+   "title": "Alternate Power Supply — Self-contained",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-11"
+  },
+  {
+   "id": "PE-12",
+   "title": "Emergency Lighting",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-12(1)",
+   "title": "Essential Mission and Business Functions",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-12"
+  },
+  {
+   "id": "PE-13",
+   "title": "Fire Protection",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-13(1)",
+   "title": "Detection Systems — Automatic Activation and Notification",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-13",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-13(2)",
+   "title": "Suppression Systems — Automatic Activation and Notification",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-13",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "PE-13(3)",
+   "title": "Automatic Fire Suppression",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-13",
+   "withdrawn": true
+  },
+  {
+   "id": "PE-13(4)",
+   "title": "Inspections",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-13"
+  },
+  {
+   "id": "PE-14",
+   "title": "Environmental Controls",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-14(1)",
+   "title": "Automatic Controls",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-14"
+  },
+  {
+   "id": "PE-14(2)",
+   "title": "Monitoring with Alarms and Notifications",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-14"
+  },
+  {
+   "id": "PE-15",
+   "title": "Water Damage Protection",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-15(1)",
+   "title": "Automation Support",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-15",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "PE-16",
+   "title": "Delivery and Removal",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-17",
+   "title": "Alternate Work Site",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PE-18",
+   "title": "Location of System Components",
+   "group": "Physical and Environmental Protection",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "PE-18(1)",
+   "title": "Facility Site",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-18",
+   "withdrawn": true
+  },
+  {
+   "id": "PE-19",
+   "title": "Information Leakage",
+   "group": "Physical and Environmental Protection"
+  },
+  {
+   "id": "PE-19(1)",
+   "title": "National Emissions Policies and Procedures",
+   "group": "Physical and Environmental Protection",
+   "parent": "PE-19"
+  },
+  {
+   "id": "PE-20",
+   "title": "Asset Monitoring and Tracking",
+   "group": "Physical and Environmental Protection"
+  },
+  {
+   "id": "PE-21",
+   "title": "Electromagnetic Pulse Protection",
+   "group": "Physical and Environmental Protection"
+  },
+  {
+   "id": "PE-22",
+   "title": "Component Marking",
+   "group": "Physical and Environmental Protection"
+  },
+  {
+   "id": "PE-23",
+   "title": "Facility Location",
+   "group": "Physical and Environmental Protection"
+  },
+  {
+   "id": "PL-1",
+   "title": "Policy and Procedures",
+   "group": "Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "PL-2",
+   "title": "System Security and Privacy Plans",
+   "group": "Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "PL-2(1)",
+   "title": "Concept of Operations",
+   "group": "Planning",
+   "parent": "PL-2",
+   "withdrawn": true
+  },
+  {
+   "id": "PL-2(2)",
+   "title": "Functional Architecture",
+   "group": "Planning",
+   "parent": "PL-2",
+   "withdrawn": true
+  },
+  {
+   "id": "PL-2(3)",
+   "title": "Plan and Coordinate with Other Organizational Entities",
+   "group": "Planning",
+   "parent": "PL-2",
+   "withdrawn": true
+  },
+  {
+   "id": "PL-3",
+   "title": "System Security Plan Update",
+   "group": "Planning",
+   "withdrawn": true
+  },
+  {
+   "id": "PL-4",
+   "title": "Rules of Behavior",
+   "group": "Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "PL-4(1)",
+   "title": "Social Media and External Site/Application Usage Restrictions",
+   "group": "Planning",
+   "parent": "PL-4",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "PL-5",
+   "title": "Privacy Impact Assessment",
+   "group": "Planning",
+   "withdrawn": true
+  },
+  {
+   "id": "PL-6",
+   "title": "Security-related Activity Planning",
+   "group": "Planning",
+   "withdrawn": true
+  },
+  {
+   "id": "PL-7",
+   "title": "Concept of Operations",
+   "group": "Planning"
+  },
+  {
+   "id": "PL-8",
+   "title": "Security and Privacy Architectures",
+   "group": "Planning",
+   "baselines": [
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "PL-8(1)",
+   "title": "Defense in Depth",
+   "group": "Planning",
+   "parent": "PL-8"
+  },
+  {
+   "id": "PL-8(2)",
+   "title": "Supplier Diversity",
+   "group": "Planning",
+   "parent": "PL-8"
+  },
+  {
+   "id": "PL-9",
+   "title": "Central Management",
+   "group": "Planning",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PL-10",
+   "title": "Baseline Selection",
+   "group": "Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PL-11",
+   "title": "Baseline Tailoring",
+   "group": "Planning",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PM-1",
+   "title": "Information Security Program Plan",
+   "group": "Program Management"
+  },
+  {
+   "id": "PM-2",
+   "title": "Information Security Program Leadership Role",
+   "group": "Program Management"
+  },
+  {
+   "id": "PM-3",
+   "title": "Information Security and Privacy Resources",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-4",
+   "title": "Plan of Action and Milestones Process",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-5",
+   "title": "System Inventory",
+   "group": "Program Management",
+   "identity": true
+  },
+  {
+   "id": "PM-5(1)",
+   "title": "Inventory of Personally Identifiable Information",
+   "group": "Program Management",
+   "parent": "PM-5",
+   "baselines": [
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "PM-6",
+   "title": "Measures of Performance",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-7",
+   "title": "Enterprise Architecture",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-7(1)",
+   "title": "Offloading",
+   "group": "Program Management",
+   "parent": "PM-7"
+  },
+  {
+   "id": "PM-8",
+   "title": "Critical Infrastructure Plan",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-9",
+   "title": "Risk Management Strategy",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-10",
+   "title": "Authorization Process",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-11",
+   "title": "Mission and Business Process Definition",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-12",
+   "title": "Insider Threat Program",
+   "group": "Program Management"
+  },
+  {
+   "id": "PM-13",
+   "title": "Security and Privacy Workforce",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-14",
+   "title": "Testing, Training, and Monitoring",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-15",
+   "title": "Security and Privacy Groups and Associations",
+   "group": "Program Management"
+  },
+  {
+   "id": "PM-16",
+   "title": "Threat Awareness Program",
+   "group": "Program Management",
+   "identity": true
+  },
+  {
+   "id": "PM-16(1)",
+   "title": "Automated Means for Sharing Threat Intelligence",
+   "group": "Program Management",
+   "parent": "PM-16",
+   "identity": true
+  },
+  {
+   "id": "PM-17",
+   "title": "Protecting Controlled Unclassified Information on External Systems",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-18",
+   "title": "Privacy Program Plan",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-19",
+   "title": "Privacy Program Leadership Role",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-20",
+   "title": "Dissemination of Privacy Program Information",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-20(1)",
+   "title": "Privacy Policies on Websites, Applications, and Digital Services",
+   "group": "Program Management",
+   "parent": "PM-20",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-21",
+   "title": "Accounting of Disclosures",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-22",
+   "title": "Personally Identifiable Information Quality Management",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-23",
+   "title": "Data Governance Body",
+   "group": "Program Management"
+  },
+  {
+   "id": "PM-24",
+   "title": "Data Integrity Board",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-25",
+   "title": "Minimization of Personally Identifiable Information Used in Testing, Training, and Research",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-26",
+   "title": "Complaint Management",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-27",
+   "title": "Privacy Reporting",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-28",
+   "title": "Risk Framing",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-29",
+   "title": "Risk Management Program Leadership Roles",
+   "group": "Program Management"
+  },
+  {
+   "id": "PM-30",
+   "title": "Supply Chain Risk Management Strategy",
+   "group": "Program Management"
+  },
+  {
+   "id": "PM-30(1)",
+   "title": "Suppliers of Critical or Mission-essential Items",
+   "group": "Program Management",
+   "parent": "PM-30"
+  },
+  {
+   "id": "PM-31",
+   "title": "Continuous Monitoring Strategy",
+   "group": "Program Management",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PM-32",
+   "title": "Purposing",
+   "group": "Program Management"
+  },
+  {
+   "id": "PS-1",
+   "title": "Policy and Procedures",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PS-2",
+   "title": "Position Risk Designation",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PS-3",
+   "title": "Personnel Screening",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PS-3(1)",
+   "title": "Classified Information",
+   "group": "Personnel Security",
+   "parent": "PS-3"
+  },
+  {
+   "id": "PS-3(2)",
+   "title": "Formal Indoctrination",
+   "group": "Personnel Security",
+   "parent": "PS-3"
+  },
+  {
+   "id": "PS-3(3)",
+   "title": "Information Requiring Special Protective Measures",
+   "group": "Personnel Security",
+   "parent": "PS-3"
+  },
+  {
+   "id": "PS-3(4)",
+   "title": "Citizenship Requirements",
+   "group": "Personnel Security",
+   "parent": "PS-3"
+  },
+  {
+   "id": "PS-4",
+   "title": "Personnel Termination",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "PS-4(1)",
+   "title": "Post-employment Requirements",
+   "group": "Personnel Security",
+   "parent": "PS-4",
+   "identity": true
+  },
+  {
+   "id": "PS-4(2)",
+   "title": "Automated Actions",
+   "group": "Personnel Security",
+   "parent": "PS-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "PS-5",
+   "title": "Personnel Transfer",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "PS-6",
+   "title": "Access Agreements",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "PS-6(1)",
+   "title": "Information Requiring Special Protection",
+   "group": "Personnel Security",
+   "parent": "PS-6",
+   "withdrawn": true
+  },
+  {
+   "id": "PS-6(2)",
+   "title": "Classified Information Requiring Special Protection",
+   "group": "Personnel Security",
+   "parent": "PS-6"
+  },
+  {
+   "id": "PS-6(3)",
+   "title": "Post-employment Requirements",
+   "group": "Personnel Security",
+   "parent": "PS-6"
+  },
+  {
+   "id": "PS-7",
+   "title": "External Personnel Security",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PS-8",
+   "title": "Personnel Sanctions",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PS-9",
+   "title": "Position Descriptions",
+   "group": "Personnel Security",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "PT-1",
+   "title": "Policy and Procedures",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-2",
+   "title": "Authority to Process Personally Identifiable Information",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-2(1)",
+   "title": "Data Tagging",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-2"
+  },
+  {
+   "id": "PT-2(2)",
+   "title": "Automation",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-2"
+  },
+  {
+   "id": "PT-3",
+   "title": "Personally Identifiable Information Processing Purposes",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-3(1)",
+   "title": "Data Tagging",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-3"
+  },
+  {
+   "id": "PT-3(2)",
+   "title": "Automation",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-3"
+  },
+  {
+   "id": "PT-4",
+   "title": "Consent",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-4(1)",
+   "title": "Tailored Consent",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-4"
+  },
+  {
+   "id": "PT-4(2)",
+   "title": "Just-in-time Consent",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-4"
+  },
+  {
+   "id": "PT-4(3)",
+   "title": "Revocation",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-4"
+  },
+  {
+   "id": "PT-5",
+   "title": "Privacy Notice",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-5(1)",
+   "title": "Just-in-time Notice",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-5"
+  },
+  {
+   "id": "PT-5(2)",
+   "title": "Privacy Act Statements",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-5",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-6",
+   "title": "System of Records Notice",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-6(1)",
+   "title": "Routine Uses",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-6",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-6(2)",
+   "title": "Exemption Rules",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-6",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-7",
+   "title": "Specific Categories of Personally Identifiable Information",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-7(1)",
+   "title": "Social Security Numbers",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-7",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-7(2)",
+   "title": "First Amendment Information",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "parent": "PT-7",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "PT-8",
+   "title": "Computer Matching Requirements",
+   "group": "Personally Identifiable Information Processing and Transparency",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "RA-1",
+   "title": "Policy and Procedures",
+   "group": "Risk Assessment",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "RA-2",
+   "title": "Security Categorization",
+   "group": "Risk Assessment",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "RA-2(1)",
+   "title": "Impact-level Prioritization",
+   "group": "Risk Assessment",
+   "parent": "RA-2",
+   "identity": true
+  },
+  {
+   "id": "RA-3",
+   "title": "Risk Assessment",
+   "group": "Risk Assessment",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "RA-3(1)",
+   "title": "Supply Chain Risk Assessment",
+   "group": "Risk Assessment",
+   "parent": "RA-3",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "RA-3(2)",
+   "title": "Use of All-source Intelligence",
+   "group": "Risk Assessment",
+   "parent": "RA-3"
+  },
+  {
+   "id": "RA-3(3)",
+   "title": "Dynamic Threat Awareness",
+   "group": "Risk Assessment",
+   "parent": "RA-3"
+  },
+  {
+   "id": "RA-3(4)",
+   "title": "Predictive Cyber Analytics",
+   "group": "Risk Assessment",
+   "parent": "RA-3"
+  },
+  {
+   "id": "RA-4",
+   "title": "Risk Assessment Update",
+   "group": "Risk Assessment",
+   "withdrawn": true
+  },
+  {
+   "id": "RA-5",
+   "title": "Vulnerability Monitoring and Scanning",
+   "group": "Risk Assessment",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "RA-5(1)",
+   "title": "Update Tool Capability",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "RA-5(2)",
+   "title": "Update Vulnerabilities to Be Scanned",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "RA-5(3)",
+   "title": "Breadth and Depth of Coverage",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "identity": true
+  },
+  {
+   "id": "RA-5(4)",
+   "title": "Discoverable Information",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "RA-5(5)",
+   "title": "Privileged Access",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "RA-5(6)",
+   "title": "Automated Trend Analyses",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "identity": true
+  },
+  {
+   "id": "RA-5(7)",
+   "title": "Automated Detection and Notification of Unauthorized Components",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "RA-5(8)",
+   "title": "Review Historic Audit Logs",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "identity": true
+  },
+  {
+   "id": "RA-5(9)",
+   "title": "Penetration Testing and Analyses",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "RA-5(10)",
+   "title": "Correlate Scanning Information",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "identity": true
+  },
+  {
+   "id": "RA-5(11)",
+   "title": "Public Disclosure Program",
+   "group": "Risk Assessment",
+   "parent": "RA-5",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "RA-6",
+   "title": "Technical Surveillance Countermeasures Survey",
+   "group": "Risk Assessment"
+  },
+  {
+   "id": "RA-7",
+   "title": "Risk Response",
+   "group": "Risk Assessment",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "RA-8",
+   "title": "Privacy Impact Assessments",
+   "group": "Risk Assessment",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "RA-9",
+   "title": "Criticality Analysis",
+   "group": "Risk Assessment",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "RA-10",
+   "title": "Threat Hunting",
+   "group": "Risk Assessment"
+  },
+  {
+   "id": "SA-1",
+   "title": "Policy and Procedures",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "SA-2",
+   "title": "Allocation of Resources",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "SA-3",
+   "title": "System Development Life Cycle",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "SA-3(1)",
+   "title": "Manage Preproduction Environment",
+   "group": "System and Services Acquisition",
+   "parent": "SA-3"
+  },
+  {
+   "id": "SA-3(2)",
+   "title": "Use of Live or Operational Data",
+   "group": "System and Services Acquisition",
+   "parent": "SA-3"
+  },
+  {
+   "id": "SA-3(3)",
+   "title": "Technology Refresh",
+   "group": "System and Services Acquisition",
+   "parent": "SA-3"
+  },
+  {
+   "id": "SA-4",
+   "title": "Acquisition Process",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "SA-4(1)",
+   "title": "Functional Properties of Controls",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-4(2)",
+   "title": "Design and Implementation Information for Controls",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-4(3)",
+   "title": "Development Methods, Techniques, and Practices",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4"
+  },
+  {
+   "id": "SA-4(4)",
+   "title": "Assignment of Components to Systems",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-4(5)",
+   "title": "System, Component, and Service Configurations",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SA-4(6)",
+   "title": "Use of Information Assurance Products",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4"
+  },
+  {
+   "id": "SA-4(7)",
+   "title": "NIAP-approved Protection Profiles ",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4"
+  },
+  {
+   "id": "SA-4(8)",
+   "title": "Continuous Monitoring Plan for Controls",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4"
+  },
+  {
+   "id": "SA-4(9)",
+   "title": "Functions, Ports, Protocols, and Services in Use",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-4(10)",
+   "title": "Use of Approved PIV Products",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-4(11)",
+   "title": "System of Records",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4"
+  },
+  {
+   "id": "SA-4(12)",
+   "title": "Data Ownership",
+   "group": "System and Services Acquisition",
+   "parent": "SA-4"
+  },
+  {
+   "id": "SA-5",
+   "title": "System Documentation",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-5(1)",
+   "title": "Functional Properties of Security Controls",
+   "group": "System and Services Acquisition",
+   "parent": "SA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-5(2)",
+   "title": "Security-relevant External System Interfaces",
+   "group": "System and Services Acquisition",
+   "parent": "SA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-5(3)",
+   "title": "High-level Design",
+   "group": "System and Services Acquisition",
+   "parent": "SA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-5(4)",
+   "title": "Low-level Design",
+   "group": "System and Services Acquisition",
+   "parent": "SA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-5(5)",
+   "title": "Source Code",
+   "group": "System and Services Acquisition",
+   "parent": "SA-5",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-6",
+   "title": "Software Usage Restrictions",
+   "group": "System and Services Acquisition",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-7",
+   "title": "User-installed Software",
+   "group": "System and Services Acquisition",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-8",
+   "title": "Security and Privacy Engineering Principles",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-8(1)",
+   "title": "Clear Abstractions",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(2)",
+   "title": "Least Common Mechanism",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(3)",
+   "title": "Modularity and Layering",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(4)",
+   "title": "Partially Ordered Dependencies",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(5)",
+   "title": "Efficiently Mediated Access",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(6)",
+   "title": "Minimized Sharing",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(7)",
+   "title": "Reduced Complexity",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(8)",
+   "title": "Secure Evolvability",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(9)",
+   "title": "Trusted Components",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(10)",
+   "title": "Hierarchical Trust",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(11)",
+   "title": "Inverse Modification Threshold",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(12)",
+   "title": "Hierarchical Protection",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(13)",
+   "title": "Minimized Security Elements",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(14)",
+   "title": "Least Privilege",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(15)",
+   "title": "Predicate Permission",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(16)",
+   "title": "Self-reliant Trustworthiness",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(17)",
+   "title": "Secure Distributed Composition",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(18)",
+   "title": "Trusted Communications Channels",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(19)",
+   "title": "Continuous Protection",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(20)",
+   "title": "Secure Metadata Management",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(21)",
+   "title": "Self-analysis",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(22)",
+   "title": "Accountability and Traceability",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(23)",
+   "title": "Secure Defaults",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(24)",
+   "title": "Secure Failure and Recovery",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(25)",
+   "title": "Economic Security",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(26)",
+   "title": "Performance Security",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(27)",
+   "title": "Human Factored Security",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(28)",
+   "title": "Acceptable Security",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(29)",
+   "title": "Repeatable and Documented Procedures",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(30)",
+   "title": "Procedural Rigor",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(31)",
+   "title": "Secure System Modification",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(32)",
+   "title": "Sufficient Documentation",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8"
+  },
+  {
+   "id": "SA-8(33)",
+   "title": "Minimization",
+   "group": "System and Services Acquisition",
+   "parent": "SA-8",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "SA-9",
+   "title": "External System Services",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "SA-9(1)",
+   "title": "Risk Assessments and Organizational Approvals",
+   "group": "System and Services Acquisition",
+   "parent": "SA-9"
+  },
+  {
+   "id": "SA-9(2)",
+   "title": "Identification of Functions, Ports, Protocols, and Services",
+   "group": "System and Services Acquisition",
+   "parent": "SA-9",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-9(3)",
+   "title": "Establish and Maintain Trust Relationship with Providers",
+   "group": "System and Services Acquisition",
+   "parent": "SA-9"
+  },
+  {
+   "id": "SA-9(4)",
+   "title": "Consistent Interests of Consumers and Providers",
+   "group": "System and Services Acquisition",
+   "parent": "SA-9"
+  },
+  {
+   "id": "SA-9(5)",
+   "title": "Processing, Storage, and Service Location",
+   "group": "System and Services Acquisition",
+   "parent": "SA-9"
+  },
+  {
+   "id": "SA-9(6)",
+   "title": "Organization-controlled Cryptographic Keys",
+   "group": "System and Services Acquisition",
+   "parent": "SA-9"
+  },
+  {
+   "id": "SA-9(7)",
+   "title": "Organization-controlled Integrity Checking",
+   "group": "System and Services Acquisition",
+   "parent": "SA-9"
+  },
+  {
+   "id": "SA-9(8)",
+   "title": "Processing and Storage Location — U.S. Jurisdiction",
+   "group": "System and Services Acquisition",
+   "parent": "SA-9"
+  },
+  {
+   "id": "SA-10",
+   "title": "Developer Configuration Management",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-10(1)",
+   "title": "Software and Firmware Integrity Verification",
+   "group": "System and Services Acquisition",
+   "parent": "SA-10"
+  },
+  {
+   "id": "SA-10(2)",
+   "title": "Alternative Configuration Management Processes",
+   "group": "System and Services Acquisition",
+   "parent": "SA-10"
+  },
+  {
+   "id": "SA-10(3)",
+   "title": "Hardware Integrity Verification",
+   "group": "System and Services Acquisition",
+   "parent": "SA-10"
+  },
+  {
+   "id": "SA-10(4)",
+   "title": "Trusted Generation",
+   "group": "System and Services Acquisition",
+   "parent": "SA-10"
+  },
+  {
+   "id": "SA-10(5)",
+   "title": "Mapping Integrity for Version Control",
+   "group": "System and Services Acquisition",
+   "parent": "SA-10"
+  },
+  {
+   "id": "SA-10(6)",
+   "title": "Trusted Distribution",
+   "group": "System and Services Acquisition",
+   "parent": "SA-10"
+  },
+  {
+   "id": "SA-10(7)",
+   "title": "Security and Privacy Representatives",
+   "group": "System and Services Acquisition",
+   "parent": "SA-10"
+  },
+  {
+   "id": "SA-11",
+   "title": "Developer Testing and Evaluation",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "SA-11(1)",
+   "title": "Static Code Analysis",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-11(2)",
+   "title": "Threat Modeling and Vulnerability Analyses",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-11(3)",
+   "title": "Independent Verification of Assessment Plans and Evidence",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-11(4)",
+   "title": "Manual Code Reviews",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-11(5)",
+   "title": "Penetration Testing",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-11(6)",
+   "title": "Attack Surface Reviews",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-11(7)",
+   "title": "Verify Scope of Testing and Evaluation",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-11(8)",
+   "title": "Dynamic Code Analysis",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-11(9)",
+   "title": "Interactive Application Security Testing",
+   "group": "System and Services Acquisition",
+   "parent": "SA-11"
+  },
+  {
+   "id": "SA-12",
+   "title": "Supply Chain Protection",
+   "group": "System and Services Acquisition",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(1)",
+   "title": "Acquisition Strategies / Tools / Methods",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(2)",
+   "title": "Supplier Reviews",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(3)",
+   "title": "Trusted Shipping and Warehousing",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(4)",
+   "title": "Diversity of Suppliers",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(5)",
+   "title": "Limitation of Harm",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(6)",
+   "title": "Minimizing Procurement Time",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(7)",
+   "title": "Assessments Prior to Selection / Acceptance / Update",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(8)",
+   "title": "Use of All-source Intelligence",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(9)",
+   "title": "Operations Security",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(10)",
+   "title": "Validate as Genuine and Not Altered",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(11)",
+   "title": "Penetration Testing / Analysis of Elements, Processes, and Actors",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(12)",
+   "title": "Inter-organizational Agreements",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(13)",
+   "title": "Critical Information System Components",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(14)",
+   "title": "Identity and Traceability",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-12(15)",
+   "title": "Processes to Address Weaknesses or Deficiencies",
+   "group": "System and Services Acquisition",
+   "parent": "SA-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-13",
+   "title": "Trustworthiness",
+   "group": "System and Services Acquisition",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-14",
+   "title": "Criticality Analysis",
+   "group": "System and Services Acquisition",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-14(1)",
+   "title": "Critical Components with No Viable Alternative Sourcing",
+   "group": "System and Services Acquisition",
+   "parent": "SA-14",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-15",
+   "title": "Development Process, Standards, and Tools",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-15(1)",
+   "title": "Quality Metrics",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(2)",
+   "title": "Security and Privacy Tracking Tools",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(3)",
+   "title": "Criticality Analysis",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-15(4)",
+   "title": "Threat Modeling and Vulnerability Analysis",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-15(5)",
+   "title": "Attack Surface Reduction",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(6)",
+   "title": "Continuous Improvement",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(7)",
+   "title": "Automated Vulnerability Analysis",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(8)",
+   "title": "Reuse of Threat and Vulnerability Information",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(9)",
+   "title": "Use of Live Data",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-15(10)",
+   "title": "Incident Response Plan",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(11)",
+   "title": "Archive System or Component",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(12)",
+   "title": "Minimize Personally Identifiable Information",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15"
+  },
+  {
+   "id": "SA-15(13)",
+   "title": "Logging Syntax",
+   "group": "System and Services Acquisition",
+   "parent": "SA-15",
+   "identity": true
+  },
+  {
+   "id": "SA-16",
+   "title": "Developer-provided Training",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SA-17",
+   "title": "Developer Security and Privacy Architecture and Design",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SA-17(1)",
+   "title": "Formal Policy Model",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-17(2)",
+   "title": "Security-relevant Components",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-17(3)",
+   "title": "Formal Correspondence",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-17(4)",
+   "title": "Informal Correspondence",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-17(5)",
+   "title": "Conceptually Simple Design",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-17(6)",
+   "title": "Structure for Testing",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-17(7)",
+   "title": "Structure for Least Privilege",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-17(8)",
+   "title": "Orchestration",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-17(9)",
+   "title": "Design Diversity",
+   "group": "System and Services Acquisition",
+   "parent": "SA-17"
+  },
+  {
+   "id": "SA-18",
+   "title": "Tamper Resistance and Detection",
+   "group": "System and Services Acquisition",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-18(1)",
+   "title": "Multiple Phases of System Development Life Cycle",
+   "group": "System and Services Acquisition",
+   "parent": "SA-18",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-18(2)",
+   "title": "Inspection of Systems or Components",
+   "group": "System and Services Acquisition",
+   "parent": "SA-18",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-19",
+   "title": "Component Authenticity",
+   "group": "System and Services Acquisition",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-19(1)",
+   "title": "Anti-counterfeit Training",
+   "group": "System and Services Acquisition",
+   "parent": "SA-19",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-19(2)",
+   "title": "Configuration Control for Component Service and Repair",
+   "group": "System and Services Acquisition",
+   "parent": "SA-19",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-19(3)",
+   "title": "Component Disposal",
+   "group": "System and Services Acquisition",
+   "parent": "SA-19",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-19(4)",
+   "title": "Anti-counterfeit Scanning",
+   "group": "System and Services Acquisition",
+   "parent": "SA-19",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-20",
+   "title": "Customized Development of Critical Components",
+   "group": "System and Services Acquisition"
+  },
+  {
+   "id": "SA-21",
+   "title": "Developer Screening",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SA-21(1)",
+   "title": "Validation of Screening",
+   "group": "System and Services Acquisition",
+   "parent": "SA-21",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-22",
+   "title": "Unsupported System Components",
+   "group": "System and Services Acquisition",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SA-22(1)",
+   "title": "Alternative Sources for Continued Support",
+   "group": "System and Services Acquisition",
+   "parent": "SA-22",
+   "withdrawn": true
+  },
+  {
+   "id": "SA-23",
+   "title": "Specialization",
+   "group": "System and Services Acquisition"
+  },
+  {
+   "id": "SA-24",
+   "title": "Design For Cyber Resiliency",
+   "group": "System and Services Acquisition"
+  },
+  {
+   "id": "SC-1",
+   "title": "Policy and Procedures",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-2",
+   "title": "Separation of System and User Functionality",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-2(1)",
+   "title": "Interfaces for Non-privileged Users",
+   "group": "System and Communications Protection",
+   "parent": "SC-2"
+  },
+  {
+   "id": "SC-2(2)",
+   "title": "Disassociability",
+   "group": "System and Communications Protection",
+   "parent": "SC-2"
+  },
+  {
+   "id": "SC-3",
+   "title": "Security Function Isolation",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SC-3(1)",
+   "title": "Hardware Separation",
+   "group": "System and Communications Protection",
+   "parent": "SC-3"
+  },
+  {
+   "id": "SC-3(2)",
+   "title": "Access and Flow Control Functions",
+   "group": "System and Communications Protection",
+   "parent": "SC-3"
+  },
+  {
+   "id": "SC-3(3)",
+   "title": "Minimize Nonsecurity Functionality",
+   "group": "System and Communications Protection",
+   "parent": "SC-3"
+  },
+  {
+   "id": "SC-3(4)",
+   "title": "Module Coupling and Cohesiveness",
+   "group": "System and Communications Protection",
+   "parent": "SC-3"
+  },
+  {
+   "id": "SC-3(5)",
+   "title": "Layered Structures",
+   "group": "System and Communications Protection",
+   "parent": "SC-3"
+  },
+  {
+   "id": "SC-4",
+   "title": "Information in Shared System Resources",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-4(1)",
+   "title": "Security Levels",
+   "group": "System and Communications Protection",
+   "parent": "SC-4",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-4(2)",
+   "title": "Multilevel or Periods Processing",
+   "group": "System and Communications Protection",
+   "parent": "SC-4"
+  },
+  {
+   "id": "SC-5",
+   "title": "Denial-of-service Protection",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-5(1)",
+   "title": "Restrict Ability to Attack Other Systems",
+   "group": "System and Communications Protection",
+   "parent": "SC-5"
+  },
+  {
+   "id": "SC-5(2)",
+   "title": "Capacity, Bandwidth, and Redundancy",
+   "group": "System and Communications Protection",
+   "parent": "SC-5"
+  },
+  {
+   "id": "SC-5(3)",
+   "title": "Detection and Monitoring",
+   "group": "System and Communications Protection",
+   "parent": "SC-5"
+  },
+  {
+   "id": "SC-6",
+   "title": "Resource Availability",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-7",
+   "title": "Boundary Protection",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(1)",
+   "title": "Physically Separated Subnetworks",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-7(2)",
+   "title": "Public Access",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-7(3)",
+   "title": "Access Points",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(4)",
+   "title": "External Telecommunications Services",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(5)",
+   "title": "Deny by Default — Allow by Exception",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(6)",
+   "title": "Response to Recognized Failures",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-7(7)",
+   "title": "Split Tunneling for Remote Devices",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(8)",
+   "title": "Route Traffic to Authenticated Proxy Servers",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(9)",
+   "title": "Restrict Threatening Outgoing Communications Traffic",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(10)",
+   "title": "Prevent Exfiltration",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(11)",
+   "title": "Restrict Incoming Communications Traffic",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(12)",
+   "title": "Host-based Protection",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(13)",
+   "title": "Isolation of Security Tools, Mechanisms, and Support Components",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(14)",
+   "title": "Protect Against Unauthorized Physical Connections",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(15)",
+   "title": "Networked Privileged Accesses",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(16)",
+   "title": "Prevent Discovery of System Components",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(17)",
+   "title": "Automated Enforcement of Protocol Formats",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(18)",
+   "title": "Fail Secure",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(19)",
+   "title": "Block Communication from Non-organizationally Configured Hosts",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(20)",
+   "title": "Dynamic Isolation and Segregation",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(21)",
+   "title": "Isolation of System Components",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(22)",
+   "title": "Separate Subnets for Connecting to Different Security Domains",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(23)",
+   "title": "Disable Sender Feedback on Protocol Validation Failure",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(24)",
+   "title": "Personally Identifiable Information",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "baselines": [
+    "P"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-7(25)",
+   "title": "Unclassified National Security System Connections",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(26)",
+   "title": "Classified National Security System Connections",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(27)",
+   "title": "Unclassified Non-national Security System Connections",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(28)",
+   "title": "Connections to Public Networks",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-7(29)",
+   "title": "Separate Subnets to Isolate Functions",
+   "group": "System and Communications Protection",
+   "parent": "SC-7",
+   "identity": true
+  },
+  {
+   "id": "SC-8",
+   "title": "Transmission Confidentiality and Integrity",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-8(1)",
+   "title": "Cryptographic Protection",
+   "group": "System and Communications Protection",
+   "parent": "SC-8",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-8(2)",
+   "title": "Pre- and Post-transmission Handling",
+   "group": "System and Communications Protection",
+   "parent": "SC-8",
+   "identity": true
+  },
+  {
+   "id": "SC-8(3)",
+   "title": "Cryptographic Protection for Message Externals",
+   "group": "System and Communications Protection",
+   "parent": "SC-8",
+   "identity": true
+  },
+  {
+   "id": "SC-8(4)",
+   "title": "Conceal or Randomize Communications",
+   "group": "System and Communications Protection",
+   "parent": "SC-8",
+   "identity": true
+  },
+  {
+   "id": "SC-8(5)",
+   "title": "Protected Distribution System",
+   "group": "System and Communications Protection",
+   "parent": "SC-8",
+   "identity": true
+  },
+  {
+   "id": "SC-9",
+   "title": "Transmission Confidentiality",
+   "group": "System and Communications Protection",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-10",
+   "title": "Network Disconnect",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-11",
+   "title": "Trusted Path",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-11(1)",
+   "title": "Irrefutable Communications Path",
+   "group": "System and Communications Protection",
+   "parent": "SC-11"
+  },
+  {
+   "id": "SC-12",
+   "title": "Cryptographic Key Establishment and Management",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-12(1)",
+   "title": "Availability",
+   "group": "System and Communications Protection",
+   "parent": "SC-12",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-12(2)",
+   "title": "Symmetric Keys",
+   "group": "System and Communications Protection",
+   "parent": "SC-12",
+   "identity": true
+  },
+  {
+   "id": "SC-12(3)",
+   "title": "Asymmetric Keys",
+   "group": "System and Communications Protection",
+   "parent": "SC-12",
+   "identity": true
+  },
+  {
+   "id": "SC-12(4)",
+   "title": "PKI Certificates",
+   "group": "System and Communications Protection",
+   "parent": "SC-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-12(5)",
+   "title": "PKI Certificates / Hardware Tokens",
+   "group": "System and Communications Protection",
+   "parent": "SC-12",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-12(6)",
+   "title": "Physical Control of Keys",
+   "group": "System and Communications Protection",
+   "parent": "SC-12",
+   "identity": true
+  },
+  {
+   "id": "SC-13",
+   "title": "Cryptographic Protection",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-13(1)",
+   "title": "FIPS-validated Cryptography",
+   "group": "System and Communications Protection",
+   "parent": "SC-13",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-13(2)",
+   "title": "NSA-approved Cryptography",
+   "group": "System and Communications Protection",
+   "parent": "SC-13",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-13(3)",
+   "title": "Individuals Without Formal Access Approvals",
+   "group": "System and Communications Protection",
+   "parent": "SC-13",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-13(4)",
+   "title": "Digital Signatures",
+   "group": "System and Communications Protection",
+   "parent": "SC-13",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-14",
+   "title": "Public Access Protections",
+   "group": "System and Communications Protection",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-15",
+   "title": "Collaborative Computing Devices and Applications",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-15(1)",
+   "title": "Physical or Logical Disconnect",
+   "group": "System and Communications Protection",
+   "parent": "SC-15"
+  },
+  {
+   "id": "SC-15(2)",
+   "title": "Blocking Inbound and Outbound Communications Traffic",
+   "group": "System and Communications Protection",
+   "parent": "SC-15",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-15(3)",
+   "title": "Disabling and Removal in Secure Work Areas",
+   "group": "System and Communications Protection",
+   "parent": "SC-15"
+  },
+  {
+   "id": "SC-15(4)",
+   "title": "Explicitly Indicate Current Participants",
+   "group": "System and Communications Protection",
+   "parent": "SC-15"
+  },
+  {
+   "id": "SC-16",
+   "title": "Transmission of Security and Privacy Attributes",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-16(1)",
+   "title": "Integrity Verification",
+   "group": "System and Communications Protection",
+   "parent": "SC-16"
+  },
+  {
+   "id": "SC-16(2)",
+   "title": "Anti-spoofing Mechanisms",
+   "group": "System and Communications Protection",
+   "parent": "SC-16"
+  },
+  {
+   "id": "SC-16(3)",
+   "title": "Cryptographic Binding",
+   "group": "System and Communications Protection",
+   "parent": "SC-16"
+  },
+  {
+   "id": "SC-17",
+   "title": "Public Key Infrastructure Certificates",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-18",
+   "title": "Mobile Code",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-18(1)",
+   "title": "Identify Unacceptable Code and Take Corrective Actions",
+   "group": "System and Communications Protection",
+   "parent": "SC-18"
+  },
+  {
+   "id": "SC-18(2)",
+   "title": "Acquisition, Development, and Use",
+   "group": "System and Communications Protection",
+   "parent": "SC-18"
+  },
+  {
+   "id": "SC-18(3)",
+   "title": "Prevent Downloading and Execution",
+   "group": "System and Communications Protection",
+   "parent": "SC-18"
+  },
+  {
+   "id": "SC-18(4)",
+   "title": "Prevent Automatic Execution",
+   "group": "System and Communications Protection",
+   "parent": "SC-18"
+  },
+  {
+   "id": "SC-18(5)",
+   "title": "Allow Execution Only in Confined Environments",
+   "group": "System and Communications Protection",
+   "parent": "SC-18"
+  },
+  {
+   "id": "SC-19",
+   "title": "Voice Over Internet Protocol",
+   "group": "System and Communications Protection",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-20",
+   "title": "Secure Name/Address Resolution Service (Authoritative Source)",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-20(1)",
+   "title": "Child Subspaces",
+   "group": "System and Communications Protection",
+   "parent": "SC-20",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-20(2)",
+   "title": "Data Origin and Integrity",
+   "group": "System and Communications Protection",
+   "parent": "SC-20"
+  },
+  {
+   "id": "SC-21",
+   "title": "Secure Name/Address Resolution Service (Recursive or Caching Resolver)",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-21(1)",
+   "title": "Data Origin and Integrity",
+   "group": "System and Communications Protection",
+   "parent": "SC-21",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-22",
+   "title": "Architecture and Provisioning for Name/Address Resolution Service",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-23",
+   "title": "Session Authenticity",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-23(1)",
+   "title": "Invalidate Session Identifiers at Logout",
+   "group": "System and Communications Protection",
+   "parent": "SC-23",
+   "identity": true
+  },
+  {
+   "id": "SC-23(2)",
+   "title": "User-initiated Logouts and Message Displays",
+   "group": "System and Communications Protection",
+   "parent": "SC-23",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-23(3)",
+   "title": "Unique System-generated Session Identifiers",
+   "group": "System and Communications Protection",
+   "parent": "SC-23",
+   "identity": true
+  },
+  {
+   "id": "SC-23(4)",
+   "title": "Unique Session Identifiers with Randomization",
+   "group": "System and Communications Protection",
+   "parent": "SC-23",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-23(5)",
+   "title": "Allowed Certificate Authorities",
+   "group": "System and Communications Protection",
+   "parent": "SC-23",
+   "identity": true
+  },
+  {
+   "id": "SC-24",
+   "title": "Fail in Known State",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SC-25",
+   "title": "Thin Nodes",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-26",
+   "title": "Decoys",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-26(1)",
+   "title": "Detection of Malicious Code",
+   "group": "System and Communications Protection",
+   "parent": "SC-26",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-27",
+   "title": "Platform-independent Applications",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-28",
+   "title": "Protection of Information at Rest",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-28(1)",
+   "title": "Cryptographic Protection",
+   "group": "System and Communications Protection",
+   "parent": "SC-28",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SC-28(2)",
+   "title": "Offline Storage",
+   "group": "System and Communications Protection",
+   "parent": "SC-28",
+   "identity": true
+  },
+  {
+   "id": "SC-28(3)",
+   "title": "Cryptographic Keys",
+   "group": "System and Communications Protection",
+   "parent": "SC-28",
+   "identity": true
+  },
+  {
+   "id": "SC-29",
+   "title": "Heterogeneity",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-29(1)",
+   "title": "Virtualization Techniques",
+   "group": "System and Communications Protection",
+   "parent": "SC-29"
+  },
+  {
+   "id": "SC-30",
+   "title": "Concealment and Misdirection",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-30(1)",
+   "title": "Virtualization Techniques",
+   "group": "System and Communications Protection",
+   "parent": "SC-30",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-30(2)",
+   "title": "Randomness",
+   "group": "System and Communications Protection",
+   "parent": "SC-30"
+  },
+  {
+   "id": "SC-30(3)",
+   "title": "Change Processing and Storage Locations",
+   "group": "System and Communications Protection",
+   "parent": "SC-30"
+  },
+  {
+   "id": "SC-30(4)",
+   "title": "Misleading Information",
+   "group": "System and Communications Protection",
+   "parent": "SC-30"
+  },
+  {
+   "id": "SC-30(5)",
+   "title": "Concealment of System Components",
+   "group": "System and Communications Protection",
+   "parent": "SC-30"
+  },
+  {
+   "id": "SC-31",
+   "title": "Covert Channel Analysis",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-31(1)",
+   "title": "Test Covert Channels for Exploitability",
+   "group": "System and Communications Protection",
+   "parent": "SC-31"
+  },
+  {
+   "id": "SC-31(2)",
+   "title": "Maximum Bandwidth",
+   "group": "System and Communications Protection",
+   "parent": "SC-31"
+  },
+  {
+   "id": "SC-31(3)",
+   "title": "Measure Bandwidth in Operational Environments",
+   "group": "System and Communications Protection",
+   "parent": "SC-31"
+  },
+  {
+   "id": "SC-32",
+   "title": "System Partitioning",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-32(1)",
+   "title": "Separate Physical Domains for Privileged Functions",
+   "group": "System and Communications Protection",
+   "parent": "SC-32"
+  },
+  {
+   "id": "SC-33",
+   "title": "Transmission Preparation Integrity",
+   "group": "System and Communications Protection",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-34",
+   "title": "Non-modifiable Executable Programs",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-34(1)",
+   "title": "No Writable Storage",
+   "group": "System and Communications Protection",
+   "parent": "SC-34"
+  },
+  {
+   "id": "SC-34(2)",
+   "title": "Integrity Protection on Read-only Media",
+   "group": "System and Communications Protection",
+   "parent": "SC-34"
+  },
+  {
+   "id": "SC-34(3)",
+   "title": "Hardware-based Protection",
+   "group": "System and Communications Protection",
+   "parent": "SC-34",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-35",
+   "title": "External Malicious Code Identification",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-36",
+   "title": "Distributed Processing and Storage",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-36(1)",
+   "title": "Polling Techniques",
+   "group": "System and Communications Protection",
+   "parent": "SC-36"
+  },
+  {
+   "id": "SC-36(2)",
+   "title": "Synchronization",
+   "group": "System and Communications Protection",
+   "parent": "SC-36"
+  },
+  {
+   "id": "SC-37",
+   "title": "Out-of-band Channels",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-37(1)",
+   "title": "Ensure Delivery and Transmission",
+   "group": "System and Communications Protection",
+   "parent": "SC-37"
+  },
+  {
+   "id": "SC-38",
+   "title": "Operations Security",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-39",
+   "title": "Process Isolation",
+   "group": "System and Communications Protection",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SC-39(1)",
+   "title": "Hardware Separation",
+   "group": "System and Communications Protection",
+   "parent": "SC-39"
+  },
+  {
+   "id": "SC-39(2)",
+   "title": "Separate Execution Domain Per Thread",
+   "group": "System and Communications Protection",
+   "parent": "SC-39"
+  },
+  {
+   "id": "SC-40",
+   "title": "Wireless Link Protection",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-40(1)",
+   "title": "Electromagnetic Interference",
+   "group": "System and Communications Protection",
+   "parent": "SC-40"
+  },
+  {
+   "id": "SC-40(2)",
+   "title": "Reduce Detection Potential",
+   "group": "System and Communications Protection",
+   "parent": "SC-40"
+  },
+  {
+   "id": "SC-40(3)",
+   "title": "Imitative or Manipulative Communications Deception",
+   "group": "System and Communications Protection",
+   "parent": "SC-40"
+  },
+  {
+   "id": "SC-40(4)",
+   "title": "Signal Parameter Identification",
+   "group": "System and Communications Protection",
+   "parent": "SC-40"
+  },
+  {
+   "id": "SC-41",
+   "title": "Port and I/O Device Access",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-42",
+   "title": "Sensor Capability and Data",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-42(1)",
+   "title": "Reporting to Authorized Individuals or Roles",
+   "group": "System and Communications Protection",
+   "parent": "SC-42"
+  },
+  {
+   "id": "SC-42(2)",
+   "title": "Authorized Use",
+   "group": "System and Communications Protection",
+   "parent": "SC-42"
+  },
+  {
+   "id": "SC-42(3)",
+   "title": "Prohibit Use of Devices",
+   "group": "System and Communications Protection",
+   "parent": "SC-42",
+   "withdrawn": true
+  },
+  {
+   "id": "SC-42(4)",
+   "title": "Notice of Collection",
+   "group": "System and Communications Protection",
+   "parent": "SC-42"
+  },
+  {
+   "id": "SC-42(5)",
+   "title": "Collection Minimization",
+   "group": "System and Communications Protection",
+   "parent": "SC-42"
+  },
+  {
+   "id": "SC-43",
+   "title": "Usage Restrictions",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-44",
+   "title": "Detonation Chambers",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-45",
+   "title": "System Time Synchronization",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-45(1)",
+   "title": "Synchronization with Authoritative Time Source",
+   "group": "System and Communications Protection",
+   "parent": "SC-45"
+  },
+  {
+   "id": "SC-45(2)",
+   "title": "Secondary Authoritative Time Source",
+   "group": "System and Communications Protection",
+   "parent": "SC-45"
+  },
+  {
+   "id": "SC-46",
+   "title": "Cross Domain Policy Enforcement",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-47",
+   "title": "Alternate Communications Paths",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-48",
+   "title": "Sensor Relocation",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-48(1)",
+   "title": "Dynamic Relocation of Sensors or Monitoring Capabilities",
+   "group": "System and Communications Protection",
+   "parent": "SC-48"
+  },
+  {
+   "id": "SC-49",
+   "title": "Hardware-enforced Separation and Policy Enforcement",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-50",
+   "title": "Software-enforced Separation and Policy Enforcement",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SC-51",
+   "title": "Hardware-based Protection",
+   "group": "System and Communications Protection"
+  },
+  {
+   "id": "SI-1",
+   "title": "Policy and Procedures",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "SI-2",
+   "title": "Flaw Remediation",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-2(1)",
+   "title": "Central Management",
+   "group": "System and Information Integrity",
+   "parent": "SI-2",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-2(2)",
+   "title": "Automated Flaw Remediation Status",
+   "group": "System and Information Integrity",
+   "parent": "SI-2",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-2(3)",
+   "title": "Time to Remediate Flaws and Benchmarks for Corrective Actions",
+   "group": "System and Information Integrity",
+   "parent": "SI-2",
+   "identity": true
+  },
+  {
+   "id": "SI-2(4)",
+   "title": "Automated Patch Management Tools",
+   "group": "System and Information Integrity",
+   "parent": "SI-2",
+   "identity": true
+  },
+  {
+   "id": "SI-2(5)",
+   "title": "Automatic Software and Firmware Updates",
+   "group": "System and Information Integrity",
+   "parent": "SI-2",
+   "identity": true
+  },
+  {
+   "id": "SI-2(6)",
+   "title": "Removal of Previous Versions of Software and Firmware",
+   "group": "System and Information Integrity",
+   "parent": "SI-2",
+   "identity": true
+  },
+  {
+   "id": "SI-2(7)",
+   "title": "Root Cause Analysis",
+   "group": "System and Information Integrity",
+   "parent": "SI-2",
+   "identity": true
+  },
+  {
+   "id": "SI-3",
+   "title": "Malicious Code Protection",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-3(1)",
+   "title": "Central Management",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-3(2)",
+   "title": "Automatic Updates",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-3(3)",
+   "title": "Non-privileged Users",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-3(4)",
+   "title": "Updates Only by Privileged Users",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "identity": true
+  },
+  {
+   "id": "SI-3(5)",
+   "title": "Portable Storage Devices",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-3(6)",
+   "title": "Testing and Verification",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "identity": true
+  },
+  {
+   "id": "SI-3(7)",
+   "title": "Nonsignature-based Detection",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-3(8)",
+   "title": "Detect Unauthorized Commands",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "identity": true
+  },
+  {
+   "id": "SI-3(9)",
+   "title": "Authenticate Remote Commands",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-3(10)",
+   "title": "Malicious Code Analysis",
+   "group": "System and Information Integrity",
+   "parent": "SI-3",
+   "identity": true
+  },
+  {
+   "id": "SI-4",
+   "title": "System Monitoring",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(1)",
+   "title": "System-wide Intrusion Detection System",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(2)",
+   "title": "Automated Tools and Mechanisms for Real-time Analysis",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(3)",
+   "title": "Automated Tool and Mechanism Integration",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(4)",
+   "title": "Inbound and Outbound Communications Traffic",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(5)",
+   "title": "System-generated Alerts",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "baselines": [
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(6)",
+   "title": "Restrict Non-privileged Users",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-4(7)",
+   "title": "Automated Response to Suspicious Events",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(8)",
+   "title": "Protection of Monitoring Information",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-4(9)",
+   "title": "Testing of Monitoring Tools and Mechanisms",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(10)",
+   "title": "Visibility of Encrypted Communications",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(11)",
+   "title": "Analyze Communications Traffic Anomalies",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(12)",
+   "title": "Automated Organization-generated Alerts",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(13)",
+   "title": "Analyze Traffic and Event Patterns",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(14)",
+   "title": "Wireless Intrusion Detection",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(15)",
+   "title": "Wireless to Wireline Communications",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(16)",
+   "title": "Correlate Monitoring Information",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(17)",
+   "title": "Integrated Situational Awareness",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(18)",
+   "title": "Analyze Traffic and Covert Exfiltration",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(19)",
+   "title": "Risk for Individuals",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(20)",
+   "title": "Privileged Users",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(21)",
+   "title": "Probationary Periods",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(22)",
+   "title": "Unauthorized Network Services",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-4(23)",
+   "title": "Host-based Devices",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(24)",
+   "title": "Indicators of Compromise",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-4(25)",
+   "title": "Optimize Network Traffic Analysis",
+   "group": "System and Information Integrity",
+   "parent": "SI-4",
+   "identity": true
+  },
+  {
+   "id": "SI-5",
+   "title": "Security Alerts, Advisories, and Directives",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-5(1)",
+   "title": "Automated Alerts and Advisories",
+   "group": "System and Information Integrity",
+   "parent": "SI-5",
+   "baselines": [
+    "H"
+   ],
+   "identity": true
+  },
+  {
+   "id": "SI-6",
+   "title": "Security and Privacy Function Verification",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SI-6(1)",
+   "title": "Notification of Failed Security Tests",
+   "group": "System and Information Integrity",
+   "parent": "SI-6",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-6(2)",
+   "title": "Automation Support for Distributed Testing",
+   "group": "System and Information Integrity",
+   "parent": "SI-6"
+  },
+  {
+   "id": "SI-6(3)",
+   "title": "Report Verification Results",
+   "group": "System and Information Integrity",
+   "parent": "SI-6"
+  },
+  {
+   "id": "SI-7",
+   "title": "Software, Firmware, and Information Integrity",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SI-7(1)",
+   "title": "Integrity Checks",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SI-7(2)",
+   "title": "Automated Notifications of Integrity Violations",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SI-7(3)",
+   "title": "Centrally Managed Integrity Tools",
+   "group": "System and Information Integrity",
+   "parent": "SI-7"
+  },
+  {
+   "id": "SI-7(4)",
+   "title": "Tamper-evident Packaging",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-7(5)",
+   "title": "Automated Response to Integrity Violations",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SI-7(6)",
+   "title": "Cryptographic Protection",
+   "group": "System and Information Integrity",
+   "parent": "SI-7"
+  },
+  {
+   "id": "SI-7(7)",
+   "title": "Integration of Detection and Response",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SI-7(8)",
+   "title": "Auditing Capability for Significant Events",
+   "group": "System and Information Integrity",
+   "parent": "SI-7"
+  },
+  {
+   "id": "SI-7(9)",
+   "title": "Verify Boot Process",
+   "group": "System and Information Integrity",
+   "parent": "SI-7"
+  },
+  {
+   "id": "SI-7(10)",
+   "title": "Protection of Boot Firmware",
+   "group": "System and Information Integrity",
+   "parent": "SI-7"
+  },
+  {
+   "id": "SI-7(11)",
+   "title": "Confined Environments with Limited Privileges",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-7(12)",
+   "title": "Integrity Verification",
+   "group": "System and Information Integrity",
+   "parent": "SI-7"
+  },
+  {
+   "id": "SI-7(13)",
+   "title": "Code Execution in Protected Environments",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-7(14)",
+   "title": "Binary or Machine Executable Code",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-7(15)",
+   "title": "Code Authentication",
+   "group": "System and Information Integrity",
+   "parent": "SI-7",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SI-7(16)",
+   "title": "Time Limit on Process Execution Without Supervision",
+   "group": "System and Information Integrity",
+   "parent": "SI-7"
+  },
+  {
+   "id": "SI-7(17)",
+   "title": "Runtime Application Self-protection",
+   "group": "System and Information Integrity",
+   "parent": "SI-7"
+  },
+  {
+   "id": "SI-8",
+   "title": "Spam Protection",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SI-8(1)",
+   "title": "Central Management",
+   "group": "System and Information Integrity",
+   "parent": "SI-8",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-8(2)",
+   "title": "Automatic Updates",
+   "group": "System and Information Integrity",
+   "parent": "SI-8",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SI-8(3)",
+   "title": "Continuous Learning Capability",
+   "group": "System and Information Integrity",
+   "parent": "SI-8"
+  },
+  {
+   "id": "SI-9",
+   "title": "Information Input Restrictions",
+   "group": "System and Information Integrity",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-10",
+   "title": "Information Input Validation",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SI-10(1)",
+   "title": "Manual Override Capability",
+   "group": "System and Information Integrity",
+   "parent": "SI-10"
+  },
+  {
+   "id": "SI-10(2)",
+   "title": "Review and Resolve Errors",
+   "group": "System and Information Integrity",
+   "parent": "SI-10"
+  },
+  {
+   "id": "SI-10(3)",
+   "title": "Predictable Behavior",
+   "group": "System and Information Integrity",
+   "parent": "SI-10"
+  },
+  {
+   "id": "SI-10(4)",
+   "title": "Timing Interactions",
+   "group": "System and Information Integrity",
+   "parent": "SI-10"
+  },
+  {
+   "id": "SI-10(5)",
+   "title": "Restrict Inputs to Trusted Sources and Approved Formats",
+   "group": "System and Information Integrity",
+   "parent": "SI-10"
+  },
+  {
+   "id": "SI-10(6)",
+   "title": "Injection Prevention",
+   "group": "System and Information Integrity",
+   "parent": "SI-10"
+  },
+  {
+   "id": "SI-11",
+   "title": "Error Handling",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SI-12",
+   "title": "Information Management and Retention",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "L",
+    "M",
+    "H",
+    "P"
+   ]
+  },
+  {
+   "id": "SI-12(1)",
+   "title": "Limit Personally Identifiable Information Elements",
+   "group": "System and Information Integrity",
+   "parent": "SI-12",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "SI-12(2)",
+   "title": "Minimize Personally Identifiable Information in Testing, Training, and Research",
+   "group": "System and Information Integrity",
+   "parent": "SI-12",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "SI-12(3)",
+   "title": "Information Disposal",
+   "group": "System and Information Integrity",
+   "parent": "SI-12",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "SI-13",
+   "title": "Predictable Failure Prevention",
+   "group": "System and Information Integrity"
+  },
+  {
+   "id": "SI-13(1)",
+   "title": "Transferring Component Responsibilities",
+   "group": "System and Information Integrity",
+   "parent": "SI-13"
+  },
+  {
+   "id": "SI-13(2)",
+   "title": "Time Limit on Process Execution Without Supervision",
+   "group": "System and Information Integrity",
+   "parent": "SI-13",
+   "withdrawn": true
+  },
+  {
+   "id": "SI-13(3)",
+   "title": "Manual Transfer Between Components",
+   "group": "System and Information Integrity",
+   "parent": "SI-13"
+  },
+  {
+   "id": "SI-13(4)",
+   "title": "Standby Component Installation and Notification",
+   "group": "System and Information Integrity",
+   "parent": "SI-13"
+  },
+  {
+   "id": "SI-13(5)",
+   "title": "Failover Capability",
+   "group": "System and Information Integrity",
+   "parent": "SI-13"
+  },
+  {
+   "id": "SI-14",
+   "title": "Non-persistence",
+   "group": "System and Information Integrity"
+  },
+  {
+   "id": "SI-14(1)",
+   "title": "Refresh from Trusted Sources",
+   "group": "System and Information Integrity",
+   "parent": "SI-14"
+  },
+  {
+   "id": "SI-14(2)",
+   "title": "Non-persistent Information",
+   "group": "System and Information Integrity",
+   "parent": "SI-14"
+  },
+  {
+   "id": "SI-14(3)",
+   "title": "Non-persistent Connectivity",
+   "group": "System and Information Integrity",
+   "parent": "SI-14"
+  },
+  {
+   "id": "SI-15",
+   "title": "Information Output Filtering",
+   "group": "System and Information Integrity"
+  },
+  {
+   "id": "SI-16",
+   "title": "Memory Protection",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SI-17",
+   "title": "Fail-safe Procedures",
+   "group": "System and Information Integrity"
+  },
+  {
+   "id": "SI-18",
+   "title": "Personally Identifiable Information Quality Operations",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "SI-18(1)",
+   "title": "Automation Support",
+   "group": "System and Information Integrity",
+   "parent": "SI-18"
+  },
+  {
+   "id": "SI-18(2)",
+   "title": "Data Tags",
+   "group": "System and Information Integrity",
+   "parent": "SI-18"
+  },
+  {
+   "id": "SI-18(3)",
+   "title": "Collection",
+   "group": "System and Information Integrity",
+   "parent": "SI-18"
+  },
+  {
+   "id": "SI-18(4)",
+   "title": "Individual Requests",
+   "group": "System and Information Integrity",
+   "parent": "SI-18",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "SI-18(5)",
+   "title": "Notice of Correction or Deletion",
+   "group": "System and Information Integrity",
+   "parent": "SI-18"
+  },
+  {
+   "id": "SI-19",
+   "title": "De-identification",
+   "group": "System and Information Integrity",
+   "baselines": [
+    "P"
+   ]
+  },
+  {
+   "id": "SI-19(1)",
+   "title": "Collection",
+   "group": "System and Information Integrity",
+   "parent": "SI-19"
+  },
+  {
+   "id": "SI-19(2)",
+   "title": "Archiving",
+   "group": "System and Information Integrity",
+   "parent": "SI-19"
+  },
+  {
+   "id": "SI-19(3)",
+   "title": "Release",
+   "group": "System and Information Integrity",
+   "parent": "SI-19"
+  },
+  {
+   "id": "SI-19(4)",
+   "title": "Removal, Masking, Encryption, Hashing, or Replacement of Direct Identifiers",
+   "group": "System and Information Integrity",
+   "parent": "SI-19"
+  },
+  {
+   "id": "SI-19(5)",
+   "title": "Statistical Disclosure Control",
+   "group": "System and Information Integrity",
+   "parent": "SI-19"
+  },
+  {
+   "id": "SI-19(6)",
+   "title": "Differential Privacy",
+   "group": "System and Information Integrity",
+   "parent": "SI-19"
+  },
+  {
+   "id": "SI-19(7)",
+   "title": "Validated Algorithms and Software",
+   "group": "System and Information Integrity",
+   "parent": "SI-19"
+  },
+  {
+   "id": "SI-19(8)",
+   "title": "Motivated Intruder",
+   "group": "System and Information Integrity",
+   "parent": "SI-19"
+  },
+  {
+   "id": "SI-20",
+   "title": "Tainting",
+   "group": "System and Information Integrity"
+  },
+  {
+   "id": "SI-21",
+   "title": "Information Refresh",
+   "group": "System and Information Integrity"
+  },
+  {
+   "id": "SI-22",
+   "title": "Information Diversity",
+   "group": "System and Information Integrity"
+  },
+  {
+   "id": "SI-23",
+   "title": "Information Fragmentation",
+   "group": "System and Information Integrity"
+  },
+  {
+   "id": "SR-1",
+   "title": "Policy and Procedures",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-2",
+   "title": "Supply Chain Risk Management Plan",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-2(1)",
+   "title": "Establish SCRM Team",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-2",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-3",
+   "title": "Supply Chain Controls and Processes",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-3(1)",
+   "title": "Diverse Supply Base",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-3"
+  },
+  {
+   "id": "SR-3(2)",
+   "title": "Limitation of Harm",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-3"
+  },
+  {
+   "id": "SR-3(3)",
+   "title": "Sub-tier Flow Down",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-3"
+  },
+  {
+   "id": "SR-4",
+   "title": "Provenance",
+   "group": "Supply Chain Risk Management"
+  },
+  {
+   "id": "SR-4(1)",
+   "title": "Identity",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-4"
+  },
+  {
+   "id": "SR-4(2)",
+   "title": "Track and Trace",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-4"
+  },
+  {
+   "id": "SR-4(3)",
+   "title": "Validate as Genuine and Not Altered",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-4"
+  },
+  {
+   "id": "SR-4(4)",
+   "title": "Supply Chain Integrity — Pedigree",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-4"
+  },
+  {
+   "id": "SR-5",
+   "title": "Acquisition Strategies, Tools, and Methods",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-5(1)",
+   "title": "Adequate Supply",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-5"
+  },
+  {
+   "id": "SR-5(2)",
+   "title": "Assessments Prior to Selection, Acceptance, Modification, or Update",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-5"
+  },
+  {
+   "id": "SR-6",
+   "title": "Supplier Assessments and Reviews",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-6(1)",
+   "title": "Testing and Analysis",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-6"
+  },
+  {
+   "id": "SR-7",
+   "title": "Supply Chain Operations Security",
+   "group": "Supply Chain Risk Management"
+  },
+  {
+   "id": "SR-8",
+   "title": "Notification Agreements",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-9",
+   "title": "Tamper Resistance and Detection",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SR-9(1)",
+   "title": "Multiple Stages of System Development Life Cycle",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-9",
+   "baselines": [
+    "H"
+   ]
+  },
+  {
+   "id": "SR-10",
+   "title": "Inspection of Systems or Components",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-11",
+   "title": "Component Authenticity",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-11(1)",
+   "title": "Anti-counterfeit Training",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-11",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-11(2)",
+   "title": "Configuration Control for Component Service and Repair",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-11",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  },
+  {
+   "id": "SR-11(3)",
+   "title": "Anti-counterfeit Scanning",
+   "group": "Supply Chain Risk Management",
+   "parent": "SR-11"
+  },
+  {
+   "id": "SR-12",
+   "title": "Component Disposal",
+   "group": "Supply Chain Risk Management",
+   "baselines": [
+    "L",
+    "M",
+    "H"
+   ]
+  }
+ ]
+}

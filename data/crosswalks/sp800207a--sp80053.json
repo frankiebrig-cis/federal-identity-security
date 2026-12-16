@@ -1,0 +1,75 @@
+{
+ "from": "sp800207a",
+ "to": "sp80053",
+ "official": false,
+ "source": {
+  "name": "Site-authored: SP 800-53 controls that each SP 800-207A identity-tier recommendation implements"
+ },
+ "pairs": [
+  {
+   "from": "ID-SEG-REC-1",
+   "to": "SC-8",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-1",
+   "to": "SC-8(1)",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-2",
+   "to": "IA-9",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-2",
+   "to": "IA-5",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-2",
+   "to": "SC-23",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-3",
+   "to": "AC-3",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-3",
+   "to": "AC-4",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-4",
+   "to": "IA-2",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-4",
+   "to": "IA-2(1)",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-4",
+   "to": "IA-2(2)",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-5",
+   "to": "AC-3",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-5",
+   "to": "AC-24",
+   "relationship": "implements"
+  },
+  {
+   "from": "ID-SEG-REC-5",
+   "to": "AC-6",
+   "relationship": "implements"
+  }
+ ]
+}

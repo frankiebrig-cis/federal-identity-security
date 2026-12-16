@@ -53,10 +53,11 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
         [[c["id"], c["n"], ct[t], r, docs[r]["n"], b] for c in arch["components"] for r, t, b in c["cites"]])
     rows = []
     for c in arch["components"]:
-        rows += [[c["id"], c["n"], "SP 800-53", x, t53[x], bl(x)] for x in c["s53"]]
-        rows += [[c["id"], c["n"], "CSF 2.0", x, tcsf[x], ""] for x in c["csf"]]
-        rows += [[c["id"], c["n"], "FICAM v3.3", f"{fic[a]}: {s}", "", ""] for a, s in c.get("ficam", [])]
-    T["Component controls"] = (["Component ID", "Component", "Framework", "Item", "Title", "SP 800-53B baseline"], rows)
+        basis = lambda x, o: "SP 1800-35 base (official)" if x in o else "Site refinement"
+        rows += [[c["id"], c["n"], "SP 800-53", x, t53[x], bl(x), basis(x, c["s53o"])] for x in c["s53"]]
+        rows += [[c["id"], c["n"], "CSF 2.0", x, tcsf[x], "", basis(x, c["csfo"])] for x in c["csf"]]
+        rows += [[c["id"], c["n"], "FICAM v3.3", f"{fic[a]}: {s}", "", "", "Site mapping"] for a, s in c.get("ficam", [])]
+    T["Component controls"] = (["Component ID", "Component", "Framework", "Item", "Title", "SP 800-53B baseline", "Basis"], rows)
     urow, srow = [], []
     for u in uc["useCases"]:
         cs = list(dict.fromkeys(s[0] for s in u["st"]))

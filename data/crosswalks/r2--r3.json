@@ -1,0 +1,567 @@
+{
+ "from": "r2",
+ "to": "r3",
+ "official": true,
+ "source": {
+  "url": "https://csrc.nist.gov/files/pubs/sp/800/171/r3/final/docs/sp800-171r2-to-r3-analysis.xlsx",
+  "sha256": "ad0908f52945e316dec05a4032cbcaa75958eab2534d2627b3a89f696fb30b84",
+  "name": "NIST SP 800-171 Rev 3: analysis of changes from Rev 2 (Change Analysis sheet)"
+ },
+ "pairs": [
+  {
+   "from": "3.1.1",
+   "to": "03.01.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.2",
+   "to": "03.01.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.3",
+   "to": "03.01.03",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.4",
+   "to": "03.01.04",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.5",
+   "to": "03.01.05",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.6",
+   "to": "03.01.06",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.7",
+   "to": "03.01.07",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.8",
+   "to": "03.01.08",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.9",
+   "to": "03.01.09",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.10",
+   "to": "03.01.10",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.11",
+   "to": "03.01.11",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.12",
+   "to": "03.01.12",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.13",
+   "to": "03.01.13",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.1.14",
+   "to": "03.01.14",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.1.15",
+   "to": "03.01.15",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.1.16",
+   "to": "03.01.16",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.17",
+   "to": "03.01.17",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.1.18",
+   "to": "03.01.18",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.19",
+   "to": "03.01.19",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.1.20",
+   "to": "03.01.20",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.1.21",
+   "to": "03.01.21",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.1.22",
+   "to": "03.01.22",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.2.1",
+   "to": "03.02.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.2.2",
+   "to": "03.02.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.2.3",
+   "to": "03.02.03",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.3.1",
+   "to": "03.03.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.3.2",
+   "to": "03.03.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.3.3",
+   "to": "03.03.03",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.3.4",
+   "to": "03.03.04",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.3.5",
+   "to": "03.03.05",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.3.6",
+   "to": "03.03.06",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.3.7",
+   "to": "03.03.07",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.3.8",
+   "to": "03.03.08",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.3.9",
+   "to": "03.03.09",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.4.1",
+   "to": "03.04.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.4.2",
+   "to": "03.04.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.4.3",
+   "to": "03.04.03",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.4.4",
+   "to": "03.04.04",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.4.5",
+   "to": "03.04.05",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.4.6",
+   "to": "03.04.06",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.4.7",
+   "to": "03.04.07",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.4.8",
+   "to": "03.04.08",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.4.9",
+   "to": "03.04.09",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.5.1",
+   "to": "03.05.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.5.2",
+   "to": "03.05.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.5.3",
+   "to": "03.05.03",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.5.4",
+   "to": "03.05.04",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.5.5",
+   "to": "03.05.05",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.5.6",
+   "to": "03.05.06",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.5.7",
+   "to": "03.05.07",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.5.8",
+   "to": "03.05.08",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.5.9",
+   "to": "03.05.09",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.5.10",
+   "to": "03.05.10",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.5.11",
+   "to": "03.05.11",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.6.1",
+   "to": "03.06.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.6.2",
+   "to": "03.06.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.6.3",
+   "to": "03.06.03",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.7.1",
+   "to": "03.07.01",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.7.2",
+   "to": "03.07.02",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.7.3",
+   "to": "03.07.03",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.7.4",
+   "to": "03.07.04",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.7.5",
+   "to": "03.07.05",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.7.6",
+   "to": "03.07.06",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.8.1",
+   "to": "03.08.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.8.2",
+   "to": "03.08.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.8.3",
+   "to": "03.08.03",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.8.4",
+   "to": "03.08.04",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.8.5",
+   "to": "03.08.05",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.8.6",
+   "to": "03.08.06",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.8.7",
+   "to": "03.08.07",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.8.8",
+   "to": "03.08.08",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.8.9",
+   "to": "03.08.09",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.9.1",
+   "to": "03.09.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.9.2",
+   "to": "03.09.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.10.1",
+   "to": "03.10.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.10.2",
+   "to": "03.10.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.10.3",
+   "to": "03.10.03",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.10.4",
+   "to": "03.10.04",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.10.5",
+   "to": "03.10.05",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.10.6",
+   "to": "03.10.06",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.11.1",
+   "to": "03.11.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.11.2",
+   "to": "03.11.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.11.3",
+   "to": "03.11.03",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.12.1",
+   "to": "03.12.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.12.2",
+   "to": "03.12.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.12.3",
+   "to": "03.12.03",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.12.4",
+   "to": "03.12.04",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.13.1",
+   "to": "03.13.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.2",
+   "to": "03.13.02",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.13.3",
+   "to": "03.13.03",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.13.4",
+   "to": "03.13.04",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.5",
+   "to": "03.13.05",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.13.6",
+   "to": "03.13.06",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.7",
+   "to": "03.13.07",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.13.8",
+   "to": "03.13.08",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.9",
+   "to": "03.13.09",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.10",
+   "to": "03.13.10",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.11",
+   "to": "03.13.11",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.12",
+   "to": "03.13.12",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.13",
+   "to": "03.13.13",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.14",
+   "to": "03.13.14",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.13.15",
+   "to": "03.13.15",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.13.16",
+   "to": "03.13.16",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.14.1",
+   "to": "03.14.01",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.14.2",
+   "to": "03.14.02",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.14.3",
+   "to": "03.14.03",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.14.4",
+   "to": "03.14.04",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.14.5",
+   "to": "03.14.05",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.14.6",
+   "to": "03.14.06",
+   "relationship": "transition"
+  },
+  {
+   "from": "3.14.7",
+   "to": "03.14.07",
+   "relationship": "withdrawn into"
+  },
+  {
+   "from": "3.12.4",
+   "to": "03.15.02",
+   "relationship": "transition"
+  }
+ ]
+}

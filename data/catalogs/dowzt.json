@@ -1,0 +1,375 @@
+{
+ "framework": "dowzt",
+ "document": "dodzt",
+ "release": "Version 1.0 (Oct 21, 2022)",
+ "edition": "Nov 2022",
+ "released": "2022-10-21",
+ "source": {
+  "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf",
+  "sha256": "cba8e6093fbfa2a33f75f5fd286dd604b3d3ba4212350d1b528fe63462dea635",
+  "name": "DoD Zero Trust Strategy, Figure 5 DoD Zero Trust Capabilities (transcribed; the figure is an image). Activities (Appendix B) are not itemized: that figure is an image too."
+ },
+ "identityRule": "User pillar capabilities",
+ "items": [
+  {
+   "id": "P1",
+   "title": "User",
+   "level": "pillar",
+   "identity": true
+  },
+  {
+   "id": "1.1",
+   "title": "User Inventory",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "1.2",
+   "title": "Conditional User Access",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "1.3",
+   "title": "Multi-Factor Authentication",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "1.4",
+   "title": "Privileged Access Management",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "1.5",
+   "title": "Identity Federation & User Credentialing",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "1.6",
+   "title": "Behavioral, Contextual ID, and Biometrics",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "1.7",
+   "title": "Least Privileged Access",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "1.8",
+   "title": "Continuous Authentication",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "1.9",
+   "title": "Integrated ICAM Platform",
+   "parent": "P1",
+   "level": "capability",
+   "group": "User",
+   "identity": true
+  },
+  {
+   "id": "P2",
+   "title": "Device",
+   "level": "pillar"
+  },
+  {
+   "id": "2.1",
+   "title": "Device Inventory",
+   "parent": "P2",
+   "level": "capability",
+   "group": "Device"
+  },
+  {
+   "id": "2.2",
+   "title": "Device Detection and Compliance",
+   "parent": "P2",
+   "level": "capability",
+   "group": "Device"
+  },
+  {
+   "id": "2.3",
+   "title": "Device Authorization with Real Time Inspection",
+   "parent": "P2",
+   "level": "capability",
+   "group": "Device"
+  },
+  {
+   "id": "2.4",
+   "title": "Remote Access",
+   "parent": "P2",
+   "level": "capability",
+   "group": "Device"
+  },
+  {
+   "id": "2.5",
+   "title": "Partially & Fully Automated Asset, Vulnerability and Patch Management",
+   "parent": "P2",
+   "level": "capability",
+   "group": "Device"
+  },
+  {
+   "id": "2.6",
+   "title": "Unified Endpoint Management (UEM) & Mobile Device Management (MDM)",
+   "parent": "P2",
+   "level": "capability",
+   "group": "Device"
+  },
+  {
+   "id": "2.7",
+   "title": "Endpoint & Extended Detection & Response (EDR & XDR)",
+   "parent": "P2",
+   "level": "capability",
+   "group": "Device"
+  },
+  {
+   "id": "P3",
+   "title": "Application & Workload",
+   "level": "pillar"
+  },
+  {
+   "id": "3.1",
+   "title": "Application Inventory",
+   "parent": "P3",
+   "level": "capability",
+   "group": "Application & Workload"
+  },
+  {
+   "id": "3.2",
+   "title": "Secure Software Development & Integration",
+   "parent": "P3",
+   "level": "capability",
+   "group": "Application & Workload"
+  },
+  {
+   "id": "3.3",
+   "title": "Software Risk Management",
+   "parent": "P3",
+   "level": "capability",
+   "group": "Application & Workload"
+  },
+  {
+   "id": "3.4",
+   "title": "Resource Authorization & Integration",
+   "parent": "P3",
+   "level": "capability",
+   "group": "Application & Workload"
+  },
+  {
+   "id": "3.5",
+   "title": "Continuous Monitoring and Ongoing Authorizations",
+   "parent": "P3",
+   "level": "capability",
+   "group": "Application & Workload"
+  },
+  {
+   "id": "P4",
+   "title": "Data",
+   "level": "pillar"
+  },
+  {
+   "id": "4.1",
+   "title": "Data Catalog Risk Assessment",
+   "parent": "P4",
+   "level": "capability",
+   "group": "Data"
+  },
+  {
+   "id": "4.2",
+   "title": "DoD Enterprise Data Governance",
+   "parent": "P4",
+   "level": "capability",
+   "group": "Data"
+  },
+  {
+   "id": "4.3",
+   "title": "Data Labeling and Tagging",
+   "parent": "P4",
+   "level": "capability",
+   "group": "Data"
+  },
+  {
+   "id": "4.4",
+   "title": "Data Monitoring and Sensing",
+   "parent": "P4",
+   "level": "capability",
+   "group": "Data"
+  },
+  {
+   "id": "4.5",
+   "title": "Data Encryption & Rights Management",
+   "parent": "P4",
+   "level": "capability",
+   "group": "Data"
+  },
+  {
+   "id": "4.6",
+   "title": "Data Loss Prevention (DLP)",
+   "parent": "P4",
+   "level": "capability",
+   "group": "Data"
+  },
+  {
+   "id": "4.7",
+   "title": "Data Access Control",
+   "parent": "P4",
+   "level": "capability",
+   "group": "Data"
+  },
+  {
+   "id": "P5",
+   "title": "Network & Environment",
+   "level": "pillar"
+  },
+  {
+   "id": "5.1",
+   "title": "Data Flow Mapping",
+   "parent": "P5",
+   "level": "capability",
+   "group": "Network & Environment"
+  },
+  {
+   "id": "5.2",
+   "title": "Software Defined Networking (SDN)",
+   "parent": "P5",
+   "level": "capability",
+   "group": "Network & Environment"
+  },
+  {
+   "id": "5.3",
+   "title": "Macro Segmentation",
+   "parent": "P5",
+   "level": "capability",
+   "group": "Network & Environment"
+  },
+  {
+   "id": "5.4",
+   "title": "Micro Segmentation",
+   "parent": "P5",
+   "level": "capability",
+   "group": "Network & Environment"
+  },
+  {
+   "id": "P6",
+   "title": "Automation & Orchestration",
+   "level": "pillar"
+  },
+  {
+   "id": "6.1",
+   "title": "Policy Decision Point (PDP) & Policy Orchestration",
+   "parent": "P6",
+   "level": "capability",
+   "group": "Automation & Orchestration"
+  },
+  {
+   "id": "6.2",
+   "title": "Critical Process Automation",
+   "parent": "P6",
+   "level": "capability",
+   "group": "Automation & Orchestration"
+  },
+  {
+   "id": "6.3",
+   "title": "Machine Learning",
+   "parent": "P6",
+   "level": "capability",
+   "group": "Automation & Orchestration"
+  },
+  {
+   "id": "6.4",
+   "title": "Artificial Intelligence",
+   "parent": "P6",
+   "level": "capability",
+   "group": "Automation & Orchestration"
+  },
+  {
+   "id": "6.5",
+   "title": "Security Orchestration, Automation & Response (SOAR)",
+   "parent": "P6",
+   "level": "capability",
+   "group": "Automation & Orchestration"
+  },
+  {
+   "id": "6.6",
+   "title": "API Standardization",
+   "parent": "P6",
+   "level": "capability",
+   "group": "Automation & Orchestration"
+  },
+  {
+   "id": "6.7",
+   "title": "Security Operations Center (SOC) & Incident Response (IR)",
+   "parent": "P6",
+   "level": "capability",
+   "group": "Automation & Orchestration"
+  },
+  {
+   "id": "P7",
+   "title": "Visibility & Analytics",
+   "level": "pillar"
+  },
+  {
+   "id": "7.1",
+   "title": "Log All Traffic (Network, Data, Apps, Users)",
+   "parent": "P7",
+   "level": "capability",
+   "group": "Visibility & Analytics"
+  },
+  {
+   "id": "7.2",
+   "title": "Security Information and Event Management (SIEM)",
+   "parent": "P7",
+   "level": "capability",
+   "group": "Visibility & Analytics"
+  },
+  {
+   "id": "7.3",
+   "title": "Common Security and Risk Analytics",
+   "parent": "P7",
+   "level": "capability",
+   "group": "Visibility & Analytics"
+  },
+  {
+   "id": "7.4",
+   "title": "User and Entity Behavior Analytics",
+   "parent": "P7",
+   "level": "capability",
+   "group": "Visibility & Analytics"
+  },
+  {
+   "id": "7.5",
+   "title": "Threat Intelligence Integration",
+   "parent": "P7",
+   "level": "capability",
+   "group": "Visibility & Analytics"
+  },
+  {
+   "id": "7.6",
+   "title": "Automated Dynamic Policies",
+   "parent": "P7",
+   "level": "capability",
+   "group": "Visibility & Analytics"
+  }
+ ]
+}

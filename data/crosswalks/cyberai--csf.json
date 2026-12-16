@@ -1,0 +1,542 @@
+{
+ "from": "cyberai",
+ "to": "csf",
+ "official": true,
+ "source": {
+  "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8596.iprd.pdf",
+  "sha256": "4744b04dd75a278476b618b39ff57daef45c46760ec623f3e31543e73112cfde",
+  "name": "NIST IR 8596: the profile is organized by CSF 2.0 subcategories"
+ },
+ "pairs": [
+  {
+   "from": "GV.OC-01",
+   "to": "GV.OC-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.OC-02",
+   "to": "GV.OC-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.OC-03",
+   "to": "GV.OC-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.OC-04",
+   "to": "GV.OC-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.OC-05",
+   "to": "GV.OC-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RM-01",
+   "to": "GV.RM-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RM-02",
+   "to": "GV.RM-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RM-03",
+   "to": "GV.RM-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RM-04",
+   "to": "GV.RM-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RM-05",
+   "to": "GV.RM-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RM-06",
+   "to": "GV.RM-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RM-07",
+   "to": "GV.RM-07",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RR-01",
+   "to": "GV.RR-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RR-02",
+   "to": "GV.RR-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RR-03",
+   "to": "GV.RR-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.RR-04",
+   "to": "GV.RR-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.PO-01",
+   "to": "GV.PO-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.PO-02",
+   "to": "GV.PO-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.OV-01",
+   "to": "GV.OV-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.OV-02",
+   "to": "GV.OV-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.OV-03",
+   "to": "GV.OV-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-01",
+   "to": "GV.SC-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-02",
+   "to": "GV.SC-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-03",
+   "to": "GV.SC-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-04",
+   "to": "GV.SC-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-05",
+   "to": "GV.SC-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-06",
+   "to": "GV.SC-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-07",
+   "to": "GV.SC-07",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-08",
+   "to": "GV.SC-08",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-09",
+   "to": "GV.SC-09",
+   "relationship": "profile of"
+  },
+  {
+   "from": "GV.SC-10",
+   "to": "GV.SC-10",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.AM-01",
+   "to": "ID.AM-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.AM-02",
+   "to": "ID.AM-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.AM-03",
+   "to": "ID.AM-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.AM-04",
+   "to": "ID.AM-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.AM-05",
+   "to": "ID.AM-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.AM-07",
+   "to": "ID.AM-07",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.AM-08",
+   "to": "ID.AM-08",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-01",
+   "to": "ID.RA-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-02",
+   "to": "ID.RA-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-03",
+   "to": "ID.RA-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-04",
+   "to": "ID.RA-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-05",
+   "to": "ID.RA-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-06",
+   "to": "ID.RA-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-07",
+   "to": "ID.RA-07",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-08",
+   "to": "ID.RA-08",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-09",
+   "to": "ID.RA-09",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.RA-10",
+   "to": "ID.RA-10",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.IM-01",
+   "to": "ID.IM-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.IM-02",
+   "to": "ID.IM-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.IM-03",
+   "to": "ID.IM-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "ID.IM-04",
+   "to": "ID.IM-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.AA-01",
+   "to": "PR.AA-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.AA-02",
+   "to": "PR.AA-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.AA-03",
+   "to": "PR.AA-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.AA-04",
+   "to": "PR.AA-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.AA-05",
+   "to": "PR.AA-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.AA-06",
+   "to": "PR.AA-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.AT-01",
+   "to": "PR.AT-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.AT-02",
+   "to": "PR.AT-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.DS-01",
+   "to": "PR.DS-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.DS-02",
+   "to": "PR.DS-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.DS-10",
+   "to": "PR.DS-10",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.DS-11",
+   "to": "PR.DS-11",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.PS-01",
+   "to": "PR.PS-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.PS-02",
+   "to": "PR.PS-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.PS-03",
+   "to": "PR.PS-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.PS-04",
+   "to": "PR.PS-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.PS-05",
+   "to": "PR.PS-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.PS-06",
+   "to": "PR.PS-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.IR-01",
+   "to": "PR.IR-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.IR-02",
+   "to": "PR.IR-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.IR-03",
+   "to": "PR.IR-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "PR.IR-04",
+   "to": "PR.IR-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.CM-01",
+   "to": "DE.CM-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.CM-02",
+   "to": "DE.CM-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.CM-03",
+   "to": "DE.CM-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.CM-06",
+   "to": "DE.CM-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.CM-09",
+   "to": "DE.CM-09",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.AE-02",
+   "to": "DE.AE-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.AE-03",
+   "to": "DE.AE-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.AE-04",
+   "to": "DE.AE-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.AE-06",
+   "to": "DE.AE-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.AE-07",
+   "to": "DE.AE-07",
+   "relationship": "profile of"
+  },
+  {
+   "from": "DE.AE-08",
+   "to": "DE.AE-08",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.MA-01",
+   "to": "RS.MA-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.MA-02",
+   "to": "RS.MA-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.MA-03",
+   "to": "RS.MA-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.MA-04",
+   "to": "RS.MA-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.MA-05",
+   "to": "RS.MA-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.AN-03",
+   "to": "RS.AN-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.AN-06",
+   "to": "RS.AN-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.AN-07",
+   "to": "RS.AN-07",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.AN-08",
+   "to": "RS.AN-08",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.CO-02",
+   "to": "RS.CO-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.CO-03",
+   "to": "RS.CO-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.MI-01",
+   "to": "RS.MI-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RS.MI-02",
+   "to": "RS.MI-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RC.RP-01",
+   "to": "RC.RP-01",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RC.RP-02",
+   "to": "RC.RP-02",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RC.RP-03",
+   "to": "RC.RP-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RC.RP-04",
+   "to": "RC.RP-04",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RC.RP-05",
+   "to": "RC.RP-05",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RC.RP-06",
+   "to": "RC.RP-06",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RC.CO-03",
+   "to": "RC.CO-03",
+   "relationship": "profile of"
+  },
+  {
+   "from": "RC.CO-04",
+   "to": "RC.CO-04",
+   "relationship": "profile of"
+  }
+ ]
+}

@@ -78,11 +78,13 @@ def architecture(a):
            "dowCapabilities": a["dowCapabilities"]}
     comps = []
     for c in a["components"]:
+        base53, basecsf = official(c["sp1835"], "sp80053"), official(c["sp1835"], "csf")
         o = {"id": c["id"], "g": c["layer"], "n35": c["nistComponent"], "n": c["name"], "x": c["summary"], "r": c["sp800207Roles"]}
         if c.get("placeholder"): o["ph"] = 1
         if "sp800207DataSources" in c: o["ds"] = c["sp800207DataSources"]
         o |= {"def": c["definedIn"], "ztmm": [[z["pillar"], z["function"]] for z in c["ztmm"]], "dow": c["dowCapabilities"],
-              "s53": c["sp80053"], "csf": c["csf"], "th": c["themes"], "plane": c["plane"],
+              "s53": base53 + [x for x in c["sp80053Site"] if x not in base53], "s53o": base53,
+              "csf": basecsf + [x for x in c["csfSite"] if x not in basecsf], "csfo": basecsf, "th": c["themes"], "plane": c["plane"],
               "cites": [[x["document"], x["type"], x["reason"]] for x in c["citations"]]}
         if "ficam" in c: o["ficam"] = [[f["area"], f["service"]] for f in c["ficam"]]
         if "ficamOutside" in c: o["ficamOutside"] = c["ficamOutside"]
@@ -90,6 +92,12 @@ def architecture(a):
         comps.append(o)
     out["components"] = comps
     return out
+
+
+def official(ids, target):
+    """Controls the official SP 1800-35 Vol E mapping gives the listed SP 1800-35 components, in mapping order."""
+    pairs = json.loads((DATA / "crosswalks" / f"sp1835--{target}.json").read_text())["pairs"]
+    return list(dict.fromkeys(p["to"] for p in pairs if p["from"] in ids))
 
 
 def use_cases(u, r):

@@ -1,0 +1,943 @@
+{
+ "framework": "r3",
+ "document": "sp171",
+ "release": "Rev 3",
+ "edition": "Rev 3",
+ "released": "2024-05-14",
+ "source": {
+  "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-171/rev3/json/NIST_SP800-171_rev3_catalog.json",
+  "sha256": "fd68bad4c1fee98dd1b2511884b585fb1f14265d4c5693d0492a25dd66e73dde",
+  "name": "NIST SP 800-171 Rev 3 OSCAL catalog (file version 1.1.0)"
+ },
+ "identityRule": "Families 03.01 Access Control and 03.05 Identification and Authentication, plus requirements the site maps",
+ "items": [
+  {
+   "id": "03.01",
+   "title": "Access Control",
+   "level": "family"
+  },
+  {
+   "id": "03.01.01",
+   "title": "Account Management",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.02",
+   "title": "Access Enforcement",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.03",
+   "title": "Information Flow Enforcement",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.04",
+   "title": "Separation of Duties",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.05",
+   "title": "Least Privilege",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.06",
+   "title": "Least Privilege – Privileged Accounts",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.07",
+   "title": "Least Privilege – Privileged Functions",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.08",
+   "title": "Unsuccessful Logon Attempts",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.09",
+   "title": "System Use Notification",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.10",
+   "title": "Device Lock",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.11",
+   "title": "Session Termination",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.12",
+   "title": "Remote Access",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.13",
+   "title": "03.01.13",
+   "level": "requirement",
+   "parent": "03.01",
+   "withdrawn": true
+  },
+  {
+   "id": "03.01.14",
+   "title": "03.01.14",
+   "level": "requirement",
+   "parent": "03.01",
+   "withdrawn": true
+  },
+  {
+   "id": "03.01.15",
+   "title": "03.01.15",
+   "level": "requirement",
+   "parent": "03.01",
+   "withdrawn": true
+  },
+  {
+   "id": "03.01.16",
+   "title": "Wireless Access",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.17",
+   "title": "03.01.17",
+   "level": "requirement",
+   "parent": "03.01",
+   "withdrawn": true
+  },
+  {
+   "id": "03.01.18",
+   "title": "Access Control for Mobile Devices",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.19",
+   "title": "03.01.19",
+   "level": "requirement",
+   "parent": "03.01",
+   "withdrawn": true
+  },
+  {
+   "id": "03.01.20",
+   "title": "Use of External Systems",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.01.21",
+   "title": "03.01.21",
+   "level": "requirement",
+   "parent": "03.01",
+   "withdrawn": true
+  },
+  {
+   "id": "03.01.22",
+   "title": "Publicly Accessible Content",
+   "level": "requirement",
+   "parent": "03.01",
+   "identity": true
+  },
+  {
+   "id": "03.02",
+   "title": "Awareness and Training",
+   "level": "family"
+  },
+  {
+   "id": "03.02.01",
+   "title": "Literacy Training and Awareness",
+   "level": "requirement",
+   "parent": "03.02"
+  },
+  {
+   "id": "03.02.02",
+   "title": "Role-Based Training",
+   "level": "requirement",
+   "parent": "03.02"
+  },
+  {
+   "id": "03.02.03",
+   "title": "03.02.03",
+   "level": "requirement",
+   "parent": "03.02",
+   "withdrawn": true
+  },
+  {
+   "id": "03.03",
+   "title": "Audit and Accountability",
+   "level": "family"
+  },
+  {
+   "id": "03.03.01",
+   "title": "Event Logging",
+   "level": "requirement",
+   "parent": "03.03",
+   "identity": true
+  },
+  {
+   "id": "03.03.02",
+   "title": "Audit Record Content",
+   "level": "requirement",
+   "parent": "03.03"
+  },
+  {
+   "id": "03.03.03",
+   "title": "Audit Record Generation",
+   "level": "requirement",
+   "parent": "03.03"
+  },
+  {
+   "id": "03.03.04",
+   "title": "Response to Audit Logging Process Failures",
+   "level": "requirement",
+   "parent": "03.03"
+  },
+  {
+   "id": "03.03.05",
+   "title": "Audit Record Review, Analysis, and Reporting",
+   "level": "requirement",
+   "parent": "03.03",
+   "identity": true
+  },
+  {
+   "id": "03.03.06",
+   "title": "Audit Record Reduction and Report Generation",
+   "level": "requirement",
+   "parent": "03.03"
+  },
+  {
+   "id": "03.03.07",
+   "title": "Time Stamps",
+   "level": "requirement",
+   "parent": "03.03"
+  },
+  {
+   "id": "03.03.08",
+   "title": "Protection of Audit Information",
+   "level": "requirement",
+   "parent": "03.03"
+  },
+  {
+   "id": "03.03.09",
+   "title": "03.03.09",
+   "level": "requirement",
+   "parent": "03.03",
+   "withdrawn": true
+  },
+  {
+   "id": "03.04",
+   "title": "Configuration Management",
+   "level": "family"
+  },
+  {
+   "id": "03.04.01",
+   "title": "Baseline Configuration",
+   "level": "requirement",
+   "parent": "03.04",
+   "identity": true
+  },
+  {
+   "id": "03.04.02",
+   "title": "Configuration Settings",
+   "level": "requirement",
+   "parent": "03.04"
+  },
+  {
+   "id": "03.04.03",
+   "title": "Configuration Change Control",
+   "level": "requirement",
+   "parent": "03.04"
+  },
+  {
+   "id": "03.04.04",
+   "title": "Impact Analyses",
+   "level": "requirement",
+   "parent": "03.04"
+  },
+  {
+   "id": "03.04.05",
+   "title": "Access Restrictions for Change",
+   "level": "requirement",
+   "parent": "03.04"
+  },
+  {
+   "id": "03.04.06",
+   "title": "Least Functionality",
+   "level": "requirement",
+   "parent": "03.04"
+  },
+  {
+   "id": "03.04.07",
+   "title": "03.04.07",
+   "level": "requirement",
+   "parent": "03.04",
+   "withdrawn": true
+  },
+  {
+   "id": "03.04.08",
+   "title": "Authorized Software – Allow by Exception",
+   "level": "requirement",
+   "parent": "03.04"
+  },
+  {
+   "id": "03.04.09",
+   "title": "03.04.09",
+   "level": "requirement",
+   "parent": "03.04",
+   "withdrawn": true
+  },
+  {
+   "id": "03.04.10",
+   "title": "System Component Inventory",
+   "level": "requirement",
+   "parent": "03.04",
+   "identity": true
+  },
+  {
+   "id": "03.04.11",
+   "title": "Information Location",
+   "level": "requirement",
+   "parent": "03.04"
+  },
+  {
+   "id": "03.04.12",
+   "title": "System and Component Configuration for High-Risk Areas",
+   "level": "requirement",
+   "parent": "03.04"
+  },
+  {
+   "id": "03.05",
+   "title": "Identification and Authentication",
+   "level": "family"
+  },
+  {
+   "id": "03.05.01",
+   "title": "User Identification and Authentication",
+   "level": "requirement",
+   "parent": "03.05",
+   "identity": true
+  },
+  {
+   "id": "03.05.02",
+   "title": "Device Identification and Authentication",
+   "level": "requirement",
+   "parent": "03.05",
+   "identity": true
+  },
+  {
+   "id": "03.05.03",
+   "title": "Multi-Factor Authentication",
+   "level": "requirement",
+   "parent": "03.05",
+   "identity": true
+  },
+  {
+   "id": "03.05.04",
+   "title": "Replay-Resistant Authentication",
+   "level": "requirement",
+   "parent": "03.05",
+   "identity": true
+  },
+  {
+   "id": "03.05.05",
+   "title": "Identifier Management",
+   "level": "requirement",
+   "parent": "03.05",
+   "identity": true
+  },
+  {
+   "id": "03.05.06",
+   "title": "03.05.06",
+   "level": "requirement",
+   "parent": "03.05",
+   "withdrawn": true
+  },
+  {
+   "id": "03.05.07",
+   "title": "Password Management",
+   "level": "requirement",
+   "parent": "03.05",
+   "identity": true
+  },
+  {
+   "id": "03.05.08",
+   "title": "03.05.08",
+   "level": "requirement",
+   "parent": "03.05",
+   "withdrawn": true
+  },
+  {
+   "id": "03.05.09",
+   "title": "03.05.09",
+   "level": "requirement",
+   "parent": "03.05",
+   "withdrawn": true
+  },
+  {
+   "id": "03.05.10",
+   "title": "03.05.10",
+   "level": "requirement",
+   "parent": "03.05",
+   "withdrawn": true
+  },
+  {
+   "id": "03.05.11",
+   "title": "Authentication Feedback",
+   "level": "requirement",
+   "parent": "03.05",
+   "identity": true
+  },
+  {
+   "id": "03.05.12",
+   "title": "Authenticator Management",
+   "level": "requirement",
+   "parent": "03.05",
+   "identity": true
+  },
+  {
+   "id": "03.06",
+   "title": "Incident Response",
+   "level": "family"
+  },
+  {
+   "id": "03.06.01",
+   "title": "Incident Handling",
+   "level": "requirement",
+   "parent": "03.06"
+  },
+  {
+   "id": "03.06.02",
+   "title": "Incident Monitoring, Reporting, and Response Assistance",
+   "level": "requirement",
+   "parent": "03.06"
+  },
+  {
+   "id": "03.06.03",
+   "title": "Incident Response Testing",
+   "level": "requirement",
+   "parent": "03.06"
+  },
+  {
+   "id": "03.06.04",
+   "title": "Incident Response Training",
+   "level": "requirement",
+   "parent": "03.06"
+  },
+  {
+   "id": "03.06.05",
+   "title": "Incident Response Plan",
+   "level": "requirement",
+   "parent": "03.06"
+  },
+  {
+   "id": "03.07",
+   "title": "Maintenance",
+   "level": "family"
+  },
+  {
+   "id": "03.07.01",
+   "title": "03.07.01",
+   "level": "requirement",
+   "parent": "03.07",
+   "withdrawn": true
+  },
+  {
+   "id": "03.07.02",
+   "title": "03.07.02",
+   "level": "requirement",
+   "parent": "03.07",
+   "withdrawn": true
+  },
+  {
+   "id": "03.07.03",
+   "title": "03.07.03",
+   "level": "requirement",
+   "parent": "03.07",
+   "withdrawn": true
+  },
+  {
+   "id": "03.07.04",
+   "title": "Maintenance Tools",
+   "level": "requirement",
+   "parent": "03.07"
+  },
+  {
+   "id": "03.07.05",
+   "title": "Nonlocal Maintenance",
+   "level": "requirement",
+   "parent": "03.07"
+  },
+  {
+   "id": "03.07.06",
+   "title": "Maintenance Personnel",
+   "level": "requirement",
+   "parent": "03.07"
+  },
+  {
+   "id": "03.08",
+   "title": "Media Protection",
+   "level": "family"
+  },
+  {
+   "id": "03.08.01",
+   "title": "Media Storage",
+   "level": "requirement",
+   "parent": "03.08"
+  },
+  {
+   "id": "03.08.02",
+   "title": "Media Access",
+   "level": "requirement",
+   "parent": "03.08"
+  },
+  {
+   "id": "03.08.03",
+   "title": "Media Sanitization",
+   "level": "requirement",
+   "parent": "03.08"
+  },
+  {
+   "id": "03.08.04",
+   "title": "Media Marking",
+   "level": "requirement",
+   "parent": "03.08"
+  },
+  {
+   "id": "03.08.05",
+   "title": "Media Transport",
+   "level": "requirement",
+   "parent": "03.08"
+  },
+  {
+   "id": "03.08.06",
+   "title": "03.08.06",
+   "level": "requirement",
+   "parent": "03.08",
+   "withdrawn": true
+  },
+  {
+   "id": "03.08.07",
+   "title": "Media Use",
+   "level": "requirement",
+   "parent": "03.08"
+  },
+  {
+   "id": "03.08.08",
+   "title": "03.08.08",
+   "level": "requirement",
+   "parent": "03.08",
+   "withdrawn": true
+  },
+  {
+   "id": "03.08.09",
+   "title": "System Backup – Cryptographic Protection",
+   "level": "requirement",
+   "parent": "03.08"
+  },
+  {
+   "id": "03.09",
+   "title": "Personnel Security",
+   "level": "family"
+  },
+  {
+   "id": "03.09.01",
+   "title": "Personnel Screening",
+   "level": "requirement",
+   "parent": "03.09"
+  },
+  {
+   "id": "03.09.02",
+   "title": "Personnel Termination and Transfer",
+   "level": "requirement",
+   "parent": "03.09",
+   "identity": true
+  },
+  {
+   "id": "03.10",
+   "title": "Physical Protection",
+   "level": "family"
+  },
+  {
+   "id": "03.10.01",
+   "title": "Physical Access Authorizations",
+   "level": "requirement",
+   "parent": "03.10"
+  },
+  {
+   "id": "03.10.02",
+   "title": "Monitoring Physical Access",
+   "level": "requirement",
+   "parent": "03.10"
+  },
+  {
+   "id": "03.10.03",
+   "title": "03.10.03",
+   "level": "requirement",
+   "parent": "03.10",
+   "withdrawn": true
+  },
+  {
+   "id": "03.10.04",
+   "title": "03.10.04",
+   "level": "requirement",
+   "parent": "03.10",
+   "withdrawn": true
+  },
+  {
+   "id": "03.10.05",
+   "title": "03.10.05",
+   "level": "requirement",
+   "parent": "03.10",
+   "withdrawn": true
+  },
+  {
+   "id": "03.10.06",
+   "title": "Alternate Work Site",
+   "level": "requirement",
+   "parent": "03.10"
+  },
+  {
+   "id": "03.10.07",
+   "title": "Physical Access Control",
+   "level": "requirement",
+   "parent": "03.10"
+  },
+  {
+   "id": "03.10.08",
+   "title": "Access Control for Transmission",
+   "level": "requirement",
+   "parent": "03.10"
+  },
+  {
+   "id": "03.11",
+   "title": "Risk Assessment",
+   "level": "family"
+  },
+  {
+   "id": "03.11.01",
+   "title": "Risk Assessment",
+   "level": "requirement",
+   "parent": "03.11"
+  },
+  {
+   "id": "03.11.02",
+   "title": "Vulnerability Monitoring and Scanning",
+   "level": "requirement",
+   "parent": "03.11"
+  },
+  {
+   "id": "03.11.03",
+   "title": "03.11.03",
+   "level": "requirement",
+   "parent": "03.11",
+   "withdrawn": true
+  },
+  {
+   "id": "03.11.04",
+   "title": "Risk Response",
+   "level": "requirement",
+   "parent": "03.11"
+  },
+  {
+   "id": "03.12",
+   "title": "Security Assessment and Monitoring",
+   "level": "family"
+  },
+  {
+   "id": "03.12.01",
+   "title": "Security Assessment",
+   "level": "requirement",
+   "parent": "03.12"
+  },
+  {
+   "id": "03.12.02",
+   "title": "Plan of Action and Milestones",
+   "level": "requirement",
+   "parent": "03.12"
+  },
+  {
+   "id": "03.12.03",
+   "title": "Continuous Monitoring",
+   "level": "requirement",
+   "parent": "03.12"
+  },
+  {
+   "id": "03.12.04",
+   "title": "03.12.04",
+   "level": "requirement",
+   "parent": "03.12",
+   "withdrawn": true
+  },
+  {
+   "id": "03.12.05",
+   "title": "Information Exchange",
+   "level": "requirement",
+   "parent": "03.12"
+  },
+  {
+   "id": "03.13",
+   "title": "System and Communications Protection",
+   "level": "family"
+  },
+  {
+   "id": "03.13.01",
+   "title": "Boundary Protection",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.02",
+   "title": "03.13.02",
+   "level": "requirement",
+   "parent": "03.13",
+   "withdrawn": true
+  },
+  {
+   "id": "03.13.03",
+   "title": "03.13.03",
+   "level": "requirement",
+   "parent": "03.13",
+   "withdrawn": true
+  },
+  {
+   "id": "03.13.04",
+   "title": "Information in Shared System Resources",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.05",
+   "title": "03.13.05",
+   "level": "requirement",
+   "parent": "03.13",
+   "withdrawn": true
+  },
+  {
+   "id": "03.13.06",
+   "title": "Network Communications – Deny by Default – Allow by Exception",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.07",
+   "title": "03.13.07",
+   "level": "requirement",
+   "parent": "03.13",
+   "withdrawn": true
+  },
+  {
+   "id": "03.13.08",
+   "title": "Transmission and Storage Confidentiality",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.09",
+   "title": "Network Disconnect",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.10",
+   "title": "Cryptographic Key Establishment and Management",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.11",
+   "title": "Cryptographic Protection",
+   "level": "requirement",
+   "parent": "03.13",
+   "identity": true
+  },
+  {
+   "id": "03.13.12",
+   "title": "Collaborative Computing Devices and Applications",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.13",
+   "title": "Mobile Code",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.14",
+   "title": "03.13.14",
+   "level": "requirement",
+   "parent": "03.13",
+   "withdrawn": true
+  },
+  {
+   "id": "03.13.15",
+   "title": "Session Authenticity",
+   "level": "requirement",
+   "parent": "03.13"
+  },
+  {
+   "id": "03.13.16",
+   "title": "03.13.16",
+   "level": "requirement",
+   "parent": "03.13",
+   "withdrawn": true
+  },
+  {
+   "id": "03.14",
+   "title": "System and Information Integrity",
+   "level": "family"
+  },
+  {
+   "id": "03.14.01",
+   "title": "Flaw Remediation",
+   "level": "requirement",
+   "parent": "03.14"
+  },
+  {
+   "id": "03.14.02",
+   "title": "Malicious Code Protection",
+   "level": "requirement",
+   "parent": "03.14"
+  },
+  {
+   "id": "03.14.03",
+   "title": "Security Alerts, Advisories, and Directives",
+   "level": "requirement",
+   "parent": "03.14"
+  },
+  {
+   "id": "03.14.04",
+   "title": "03.14.04",
+   "level": "requirement",
+   "parent": "03.14",
+   "withdrawn": true
+  },
+  {
+   "id": "03.14.05",
+   "title": "03.14.05",
+   "level": "requirement",
+   "parent": "03.14",
+   "withdrawn": true
+  },
+  {
+   "id": "03.14.06",
+   "title": "System Monitoring",
+   "level": "requirement",
+   "parent": "03.14"
+  },
+  {
+   "id": "03.14.07",
+   "title": "03.14.07",
+   "level": "requirement",
+   "parent": "03.14",
+   "withdrawn": true
+  },
+  {
+   "id": "03.14.08",
+   "title": "Information Management and Retention",
+   "level": "requirement",
+   "parent": "03.14"
+  },
+  {
+   "id": "03.15",
+   "title": "Planning",
+   "level": "family"
+  },
+  {
+   "id": "03.15.01",
+   "title": "Policy and Procedures",
+   "level": "requirement",
+   "parent": "03.15"
+  },
+  {
+   "id": "03.15.02",
+   "title": "System Security Plan",
+   "level": "requirement",
+   "parent": "03.15"
+  },
+  {
+   "id": "03.15.03",
+   "title": "Rules of Behavior",
+   "level": "requirement",
+   "parent": "03.15"
+  },
+  {
+   "id": "03.16",
+   "title": "System and Services Acquisition",
+   "level": "family"
+  },
+  {
+   "id": "03.16.01",
+   "title": "Security Engineering Principles",
+   "level": "requirement",
+   "parent": "03.16"
+  },
+  {
+   "id": "03.16.02",
+   "title": "Unsupported System Components",
+   "level": "requirement",
+   "parent": "03.16"
+  },
+  {
+   "id": "03.16.03",
+   "title": "External System Services",
+   "level": "requirement",
+   "parent": "03.16"
+  },
+  {
+   "id": "03.17",
+   "title": "Supply Chain Risk Management",
+   "level": "family"
+  },
+  {
+   "id": "03.17.01",
+   "title": "Supply Chain Risk Management Plan",
+   "level": "requirement",
+   "parent": "03.17"
+  },
+  {
+   "id": "03.17.02",
+   "title": "Acquisition Strategies, Tools, and Methods",
+   "level": "requirement",
+   "parent": "03.17"
+  },
+  {
+   "id": "03.17.03",
+   "title": "Supply Chain Requirements and Processes",
+   "level": "requirement",
+   "parent": "03.17"
+  }
+ ]
+}

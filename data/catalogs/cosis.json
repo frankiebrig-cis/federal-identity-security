@@ -1,0 +1,257 @@
+{
+ "framework": "cosis",
+ "document": "ir8605a",
+ "release": "Initial public draft (Dec 11, 2026)",
+ "edition": "Initial public draft",
+ "released": "2026-12-11",
+ "source": {
+  "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8605a.ipd.pdf",
+  "sha256": "234e4686d5c80a191577fe43ef0f51b7e7e8563521b3e3f35742b2e544c493d2",
+  "name": "NIST IR 8605A (ipd), Controls for Securing Predictive SI Systems: overlay controls"
+ },
+ "identityRule": "AC and IA controls",
+ "items": [
+  {
+   "id": "AC-3",
+   "title": "Access Enforcement",
+   "level": "tailored SP 800-53 control (predictive SI overlay)",
+   "identity": true
+  },
+  {
+   "id": "AC-22",
+   "title": "Publicly Accessible Content",
+   "level": "tailored SP 800-53 control (predictive SI overlay)",
+   "identity": true
+  },
+  {
+   "id": "AU-2",
+   "title": "Event Logging",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "AU-6",
+   "title": "Audit Record Review, Analysis, And Reporting",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "AU-12",
+   "title": "Audit Record Generation",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "CA-3",
+   "title": "Information Exchange",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "CA-7",
+   "title": "Continuous Monitoring",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "CA-8",
+   "title": "Penetration Testing",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "CM-3",
+   "title": "Configuration Change Control",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "CM-4(1)",
+   "title": "Impact Analyses | Separate Test Environments",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "CM-5",
+   "title": "Access Restrictions for Change",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "CM-6",
+   "title": "Configuration Settings",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "IR-4",
+   "title": "Incident Handling",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "IR-8",
+   "title": "Incident Response Plan",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "PE-9",
+   "title": "Power Equipment and Cabling",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "PE-14(2)",
+   "title": "Environmental Controls | Monitoring with Alarms and Notifications",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "PM-31",
+   "title": "Continuous Monitoring Strategy",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "PT-3(1)",
+   "title": "Personally Identifiable Information Processing Purposes | Data Tagging",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "PT-4",
+   "title": "Consent",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "PT-7",
+   "title": "Specific Categories of Personally Identifiable Information",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SC-5",
+   "title": "Denial-of-Service Protection",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SC-8",
+   "title": "Transmission Confidentiality and Integrity",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SC-23",
+   "title": "Session Authenticity",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SC-28",
+   "title": "Protection of Information at Rest",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SC-32",
+   "title": "System Partitioning",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SC-39",
+   "title": "Process Isolation",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SC-43",
+   "title": "Usage Restrictions",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-3",
+   "title": "Malicious Code Protection",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-4",
+   "title": "System Monitoring",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-7",
+   "title": "Software, Firmware, and Information Integrity",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-7(5)",
+   "title": "Software, Firmware, and Information Integrity | Automated Response to",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-10",
+   "title": "Information Input Validation",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-10(3)",
+   "title": "Information Input Validation | Predictable Behavior",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-10(5)",
+   "title": "Information Input Validation | Restrict Inputs to Trusted Sources and",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-10(6)",
+   "title": "Information Input Validation | Response to Invalid Inputs",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-11",
+   "title": "Error Handling",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-12",
+   "title": "Information Management and Retention",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-12(2)",
+   "title": "Information Management and Retention | Minimize Personally",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-15",
+   "title": "Information Output Filtering",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-16",
+   "title": "Memory Protection",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-17",
+   "title": "Fail-Safe Procedures",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-18",
+   "title": "Personally Identifiable Information Quality Operations",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-19(6)",
+   "title": "De-Identification | Differential Privacy",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-19(7)",
+   "title": "De-Identification | Algorithms and Software",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-20",
+   "title": "Tainting",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SI-23",
+   "title": "Information Fragmentation",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SR-4",
+   "title": "Provenance",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  },
+  {
+   "id": "SR-11",
+   "title": "Component Authenticity",
+   "level": "tailored SP 800-53 control (predictive SI overlay)"
+  }
+ ]
+}

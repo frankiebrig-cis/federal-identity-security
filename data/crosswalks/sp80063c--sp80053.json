@@ -1,0 +1,100 @@
+{
+ "from": "sp80063c",
+ "to": "sp80053",
+ "official": false,
+ "source": {
+  "name": "Site-authored: SP 800-53 controls that apply each SP 800-63-4 level (the site's existing level-to-control mapping; SP 800-53 IA-2, IA-5, IA-8, IA-12 and IA-13 point to SP 800-63 for these levels)"
+ },
+ "pairs": [
+  {
+   "from": "FAL1",
+   "to": "IA-8",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL1",
+   "to": "IA-13",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL1",
+   "to": "IA-13(1)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL1",
+   "to": "IA-13(2)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL1",
+   "to": "IA-13(3)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL1",
+   "to": "SC-23",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL2",
+   "to": "IA-8",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL2",
+   "to": "IA-13",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL2",
+   "to": "IA-13(1)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL2",
+   "to": "IA-13(2)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL2",
+   "to": "IA-13(3)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL2",
+   "to": "SC-23",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL3",
+   "to": "IA-8",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL3",
+   "to": "IA-13",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL3",
+   "to": "IA-13(1)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL3",
+   "to": "IA-13(2)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL3",
+   "to": "IA-13(3)",
+   "relationship": "applied by"
+  },
+  {
+   "from": "FAL3",
+   "to": "SC-23",
+   "relationship": "applied by"
+  }
+ ]
+}

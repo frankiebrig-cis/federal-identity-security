@@ -212,7 +212,10 @@ def check(ref, arch, ctl, uc):
 
     ucs = {u["control"]: u for u in uc["useCases"]}
     carried = {x for c in arch["components"] for x in c["s53"]}
-    for x in sorted(carried - set(ucs)): errs.append(f"control {x} has no use case")
+    site = {x for c in arch["components"] for x in c["s53"] if x not in c["s53o"]}
+    for x in sorted(site - set(ucs)): errs.append(f"control {x} has no use case")
+    base = sorted({x for c in arch["components"] for x in c["s53o"]} - site - set(ucs))
+    if base: print(f"info: {len(base)} official SP 1800-35 base controls have no use case yet: {', '.join(base)}")
     for x in sorted(set(ucs) - carried): errs.append(f"use case {x}: no component carries this control")
     for k, u in ucs.items():
         steps = [s[0] for s in u["st"]]
@@ -246,6 +249,47 @@ def schema_errors():
         data = json.loads((DATA / f"{name}.json").read_text())
         for e in jsonschema.Draft202012Validator(json.loads(f.read_text())).iter_errors(data):
             errs.append(f"data/{name}.json /{'/'.join(map(str, e.absolute_path))}: {e.message[:160]}")
+    for sub, sch in (("catalogs", "catalog"), ("crosswalks", "crosswalk")):
+        v = jsonschema.Draft202012Validator(json.loads((ROOT / "build" / "schemas" / "sets" / f"{sch}.schema.json").read_text()))
+        for f in sorted((DATA / sub).glob("*.json")):
+            for e in v.iter_errors(json.loads(f.read_text())):
+                errs.append(f"data/{sub}/{f.name} /{'/'.join(map(str, e.absolute_path))}: {e.message[:160]}")
+    return errs
+
+
+def check_sets(ref):
+    """Catalogs match the edition their reference document cites; crosswalk ids exist in both catalogs."""
+    errs, docs = [], {d["id"]: d for d in ref["documents"]}
+    fwn = {f[0]: f[1] for f in ref["frameworkSets"]}
+    cats = {f.stem: json.loads(f.read_text()) for f in sorted((DATA / "catalogs").glob("*.json"))}
+    for k, c in cats.items():
+        if c["framework"] != k: errs.append(f"catalogs/{k}.json: framework is {c['framework']}")
+        d = docs.get(c["document"])
+        if not d: errs.append(f"catalogs/{k}.json: unknown document {c['document']}")
+        elif c["edition"] not in d["n"] + " " + d["d"] + " " + fwn.get(k, ""):
+            errs.append(f"catalogs/{k}.json: edition '{c['edition']}' is not the one {c['document']} cites ({d['n']}, {d['d']})")
+        ids = [i["id"] for i in c["items"]]
+        for x in sorted({i for i in ids if ids.count(i) > 1}): errs.append(f"catalogs/{k}.json: duplicate id {x}")
+    arch = json.loads((DATA / "architecture.json").read_text())
+    ids35 = {i["id"] for i in cats.get("sp1835", {"items": []})["items"]}
+    for c in arch["components"]:
+        for x in c["sp1835"]:
+            if x not in ids35: errs.append(f"architecture: {c['id']}: unknown SP 1800-35 component {x}")
+        zt = {i["id"] for i in cats.get("ztmm", {"items": []})["items"]}
+        for z in c["ztmm"]:
+            if zt and f"{z['pillar']}|{z['function']}" not in zt: errs.append(f"architecture: {c['id']}: unknown ZTMM function {z['pillar']}|{z['function']}")
+    for f in sorted((DATA / "crosswalks").glob("*.json")):
+        x = json.loads(f.read_text())
+        if f.stem != f"{x['from']}--{x['to']}": errs.append(f"crosswalks/{f.name}: name does not match from/to")
+        for side in ("from", "to"):
+            c = cats.get(x[side])
+            if not c: errs.append(f"crosswalks/{f.name}: no catalog {x[side]}"); continue
+            allids = {i["id"] for i in c["items"]}
+            gone = {i["id"] for i in c["items"] if i.get("withdrawn")}
+            used = {p[side] for p in x["pairs"]}
+            bad = sorted(used - allids)
+            if bad: errs.append(f"crosswalks/{f.name}: {side} ids not in {x[side]}: {', '.join(bad[:8])}")
+            if used & gone: print(f"info: crosswalks/{f.name}: {side} names withdrawn {x[side]} items {', '.join(sorted(used & gone)[:8])}")
     return errs
 
 
@@ -280,7 +324,7 @@ def reference_data(ref):
 def arch_data(ref, arch, ctl):
     C = []
     for c in arch["components"]:
-        C.append({k: c[k] for k in ("id", "g", "n35", "ph", "n", "x", "r", "ds", "def", "ztmm", "dow", "s53", "csf", "th") if k in c} | {"refs": [x[0] for x in c["cites"]]})
+        C.append({k: c[k] for k in ("id", "g", "n35", "ph", "n", "x", "r", "ds", "def", "ztmm", "dow", "s53", "s53o", "csf", "csfo", "th") if k in c} | {"refs": [x[0] for x in c["cites"]]})
     return {
         "REFS": [{k: d.get(k, "") for k in ("id", "t", "n", "w", "d", "s", "u")} for d in ref["documents"]],
         "GROUPS": arch["groups"], "R207": arch["roles207"], "DS207": arch["dataSources207"], "PILL": arch["ztmmPillars"],
@@ -460,6 +504,7 @@ def main():
         sys.exit(f"{len(schema)} schema error(s); nothing written")
     ref, arch, ctl, uc, changelog, xw = internal.load_all()
     errs, warns = check(ref, arch, ctl, uc)
+    errs += check_sets(ref)
     for f in sorted([*TPL.rglob("*.html"), *TPL.rglob("*.js"), *TPL.rglob("*.css"), *DATA.glob("*.json")]):
         if re.search(r"^(<{7}|>{7})( |$)|^={7}$", f.read_text(), re.M):
             errs.append(f"{f.relative_to(ROOT)}: unresolved merge conflict markers")

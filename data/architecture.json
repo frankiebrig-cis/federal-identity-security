@@ -233,6 +233,9 @@
    "summary": "Makes the final grant, deny or revoke decision for each request, using a trust algorithm over identity, device, resource and risk inputs.",
    "layer": "core",
    "nistComponent": "Core: policy engine (PE)",
+   "sp1835": [
+    "core-pdp"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "pe"
@@ -247,13 +250,8 @@
     "mfa",
     "npe"
    ],
-   "sp80053": [
-    "AC-3",
-    "AC-24"
-   ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -319,6 +317,9 @@
    "summary": "Carries out the engine's decision: establishes, refreshes or ends the session and issues the session credential or token the enforcement point checks.",
    "layer": "core",
    "nistComponent": "Core: policy administrator (PA)",
+   "sp1835": [
+    "core-pdp"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -332,13 +333,11 @@
     "mfa",
     "fed"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AC-12",
     "SC-23"
    ],
-   "csf": [
-    "PR.AA-05"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -384,6 +383,9 @@
    "summary": "Gateway, ZTNA broker or application connector in front of a resource; the resource stays unreachable until the policy administrator opens the path.",
    "layer": "core",
    "nistComponent": "Core: policy enforcement point (PEP)",
+   "sp1835": [
+    "core-pep"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -396,14 +398,10 @@
    "themes": [
     "mfa"
    ],
-   "sp80053": [
-    "AC-4",
-    "AC-17",
-    "SC-7",
+   "sp80053Site": [
     "SC-8(1)"
    ],
-   "csf": [
-    "PR.IR-01",
+   "csfSite": [
     "PR.DS-02"
    ],
    "ztmm": [
@@ -456,6 +454,9 @@
    "summary": "API gateway, sidecar proxy or service mesh that authenticates and authorizes every service-to-service and agent call on workload identity, not network location.",
    "layer": "core",
    "nistComponent": "Core: policy enforcement point (PEP), identity tier per SP 800-207A",
+   "sp1835": [
+    "core-pep"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -467,17 +468,14 @@
     "npe",
     "fed"
    ],
-   "sp80053": [
-    "AC-3",
+   "sp80053Site": [
     "IA-9",
     "IA-13(2)",
-    "SC-8",
-    "SC-23"
+    "SC-8"
    ],
-   "csf": [
+   "csfSite": [
     "PR.AA-03",
     "PR.AA-04",
-    "PR.AA-05",
     "PR.DS-02"
    ],
    "ztmm": [
@@ -530,6 +528,9 @@
    "summary": "Creates, maintains, aggregates and deactivates identity records for employees, contractors and partners from authoritative sources; joiner, mover and leaver automation.",
    "layer": "icam",
    "nistComponent": "ICAM: identity management",
+   "sp1835": [
+    "icam-identity-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -546,8 +547,7 @@
     "lc",
     "inv"
    ],
-   "sp80053": [
-    "AC-2",
+   "sp80053Site": [
     "AC-2(1)",
     "AC-2(3)",
     "IA-4",
@@ -555,9 +555,7 @@
     "PS-4",
     "PS-5"
    ],
-   "csf": [
-    "PR.AA-01"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -639,6 +637,9 @@
    "summary": "Verifies that a claimed identity matches a real person before credentials are issued, at the assurance level the risk assessment sets.",
    "layer": "icam",
    "nistComponent": "ICAM: identity management (proofing per SP 800-63A-4)",
+   "sp1835": [
+    "icam-identity-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -653,14 +654,12 @@
    "themes": [
     "lc"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "IA-12",
     "IA-12(2)",
     "IA-12(3)"
    ],
-   "csf": [
-    "PR.AA-02"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -713,6 +712,9 @@
    "summary": "System of record for service accounts, bots, workloads and AI agents: a distinct identity, an accountable human owner, purpose, permitted scope and an expiry, linked to the AI use-case inventory.",
    "layer": "icam",
    "nistComponent": "ICAM: identity management (non-human and agent identities, beyond SP 1800-35)",
+   "sp1835": [
+    "icam-identity-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -732,16 +734,13 @@
     "lc",
     "inv"
    ],
-   "sp80053": [
-    "AC-2",
+   "sp80053Site": [
     "AC-2(9)",
-    "AC-6",
     "CM-8",
     "IA-4",
     "IA-9"
    ],
-   "csf": [
-    "PR.AA-01",
+   "csfSite": [
     "ID.AM-02"
    ],
    "ztmm": [
@@ -833,6 +832,9 @@
    "summary": "Issues short-lived, attested cryptographic identities to services, workloads and agent runtimes (SPIFFE-style), so every hop can authenticate without shared secrets.",
    "layer": "icam",
    "nistComponent": "ICAM: identity management (workload identity per SP 800-207A)",
+   "sp1835": [
+    "icam-identity-management"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -848,13 +850,11 @@
     "npe",
     "pqc"
    ],
-   "sp80053": [
-    "IA-5",
+   "sp80053Site": [
     "IA-9",
     "SC-12"
    ],
-   "csf": [
-    "PR.AA-01",
+   "csfSite": [
     "PR.AA-03"
    ],
    "ztmm": [
@@ -926,6 +926,9 @@
    "summary": "Sponsors, registers, issues, maintains and revokes credentials: PIV and derived PIV, FIDO2 authenticators, and recovery paths that do not fall back to weaker factors.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -943,13 +946,11 @@
     "lc",
     "pqc"
    ],
-   "sp80053": [
-    "IA-5",
+   "sp80053Site": [
     "IA-2(12)"
    ],
-   "csf": [
-    "PR.AA-01",
-    "PR.AA-02"
+   "csfSite": [
+    "PR.AA-01"
    ],
    "ztmm": [
     {
@@ -1025,6 +1026,10 @@
    "summary": "Issues and validates certificates for PIV, devices, servers and workloads; relying parties keep Federal PKI trust anchors and path validation current.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
+   "sp1835": [
+    "icam-access-credential-management",
+    "gen-certificate-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1042,14 +1047,11 @@
     "fed",
     "mfa"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "SC-17",
     "IA-5(2)"
    ],
-   "csf": [
-    "PR.AA-03",
-    "PR.DS-02"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -1123,6 +1125,9 @@
    "summary": "Generates, protects, rotates and retires the keys behind certificates, token signing and encryption, with narrowly scoped signing keys and a crypto inventory for the PQC migration.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management (signing keys per IR 8587)",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1140,12 +1145,12 @@
     "fed",
     "inv"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "SC-12",
     "SC-13",
     "IA-13(1)"
    ],
-   "csf": [
+   "csfSite": [
     "PR.DS-01",
     "PR.DS-02"
    ],
@@ -1227,6 +1232,9 @@
    "summary": "Authenticates people with phishing-resistant MFA (PIV or FIDO2), runs single sign-on and step-up, and supplies authentication strength to the policy engine.",
    "layer": "icam",
    "nistComponent": "ICAM: multi-factor authentication",
+   "sp1835": [
+    "icam-multi-factor-authentication"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1243,8 +1251,7 @@
     "mfa",
     "fed"
    ],
-   "sp80053": [
-    "IA-2",
+   "sp80053Site": [
     "IA-2(1)",
     "IA-2(2)",
     "IA-2(8)",
@@ -1252,9 +1259,7 @@
     "IA-11",
     "IA-13"
    ],
-   "csf": [
-    "PR.AA-03"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -1330,6 +1335,9 @@
    "summary": "Establishes trust with partner domains and converts an authentication event into a signed assertion; exchanges attributes so other domains can decide access.",
    "layer": "icam",
    "nistComponent": "ICAM: federated identity",
+   "sp1835": [
+    "icam-federated-identity"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1345,14 +1353,13 @@
    "themes": [
     "fed"
    ],
-   "sp80053": [
-    "IA-8",
+   "sp80053Site": [
     "IA-8(1)",
     "IA-8(2)",
     "IA-8(4)",
     "IA-13"
    ],
-   "csf": [
+   "csfSite": [
     "PR.AA-04"
    ],
    "ztmm": [
@@ -1430,6 +1437,9 @@
    "summary": "Mints, exchanges and verifies short-lived, audience-restricted tokens and assertions, including delegated tokens for agents acting for a person; rejects tokens minted outside approved environments.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management (tokens per IR 8587)",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -1444,14 +1454,13 @@
     "npe",
     "pqc"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "IA-13",
     "IA-13(1)",
     "IA-13(3)",
     "SC-23"
    ],
-   "csf": [
-    "PR.AA-04",
+   "csfSite": [
     "PR.AA-05"
    ],
    "ztmm": [
@@ -1512,6 +1521,9 @@
    "summary": "Holds the attribute- and role-based rules the policy engine evaluates: who or what may reach which resource, under which conditions, with least privilege by default.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -1528,12 +1540,10 @@
     "pam",
     "npe"
    ],
-   "sp80053": [
-    "AC-3",
-    "AC-6",
+   "sp80053Site": [
     "AC-16"
    ],
-   "csf": [
+   "csfSite": [
     "PR.AA-05"
    ],
    "ztmm": [
@@ -1608,6 +1618,9 @@
    "summary": "Removes standing privilege: eligibility, just-in-time elevation, approval, session brokering and recording for administrative and Tier 0 access.",
    "layer": "icam",
    "nistComponent": "ICAM: access and credential management",
+   "sp1835": [
+    "icam-access-credential-management"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "ds"
@@ -1623,13 +1636,13 @@
    "themes": [
     "pam"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AC-2(7)",
     "AC-6(2)",
     "AC-6(5)",
     "AC-6(9)"
    ],
-   "csf": [
+   "csfSite": [
     "PR.AA-05"
    ],
    "ztmm": [
@@ -1690,6 +1703,9 @@
    "summary": "Role and entitlement modeling, access requests and approvals, separation of duties, certifications, and analytics that find and correct access that conflicts with policy, for human and non-human identities.",
    "layer": "icam",
    "nistComponent": "ICAM: identity governance",
+   "sp1835": [
+    "icam-identity-governance"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -1707,15 +1723,11 @@
     "pam",
     "npe"
    ],
-   "sp80053": [
-    "AC-2",
-    "AC-5",
-    "AC-6",
+   "sp80053Site": [
     "AC-6(7)"
    ],
-   "csf": [
-    "PR.AA-01",
-    "PR.AA-05"
+   "csfSite": [
+    "PR.AA-01"
    ],
    "ztmm": [
     {
@@ -1798,6 +1810,7 @@
    "summary": "Discovers and inventories hardware, software and cloud tenants, and delivers asset state to the policy engine; the CDM program feeds agency and CISA dashboards.",
    "layer": "dev",
    "nistComponent": "Endpoint security: continuous diagnostics and mitigation (CDM)",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -1813,12 +1826,12 @@
    "themes": [
     "inv"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "CM-8",
     "CA-7",
     "PM-5"
    ],
-   "csf": [
+   "csfSite": [
     "ID.AM-01",
     "ID.AM-02"
    ],
@@ -1882,6 +1895,9 @@
    "summary": "Manages and secures endpoints from one console and reports device compliance as a signal for access decisions.",
    "layer": "dev",
    "nistComponent": "Endpoint security: UEM/MDM",
+   "sp1835": [
+    "ep-unified-endpoint-management-mobile-device-management"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -1897,14 +1913,8 @@
     "inv",
     "mfa"
    ],
-   "sp80053": [
-    "CM-2",
-    "CM-6",
-    "AC-19"
-   ],
-   "csf": [
-    "PR.PS-01"
-   ],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -1945,6 +1955,9 @@
    "summary": "Protects endpoints against malware and intrusion and reports endpoint risk to analytics and the policy engine.",
    "layer": "dev",
    "nistComponent": "Endpoint security: EDR/EPP",
+   "sp1835": [
+    "ep-endpoint-detection-and-response-endpoint-protection-platform"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -1960,13 +1973,8 @@
    "themes": [
     "log"
    ],
-   "sp80053": [
-    "SI-3",
-    "SI-4"
-   ],
-   "csf": [
-    "DE.CM-09"
-   ],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -2001,6 +2009,10 @@
    "summary": "Finds vulnerabilities and misconfigurations across endpoints, identity infrastructure and cloud tenants (including SCuBA baselines and cloud entitlements) and drives remediation.",
    "layer": "ana",
    "nistComponent": "Security analytics: vulnerability scanning and assessment; cloud access permission manager",
+   "sp1835": [
+    "sa-vulnerability-scanning-and-assessment",
+    "sa-cloud-access-permission-manager"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2017,14 +2029,12 @@
     "inv",
     "pam"
    ],
-   "sp80053": [
-    "RA-5",
+   "sp80053Site": [
     "SI-2",
     "SI-2(7)",
     "CM-6"
    ],
-   "csf": [
-    "ID.RA-01",
+   "csfSite": [
     "PR.PS-02"
    ],
    "ztmm": [
@@ -2091,6 +2101,7 @@
    "summary": "Collects, normalizes and retains identity, access, token and privileged-session events from every component, to the maturity levels set by M-26-14.",
    "layer": "ana",
    "nistComponent": "Security analytics: centralized log collection (SP 800-207 activity logs)",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2106,14 +2117,14 @@
    "themes": [
     "log"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AU-2",
     "AU-3",
     "AU-11",
     "AU-12",
     "SA-15(13)"
    ],
-   "csf": [
+   "csfSite": [
     "PR.PS-04"
    ],
    "ztmm": [
@@ -2165,6 +2176,10 @@
    "summary": "Correlates events across components, detects threats and runs automated response playbooks, including revoking access and sessions.",
    "layer": "ana",
    "nistComponent": "Security analytics: SIEM and SOAR",
+   "sp1835": [
+    "sa-security-information-and-event-management",
+    "sa-security-orchestration-automation-and-response"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2179,15 +2194,11 @@
    "themes": [
     "log"
    ],
-   "sp80053": [
-    "AU-6",
+   "sp80053Site": [
     "AU-6(3)",
-    "SI-4",
-    "IR-4"
+    "SI-4"
    ],
-   "csf": [
-    "DE.AE-02",
-    "DE.AE-03",
+   "csfSite": [
     "RS.MI-01"
    ],
    "ztmm": [
@@ -2240,6 +2251,10 @@
    "summary": "Detects compromised or misused identities, tokens and directories (credential theft, token replay, AD abuse, anomalous agent behavior) and feeds risk to the policy engine.",
    "layer": "ana",
    "nistComponent": "Security analytics: identity monitoring and user behavior analytics",
+   "sp1835": [
+    "sa-identity-monitoring",
+    "sa-user-behavior-analytics"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2256,15 +2271,13 @@
     "fed",
     "npe"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "SI-4",
     "AC-2(12)",
     "AC-2(13)",
     "AU-6"
    ],
-   "csf": [
-    "DE.CM-03"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "id",
@@ -2319,6 +2332,9 @@
    "summary": "Re-evaluates live sessions when risk, device posture or entitlements change, and propagates revocation to token services and enforcement points.",
    "layer": "ana",
    "nistComponent": "Security analytics: security analytics and access monitoring",
+   "sp1835": [
+    "sa-security-analytics-and-access-monitoring"
+   ],
    "plane": "acc",
    "sp800207Roles": [
     "pa"
@@ -2333,12 +2349,11 @@
     "mfa",
     "lc"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AC-12",
-    "IA-11",
-    "SI-4"
+    "IA-11"
    ],
-   "csf": [
+   "csfSite": [
     "DE.CM-03",
     "PR.AA-05"
    ],
@@ -2398,6 +2413,7 @@
    "summary": "Brings known and emerging threat information, such as compromised credentials and attacker infrastructure, into detection and policy decisions.",
    "layer": "ana",
    "nistComponent": "Security analytics: threat intelligence",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2413,11 +2429,11 @@
    "themes": [
     "log"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "PM-16",
     "SI-5"
    ],
-   "csf": [
+   "csfSite": [
     "ID.RA-02"
    ],
    "ztmm": [
@@ -2454,6 +2470,9 @@
    "summary": "Finds and labels sensitive data, including CUI, so access policy and release controls can act on the label.",
    "layer": "dat",
    "nistComponent": "Data security: data discovery; classification, labeling and sanitization",
+   "sp1835": [
+    "ds-data-discovery"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -2468,13 +2487,13 @@
    "themes": [
     "inv"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "RA-2",
     "AC-16",
     "CM-12",
     "MP-3"
    ],
-   "csf": [
+   "csfSite": [
     "ID.AM-07"
    ],
    "ztmm": [
@@ -2521,6 +2540,10 @@
    "summary": "Enforces attribute-based access at the data layer, prevents exfiltration and encrypts data at rest and in transit, with PQC for data that must stay protected long term.",
    "layer": "dat",
    "nistComponent": "Data security: data access protection and exfiltration; data encryption",
+   "sp1835": [
+    "ds-data-access-protection",
+    "ds-data-encryption"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -2532,17 +2555,12 @@
    "themes": [
     "pqc"
    ],
-   "sp80053": [
+   "sp80053Site": [
     "AC-3",
     "AC-4",
-    "SC-8",
-    "SC-28",
     "SC-28(1)"
    ],
-   "csf": [
-    "PR.DS-01",
-    "PR.DS-02"
-   ],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "data",
@@ -2609,6 +2627,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: security controls validation",
+   "sp1835": [
+    "sa-security-controls-validation"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2620,8 +2641,8 @@
     "SP 1800-35 security analytics: security controls validation"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -2650,6 +2671,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: network discovery",
+   "sp1835": [
+    "sa-network-discovery"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2661,8 +2685,8 @@
     "SP 1800-35 security analytics: network discovery"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -2695,6 +2719,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: security monitoring",
+   "sp1835": [
+    "sa-security-monitoring"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2706,8 +2733,8 @@
     "SP 1800-35 security analytics: security monitoring"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -2736,6 +2763,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: application protection and response",
+   "sp1835": [
+    "sa-application-protection-and-response"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2747,8 +2777,8 @@
     "SP 1800-35 security analytics: application protection and response"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
@@ -2781,6 +2811,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: network monitoring",
+   "sp1835": [
+    "sa-network-monitoring"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2792,8 +2825,8 @@
     "SP 1800-35 security analytics: network monitoring"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "net",
@@ -2826,6 +2859,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: traffic inspection",
+   "sp1835": [
+    "sa-traffic-inspection"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2837,8 +2873,8 @@
     "SP 1800-35 security analytics: traffic inspection"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "net",
@@ -2867,6 +2903,9 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: endpoint monitoring",
+   "sp1835": [
+    "sa-endpoint-monitoring"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2878,8 +2917,8 @@
     "SP 1800-35 security analytics: endpoint monitoring"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -2908,6 +2947,7 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: firmware assurance",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2919,8 +2959,8 @@
     "SP 1800-35 security analytics: firmware assurance"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -2949,6 +2989,7 @@
    "placeholder": true,
    "layer": "ana",
    "nistComponent": "Security analytics: centralized management",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -2957,8 +2998,8 @@
     "SP 1800-35 security analytics: centralized management"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -2987,6 +3028,7 @@
    "placeholder": true,
    "layer": "dat",
    "nistComponent": "Data security: data integrity",
+   "sp1835": [],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -2995,8 +3037,8 @@
     "SP 1800-35 data security: data integrity"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "data",
@@ -3025,6 +3067,7 @@
    "placeholder": true,
    "layer": "dat",
    "nistComponent": "Data security: data availability",
+   "sp1835": [],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -3033,8 +3076,8 @@
     "SP 1800-35 data security: data availability"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "data",
@@ -3063,6 +3106,7 @@
    "placeholder": true,
    "layer": "dat",
    "nistComponent": "Data security: auditing and compliance",
+   "sp1835": [],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -3074,8 +3118,8 @@
     "SP 1800-35 data security: auditing and compliance"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "xc",
@@ -3104,6 +3148,9 @@
    "placeholder": true,
    "layer": "res",
    "nistComponent": "Resource protection: application connector",
+   "sp1835": [
+    "rp-application-connector"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -3112,8 +3159,8 @@
     "SP 1800-35 resource protection: application connector"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
@@ -3146,6 +3193,9 @@
    "placeholder": true,
    "layer": "res",
    "nistComponent": "Resource protection: cloud workload protection",
+   "sp1835": [
+    "rp-cloud-workload-protection"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3157,8 +3207,8 @@
     "SP 1800-35 resource protection: cloud workload protection"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
@@ -3187,6 +3237,9 @@
    "placeholder": true,
    "layer": "res",
    "nistComponent": "Resource protection: cloud security posture management",
+   "sp1835": [
+    "rp-cloud-security-posture-management"
+   ],
    "plane": "obs",
    "sp800207Roles": [
     "ds"
@@ -3198,8 +3251,8 @@
     "SP 1800-35 resource protection: cloud security posture management"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3232,6 +3285,9 @@
    "placeholder": true,
    "layer": "dev",
    "nistComponent": "Endpoint security: endpoint compliance",
+   "sp1835": [
+    "ep-endpoint-compliance"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3243,8 +3299,8 @@
     "SP 1800-35 Volume E mappings: Endpoint security: endpoint compliance"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3275,6 +3331,9 @@
    "placeholder": true,
    "layer": "res",
    "nistComponent": "Resource protection: PaaS/Kubernetes security",
+   "sp1835": [
+    "rp-paas-kubernetes-security"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3286,8 +3345,8 @@
     "SP 1800-35 Volume E mappings: Resource protection: PaaS/Kubernetes security"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
@@ -3316,6 +3375,9 @@
    "placeholder": true,
    "layer": "gen",
    "nistComponent": "General: remote connectivity",
+   "sp1835": [
+    "gen-remote-connectivity"
+   ],
    "plane": "dat",
    "sp800207Roles": [
     "pep"
@@ -3324,8 +3386,8 @@
     "SP 1800-35 Volume E mappings: General: remote connectivity"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "net",
@@ -3356,6 +3418,9 @@
    "placeholder": true,
    "layer": "gen",
    "nistComponent": "General: configuration management",
+   "sp1835": [
+    "gen-configuration-management"
+   ],
    "plane": "gov",
    "sp800207Roles": [
     "ds"
@@ -3367,8 +3432,8 @@
     "SP 1800-35 Volume E mappings: General: configuration management"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3397,6 +3462,9 @@
    "placeholder": true,
    "layer": "gen",
    "nistComponent": "General: secure admin workstation",
+   "sp1835": [
+    "gen-secure-admin-workstation"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3408,8 +3476,8 @@
     "SP 1800-35 Volume E mappings: General: secure admin workstation"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "dev",
@@ -3438,6 +3506,9 @@
    "placeholder": true,
    "layer": "gen",
    "nistComponent": "General: virtual desktop",
+   "sp1835": [
+    "gen-virtual-desktop"
+   ],
    "plane": "exe",
    "sp800207Roles": [
     "ds"
@@ -3449,8 +3520,8 @@
     "SP 1800-35 Volume E mappings: General: virtual desktop"
    ],
    "themes": [],
-   "sp80053": [],
-   "csf": [],
+   "sp80053Site": [],
+   "csfSite": [],
    "ztmm": [
     {
      "pillar": "app",
