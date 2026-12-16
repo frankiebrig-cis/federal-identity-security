@@ -39,6 +39,8 @@ SRC = {
     "cmmcag": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf",
     "dodztra": "https://dodcio.defense.gov/Portals/0/Documents/Library/(U)ZT_RA_v2.0(U)_Sep22.pdf",
     "dodicamrd": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
+    "far204": "https://raw.githubusercontent.com/GSA/GSA-Acquisition-FAR/master/dita/52.204-21.dita",
+    "sp172v1": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-172.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
@@ -300,6 +302,95 @@ def r2_and_cmmc(identity_extra):
     xr = {"from": "r2", "to": "r3", "official": True, "source": src | {"name": "NIST SP 800-171 Rev 3: analysis of changes from Rev 2 (Change Analysis sheet)"}, "pairs": rr}
     cmmc = cmmc_guide(cmmc, {i["id"]: i for i in items})
     return r2, cmmc, xw, xr
+
+
+# CMMC Level 1 (32 CFR 170.15(c)(1)): the 15 FAR 52.204-21(b)(1) requirements. Short names and the SP 800-171 Rev 2
+# equivalents are those of the CMMC Assessment Guide Level 1, Version 2.13 (Sept 2024), dodcio.defense.gov.
+CMMC1 = [("AC", "i", "Authorized Access Control", ["3.1.1"]), ("AC", "ii", "Transaction & Function Control", ["3.1.2"]),
+         ("AC", "iii", "External Connections", ["3.1.20"]), ("AC", "iv", "Control Public Information", ["3.1.22"]),
+         ("IA", "v", "Identification", ["3.5.1"]), ("IA", "vi", "Authentication", ["3.5.2"]),
+         ("MP", "vii", "Media Disposal", ["3.8.3"]), ("PE", "viii", "Limit Physical Access", ["3.10.1"]),
+         ("PE", "ix", "Manage Visitors & Physical Access", ["3.10.3", "3.10.4", "3.10.5"]),
+         ("SC", "x", "Boundary Protection", ["3.13.1"]), ("SC", "xi", "Public-Access System Separation", ["3.13.5"]),
+         ("SI", "xii", "Flaw Remediation", ["3.14.1"]), ("SI", "xiii", "Malicious Code Protection", ["3.14.2"]),
+         ("SI", "xiv", "Update Malicious Code Protection", ["3.14.4"]), ("SI", "xv", "System & File Scanning", ["3.14.5"])]
+# CMMC Level 3 (32 CFR 170.14(c)(4), Table 1): 24 SP 800-172 (Feb 2021) requirements. Short names from the CMMC
+# Assessment Guide Level 3, Version 2.13 (Sept 2024). Statements are SP 800-172's; Table 1 sets DoD values for the
+# organization-defined parameters.
+CMMC3 = [("AC", "3.1.2e", "Organizationally Controlled Assets"), ("AC", "3.1.3e", "Secured Information Transfer"),
+         ("AT", "3.2.1e", "Advanced Threat Awareness"), ("AT", "3.2.2e", "Practical Training Exercises"),
+         ("CM", "3.4.1e", "Authoritative Repository"), ("CM", "3.4.2e", "Automated Detection & Remediation"),
+         ("CM", "3.4.3e", "Automated Inventory"), ("IA", "3.5.1e", "Bidirectional Authentication"),
+         ("IA", "3.5.3e", "Block Untrusted Assets"), ("IR", "3.6.1e", "Security Operations Center"),
+         ("IR", "3.6.2e", "Cyber Incident Response Team"), ("PS", "3.9.2e", "Adverse Information"),
+         ("RA", "3.11.1e", "Threat-Informed Risk Assessment"), ("RA", "3.11.2e", "Threat Hunting"),
+         ("RA", "3.11.3e", "Advanced Risk Identification"), ("RA", "3.11.4e", "Security Solution Rationale"),
+         ("RA", "3.11.5e", "Security Solution Effectiveness"), ("RA", "3.11.6e", "Supply Chain Risk Response"),
+         ("RA", "3.11.7e", "Supply Chain Risk Plan"), ("CA", "3.12.1e", "Penetration Testing"),
+         ("SC", "3.13.4e", "Isolation"), ("SI", "3.14.1e", "Integrity Verification"),
+         ("SI", "3.14.3e", "Specialized Asset Security"), ("SI", "3.14.6e", "Threat-Guided Intrusion Detection")]
+DOMAINS = {"AC": "Access Control", "AT": "Awareness and Training", "CM": "Configuration Management", "IA": "Identification and Authentication",
+           "IR": "Incident Response", "MP": "Media Protection", "PE": "Physical Protection", "PS": "Personnel Security",
+           "RA": "Risk Assessment", "CA": "Security Assessment", "SC": "System and Communications Protection", "SI": "System and Information Integrity"}
+CMMC1_ID = {"b.1.i", "b.1.ii", "b.1.iii", "b.1.iv", "b.1.v", "b.1.vi"}          # FAR (b)(1)(i)-(vi): access control, identification, authentication
+CMMC3_ID = {"3.1.2e", "3.5.1e", "3.5.3e", "3.9.2e"}                              # access to owned assets, bidirectional and device authentication, adverse information
+
+
+def domains(rows):
+    out, seen = [], set()
+    for d, *_ in rows:
+        if d not in seen: seen.add(d); out.append({"id": d, "title": DOMAINS[d], "level": "domain"})
+    return out
+
+
+def cmmc1():
+    b, src = fetch("far204")
+    t = re.sub(r"\s+", " ", __import__("html").unescape(re.sub(r"<[^>]+>", " ", b.decode())))
+    if "(Nov 2021)" not in t: sys.exit("FAR 52.204-21: clause date is no longer Nov 2021")
+    body = t[t.index("(b) Safeguarding requirements"):t.index("(2) Other requirements")]
+    parts = re.split(r" \(((?:x|ix|iv|v?i{1,3}|v|x?i{1,3}|xiv|xv|xi|xii|xiii))\) ", " " + body.split("security controls:", 1)[1])
+    st = dict(zip(parts[1::2], (x.strip() for x in parts[2::2])))
+    items, pairs = domains(CMMC1), []
+    for d, n, name, r2 in CMMC1:
+        if n not in st: sys.exit(f"FAR 52.204-21(b)(1)({n}) not found")
+        iid = f"{d}.L1-b.1.{n}"
+        items.append({"id": iid, "title": name, "level": "practice", "parent": d, "statement": re.sub(r" ([.,;)])", r"\1", st[n]).replace("( ", "(")}
+                     | ({"identity": True} if f"b.1.{n}" in CMMC1_ID else {}))
+        pairs += [{"from": iid, "to": x, "relationship": "equivalent" if len(r2) == 1 else "subset of"} for x in r2]
+    cat = {"framework": "cmmc1", "document": "far204", "release": "Level 1 (32 CFR 170.15): FAR 52.204-21 (Nov 2021); Assessment Guide Version 2.13 (Sept 2024)",
+           "edition": "Level 1", "released": "2024-12-16",
+           "source": src | {"name": "FAR 52.204-21(b)(1)(i)-(xv) clause text (GSA FAR source, Nov 2021); short names from the CMMC Assessment Guide Level 1, Version 2.13"},
+           "identityRule": "FAR (b)(1)(i)-(vi): access control, identification and authentication", "items": items}
+    xw = {"from": "cmmc1", "to": "r2", "official": True,
+          "source": {"name": "CMMC Assessment Guide Level 1, Version 2.13 (Sept 2024): the NIST SP 800-171 Rev 2 requirement each Level 1 requirement corresponds to",
+                     "url": "https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL1.pdf"}, "pairs": pairs}
+    return cat, xw
+
+
+def cmmc3():
+    import subprocess, tempfile
+    b, src = fetch("sp172v1")
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as t:
+        t.write(b); t.flush()
+        L = subprocess.run(["pdftotext", "-layout", t.name, "-"], capture_output=True, text=True, check=True).stdout.split("\n")
+    st = {}
+    for n, l in enumerate(L):
+        m = re.match(r"^\s*(3\.\d+\.\d+e)\s+(\S.*)$", l)
+        if not m or m[1] in st: continue
+        parts = [m[2].strip()]
+        for x in L[n + 1:n + 9]:
+            x = x.strip()
+            if x == "DISCUSSION": st[m[1]] = " ".join(parts); break
+            if x and not x.startswith("This publication is available"): parts.append(x)
+    items = domains(CMMC3)
+    for d, n, name in CMMC3:
+        if n not in st: sys.exit(f"SP 800-172 {n}: statement not found")
+        s = re.sub(r"(\w)- (\w)", r"\1-\2", st[n]).replace("organization- defined", "organization-defined")
+        items.append({"id": f"{d}.L3-{n}", "title": name, "level": "practice", "parent": d, "statement": s} | ({"identity": True} if n in CMMC3_ID else {}))
+    return {"framework": "cmmc3", "document": "sp172v1", "release": "Level 3 (32 CFR 170.14(c)(4)): SP 800-172 (Feb 2021) with DoD-defined parameters; Assessment Guide Version 2.13 (Sept 2024)",
+            "edition": "Level 3", "released": "2024-12-16",
+            "source": src | {"name": "NIST SP 800-172 (Feb 2021) requirement statements, as selected by 32 CFR 170.14(c)(4) Table 1; short names from the CMMC Assessment Guide Level 3, Version 2.13. Table 1 sets the DoD values for each [Assignment] parameter."},
+            "identityRule": "Access limited to organization-owned assets, bidirectional and device authentication, adverse information about people with access", "items": items}
 
 
 def cmmc_guide(cmmc, r2items):
@@ -764,6 +855,8 @@ def main():
     save(CAT / "sp1835.json", c); save(XW / "sp1835--sp80053.json", x53); save(XW / "sp1835--csf.json", xcsf)
     r2, cm, xcm, xr = r2_and_cmmc(set(xw171["r2toR3"]))
     save(CAT / "r2.json", r2); save(CAT / "cmmc.json", cm); save(XW / "cmmc--r2.json", xcm); save(XW / "r2--r3.json", xr)
+    c, x = cmmc1(); save(CAT / "cmmc1.json", c); save(XW / "cmmc1--r2.json", x)
+    save(CAT / "cmmc3.json", cmmc3())
     save(XW / "csf--sp80053.json", csf_to_53())
     save(CAT / "airmf.json", airmf()); save(CAT / "ficam.json", ficam())
     c, x = cyberai(json.loads((CAT / "csf.json").read_text())); save(CAT / "cyberai.json", c); save(XW / "cyberai--csf.json", x)

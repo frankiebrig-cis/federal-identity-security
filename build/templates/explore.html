@@ -332,18 +332,19 @@ const VIEWS={
  uc:{n:"Use cases",sorts:[["","Theme (grouped)"],["ctl","Control number"],["fw","Most framework items"],["bl","Baseline (Low first)"]],x:["plane","bl","sc","fic"]},
  items:{n:"Framework items",sorts:[["","Framework order"],["n","Most use cases"]],x:["gap"]},
  ms:{n:"Milestones",sorts:[["","By date"],["up","Upcoming first"]],x:[]}};
-const DEF={v:"comp",sel:"",q:"",th:"",sort:"",topic:"",lens:"plane",fw:"",cfw:"",ref:"",plane:"",bl:"",sc:"",fic:"",gap:"",p:"",lvl:"M",ial:"2",aal:"2",fal:"2",pfw:""};
+const DEF={v:"comp",sel:"",q:"",th:"",sort:"",topic:"",lens:"plane",fw:"",cfw:"",ref:"",plane:"",bl:"",sc:"",fic:"",gap:"",p:"",lvl:"M",cl:"2",ial:"2",aal:"2",fal:"2",pfw:""};
 /* your profile (from the Build your profile page): only what applies to it */
 const PRO=Object.fromEntries(PROFILES.map(p=>[p.id,p])),XN={sp80063a:"ial",sp80063b:"aal",sp80063c:"fal"};
 let PFk="",PFc=null;
-function PF(){if(!PRO[S.p])return null;const key=[S.p,S.lvl,S.ial,S.aal,S.fal,S.pfw].join("/");if(key===PFk)return PFc;
- const pr=PRO[S.p],fws=(S.pfw?S.pfw.split(","):pr.defaults).filter(k=>UCM[k]);
- const ok=(k,id)=>{const v=PLV[k]&&PLV[k][id];if(k==="sp80053")return String(v||"").includes(S.lvl);if(XN[k]&&v)return String(v)===String(S[XN[k]]);return true};
+function PF(){if(!PRO[S.p])return null;const key=[S.p,S.lvl,S.cl,S.ial,S.aal,S.fal,S.pfw].join("/");if(key===PFk)return PFc;
+ const pr=PRO[S.p],fws=(S.pfw?S.pfw.split(","):(pr.levels&&pr.levels[S.cl]||pr).defaults).filter(k=>UCM[k]);
+ const ok=(k,id)=>{const v=PLV[k]&&PLV[k][id];if(k==="sp80053")return pr.level!=="impact"||!/[LMH]/.test(v||"")||String(v).includes(S.lvl);if(XN[k]&&v)return String(v)===String(S[XN[k]]);return true};
  const items=new Set(),ucs=new Set();fws.forEach(k=>Object.keys(UCM[k]).forEach(id=>{if(!ok(k,id))return;items.add(k+"|"+id);UCM[k][id].forEach(x=>ucs.add(x[0]))}));
  const comp=new Set([...ucs].flatMap(u=>comps(UC[u]))),docs=new Set([...ucs].flatMap(u=>UC[u].r));fws.forEach(k=>CAT2DOC[k]&&docs.add(CAT2DOC[k]));
  PFk=key;PFc={pr,fws:new Set(fws),items,ucs,comp,docs,ms:new Set(pr.milestones)};return PFc}
-function profLine(){const f=PF();if(!f)return "";const lv=S.p==="civ"?`${({L:"Low",M:"Moderate",H:"High"})[S.lvl]||S.lvl} · IAL${S.ial} AAL${S.aal} FAL${S.fal}`:`CMMC Level 2${f.fws.has("sp80063b")?" · AAL"+S.aal:""}`;
- const ph=new URLSearchParams({p:S.p,...(S.p==="civ"?{lvl:S.lvl,ial:S.ial,fal:S.fal}:{}),aal:S.aal,fw:[...f.fws].join(",")});
+function profLine(){const f=PF();if(!f)return "";const xal=["ial","aal","fal"].filter(x=>f.fws.has({ial:"sp80063a",aal:"sp80063b",fal:"sp80063c"}[x])).map(x=>x.toUpperCase()+S[x]).join(" ");
+ const lv=S.p==="civ"?`${({L:"Low",M:"Moderate",H:"High"})[S.lvl]||S.lvl} · IAL${S.ial} AAL${S.aal} FAL${S.fal}`:f.pr.levels?`CMMC Level ${S.cl}${xal?" · "+xal:""}`:`all SP 800-53 identity controls${xal?" · "+xal:""}`;
+ const ph=new URLSearchParams({p:S.p,...(S.p==="civ"?{lvl:S.lvl}:{}),...(f.pr.levels?{cl:S.cl}:{ial:S.ial,fal:S.fal}),aal:S.aal,fw:[...f.fws].join(",")});
  return `<div class="pbar"><b>Your profile:</b> ${e(f.pr.name)} · ${e(lv)} · ${f.fws.size} framework${f.fws.size===1?"":"s"}, ${f.items.size} requirements <a href="../profile/#${ph}">Edit</a><button type="button" class="olink" data-noprof>Show everything</button></div>`}
 const S={...DEF};
 const FILT=["q","th","topic","lens","fw","cfw","ref","plane","bl","sc","fic","gap"];
@@ -536,11 +537,11 @@ document.addEventListener("click",ev=>{
  const f=ev.target.closest("[data-fw]");if(f){S.v="items";S.fw=f.dataset.fw;S.sel="";S.sort="";S.q="";sync(true);return}
  const m=ev.target.closest("[data-more]");if(m){const k=m.dataset.more;openT.has(k)?openT.delete(k):openT.add(k);sync(false);return}
  if(ev.target.closest("[data-reset]")){$("reset").click();return}
- if(ev.target.closest("[data-noprof]")){Object.assign(S,{p:"",lvl:"M",ial:"2",aal:"2",fal:"2",pfw:""});sync(true);return}});
+ if(ev.target.closest("[data-noprof]")){Object.assign(S,{p:"",lvl:"M",cl:"2",ial:"2",aal:"2",fal:"2",pfw:""});sync(true);return}});
 $("q").addEventListener("input",ev=>{S.q=ev.target.value;sync(false)});
 ["th","topic","lens","fw","sort","cfw","ref","plane","bl","sc","fic","gap"].forEach(k=>$(k).addEventListener("change",ev=>{S[k]=ev.target.value;sync(false)}));
 $("xbtn").addEventListener("click",()=>xOpen($("xf").hidden));
-$("reset").addEventListener("click",()=>{const v=S.v,keep={p:S.p,lvl:S.lvl,ial:S.ial,aal:S.aal,fal:S.fal,pfw:S.pfw};Object.assign(S,DEF,{v},keep);$("q").value="";xOpen(false);sync(false)});
+$("reset").addEventListener("click",()=>{const v=S.v,keep={p:S.p,lvl:S.lvl,cl:S.cl,ial:S.ial,aal:S.aal,fal:S.fal,pfw:S.pfw};Object.assign(S,DEF,{v},keep);$("q").value="";xOpen(false);sync(false)});
 addEventListener("hashchange",fromHash);addEventListener("popstate",fromHash);
 if(document.fonts)document.fonts.ready.then(()=>{if(S.v==="docs"&&!S.sort){const sd=selDoc();draw(lineage(sd),sd)}});
 fromHash();

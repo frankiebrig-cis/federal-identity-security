@@ -1555,6 +1555,36 @@ SP 800-171 Rev 2 (DFARS 7012),3.9.2,Ensure that organizational systems containin
 SP 800-171 Rev 2 (DFARS 7012),3.9.2,Ensure that organizational systems containing CUI are protected during and after personnel actions such as terminations and transfers.,PS-5,Adjust access when a person changes roles,idstore,Authoritative identity store and lifecycle
 SP 800-171 Rev 2 (DFARS 7012),3.9.2,Ensure that organizational systems containing CUI are protected during and after personnel actions such as terminations and transfers.,PS-5,Adjust access when a person changes roles,iga,Identity governance
 SP 800-171 Rev 2 (DFARS 7012),3.13.11,Employ FIPS-validated cryptography when used to protect the confidentiality of CUI.,SC-13,"Use approved cryptography, including post-quantum",kms,Key management and HSM
+CMMC Level 1,AC.L1-b.1.i,Authorized Access Control,AC-2,Manage every account from request to removal,idstore,Authoritative identity store and lifecycle
+CMMC Level 1,AC.L1-b.1.i,Authorized Access Control,AC-2,Manage every account from request to removal,iga,Identity governance
+CMMC Level 1,AC.L1-b.1.i,Authorized Access Control,AC-2,Manage every account from request to removal,nhi,Non-human identity and agent registry
+CMMC Level 1,AC.L1-b.1.i,Authorized Access Control,AC-3,Enforce access decisions at every resource,pe,Policy engine
+CMMC Level 1,AC.L1-b.1.i,Authorized Access Control,AC-3,Enforce access decisions at every resource,authz,Authorization policy
+CMMC Level 1,AC.L1-b.1.i,Authorized Access Control,AC-3,Enforce access decisions at every resource,pepid,Identity-tier enforcement point
+CMMC Level 1,AC.L1-b.1.i,Authorized Access Control,AC-3,Enforce access decisions at every resource,dprot,Data access protection and encryption
+CMMC Level 1,AC.L1-b.1.ii,Transaction & Function Control,AC-3,Enforce access decisions at every resource,pe,Policy engine
+CMMC Level 1,AC.L1-b.1.ii,Transaction & Function Control,AC-3,Enforce access decisions at every resource,authz,Authorization policy
+CMMC Level 1,AC.L1-b.1.ii,Transaction & Function Control,AC-3,Enforce access decisions at every resource,pepid,Identity-tier enforcement point
+CMMC Level 1,AC.L1-b.1.ii,Transaction & Function Control,AC-3,Enforce access decisions at every resource,dprot,Data access protection and encryption
+CMMC Level 1,AC.L1-b.1.iii,External Connections,AC-20,Govern access from systems the agency does not own or manage,pe,Policy engine
+CMMC Level 1,AC.L1-b.1.iii,External Connections,AC-20,Govern access from systems the agency does not own or manage,pepnet,Network-tier enforcement point
+CMMC Level 1,AC.L1-b.1.iii,External Connections,AC-20,Govern access from systems the agency does not own or manage,pa,Policy administrator
+CMMC Level 1,AC.L1-b.1.iv,Control Public Information,AC-22,"Control who can post to public systems, and check what is posted",iga,Identity governance
+CMMC Level 1,AC.L1-b.1.iv,Control Public Information,AC-22,"Control who can post to public systems, and check what is posted",dclass,Data discovery and classification
+CMMC Level 1,IA.L1-b.1.v,Identification,IA-2,Authenticate every user before access,idp,Identity provider and authentication
+CMMC Level 1,IA.L1-b.1.v,Identification,IA-2,Authenticate every user before access,pe,Policy engine
+CMMC Level 1,IA.L1-b.1.v,Identification,IA-3,Identify and authenticate devices before they connect,pki,Public key infrastructure and trust stores
+CMMC Level 1,IA.L1-b.1.v,Identification,IA-3,Identify and authenticate devices before they connect,cred,Credential and authenticator management
+CMMC Level 1,IA.L1-b.1.v,Identification,IA-3,Identify and authenticate devices before they connect,pepnet,Network-tier enforcement point
+CMMC Level 1,IA.L1-b.1.v,Identification,IA-9,Authenticate every service before it connects,wid,Workload identity
+CMMC Level 1,IA.L1-b.1.v,Identification,IA-9,Authenticate every service before it connects,pepid,Identity-tier enforcement point
+CMMC Level 1,IA.L1-b.1.vi,Authentication,IA-2,Authenticate every user before access,idp,Identity provider and authentication
+CMMC Level 1,IA.L1-b.1.vi,Authentication,IA-2,Authenticate every user before access,pe,Policy engine
+CMMC Level 1,IA.L1-b.1.vi,Authentication,IA-3,Identify and authenticate devices before they connect,pki,Public key infrastructure and trust stores
+CMMC Level 1,IA.L1-b.1.vi,Authentication,IA-3,Identify and authenticate devices before they connect,cred,Credential and authenticator management
+CMMC Level 1,IA.L1-b.1.vi,Authentication,IA-3,Identify and authenticate devices before they connect,pepnet,Network-tier enforcement point
+CMMC Level 1,IA.L1-b.1.vi,Authentication,IA-9,Authenticate every service before it connects,wid,Workload identity
+CMMC Level 1,IA.L1-b.1.vi,Authentication,IA-9,Authenticate every service before it connects,pepid,Identity-tier enforcement point
 CMMC Level 2,AC.L2-3.1.1,Authorized Access Control [CUI Data],AC-2,Manage every account from request to removal,idstore,Authoritative identity store and lifecycle
 CMMC Level 2,AC.L2-3.1.1,Authorized Access Control [CUI Data],AC-2,Manage every account from request to removal,iga,Identity governance
 CMMC Level 2,AC.L2-3.1.1,Authorized Access Control [CUI Data],AC-2,Manage every account from request to removal,nhi,Non-human identity and agent registry
@@ -1674,6 +1704,26 @@ CMMC Level 2,PS.L2-3.9.2,Personnel Actions,PS-4,Remove access when a person leav
 CMMC Level 2,PS.L2-3.9.2,Personnel Actions,PS-5,Adjust access when a person changes roles,idstore,Authoritative identity store and lifecycle
 CMMC Level 2,PS.L2-3.9.2,Personnel Actions,PS-5,Adjust access when a person changes roles,iga,Identity governance
 CMMC Level 2,SC.L2-3.13.11,CUI Encryption,SC-13,"Use approved cryptography, including post-quantum",kms,Key management and HSM
+CMMC Level 3,AC.L3-3.1.2e,Organizationally Controlled Assets,AC-19,Allow mobile devices only when they meet policy,uem,Device management and compliance (UEM/MDM)
+CMMC Level 3,AC.L3-3.1.2e,Organizationally Controlled Assets,AC-19,Allow mobile devices only when they meet policy,pe,Policy engine
+CMMC Level 3,AC.L3-3.1.2e,Organizationally Controlled Assets,AC-20,Govern access from systems the agency does not own or manage,pe,Policy engine
+CMMC Level 3,AC.L3-3.1.2e,Organizationally Controlled Assets,AC-20,Govern access from systems the agency does not own or manage,pepnet,Network-tier enforcement point
+CMMC Level 3,AC.L3-3.1.2e,Organizationally Controlled Assets,AC-20,Govern access from systems the agency does not own or manage,pa,Policy administrator
+CMMC Level 3,IA.L3-3.5.1e,Bidirectional Authentication,IA-2(8),Use replay-resistant authentication,idp,Identity provider and authentication
+CMMC Level 3,IA.L3-3.5.1e,Bidirectional Authentication,IA-2(8),Use replay-resistant authentication,itdr,Identity threat detection and behavior analytics
+CMMC Level 3,IA.L3-3.5.1e,Bidirectional Authentication,IA-3,Identify and authenticate devices before they connect,pki,Public key infrastructure and trust stores
+CMMC Level 3,IA.L3-3.5.1e,Bidirectional Authentication,IA-3,Identify and authenticate devices before they connect,cred,Credential and authenticator management
+CMMC Level 3,IA.L3-3.5.1e,Bidirectional Authentication,IA-3,Identify and authenticate devices before they connect,pepnet,Network-tier enforcement point
+CMMC Level 3,IA.L3-3.5.1e,Bidirectional Authentication,IA-9,Authenticate every service before it connects,wid,Workload identity
+CMMC Level 3,IA.L3-3.5.1e,Bidirectional Authentication,IA-9,Authenticate every service before it connects,pepid,Identity-tier enforcement point
+CMMC Level 3,IA.L3-3.5.3e,Block Untrusted Assets,CM-8,"Inventory every component, agents included",cdm,Asset inventory and CDM
+CMMC Level 3,IA.L3-3.5.3e,Block Untrusted Assets,CM-8,"Inventory every component, agents included",nhi,Non-human identity and agent registry
+CMMC Level 3,IA.L3-3.5.3e,Block Untrusted Assets,IA-3,Identify and authenticate devices before they connect,pki,Public key infrastructure and trust stores
+CMMC Level 3,IA.L3-3.5.3e,Block Untrusted Assets,IA-3,Identify and authenticate devices before they connect,cred,Credential and authenticator management
+CMMC Level 3,IA.L3-3.5.3e,Block Untrusted Assets,IA-3,Identify and authenticate devices before they connect,pepnet,Network-tier enforcement point
+CMMC Level 3,PS.L3-3.9.2e,Adverse Information,AC-2(13),Disable accounts that pose high risk,itdr,Identity threat detection and behavior analytics
+CMMC Level 3,PS.L3-3.9.2e,Adverse Information,AC-2(13),Disable accounts that pose high risk,idstore,Authoritative identity store and lifecycle
+CMMC Level 3,PS.L3-3.9.2e,Adverse Information,AC-2(13),Disable accounts that pose high risk,cae,Continuous access evaluation
 CISA ZTMM v2,id|Authentication,Authentication,IA-2,Authenticate every user before access,idp,Identity provider and authentication
 CISA ZTMM v2,id|Authentication,Authentication,IA-2,Authenticate every user before access,pe,Policy engine
 CISA ZTMM v2,id|Authentication,Authentication,IA-2(1),Require MFA for privileged accounts,idp,Identity provider and authentication

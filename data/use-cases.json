@@ -71,6 +71,9 @@
     ],
     "sp80063c": [
      "5.11"
+    ],
+    "cmmc1": [
+     "AC.L1-b.1.i"
     ]
    },
    "actors": "Account manager, supervisor, identity governance team",
@@ -715,6 +718,10 @@
     ],
     "sp80063c": [
      "4.5"
+    ],
+    "cmmc1": [
+     "IA.L1-b.1.v",
+     "IA.L1-b.1.vi"
     ]
    },
    "actors": "Employee or contractor, identity provider",
@@ -909,6 +916,9 @@
      "AAL3",
      "2.2.1",
      "3.2.4"
+    ],
+    "cmmc3": [
+     "IA.L3-3.5.1e"
     ]
    },
    "actors": "User, identity provider",
@@ -1242,6 +1252,9 @@
     ],
     "sp800207": [
      "Tenet 4"
+    ],
+    "cmmc3": [
+     "AC.L3-3.1.2e"
     ]
    },
    "actors": "User, device management",
@@ -1342,6 +1355,10 @@
     ],
     "dodfed": [
      "6.2.c"
+    ],
+    "cmmc1": [
+     "AC.L1-b.1.i",
+     "AC.L1-b.1.ii"
     ]
    },
    "actors": "Policy engine, enforcement points",
@@ -1917,6 +1934,13 @@
     ],
     "cyberai": [
      "PR.AA-03"
+    ],
+    "cmmc1": [
+     "IA.L1-b.1.v",
+     "IA.L1-b.1.vi"
+    ],
+    "cmmc3": [
+     "IA.L3-3.5.1e"
     ]
    },
    "actors": "Workload identity service, identity-tier enforcement point",
@@ -2958,6 +2982,9 @@
     ],
     "ficam": [
      "Governance - Mitigation"
+    ],
+    "cmmc3": [
+     "PS.L3-3.9.2e"
     ]
    },
    "actors": "Identity threat detection, security operations",
@@ -3668,6 +3695,9 @@
     ],
     "airmf": [
      "GOVERN 1.6"
+    ],
+    "cmmc3": [
+     "IA.L3-3.5.3e"
     ]
    },
    "actors": "Asset management, agent registry",
@@ -4385,6 +4415,12 @@
     "airmf": [
      "GOVERN 6.1",
      "MANAGE 3.1"
+    ],
+    "cmmc1": [
+     "AC.L1-b.1.iii"
+    ],
+    "cmmc3": [
+     "AC.L3-3.1.2e"
     ]
    },
    "actors": "System owner, policy administrator, external partners",
@@ -4893,6 +4929,14 @@
     ],
     "cyberai": [
      "PR.AA-03"
+    ],
+    "cmmc1": [
+     "IA.L1-b.1.v",
+     "IA.L1-b.1.vi"
+    ],
+    "cmmc3": [
+     "IA.L3-3.5.1e",
+     "IA.L3-3.5.3e"
     ]
    },
    "actors": "Endpoint and network teams, PKI team",
@@ -5891,6 +5935,9 @@
     ],
     "cosis": [
      "AC-22"
+    ],
+    "cmmc1": [
+     "AC.L1-b.1.iv"
     ]
    },
    "actors": "Designated posters, content owners, data protection team",
