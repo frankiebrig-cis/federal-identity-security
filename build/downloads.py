@@ -73,23 +73,23 @@ def tables(ref, arch, ctl, uc, A=None, M=None):
         return T
     # framework requirement -> architecture component (what the Reference Explorer's framework panel shows)
     fs = {f[0]: f for f in ref["frameworkSets"]}
-    src_key = {"sp80053": "sp80053", "csf": "csf", "ztmm": "ztmm", "r3": "sp171", "r2": "dfars", "sp80063": "sp80063"}
+    src_key = {"sp80053": "sp80053", "csf": "csf", "ztmm": "ztmm", "r3": "sp171", "r2": "dfars", "sp80063": "sp80063levels", "ficam": "ficam", "dowzt": "dodzt", "sp800207": "sp800207"}
     title = {}
     for k, sk in src_key.items():
         for v in ref["frameworkControls"][sk].values():
             for r in v:
-                title[(k, r[0] if k != "ztmm" else f"{r[0]}|{r[1]}")] = r[1]
+                title[(k, r[0] if k not in ("ztmm", "ficam") else f"{r[0]}|{r[1]}")] = r[1]
     rows = []
     for k, reqs in A.items():
         for req, v in reqs.items():
-            shown = req.replace("|", ": ") if k == "ztmm" else req
-            via = "; ".join(v["via"]) if k not in ("sp80053", "csf", "ztmm", "sp80063") else ""
+            shown = req.replace("|", ": ") if k in ("ztmm", "ficam") else req
+            via = "; ".join(v["via"]) if k in ("r3", "r2") else ""
             for cid, how in v["c"] or [["", ""]]:
-                rows.append([fs[k][1], shown, title.get((k, req), "") if k != "ztmm" else "", cid, comps[cid]["n"] if cid else "No component yet",
+                rows.append(["SP 800-63-4 (IAL, AAL, FAL)" if k == "sp80063" else fs[k][1], shown, title.get((k, req), "") if k not in ("ztmm", "ficam") else "", cid, comps[cid]["n"] if cid else "No component yet",
                              {"d": "Direct", "b": "Base control only", "": ""}[how], via])
     T["Framework requirements"] = (["Framework", "Requirement", "Title", "Component ID", "Component", "Match", "Via SP 800-53"], rows)
     # every item the Architecture Explorer indexes -> use cases
-    fn = {"s53": "SP 800-53 Rev. 5", "csf": "CSF 2.0", "r3": "SP 800-171 Rev 3", "r2": "SP 800-171 Rev 2 / CMMC L2", "sp80063": "SP 800-63-4",
+    fn = {"s53": "SP 800-53 Rev. 5", "csf": "CSF 2.0", "r3": "SP 800-171 Rev 3", "r2": "SP 800-171 Rev 2 / CMMC L2", "sp80063": "SP 800-63-4 (IAL, AAL, FAL)",
           "ztmm": "ZTMM 2.0", "dow": "DoW ZT capabilities", "ficam": "FICAM v3.3 services"}
     how = {"s53": "Use case for the control", "csf": "Listed by the use case", "r3": "Via SP 800-53 source controls", "r2": "Via matching Rev 3 requirements",
            "sp80063": "Via the controls that apply the level", "ztmm": "Through a component in the flow", "dow": "Through a component in the flow", "ficam": "Through a component in the flow"}

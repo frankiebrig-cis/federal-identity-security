@@ -705,7 +705,7 @@
    "issued": "2026-08-03",
    "status": "binding",
    "identityCritical": true,
-   "rechecked": "2026-12-09",
+   "rechecked": "2026-12-16",
    "topics": [
     "Identity",
     "Logging",
@@ -802,6 +802,63 @@
     "lc": "Identity proofing levels (63A-4)",
     "mfa": "AAL2 must offer phishing resistance; syncable passkeys at AAL2, not AAL3",
     "fed": "Federation assurance levels (63C-4)"
+   }
+  },
+  {
+   "id": "sp80063a",
+   "name": "SP 800-63A-4, Identity Proofing and Enrollment",
+   "tier": "std",
+   "issuer": "NIST",
+   "date": "Aug 1, 2025",
+   "issued": "2025-08-01",
+   "status": "std",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity"
+   ],
+   "summary": "Identity assurance levels: how strongly a claimed identity is proofed and enrolled.",
+   "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63a.html",
+   "themeNotes": {
+    "lc": "IAL1–IAL3"
+   }
+  },
+  {
+   "id": "sp80063b",
+   "name": "SP 800-63B-4, Authentication and Authenticator Management",
+   "tier": "std",
+   "issuer": "NIST",
+   "date": "Aug 1, 2025",
+   "issued": "2025-08-01",
+   "status": "std",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity"
+   ],
+   "summary": "Authenticator assurance levels: how strongly a subscriber authenticates. AAL2 must offer a phishing-resistant option; syncable passkeys meet AAL2, not AAL3.",
+   "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+   "themeNotes": {
+    "mfa": "AAL1–AAL3"
+   }
+  },
+  {
+   "id": "sp80063c",
+   "name": "SP 800-63C-4, Federation and Assertions",
+   "tier": "std",
+   "issuer": "NIST",
+   "date": "Aug 1, 2025",
+   "issued": "2025-08-01",
+   "status": "std",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity"
+   ],
+   "summary": "Federation assurance levels: how strongly assertions are protected between identity providers and relying parties.",
+   "sourceUrl": "https://pages.nist.gov/800-63-4/sp800-63c.html",
+   "themeNotes": {
+    "fed": "FAL1–FAL3"
    }
   },
   {
@@ -1088,15 +1145,15 @@
    "issued": "2026-12-09",
    "status": "draft",
    "identityCritical": true,
-   "rechecked": "2026-12-14",
+   "rechecked": "2026-12-16",
    "topics": [
     "AI and agents"
    ],
    "summary": "Draft successor to AI RMF 1.0, renamed under EO 14434 and updated in response to the July 2025 AI Action Plan. Backward-compatible: it keeps the four functions (Govern, Map, Measure, Manage) and 72 subcategories, adds a focus on agentic and generative SI architectures, aligns the SI lifecycle with the functions and clarifies organizational roles.",
    "sourceUrl": "https://www.nist.gov/itl/si-risk-management-framework/si-ai-rmf-development",
    "themeNotes": {
-    "npe": "Adds a focus on agentic SI architectures; the announcement sets no agent identity requirement, so pair it with SP 800-53 and the agent identity guidance",
-    "lc": "Backward-compatible with AI RMF 1.0's inventory and decommissioning outcomes (GOVERN 1.6, 1.7); confirm numbering in the draft"
+    "npe": "Agentic SI appears only in narrative (scope constraints, traceable logging, permission controls); no agent identity subcategory, so pair it with SP 800-53 and the agent identity guidance",
+    "lc": "Keeps AI RMF 1.0's numbering: GOVERN 1.6 SI inventory and GOVERN 1.7 decommissioning"
    }
   },
   {
@@ -1540,6 +1597,51 @@
    "sourceUrl": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
    "themeNotes": {
     "pqc": "PQC algorithms and timelines for NSS, including PKI"
+   }
+  },
+  {
+   "id": "dodicamrd",
+   "name": "DoD ICAM Reference Design",
+   "tier": "ops",
+   "issuer": "DoD CIO (Dept. of War)",
+   "date": "June 2020 · v1.0",
+   "issued": "2020-06",
+   "status": "guidance",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity",
+    "Zero trust"
+   ],
+   "summary": "Enterprise ICAM capability taxonomy for DoD: core ICAM (identity management for person, non-person and federated entities; internal and external credentials; provisioning, authentication and authorization), access accountability (logs, access review, identity resolution) and contact data. Implements the DoD ICAM Strategy (Mar 2020).",
+   "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf",
+   "themeNotes": {
+    "lc": "Provisioning and access review",
+    "npe": "Non-person entity identity management",
+    "fed": "Federated entity identities and external credential registration",
+    "log": "Log collection, access review and identity resolution"
+   }
+  },
+  {
+   "id": "dodicamff",
+   "name": "DoD ICAM Federation Framework",
+   "tier": "ops",
+   "issuer": "DoD CIO (Dept. of War)",
+   "date": "Nov 26, 2024 · v1.0",
+   "issued": "2024-11-26",
+   "status": "guidance",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity",
+    "Zero trust"
+   ],
+   "summary": "Rules for federating DoD ICAM service providers internally (phase one) and with mission partners through an ICAM Federation Trust Agreement (phase two). DoD CIO is the Federation Policy Management Authority and DISA runs the hub. IdPs use DoD-approved authenticators and signed assertions that state IAL, AAL and FAL; members pass annual third-party audits. Covers person and non-person entities.",
+   "sourceUrl": "https://dodcio.defense.gov/Portals/0/Documents/Cyber/ICAM-FederationFramework.pdf",
+   "themeNotes": {
+    "fed": "Assertion contents, IAL/AAL/FAL disclosure, entity IDs and trust agreements",
+    "npe": "Applies to devices, services and processes as well as people",
+    "log": "Annual audits, tamper-evident logs, quarterly monitoring"
    }
   },
   {
@@ -3132,6 +3234,42 @@
    "parent": "eo14239",
    "type": "build",
    "basis": "The establishment notice cites EO 14239 as the basis for its state and local Regional Coordinating Councils"
+  },
+  {
+   "child": "dodicamrd",
+   "parent": "m1917",
+   "type": "build",
+   "basis": "DoD's enterprise ICAM design applies the federal ICAM policy in M-19-17 to DoD."
+  },
+  {
+   "child": "dodicamff",
+   "parent": "dodicamrd",
+   "type": "build",
+   "basis": "Puts the Reference Design's federated-entity and external-credential capabilities into an operating federation."
+  },
+  {
+   "child": "dodzt",
+   "parent": "dodicamrd",
+   "type": "build",
+   "basis": "The user pillar's capability 1.9, Integrated ICAM Platform, builds on the DoD ICAM Reference Design."
+  },
+  {
+   "child": "sp80063a",
+   "parent": "sp80063",
+   "type": "build",
+   "basis": "Volume of the SP 800-63-4 suite; the base volume's risk process selects the IAL."
+  },
+  {
+   "child": "sp80063b",
+   "parent": "sp80063",
+   "type": "build",
+   "basis": "Volume of the SP 800-63-4 suite; the base volume's risk process selects the AAL."
+  },
+  {
+   "child": "sp80063c",
+   "parent": "sp80063",
+   "type": "build",
+   "basis": "Volume of the SP 800-63-4 suite; the base volume's risk process selects the FAL."
   }
  ],
  "frameworks": [
@@ -3348,7 +3486,7 @@
       "npe": [
        {
         "id": "PR.AA-01",
-        "title": "Identities and credentials for services and hardware are managed"
+        "title": "Identities and credentials for authorized users, services and hardware are managed"
        },
        {
         "id": "PR.AA-03",
@@ -3398,7 +3536,7 @@
   {
    "id": "r3",
    "name": "SP 800-171 Rev 3",
-   "description": "Current NIST CUI baseline; the FAR CUI proposal would make it the civilian contractor requirement.",
+   "description": "Current NIST CUI baseline (May 2024), derived from SP 800-53 Rev 5 moderate tailoring with organization-defined parameters.",
    "primaryDocument": "sp171",
    "documents": [
     {
@@ -3445,6 +3583,10 @@
       ],
       "npe": [
        {
+        "id": "03.05.01",
+        "title": "User Identification, Authentication, and Re-authentication"
+       },
+       {
         "id": "03.05.02",
         "title": "Device Identification and Authentication"
        }
@@ -3472,7 +3614,18 @@
        }
       ]
      }
-    },
+    }
+   ],
+   "themeNotes": {
+    "fed": "Use IR 8587 and SP 800-63C-4 for contractor IdPs."
+   }
+  },
+  {
+   "id": "fcui",
+   "name": "FAR CUI proposed rule (SP 800-171 Rev 3)",
+   "description": "The June 2026 FAR proposal (52.240-6/-7) would require every federal contractor handling CUI to meet SP 800-171 Rev 3. Proposed, not final.",
+   "primaryDocument": "farcui",
+   "documents": [
     {
      "document": "farcui",
      "itemLabel": "SP 800-171 Rev 3 requirement (as proposed)",
@@ -3517,6 +3670,10 @@
       ],
       "npe": [
        {
+        "id": "03.05.01",
+        "title": "User Identification, Authentication, and Re-authentication"
+       },
+       {
         "id": "03.05.02",
         "title": "Device Identification and Authentication"
        }
@@ -3552,8 +3709,8 @@
   },
   {
    "id": "r2",
-   "name": "SP 800-171 Rev 2 / CMMC L2",
-   "description": "What DFARS 7012 and CMMC Level 2 assess today under the class deviation.",
+   "name": "SP 800-171 Rev 2 (DFARS 7012)",
+   "description": "What DFARS 252.204-7012 requires of defense contractors today; class deviation 2024-O0013 pins Rev 2.",
    "primaryDocument": "dfars",
    "documents": [
     {
@@ -3631,7 +3788,18 @@
        }
       ]
      }
-    },
+    }
+   ],
+   "themeNotes": {
+    "fed": "Use IR 8587 and SP 800-63C-4 for contractor IdPs."
+   }
+  },
+  {
+   "id": "cmmc",
+   "name": "CMMC Level 2",
+   "description": "CMMC Level 2 assesses the 110 SP 800-171 Rev 2 requirements. Phase 1 self-assessments are in effect; Phase 2 third-party assessments were suspended July 13, 2026.",
+   "primaryDocument": "cmmc",
+   "documents": [
     {
      "document": "cmmc",
      "itemLabel": "CMMC Level 2 (SP 800-171 Rev 2)",
@@ -3672,6 +3840,38 @@
        {
         "id": "3.1.7",
         "title": "Prevent non-privileged users from executing privileged functions"
+       }
+      ],
+      "npe": [
+       {
+        "id": "3.5.1",
+        "title": "Identify users, processes and devices"
+       },
+       {
+        "id": "3.5.2",
+        "title": "Authenticate users, processes and devices"
+       }
+      ],
+      "log": [
+       {
+        "id": "3.3.1",
+        "title": "Create and retain audit logs"
+       },
+       {
+        "id": "3.3.5",
+        "title": "Correlate audit review, analysis and reporting"
+       }
+      ],
+      "pqc": [
+       {
+        "id": "3.13.11",
+        "title": "Use FIPS-validated cryptography for CUI"
+       }
+      ],
+      "inv": [
+       {
+        "id": "3.4.1",
+        "title": "Establish baseline configurations and inventories"
        }
       ]
      }
@@ -3771,35 +3971,317 @@
    }
   },
   {
-   "id": "sp80063",
-   "name": "SP 800-63-4",
-   "description": "Assurance levels for proofing (IAL), authentication (AAL) and federation (FAL).",
-   "primaryDocument": "sp80063",
+   "id": "dowzt",
+   "name": "DoW Zero Trust Strategy capabilities",
+   "description": "The DoW zero trust capabilities (Nov 2022 strategy) that the architecture's components carry; Target level (91 activities) is due by the end of FY2027.",
+   "primaryDocument": "dodzt",
    "documents": [
     {
-     "document": "sp80063",
-     "itemLabel": "SP 800-63-4 assurance level",
+     "document": "dodzt",
+     "itemLabel": "DoW zero trust capability",
      "itemsByTheme": {
       "lc": [
        {
-        "id": "IAL1–IAL3",
-        "title": "Identity assurance levels for proofing (63A-4)"
+        "id": "1.1",
+        "title": "User Inventory"
+       },
+       {
+        "id": "1.9",
+        "title": "Integrated ICAM Platform"
        }
       ],
       "mfa": [
        {
-        "id": "AAL2",
-        "title": "Must offer a phishing-resistant option; syncable passkeys allowed"
+        "id": "1.3",
+        "title": "Multi-Factor Authentication (MFA)"
        },
        {
-        "id": "AAL3",
-        "title": "Phishing-resistant, non-exportable keys; syncable passkeys not allowed"
+        "id": "1.8",
+        "title": "Continuous Authentication"
+       }
+      ],
+      "pam": [
+       {
+        "id": "1.2",
+        "title": "Conditional User Access"
+       },
+       {
+        "id": "1.4",
+        "title": "Privileged Access Management (PAM)"
+       },
+       {
+        "id": "1.7",
+        "title": "Least Privileged Access"
+       },
+       {
+        "id": "4.7",
+        "title": "Data Access Control"
+       }
+      ],
+      "npe": [
+       {
+        "id": "2.1",
+        "title": "Device Inventory"
+       },
+       {
+        "id": "2.3",
+        "title": "Device Authorization w/ Real Time Inspection"
+       },
+       {
+        "id": "3.4",
+        "title": "Resource Authorization & Integration"
        }
       ],
       "fed": [
        {
-        "id": "FAL1–FAL3",
-        "title": "Federation assurance levels for assertions (63C-4)"
+        "id": "1.5",
+        "title": "Identity Federation & User Credentialing"
+       }
+      ],
+      "log": [
+       {
+        "id": "7.1",
+        "title": "Log All Traffic (Network, Data, Apps, Users)"
+       },
+       {
+        "id": "7.2",
+        "title": "Security Information and Event Management (SIEM)"
+       },
+       {
+        "id": "7.4",
+        "title": "User and Entity Behavior Analytics"
+       }
+      ],
+      "pqc": [
+       {
+        "id": "4.5",
+        "title": "Data Encryption & Rights Management"
+       }
+      ],
+      "inv": [
+       {
+        "id": "1.1",
+        "title": "User Inventory"
+       },
+       {
+        "id": "2.1",
+        "title": "Device Inventory"
+       },
+       {
+        "id": "3.1",
+        "title": "Application Inventory"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sp800207",
+   "name": "SP 800-207 Zero Trust Architecture",
+   "description": "NIST's zero trust tenets and logical components (Aug 2020): a policy engine and administrator decide, and enforcement points act, on every session. The architecture's components carry its roles.",
+   "primaryDocument": "sp800207",
+   "documents": [
+    {
+     "document": "sp800207",
+     "itemLabel": "SP 800-207 tenet or role",
+     "itemsByTheme": {
+      "mfa": [
+       {
+        "id": "Tenet 6",
+        "title": "Authentication and authorization are dynamic and strictly enforced before access"
+       }
+      ],
+      "pam": [
+       {
+        "id": "Tenet 3",
+        "title": "Access is granted per session"
+       },
+       {
+        "id": "Tenet 4",
+        "title": "Access is set by dynamic policy, incl. client identity, application or service and asset state"
+       },
+       {
+        "id": "PE",
+        "title": "Policy engine"
+       },
+       {
+        "id": "PA",
+        "title": "Policy administrator"
+       },
+       {
+        "id": "PEP",
+        "title": "Policy enforcement point"
+       }
+      ],
+      "npe": [
+       {
+        "id": "Tenet 1",
+        "title": "All data sources and computing services are resources"
+       },
+       {
+        "id": "Tenet 4",
+        "title": "Access is set by dynamic policy, incl. client identity, application or service and asset state"
+       }
+      ],
+      "log": [
+       {
+        "id": "Tenet 5",
+        "title": "The enterprise monitors the integrity and security posture of all assets"
+       },
+       {
+        "id": "Tenet 7",
+        "title": "The enterprise collects as much state information as possible to improve its security posture"
+       }
+      ],
+      "pqc": [
+       {
+        "id": "Tenet 2",
+        "title": "All communication is secured regardless of network location"
+       }
+      ],
+      "inv": [
+       {
+        "id": "Tenet 1",
+        "title": "All data sources and computing services are resources"
+       },
+       {
+        "id": "Tenet 5",
+        "title": "The enterprise monitors the integrity and security posture of all assets"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sp800207a",
+   "name": "SP 800-207A ZTA for Cloud-Native Apps",
+   "description": "Extends SP 800-207 to multi-cloud microservices (Sept 2023): identity-tier policies on service and user identities, enforced by ingress, sidecar and egress proxies alongside network-tier policies.",
+   "primaryDocument": "sp800207a",
+   "documents": [
+    {
+     "document": "sp800207a",
+     "itemLabel": "Identity-based segmentation recommendation",
+     "itemsByTheme": {
+      "mfa": [
+       {
+        "id": "ID-SEG-REC-4",
+        "title": "End user authentication (phishing-resistant MFA, verifiable runtime token)"
+       }
+      ],
+      "pam": [
+       {
+        "id": "ID-SEG-REC-3",
+        "title": "Service-to-service authorization"
+       },
+       {
+        "id": "ID-SEG-REC-5",
+        "title": "End user-to-resource authorization"
+       }
+      ],
+      "npe": [
+       {
+        "id": "ID-SEG-REC-2",
+        "title": "Service authentication with short-lived, per-connection credentials (mTLS)"
+       },
+       {
+        "id": "ID-SEG-REC-3",
+        "title": "Service-to-service authorization"
+       }
+      ],
+      "pqc": [
+       {
+        "id": "ID-SEG-REC-1",
+        "title": "Encrypted connections between service endpoints"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sp80063",
+   "name": "SP 800-63-4 Digital Identity Risk Management",
+   "description": "The base volume (Aug 2025): the Digital Identity Risk Management process that selects and tailors IAL, AAL and FAL for each online service. The levels themselves are in 63A-4, 63B-4 and 63C-4, listed separately.",
+   "primaryDocument": "sp80063",
+   "documents": [
+    {
+     "document": "sp80063",
+     "itemLabel": "DIRM step",
+     "itemsByTheme": {
+      "lc": [
+       {
+        "id": "DIRM 1",
+        "title": "Define the online service"
+       },
+       {
+        "id": "DIRM 2",
+        "title": "Conduct initial impact assessment"
+       },
+       {
+        "id": "DIRM 3",
+        "title": "Select initial assurance levels"
+       },
+       {
+        "id": "DIRM 4",
+        "title": "Tailor and document assurance level determinations"
+       }
+      ],
+      "mfa": [
+       {
+        "id": "DIRM 3",
+        "title": "Select initial assurance levels"
+       }
+      ],
+      "fed": [
+       {
+        "id": "DIRM 3",
+        "title": "Select initial assurance levels"
+       }
+      ],
+      "log": [
+       {
+        "id": "DIRM 5",
+        "title": "Continuously evaluate and improve"
+       }
+      ],
+      "inv": [
+       {
+        "id": "DIRM 1",
+        "title": "Define the online service"
+       }
+      ]
+     }
+    }
+   ],
+   "themeNotes": {
+    "npe": "Written for human subjects; use SP 800-53 IA-3, IA-9, IA-13.",
+    "pqc": "Algorithm choice is left to FIPS and SP 800-131A."
+   }
+  },
+  {
+   "id": "sp80063a",
+   "name": "SP 800-63A-4 Identity Proofing (IAL)",
+   "description": "Identity assurance levels: how strongly a claimed identity is proofed and enrolled.",
+   "primaryDocument": "sp80063a",
+   "documents": [
+    {
+     "document": "sp80063a",
+     "itemLabel": "SP 800-63-4 IAL",
+     "itemsByTheme": {
+      "lc": [
+       {
+        "id": "IAL1",
+        "title": "Claimed identity exists; core attributes validated against authoritative or credible sources"
+       },
+       {
+        "id": "IAL2",
+        "title": "More evidence and a more rigorous validation and verification process"
+       },
+       {
+        "id": "IAL3",
+        "title": "Adds an on-site, attended proofing session with a trained agent and at least one biometric"
        }
       ]
      }
@@ -3814,18 +4296,449 @@
    }
   },
   {
+   "id": "sp80063b",
+   "name": "SP 800-63B-4 Authentication (AAL)",
+   "description": "Authenticator assurance levels: how strongly a subscriber authenticates. AAL2 must offer a phishing-resistant option; syncable passkeys meet AAL2, not AAL3.",
+   "primaryDocument": "sp80063b",
+   "documents": [
+    {
+     "document": "sp80063b",
+     "itemLabel": "SP 800-63-4 AAL",
+     "itemsByTheme": {
+      "mfa": [
+       {
+        "id": "AAL1",
+        "title": "Single- or multi-factor; basic confidence the claimant controls a bound authenticator"
+       },
+       {
+        "id": "AAL2",
+        "title": "Must offer a phishing-resistant option; syncable passkeys allowed"
+       },
+       {
+        "id": "AAL3",
+        "title": "Phishing-resistant, non-exportable keys; syncable passkeys not allowed"
+       }
+      ]
+     }
+    }
+   ],
+   "themeNotes": {
+    "pam": "Authorization is out of scope; use SP 800-53 AC-6.",
+    "npe": "Written for human subjects; use SP 800-53 IA-3, IA-9, IA-13.",
+    "log": "Use the SP 800-53 AU family and M-26-14.",
+    "pqc": "Algorithm choice is left to FIPS and SP 800-131A.",
+    "inv": "Use SP 800-53 CM-8."
+   }
+  },
+  {
+   "id": "sp80063c",
+   "name": "SP 800-63C-4 Federation (FAL)",
+   "description": "Federation assurance levels: how strongly assertions are protected between identity providers and relying parties.",
+   "primaryDocument": "sp80063c",
+   "documents": [
+    {
+     "document": "sp80063c",
+     "itemLabel": "SP 800-63-4 FAL",
+     "itemsByTheme": {
+      "fed": [
+       {
+        "id": "FAL1",
+        "title": "Basic protection for federation transactions, including against forged assertions"
+       },
+       {
+        "id": "FAL2",
+        "title": "Adds defenses against assertion injection"
+       },
+       {
+        "id": "FAL3",
+        "title": "Very high protection, including against identity provider compromise"
+       }
+      ]
+     }
+    }
+   ],
+   "themeNotes": {
+    "pam": "Authorization is out of scope; use SP 800-53 AC-6.",
+    "npe": "Written for human subjects; use SP 800-53 IA-3, IA-9, IA-13.",
+    "log": "Use the SP 800-53 AU family and M-26-14.",
+    "pqc": "Algorithm choice is left to FIPS and SP 800-131A.",
+    "inv": "Use SP 800-53 CM-8."
+   }
+  },
+  {
+   "id": "ficam",
+   "name": "FICAM Architecture v3.3",
+   "description": "GSA's government-wide ICAM architecture: services grouped in five areas (identity, credential and access management, federation, governance). Agencies align ICAM programs to it under M-19-17; GSA is modernizing it for PQC and non-person identities.",
+   "primaryDocument": "ficam",
+   "documents": [
+    {
+     "document": "ficam",
+     "itemLabel": "FICAM service",
+     "itemsByTheme": {
+      "lc": [
+       {
+        "id": "Identity Management",
+        "title": "Creation"
+       },
+       {
+        "id": "Identity Management",
+        "title": "Identity Proofing"
+       },
+       {
+        "id": "Identity Management",
+        "title": "Provisioning"
+       },
+       {
+        "id": "Identity Management",
+        "title": "Maintenance"
+       },
+       {
+        "id": "Identity Management",
+        "title": "Deactivation"
+       },
+       {
+        "id": "Credential Management",
+        "title": "Sponsorship"
+       },
+       {
+        "id": "Credential Management",
+        "title": "Revocation"
+       }
+      ],
+      "mfa": [
+       {
+        "id": "Access Management",
+        "title": "Authentication"
+       },
+       {
+        "id": "Credential Management",
+        "title": "Registration"
+       },
+       {
+        "id": "Credential Management",
+        "title": "Generation & Issuance"
+       }
+      ],
+      "pam": [
+       {
+        "id": "Access Management",
+        "title": "Privileged Access Management"
+       },
+       {
+        "id": "Access Management",
+        "title": "Authorization"
+       },
+       {
+        "id": "Access Management",
+        "title": "Digital Policy Administration"
+       }
+      ],
+      "fed": [
+       {
+        "id": "Federation",
+        "title": "Policy Alignment"
+       },
+       {
+        "id": "Federation",
+        "title": "Authentication Broker"
+       },
+       {
+        "id": "Federation",
+        "title": "Attribute Exchange"
+       }
+      ],
+      "log": [
+       {
+        "id": "Governance",
+        "title": "Analytics"
+       },
+       {
+        "id": "Governance",
+        "title": "Mitigation"
+       }
+      ],
+      "pqc": [
+       {
+        "id": "Credential Management",
+        "title": "Generation & Issuance"
+       },
+       {
+        "id": "Credential Management",
+        "title": "Revocation"
+       }
+      ],
+      "inv": [
+       {
+        "id": "Identity Management",
+        "title": "Identity Aggregation"
+       },
+       {
+        "id": "Governance",
+        "title": "Identity Governance"
+       }
+      ]
+     }
+    }
+   ],
+   "themeNotes": {
+    "npe": "FICAM v3.3 has no separate non-person service; the modernization working group (Aug 2026) is adding non-person identities."
+   }
+  },
+  {
+   "id": "dodicam",
+   "name": "DoD ICAM Reference Design",
+   "description": "DoD CIO's enterprise ICAM capability taxonomy (v1.0, June 2020): core ICAM (identity, credential and access management) and access accountability. The DoW zero trust user pillar builds on it.",
+   "primaryDocument": "dodicamrd",
+   "documents": [
+    {
+     "document": "dodicamrd",
+     "itemLabel": "ICAM capability",
+     "itemsByTheme": {
+      "lc": [
+       {
+        "id": "Identity Management",
+        "title": "Person Entity"
+       },
+       {
+        "id": "Access Management",
+        "title": "Provisioning"
+       },
+       {
+        "id": "Access Accountability",
+        "title": "Access Review"
+       }
+      ],
+      "mfa": [
+       {
+        "id": "Access Management",
+        "title": "Authentication"
+       },
+       {
+        "id": "Credential Management",
+        "title": "Internal Credential Management"
+       }
+      ],
+      "pam": [
+       {
+        "id": "Access Management",
+        "title": "Authorization"
+       },
+       {
+        "id": "Access Management",
+        "title": "Resource Access Management"
+       },
+       {
+        "id": "Access Accountability",
+        "title": "Access Review"
+       }
+      ],
+      "npe": [
+       {
+        "id": "Identity Management",
+        "title": "Non-Person Entity"
+       }
+      ],
+      "fed": [
+       {
+        "id": "Identity Management",
+        "title": "Federated Entity"
+       },
+       {
+        "id": "Credential Management",
+        "title": "External Credential Registration"
+       }
+      ],
+      "log": [
+       {
+        "id": "Access Accountability",
+        "title": "Log Collection and Consolidation"
+       },
+       {
+        "id": "Access Accountability",
+        "title": "Identity Resolution"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dodfed",
+   "name": "DoD ICAM Federation Framework v1.0",
+   "description": "How DoD ICAM service providers federate internally and with mission partners (Nov 26, 2024). DoD CIO is the policy authority and DISA runs the federation hub. The framework has no numbered requirements, so items are its requirement areas.",
+   "primaryDocument": "dodicamff",
+   "documents": [
+    {
+     "document": "dodicamff",
+     "itemLabel": "Federation requirement area",
+     "itemsByTheme": {
+      "mfa": [
+       {
+        "id": "IdP authentication",
+        "title": "IdPs authenticate only with DoD-approved methods"
+       }
+      ],
+      "npe": [
+       {
+        "id": "Scope",
+        "title": "Person and non-person entities (devices, services, processes)"
+       }
+      ],
+      "fed": [
+       {
+        "id": "Assertions",
+        "title": "Signed assertions carry subject, issuer, audience, timestamps and a unique ID"
+       },
+       {
+        "id": "Assurance levels",
+        "title": "Assertions state IAL, AAL and FAL (SP 800-63)"
+       },
+       {
+        "id": "Attributes",
+        "title": "Minimum attributes; more through a data API on relying party request"
+       },
+       {
+        "id": "Relying party sessions",
+        "title": "Relying parties manage their own sessions"
+       },
+       {
+        "id": "Entity identifiers",
+        "title": "Persistent, globally unique https entity IDs"
+       },
+       {
+        "id": "Trust agreements",
+        "title": "Mission partners join through an ICAM Federation Trust Agreement"
+       }
+      ],
+      "log": [
+       {
+        "id": "Audit and monitoring",
+        "title": "Annual third-party audit, tamper-evident logs, quarterly monitoring reports"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "airmf",
-   "name": "NIST AI RMF 1.0 / SI RMF 2.0 (draft)",
-   "description": "Voluntary AI risk framework (AI 100-1) and its Generative AI Profile (AI 600-1), owned by Chief AI Officers under M-25-21; its draft successor SI RMF 2.0 (Dec 9, 2026) is backward-compatible and adds a focus on agentic SI. It governs AI (SI) systems through Govern, Map, Measure and Manage outcomes, not access controls.",
+   "name": "NIST AI RMF 1.0 + Generative AI Profile",
+   "description": "Voluntary AI risk framework (AI 100-1) and its Generative AI Profile (AI 600-1), owned by Chief AI Officers under M-25-21. It governs AI systems through Govern, Map, Measure and Manage outcomes, not access controls. Its draft successor, SI RMF 2.0, is listed separately.",
    "primaryDocument": "airmf",
    "documents": [
     {
      "document": "airmf",
-     "itemLabel": "AI RMF subcategory"
-    },
+     "itemLabel": "AI RMF subcategory",
+     "itemsByTheme": {
+      "lc": [
+       {
+        "id": "GOVERN 1.6",
+        "title": "Mechanisms are in place to inventory AI systems"
+       },
+       {
+        "id": "GOVERN 1.7",
+        "title": "Processes are in place to decommission and phase out AI systems safely"
+       }
+      ],
+      "npe": [
+       {
+        "id": "GOVERN 1.6",
+        "title": "Mechanisms are in place to inventory AI systems"
+       },
+       {
+        "id": "GOVERN 3.2",
+        "title": "Roles and responsibilities for human-AI configurations and oversight are defined"
+       },
+       {
+        "id": "MANAGE 2.4",
+        "title": "Mechanisms exist to supersede, disengage or deactivate AI systems that act outside intended use"
+       }
+      ],
+      "log": [
+       {
+        "id": "MEASURE 2.4",
+        "title": "AI system functionality and behavior are monitored in production"
+       },
+       {
+        "id": "MANAGE 4.1",
+        "title": "Post-deployment monitoring plans are implemented"
+       }
+      ],
+      "inv": [
+       {
+        "id": "GOVERN 1.6",
+        "title": "Mechanisms are in place to inventory AI systems"
+       },
+       {
+        "id": "GOVERN 6.1",
+        "title": "Policies address AI risks from third-party entities"
+       }
+      ]
+     }
+    }
+   ],
+   "themeNotes": {
+    "mfa": "The AI RMF sets no authentication requirement; use SP 800-63-4 and SP 800-53 IA-2.",
+    "pam": "No least-privilege requirement; use SP 800-53 AC-6 and the Five Eyes agentic AI guidance.",
+    "fed": "No token or federation requirement; use IR 8587 and SP 800-63C-4.",
+    "pqc": "MEASURE 2.7 covers AI system security and resilience in general; cryptography follows FIPS 203/204 and IR 8547."
+   }
+  },
+  {
+   "id": "sirmf2",
+   "name": "SI RMF 2.0 (SP 2400-101, draft)",
+   "description": "Draft successor to AI RMF 1.0 (initial public draft Dec 9, 2026; comments to Feb 8, 2027). It keeps the four functions and their numbering, says SI where 1.0 said AI, and covers agentic SI only in narrative (scope constraints, traceable logging, permission controls), with no agent identity subcategory.",
+   "primaryDocument": "sirmf2",
+   "documents": [
     {
      "document": "sirmf2",
-     "itemLabel": "AI RMF subcategory"
+     "itemLabel": "SI RMF subcategory (draft)",
+     "itemsByTheme": {
+      "lc": [
+       {
+        "id": "GOVERN 1.6",
+        "title": "An inventory of SI systems is maintained, resourced by risk priority"
+       },
+       {
+        "id": "GOVERN 1.7",
+        "title": "Processes exist to retire or take SI systems offline within risk tolerance"
+       }
+      ],
+      "npe": [
+       {
+        "id": "GOVERN 1.6",
+        "title": "An inventory of SI systems is maintained, resourced by risk priority"
+       },
+       {
+        "id": "GOVERN 3.2",
+        "title": "Roles and responsibilities for human-SI configurations and oversight are defined"
+       },
+       {
+        "id": "MANAGE 2.4",
+        "title": "Mechanisms exist to supersede, disengage or deactivate SI systems that exceed risk tolerance or act outside intended use"
+       }
+      ],
+      "log": [
+       {
+        "id": "MEASURE 2.4",
+        "title": "SI system functionality and behavior are monitored in production"
+       },
+       {
+        "id": "MANAGE 4.1",
+        "title": "Post-deployment monitoring plans cover override, decommissioning, incident response and change management"
+       }
+      ],
+      "inv": [
+       {
+        "id": "GOVERN 1.6",
+        "title": "An inventory of SI systems is maintained, resourced by risk priority"
+       },
+       {
+        "id": "GOVERN 6.1",
+        "title": "Third-party SI components are tested and their risks managed"
+       }
+      ]
+     }
     }
    ],
    "themeNotes": {
@@ -3843,7 +4756,77 @@
    "documents": [
     {
      "document": "ir8596",
-     "itemLabel": "Cyber AI Profile outcome (draft)"
+     "itemLabel": "Cyber AI Profile outcome (draft)",
+     "itemsByTheme": {
+      "lc": [
+       {
+        "id": "PR.AA-01",
+        "title": "Identities and credentials for authorized users, services and hardware are managed (applied to AI systems)"
+       },
+       {
+        "id": "PR.AA-02",
+        "title": "Identities are proofed and bound to credentials based on the context of interactions (applied to AI systems)"
+       }
+      ],
+      "mfa": [
+       {
+        "id": "PR.AA-03",
+        "title": "Users, services and hardware are authenticated (applied to AI systems)"
+       }
+      ],
+      "pam": [
+       {
+        "id": "PR.AA-05",
+        "title": "Access permissions, entitlements and authorizations follow least privilege and separation of duties (applied to AI systems)"
+       }
+      ],
+      "npe": [
+       {
+        "id": "PR.AA-01",
+        "title": "Identities and credentials for authorized users, services and hardware are managed (applied to AI systems)"
+       },
+       {
+        "id": "PR.AA-03",
+        "title": "Users, services and hardware are authenticated (applied to AI systems)"
+       }
+      ],
+      "fed": [
+       {
+        "id": "PR.AA-04",
+        "title": "Identity assertions are protected, conveyed and verified (applied to AI systems)"
+       }
+      ],
+      "log": [
+       {
+        "id": "DE.CM-03",
+        "title": "Personnel activity and technology usage are monitored (applied to AI systems)"
+       },
+       {
+        "id": "DE.CM-09",
+        "title": "Computing hardware, software and runtime environments are monitored (applied to AI systems)"
+       }
+      ],
+      "pqc": [
+       {
+        "id": "PR.DS-01",
+        "title": "Data-at-rest is protected (applied to AI systems)"
+       },
+       {
+        "id": "PR.DS-02",
+        "title": "Data-in-transit is protected (applied to AI systems)"
+       }
+      ],
+      "inv": [
+       {
+        "id": "ID.AM-01",
+        "title": "Inventories of hardware are maintained (applied to AI systems)"
+       },
+       {
+        "id": "ID.AM-02",
+        "title": "Inventories of software, services and systems are maintained (applied to AI systems)"
+       }
+      ]
+     }
     }
    ]
   },
@@ -3855,7 +4838,27 @@
    "documents": [
     {
      "document": "ir8605",
-     "itemLabel": "Interim SP 800-53 control"
+     "itemLabel": "Interim SP 800-53 control",
+     "itemsByTheme": {
+      "npe": [
+       {
+        "id": "AC-2",
+        "title": "Account Management (interim, until the agentic SI volume publishes)"
+       },
+       {
+        "id": "AC-6",
+        "title": "Least Privilege (interim)"
+       },
+       {
+        "id": "IA-9",
+        "title": "Service Identification and Authentication (interim)"
+       },
+       {
+        "id": "IA-13",
+        "title": "Identity Providers and Authorization Servers (interim)"
+       }
+      ]
+     }
     },
     {
      "document": "ir8605a",
@@ -3886,14 +4889,15 @@
    "dateSource": "map"
   },
   {
-   "date": "2026-04-15",
-   "text": "M-25-21: minimum practices for high-impact AI in place",
+   "date": "2026-04-03",
+   "dateLabel": "Apr 3, 2026 (365 days)",
+   "text": "M-25-21: agencies document the minimum risk management practices for each high-impact AI use, or stop using it",
    "document": "m2521",
    "appliesTo": "FCEB",
    "themes": [
     "npe"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2026-07-22",
@@ -3907,8 +4911,19 @@
    "dateSource": "calc"
   },
   {
+   "date": "2026-08-11",
+   "dateLabel": "Aug 11, 2026 (60 days)",
+   "text": "NSPM-12: National Manager recommends new NSS incident reporting standards; CNSS forms a working group to reconcile NSS and non-NSS inventory",
+   "document": "nspm12",
+   "appliesTo": "NSS",
+   "themes": [
+    "inv"
+   ],
+   "dateSource": "calc"
+  },
+  {
    "date": "2026-08-12",
-   "text": "FICAM Architecture Modernization Working Group first meets (M-26-15 required it within 60 days)",
+   "text": "GSA's interagency FICAM modernization working group first meets (M-26-15 required GSA to form it within 60 days)",
    "document": "ficam",
    "appliesTo": "All federal",
    "themes": [
@@ -3919,8 +4934,20 @@
    "dateSource": "map"
   },
   {
-   "date": "2026-08-27",
-   "text": "Federal Bridge CA G5 migration Phase 1: relying parties update trust stores",
+   "date": "2026-09-03",
+   "dateLabel": "Sept 3, 2026 (90 days)",
+   "text": "NSPM-11: CNSS and OMB issue an AI governance policy for national security systems",
+   "document": "nspm11",
+   "appliesTo": "NSS",
+   "themes": [
+    "npe"
+   ],
+   "dateSource": "calc"
+  },
+  {
+   "date": "2026-09-04",
+   "dateLabel": "Aug 27 – Sept 4, 2026",
+   "text": "Federal Bridge CA G5 published and cross-certified by FCPCA G2 (Phase 1), then 11 affiliate cross-certificates reissued; relying parties update trust stores (Phase 2)",
    "document": "fpki",
    "appliesTo": "Relying parties",
    "themes": [
@@ -3930,20 +4957,9 @@
    "dateSource": "map"
   },
   {
-   "date": "2026-09-03",
-   "dateLabel": "Sept 3, 2026 (90 days)",
-   "text": "NSPM-11: CNSS and OMB implementing guidance due",
-   "document": "nspm11",
-   "appliesTo": "NSS",
-   "themes": [
-    "npe"
-   ],
-   "dateSource": "calc"
-  },
-  {
    "date": "2026-10-10",
    "dateLabel": "Oct 10, 2026 (120 days)",
-   "text": "NSPM-12: incident reporting, cloud, policy harmonization and NSS inventory actions",
+   "text": "NSPM-12: CNSS requests secure configuration baselines from cloud providers that host NSS",
    "document": "nspm12",
    "appliesTo": "NSS",
    "themes": [
@@ -3975,7 +4991,8 @@
   },
   {
    "date": "2026-11-18",
-   "text": "M-26-14: Agency Logging Plan submitted through CyberScope",
+   "dateLabel": "Nov 18, 2026 (90 days after the LRA)",
+   "text": "M-26-14: first Agency Logging Plan due to OMB and CISA",
    "document": "lra",
    "appliesTo": "FCEB",
    "themes": [
@@ -3985,23 +5002,25 @@
   },
   {
    "date": "2026-12-07",
+   "dateLabel": "Dec 7, 2026 (180 days)",
    "text": "BOD 26-04: risk-tiered patch timelines take effect (top tier 3 days)",
    "document": "bod2604",
    "appliesTo": "FCEB",
    "themes": [
     "inv"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2026-12-18",
+   "dateLabel": "Dec 18, 2026 (120 days after the LRA)",
    "text": "M-26-14: Level 1 (Basic) logging maturity across all elements",
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
     "log"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2026-12-19",
@@ -4063,7 +5082,7 @@
    "date": "2027-01-29",
    "text": "FY27 Q1 FISMA CIO metrics due",
    "document": "fismam",
-   "appliesTo": "FCEB",
+   "appliesTo": "CFO Act agencies",
    "themes": [
     "mfa",
     "log",
@@ -4093,13 +5112,14 @@
   },
   {
    "date": "2027-02-16",
+   "dateLabel": "Feb 16, 2027 (180 days after the LRA)",
    "text": "M-26-14: Level 2 (Intermediate) logging maturity across all elements",
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
     "log"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2027-02-22",
@@ -4145,7 +5165,7 @@
   {
    "date": "2027-03-31",
    "dateLabel": "Q2 FY2027",
-   "text": "Example agency commitment: HHS department-wide zero trust strategy (GAO-27-108661)",
+   "text": "Example agency commitment: HHS enterprise-wide zero trust plan, with an inventory of actors and assets (GAO-27-108661)",
    "document": "gaozt",
    "appliesTo": "HHS",
    "themes": [
@@ -4167,13 +5187,14 @@
   },
   {
    "date": "2027-07-06",
+   "dateLabel": "July 6, 2027 (320 days after the LRA)",
    "text": "M-26-14: Level 3 (Advanced) logging maturity across all elements",
    "document": "m2614",
    "appliesTo": "FCEB",
    "themes": [
     "log"
    ],
-   "dateSource": "map"
+   "dateSource": "calc"
   },
   {
    "date": "2027-08-31",

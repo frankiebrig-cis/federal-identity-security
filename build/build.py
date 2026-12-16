@@ -37,7 +37,8 @@ def fw_arch(ref, arch, xw):
 
     SP 800-53, CSF 2.0 and ZTMM match the components' own mappings. SP 800-171 Rev 3 goes through
     NIST's source controls, Rev 2 / CMMC through the matching Rev 3 requirements, SP 800-63-4 through
-    the component each assurance level governs. A component that carries only the base control of a
+    the component each assurance level governs; FICAM, DoW zero trust and SP 800-207 roles through the
+    components' own FICAM services, DoW capabilities and 800-207 roles. A component that carries only the base control of a
     requested enhancement counts as a base match ("b")."""
     C = arch["components"]
     pk = {v: k for k, v in arch["ztmmPillars"].items()}
@@ -57,7 +58,7 @@ def fw_arch(ref, arch, xw):
         seen = {}
         for v in fc.get(key, {}).values():
             for r in v:
-                seen.setdefault(r[0] if key != "ztmm" else f"{r[0]}|{r[1]}", r)
+                seen.setdefault(r[0] if key not in ("ztmm", "ficam") else f"{r[0]}|{r[1]}", r)
         return seen
 
     def pack(m, via=None):
@@ -76,7 +77,13 @@ def fw_arch(ref, arch, xw):
     for k in reqs("dfars"):
         ctr = [x for r3 in xw["r2toR3"][k] for x in xw["sp171r3"][r3]]
         A["r2"][k] = pack(via53(ctr), ctr) | {"r3": xw["r2toR3"][k]}
-    A["sp80063"] = {k: pack({c: "d" for c in xw["sp80063"][k]}) for k in reqs("sp80063")}
+    A["sp80063"] = {k: pack({c: "d" for c in xw["sp80063"][k]}) for k in reqs("sp80063levels")}
+    fa = {s[1]: s[0] for s in arch["ficamServices"]}  # FICAM area name -> id
+    A["ficam"] = {}
+    for k, r in reqs("ficam").items():
+        A["ficam"][k] = pack({c["id"]: "d" for c in C if [fa.get(r[0], r[0]), r[1]] in [list(f) for f in c.get("ficam") or []]})
+    A["dowzt"] = {k: pack({c["id"]: "d" for c in C if k in c["dow"]}) for k in reqs("dodzt")}
+    A["sp800207"] = {k: pack({c["id"]: "d" for c in C if k.lower() in c["r"]}) for k in reqs("sp800207") if not k.startswith("Tenet")}
     return A
 
 
@@ -363,7 +370,7 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
         n = sum(1 for u in uc["useCases"] if x in u["csf"])
         idx.append({"k": "f", "key": x, "t": t, "m": f"CSF 2.0 subcategory · {n} use case{'s' if n != 1 else ''}", "x": "CSF 2.0", "b": "", "h": f"use-cases/#q={x}"})
     fsn = {f[0]: f[1] for f in ref["frameworkSets"]}
-    for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063")):
+    for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels")):
         seen = {}
         for v in ref["frameworkControls"][sk].values():
             for r in v:
@@ -390,14 +397,14 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
          "U": {u["control"]: [u["t"], t53[u["control"]], bl(u["control"]), u["ev"], list(dict.fromkeys(s for s, a in u["st"])), u["r"], u["sc"]] for u in uc["useCases"]},
          "CT": ctn, "X": {}}
     xt = {"r3": "SP 800-171 Rev 3", "r2": "SP 800-171 Rev 2 / CMMC L2", "sp80063": "SP 800-63-4", "csf": "CSF 2.0"}
-    for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063")):
+    for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels")):
         tt = {r[0]: r[1] for v in ref["frameworkControls"][sk].values() for r in v}
         G["X"][f] = {k: [xt[f], tt.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get(f, {}).items() if v}
     G["X"]["csf"] = {k: [xt["csf"], tcsf.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get("csf", {}).items() if v}
     n_ctl = len({x for c in arch["components"] for x in c["s53"]})
     cards = [
         {"n": "Reference Explorer", "h": "reference/", "asOf": ref.get("asOf", ""),
-         "p": "The policy map from statutes to oversight, with typed lineage, identity themes, every dated milestone, and nine control frameworks mapped to the architecture.",
+         "p": f"The policy map from statutes to oversight, with typed lineage, identity themes, every dated milestone, and {len(ref['frameworkSets'])} control frameworks mapped to the architecture.",
          "nums": [[len(ref["documents"]), "documents"], [len(ref["links"]), "typed links"], [len(ref["milestones"]), "milestones"]]},
         {"n": "Architecture Explorer", "h": "architecture/", "asOf": arch.get("asOf", ""),
          "p": "A zero trust identity architecture from SP 1800-35 and FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
@@ -474,9 +481,9 @@ def main():
     if "--check" in sys.argv:
         return
     pages = {
-        "reference/index.html": render("reference.html", reference_data(ref) | {"AMAP": A, "COMPN": {c["id"]: c["n"] for c in arch["components"]}, "ACITE": {d: [c["id"] for c in arch["components"] if any(x[0] == d for x in c["cites"])] for d in ("airmf", "ir8596", "ir8605")}}, mobile=True),
-        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {"FWC": fw_arch_by_comp(A), "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063"))}}, mobile=True),
-        "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc) | {"UCM": M, "IR": uc["identityResolution"], "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063"))}}, mobile=True),
+        "reference/index.html": render("reference.html", reference_data(ref) | {"AMAP": A | {"fcui": A["r3"], "cmmc": A["r2"], "sp80063a": A["sp80063"], "sp80063b": A["sp80063"], "sp80063c": A["sp80063"]}, "COMPN": {c["id"]: c["n"] for c in arch["components"]}, "ACITE": {d: [c["id"] for c in arch["components"] if any(x[0] == d for x in c["cites"])] for d in ("airmf", "ir8596", "ir8605")}}, mobile=True),
+        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {"FWC": fw_arch_by_comp(A), "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels"))}}, mobile=True),
+        "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc) | {"UCM": M, "IR": uc["identityResolution"], "TREQ": {f: {r[0]: r[1] for v in ref["frameworkControls"][src].values() for r in v} for f, src in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels"))}}, mobile=True),
         "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog, A, M)),
     }
     for path, html in pages.items():

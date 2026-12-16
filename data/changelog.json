@@ -3,6 +3,21 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "area": "reference",
+   "change": "Frameworks separated and added (22 in all). SP 800-171 Rev 3, the FAR CUI proposed rule, SP 800-171 Rev 2 (DFARS 7012) and CMMC Level 2 are separate entries; SP 800-63-4 is split into its base risk-management volume and 63A-4 (IAL), 63B-4 (AAL) and 63C-4 (FAL), each level listed. New: FICAM Architecture v3.3 services, DoD ICAM Reference Design capabilities, DoD ICAM Federation Framework v1.0 (Nov 2024), DoW Zero Trust Strategy capabilities, SP 800-207 tenets and roles, and SP 800-207A identity-based segmentation recommendations. FICAM, DoW capabilities and 800-207 roles show the architecture components that carry them. New reference documents: DoD ICAM Reference Design, DoD ICAM Federation Framework, SP 800-63A-4, 63B-4 and 63C-4."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "reference",
+   "change": "Frameworks validated. AI RMF 1.0 and the SI RMF 2.0 draft are now separate frameworks; SI RMF 2.0 lists its own subcategories (same numbering as 1.0, checked against the draft). The AI RMF, Cyber AI Profile and COSIS items moved from the page template into data/reference.json, so the downloads now include them. CMMC Level 2 lists the same Rev 2 requirements as DFARS 7012 (it had only 8 of 14), and CSF PR.AA-01 uses one title throughout. SP 800-171 Rev 3 now lists 03.05.01 (user identification, authentication and re-authentication), the Rev 3 home of Rev 2's 3.5.1 and 3.5.2."
+  },
+  {
+   "date": "2026-12-16",
+   "area": "reference",
+   "change": "Milestones validated against their source documents. Corrected: M-25-21 high-impact AI practices due Apr 3, 2026 (365 days), not Apr 15; FBCA G5 Phase 1 is publication, and relying parties update trust stores in Phase 2 (Aug 28 – Sept 4, 2026); NSPM-12 split into its 60-day incident reporting and inventory actions (Aug 11) and its 120-day cloud baseline request (Oct 10); NSPM-11's 90-day item is an AI governance policy for NSS; the M-26-14 logging plan goes to OMB and CISA (no CyberScope in the memo); the HHS commitment is an enterprise-wide zero trust plan. Dates worked out from a signing or publication date (M-26-14 maturity levels, BOD 26-04) are now labeled Computed. FY27 Q1 FISMA CIO metrics due Jan 29, 2027 confirmed in the FY26–FY27 CIO metrics v1.1."
+  },
+  {
+   "date": "2026-12-16",
    "area": "data",
    "change": "Data files restructured for readability: field names are written out (name, issuer, summary, sourceUrl and so on), every reference document gains an ISO 8601 issued date, control frameworks sit in one frameworks list, and identity themes in one list. JSON Schemas now cover all six data files and run before the build. The pages are unchanged; the Documents table and references downloads gain an Issued (ISO) column."
   },

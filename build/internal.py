@@ -44,6 +44,12 @@ def reference(r):
     out["frameworkSets"] = [[f["id"], f["name"], [x["document"] for x in f["documents"]], f["primaryDocument"], f["description"], f.get("themeNotes", {})] for f in fws]
     out["frameworkControls"] = {x["document"]: {th: [[i["id"], i["title"]] for i in items] for th, items in x["itemsByTheme"].items()}
                                 for f in fws for x in f["documents"] if x.get("itemsByTheme")}
+    # the IAL, AAL and FAL volumes together: what the architecture and use-case pages map as "SP 800-63-4"
+    lv = {}
+    for v in ("sp80063a", "sp80063b", "sp80063c"):
+        for th, items in out["frameworkControls"].get(v, {}).items():
+            lv.setdefault(th, []).extend(items)
+    out["frameworkControls"]["sp80063levels"] = lv
     ms = []
     for m in r["milestones"]:
         o = {"d": m["date"]}

@@ -131,3 +131,9 @@ sirmf2,"SI RMF 2.0, Super Intelligence Risk Management Framework (SP 2400-101)",
 ir8605a,"IR 8605A, Controls for Securing Predictive SI Systems",Builds on,ir8605,"IR 8605, Control Overlays for SI Systems: Overview and Methodology",Applies the IR 8605 methodology to predictive SI systems
 ir8605a,"IR 8605A, Controls for Securing Predictive SI Systems",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Proposes a starting set of SP 800-53 controls for predictive SI systems
 anchor,ANCHOR-CI (successor to CIPAC),Builds on,eo14239,"EO 14239, State and Local Preparedness",The establishment notice cites EO 14239 as the basis for its state and local Regional Coordinating Councils
+dodicamrd,DoD ICAM Reference Design,Builds on,m1917,"M-19-17, ICAM Policy",DoD's enterprise ICAM design applies the federal ICAM policy in M-19-17 to DoD.
+dodicamff,DoD ICAM Federation Framework,Builds on,dodicamrd,DoD ICAM Reference Design,Puts the Reference Design's federated-entity and external-credential capabilities into an operating federation.
+dodzt,DoW Zero Trust Strategy,Builds on,dodicamrd,DoD ICAM Reference Design,"The user pillar's capability 1.9, Integrated ICAM Platform, builds on the DoD ICAM Reference Design."
+sp80063a,"SP 800-63A-4, Identity Proofing and Enrollment",Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Volume of the SP 800-63-4 suite; the base volume's risk process selects the IAL.
+sp80063b,"SP 800-63B-4, Authentication and Authenticator Management",Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Volume of the SP 800-63-4 suite; the base volume's risk process selects the AAL.
+sp80063c,"SP 800-63C-4, Federation and Assertions",Builds on,sp80063,"SP 800-63-4, Digital Identity Guidelines",Volume of the SP 800-63-4 suite; the base volume's risk process selects the FAL.
