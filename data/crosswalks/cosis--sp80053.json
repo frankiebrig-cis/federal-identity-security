@@ -1,0 +1,252 @@
+{
+ "from": "cosis",
+ "to": "sp80053",
+ "official": true,
+ "source": {
+  "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8605a.ipd.pdf",
+  "sha256": "234e4686d5c80a191577fe43ef0f51b7e7e8563521b3e3f35742b2e544c493d2",
+  "name": "NIST IR 8605A: each overlay control tailors the SP 800-53 control of the same id"
+ },
+ "pairs": [
+  {
+   "from": "AC-3",
+   "to": "AC-3",
+   "relationship": "tailors"
+  },
+  {
+   "from": "AC-22",
+   "to": "AC-22",
+   "relationship": "tailors"
+  },
+  {
+   "from": "AU-2",
+   "to": "AU-2",
+   "relationship": "tailors"
+  },
+  {
+   "from": "AU-6",
+   "to": "AU-6",
+   "relationship": "tailors"
+  },
+  {
+   "from": "AU-12",
+   "to": "AU-12",
+   "relationship": "tailors"
+  },
+  {
+   "from": "CA-3",
+   "to": "CA-3",
+   "relationship": "tailors"
+  },
+  {
+   "from": "CA-7",
+   "to": "CA-7",
+   "relationship": "tailors"
+  },
+  {
+   "from": "CA-8",
+   "to": "CA-8",
+   "relationship": "tailors"
+  },
+  {
+   "from": "CM-3",
+   "to": "CM-3",
+   "relationship": "tailors"
+  },
+  {
+   "from": "CM-4(1)",
+   "to": "CM-4(1)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "CM-5",
+   "to": "CM-5",
+   "relationship": "tailors"
+  },
+  {
+   "from": "CM-6",
+   "to": "CM-6",
+   "relationship": "tailors"
+  },
+  {
+   "from": "IR-4",
+   "to": "IR-4",
+   "relationship": "tailors"
+  },
+  {
+   "from": "IR-8",
+   "to": "IR-8",
+   "relationship": "tailors"
+  },
+  {
+   "from": "PE-9",
+   "to": "PE-9",
+   "relationship": "tailors"
+  },
+  {
+   "from": "PE-14(2)",
+   "to": "PE-14(2)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "PM-31",
+   "to": "PM-31",
+   "relationship": "tailors"
+  },
+  {
+   "from": "PT-3(1)",
+   "to": "PT-3(1)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "PT-4",
+   "to": "PT-4",
+   "relationship": "tailors"
+  },
+  {
+   "from": "PT-7",
+   "to": "PT-7",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SC-5",
+   "to": "SC-5",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SC-8",
+   "to": "SC-8",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SC-23",
+   "to": "SC-23",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SC-28",
+   "to": "SC-28",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SC-32",
+   "to": "SC-32",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SC-39",
+   "to": "SC-39",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SC-43",
+   "to": "SC-43",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-3",
+   "to": "SI-3",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-4",
+   "to": "SI-4",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-7",
+   "to": "SI-7",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-7(5)",
+   "to": "SI-7(5)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-10",
+   "to": "SI-10",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-10(3)",
+   "to": "SI-10(3)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-10(5)",
+   "to": "SI-10(5)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-10(6)",
+   "to": "SI-10(6)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-11",
+   "to": "SI-11",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-12",
+   "to": "SI-12",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-12(2)",
+   "to": "SI-12(2)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-15",
+   "to": "SI-15",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-16",
+   "to": "SI-16",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-17",
+   "to": "SI-17",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-18",
+   "to": "SI-18",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-19(6)",
+   "to": "SI-19(6)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-19(7)",
+   "to": "SI-19(7)",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-20",
+   "to": "SI-20",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SI-23",
+   "to": "SI-23",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SR-4",
+   "to": "SR-4",
+   "relationship": "tailors"
+  },
+  {
+   "from": "SR-11",
+   "to": "SR-11",
+   "relationship": "tailors"
+  }
+ ]
+}

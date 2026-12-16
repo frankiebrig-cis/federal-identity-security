@@ -31,6 +31,8 @@ SRC = {
     "sp800207a": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf",
     "airmf": "https://airc.nist.gov/docs/playbook.json",
     "ficam": "https://raw.githubusercontent.com/GSA/idmanagement.gov/master/_data/ficam-services.yml",
+    "ir8596": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8596.iprd.pdf",
+    "ir8605a": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8605a.ipd.pdf",
     "sp1835-53": ZTA + "eba81c1a0ca458474b0e9bbdfc888eb5/SP800-53Mapping.xlsx",
     "sp1835-csf": ZTA + "01dfaff2b25f0a61f127f06906bc37cc/CSF2.0Mapping.xlsx",
 }
@@ -348,6 +350,35 @@ def ficam():
             "identityRule": "All services (ICAM)", "items": items}
 
 
+# ---------- NIST AI drafts: Cyber AI Profile (IR 8596) and COSIS predictive SI overlay (IR 8605A) ----------
+def cyberai(csfcat):
+    t, src = pdf_text("ir8596")
+    title = {i["id"]: i["title"] for i in csfcat["items"]}
+    ids = list(dict.fromkeys(m[1] for m in re.finditer(r"(?m)^\s*((?:GV|ID|PR|DE|RS|RC)\.[A-Z]{2}-\d\d):", t)))
+    ids = [i for i in ids if i in title]
+    if len(ids) < 50: sys.exit(f"IR 8596: only {len(ids)} subcategories found")
+    items = [{"id": i, "title": title[i], "level": "CSF 2.0 subcategory with AI considerations"} | ({"identity": True} if i.startswith("PR.AA") else {}) for i in ids]
+    cat = {"framework": "cyberai", "document": "ir8596", "release": "Initial preliminary draft (Dec 16, 2025)", "edition": "Preliminary draft", "released": "2025-12-16",
+           "source": src | {"name": "NIST IR 8596 (iprd), Cyber AI Profile: CSF 2.0 subcategories with AI considerations and priorities"},
+           "identityRule": "PR.AA subcategories", "items": items}
+    xw = {"from": "cyberai", "to": "csf", "official": True, "source": src | {"name": "NIST IR 8596: the profile is organized by CSF 2.0 subcategories"},
+          "pairs": [{"from": i, "to": i, "relationship": "profile of"} for i in ids]}
+    return cat, xw
+
+
+def cosis():
+    t, src = pdf_text("ir8605a")
+    ctl = list(dict.fromkeys((norm53(m[1]), m[2].strip()) for m in re.finditer(r"(?m)^\s*(?:\d+\s+)?Control: ([A-Z]{2}-\d+(?:\(\d+\))?), (.+)$", t)))
+    if len(ctl) < 10: sys.exit(f"IR 8605A: only {len(ctl)} controls found")
+    items = [{"id": c, "title": n, "level": "tailored SP 800-53 control (predictive SI overlay)"} | ({"identity": True} if c[:2] in ("AC", "IA") else {}) for c, n in ctl]
+    cat = {"framework": "cosis", "document": "ir8605a", "release": "Initial public draft (Dec 11, 2026)", "edition": "Initial public draft", "released": "2026-12-11",
+           "source": src | {"name": "NIST IR 8605A (ipd), Controls for Securing Predictive SI Systems: overlay controls"},
+           "identityRule": "AC and IA controls", "items": items}
+    xw = {"from": "cosis", "to": "sp80053", "official": True, "source": src | {"name": "NIST IR 8605A: each overlay control tailors the SP 800-53 control of the same id"},
+          "pairs": [{"from": c, "to": c, "relationship": "tailors"} for c, _ in ctl]}
+    return cat, xw
+
+
 # ---------- SP 800-63-4 volumes: numbered sections of the official HTML edition ----------
 SKIP63 = {"abstract", "keywords", "preface", "references", "abbr", "def", "changelog"}
 LEVELS = {"sp80063a": ("IAL", "Identity Assurance Level"), "sp80063b": ("AAL", "Authentication Assurance Level"), "sp80063c": ("FAL", "Federation Assurance Level")}
@@ -394,6 +425,8 @@ def main():
     save(CAT / "r2.json", r2); save(CAT / "cmmc.json", cm); save(XW / "cmmc--r2.json", xcm); save(XW / "r2--r3.json", xr)
     save(XW / "csf--sp80053.json", csf_to_53())
     save(CAT / "airmf.json", airmf()); save(CAT / "ficam.json", ficam())
+    c, x = cyberai(json.loads((CAT / "csf.json").read_text())); save(CAT / "cyberai.json", c); save(XW / "cyberai--csf.json", x)
+    c, x = cosis(); save(CAT / "cosis.json", c); save(XW / "cosis--sp80053.json", x)
     save(CAT / "sp800207.json", sp800207()); save(CAT / "sp800207a.json", sp800207a())
     for v in ("sp80063", "sp80063a", "sp80063b", "sp80063c"):
         save(CAT / f"{v}.json", sp80063(v))
