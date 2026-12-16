@@ -421,6 +421,44 @@ def uc_data(ref, arch, ctl, uc):
     return d
 
 
+def explore_data(ref, arch, ctl, uc, CATS, M):
+    d = reference_data(ref)
+    for k in ("FW", "CTRL", "FWS"):
+        d.pop(k, None)
+    u = uc_data(ref, arch, ctl, uc)
+    u.pop("REFS")
+    d |= u | arch_frameworks(CATS, uc)
+    for k in ("FWKEY",):
+        d.pop(k, None)
+    keys = {k for k, _, _ in CATS}
+    fk = ref["frameworkKeys"]
+    doc2cat = {doc: (fk.get(doc) if fk.get(doc) in keys else doc) for doc in [x["id"] for x in ref["documents"]] if fk.get(doc) in keys or doc in keys}
+    cat2doc = {}
+    for doc, cat in doc2cat.items():
+        cat2doc.setdefault(cat, doc)
+    d |= {"UCM": M, "IR": uc["identityResolution"], "CATS": [[k, n] for k, n, _ in CATS],
+          "ITM": {k: {i: [items[i].get("title", "") if i in items else "", items[i].get("statement", "") if i in items else ""] for i in M[k]} for k, _, items in CATS},
+          "DOC2CAT": doc2cat, "CAT2DOC": cat2doc}
+    return d
+
+
+REDIRECT = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moved to the Explorer · Federal Identity Security</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://frankiebrig-cis.github.io/federal-identity-security/explore/">
+<script>
+(function(){var p=new URLSearchParams(location.hash.slice(1)),o=new URLSearchParams(),page=%s;
+var set=function(k,v){if(v)o.set(k,v)};var h=location.hash;
+var FW={s53:"sp80053",dow:"dowzt",sp80063:"sp80063b"};
+if(page==="reference"){if(h.indexOf("#doc=")===0){o.set("v","docs");o.set("sel","d:"+decodeURIComponent(h.slice(5)))}else if(h==="#milestones")o.set("v","ms");else o.set("v","docs")}
+if(page==="architecture"){var v=p.get("view");if(v==="controls"){o.set("v","items");set("fw",FW[p.get("fw")]||p.get("fw"))}else if(v==="refs")o.set("v","docs");else{set("sel",p.get("c")&&"c:"+p.get("c"));set("lens",p.get("lens"));set("ref",p.get("ref"));var f=p.get("fw");if(f&&f!=="none"&&f!=="s53")o.set("cfw",f)}set("th",p.get("theme"));set("q",p.get("q"))}
+if(page==="use-cases"){var w=p.get("view");if(w==="ix"||w==="s53"||w==="csf"||w==="fic"){o.set("v","items");set("fw",FW[p.get("fw")]||p.get("fw")||({s53:"sp80053",csf:"csf",fic:"ficam"})[w]);set("q",p.get("cq"))}else{o.set("v","uc");set("sel",p.get("uc")&&"u:"+p.get("uc"));["plane","bl","sc","fic","q","sort"].forEach(function(k){set(k,p.get(k))})}set("th",p.get("theme"))}
+location.replace("../explore/"+(o.toString()?"#"+o:""));})();
+</script></head>
+<body style="font:16px/1.5 system-ui,sans-serif;padding:2em"><p>This page moved into the <a href="../explore/">Explorer</a>.</p></body></html>
+"""
+
+
 CHAINS = [  # label, document, component, control: one per identity theme; each step must be a real link in the data (checked below)
     ("Establish and prove identity", "sp80063", "proof", "IA-12"),
     ("Govern accounts and access over time", "m1917", "idstore", "AC-2"),
@@ -438,14 +476,14 @@ CHAINS = [  # label, document, component, control: one per identity theme; each 
     ("Respect privacy and give recourse", "sp80063", "proof", "PM-26"),
 ]
 ROLES = [
-    ("Policy lead", "What does this policy require, what does it build on, and what implements it?", "Reference Explorer", "reference/"),
-    ("Assessor or ISSO", "Which controls apply, in which baseline, and what evidence shows them working?", "Control index", "use-cases/#view=ix&fw=sp80053"),
-    ("Enterprise architect", "Where does each identity function sit in zero trust, and what defines it?", "Architecture planes", "architecture/"),
-    ("ICAM program manager", "Which FICAM services and playbooks does each use case rely on?", "Control index: FICAM", "use-cases/#view=ix&fw=ficam"),
-    ("CUI contractor or CMMC lead", "Which SP 800-171 and CMMC Level 2 requirements does the architecture carry, and with which use cases?", "Control index: CMMC Level 2", "use-cases/#view=ix&fw=cmmc"),
-    ("Authentication lead", "Which components and use cases deliver each SP 800-63-4 assurance level?", "Control index: SP 800-63B-4", "use-cases/#view=ix&fw=sp80063b"),
-    ("AI agent program owner", "How does an agent get its own identity, an owner, scoped tokens and a kill switch?", "Use cases for AI agents", "use-cases/#sc=a"),
-    ("Planner", "What is due when, and how sure are the dates?", "Dated milestones", "reference/#milestones"),
+    ("Policy lead", "What does this policy require, what does it build on, and what implements it?", "Documents view", "explore/#v=docs"),
+    ("Assessor or ISSO", "Which controls apply, in which baseline, and what evidence shows them working?", "Framework items: SP 800-53", "explore/#v=items&fw=sp80053"),
+    ("Enterprise architect", "Where does each identity function sit in zero trust, and what defines it?", "Components by plane", "explore/"),
+    ("ICAM program manager", "Which FICAM services and playbooks does each use case rely on?", "Framework items: FICAM", "explore/#v=items&fw=ficam"),
+    ("CUI contractor or CMMC lead", "Which SP 800-171 and CMMC Level 2 requirements does the architecture carry, and with which use cases?", "Framework items: CMMC Level 2", "explore/#v=items&fw=cmmc"),
+    ("Authentication lead", "Which components and use cases deliver each SP 800-63-4 assurance level?", "Framework items: SP 800-63B-4", "explore/#v=items&fw=sp80063b"),
+    ("AI agent program owner", "How does an agent get its own identity, an owner, scoped tokens and a kill switch?", "Use cases for AI agents", "explore/#v=uc&sc=a"),
+    ("Planner", "What is due when, and how sure are the dates?", "Milestones", "explore/#v=ms"),
     ("GRC or tooling engineer", "Can I load this into my own tools?", "Downloads and OSCAL", "#downloads"),
 ]
 
@@ -478,22 +516,22 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
         x = u["control"]
         idx.append({"k": "u", "key": x, "t": f"{x} {t53[x]}", "m": f"{u['t']} · {themes[u['th']]}", "x": bl(x),
                     "b": " ".join([u["ac"], u["tr"], u["out"], u["ev"], *u["csf"], *(comps[s]["n"] + " " + a for s, a in u["st"])]),
-                    "h": f"use-cases/#uc={x}"})
+                    "h": f"explore/#v=uc&sel=u:{x}"})
     for c in arch["components"]:
         idx.append({"k": "c", "key": "", "t": c["n"], "m": f"{planes[c['plane']]} plane · {groups[c['g']]}", "x": "Component",
                     "b": " ".join([c["x"], *c["def"], *c["s53"], *c["csf"], *(s for a, s in c.get("ficam", []))]),
-                    "h": f"architecture/#c={c['id']}"})
+                    "h": f"explore/#sel=c:{c['id']}"})
     for d in ref["documents"]:
         idx.append({"k": "d", "key": d["id"], "t": d["n"], "m": f"{d['w']} · {d['d']}", "x": tiers[d["t"]],
-                    "b": " ".join([d.get("x", ""), *d.get("tp", [])]), "h": f"reference/#doc={d['id']}"})
+                    "b": " ".join([d.get("x", ""), *d.get("tp", [])]), "h": f"explore/#v=docs&sel=d:{d['id']}"})
     for m in ref["milestones"]:
         dd = datetime.date.fromisoformat(m["d"]) if m.get("d") else None
         when = f"{dd:%b} {dd.day}, {dd.year}" if dd else "No date published (watch)"
         idx.append({"k": "m", "key": "", "t": m["t"], "m": f"{when} · {m.get('app', '')}", "x": src.get(m.get("src"), [""])[0],
-                    "b": docs[m["doc"]]["n"] if m.get("doc") in docs else "", "h": f"reference/#doc={m['doc']}" if m.get("doc") else "reference/#milestones"})
+                    "b": docs[m["doc"]]["n"] if m.get("doc") in docs else "", "h": f"explore/#v=docs&sel=d:{m['doc']}" if m.get("doc") else "explore/#v=ms"})
     for x, t in tcsf.items():
         n = sum(1 for u in uc["useCases"] if x in u["csf"])
-        idx.append({"k": "f", "key": x, "t": t, "m": f"CSF 2.0 subcategory · {n} use case{'s' if n != 1 else ''}", "x": "CSF 2.0", "b": "", "h": f"use-cases/#q={x}"})
+        idx.append({"k": "f", "key": x, "t": t, "m": f"CSF 2.0 subcategory · {n} use case{'s' if n != 1 else ''}", "x": "CSF 2.0", "b": "", "h": f"explore/#v=items&fw=csf&q={x}"})
     fsn = {f[0]: f[1] for f in ref["frameworkSets"]}
     for f, sk in (("r3", "sp171"), ("r2", "dfars"), ("sp80063", "sp80063levels")):
         seen = {}
@@ -505,10 +543,10 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
             nu = len((M or {}).get(f, {}).get(k, []))
             ucs = f" · {nu} use case{'s' if nu != 1 else ''}" if f in (M or {}) else ""
             idx.append({"k": "f", "key": k, "t": t, "m": f"{fsn[f]} · {nc} component{'s' if nc != 1 else ''}{ucs}",
-                        "x": fsn[f], "b": "", "h": f"use-cases/#view=ix&fw={f}&cq={k}"})
+                        "x": fsn[f], "b": "", "h": f"explore/#v=items&fw={f}&q={k}"})
     for area, name, svcs in arch["ficamServices"]:
         for s in svcs:
-            idx.append({"k": "f", "key": "", "t": f"{name}: {s}", "m": "FICAM Architecture v3.3 service", "x": "FICAM", "b": "ficam", "h": f"use-cases/#fic={area}"})
+            idx.append({"k": "f", "key": "", "t": f"{name}: {s}", "m": "FICAM Architecture v3.3 service", "x": "FICAM", "b": "ficam", "h": f"explore/#v=uc&fic={area}"})
 
     chains = []
     for label, did, cid, x in CHAINS:
@@ -529,13 +567,13 @@ def home_data(ref, arch, ctl, uc, changelog, A=None, M=None):
     G["X"]["csf"] = {k: [xt["csf"], tcsf.get(k, ""), [x[0] for x in v]] for k, v in (M or {}).get("csf", {}).items() if v}
     n_ctl = len({x for c in arch["components"] for x in c["s53"]})
     cards = [
-        {"n": "Reference Explorer", "h": "reference/", "asOf": ref.get("asOf", ""),
+        {"n": "Documents", "h": "explore/#v=docs", "asOf": ref.get("asOf", ""),
          "p": f"The policy map from statutes to oversight, with typed lineage, identity themes, every dated milestone, and {len(ref['frameworkSets'])} control frameworks mapped to the architecture.",
          "nums": [[len(ref["documents"]), "documents"], [len(ref["links"]), "typed links"], [len(ref["milestones"]), "milestones"]]},
-        {"n": "Architecture Explorer", "h": "architecture/", "asOf": arch.get("asOf", ""),
+        {"n": "Architecture components", "h": "explore/", "asOf": arch.get("asOf", ""),
          "p": "A zero trust identity architecture on the SP 800-207 logical components, refined by FICAM, in five planes, tied to its references and to SP 800-53, CSF 2.0, ZTMM 2.0, DoW, FICAM, SP 800-171 and SP 800-63-4.",
          "nums": [[len(arch["components"]), "components"], [len(arch["groups"]), "layers"], [len(M or {}) or 8, "frameworks indexed"]]},
-        {"n": "Use Case Explorer", "h": "use-cases/", "asOf": uc.get("asOf", ""),
+        {"n": "Use cases and framework items", "h": "explore/#v=uc", "asOf": uc.get("asOf", ""),
          "p": "How the architecture implements each framework's identity controls and requirements, mapped item by item with no crosswalk in between. Each use case links its references, its components, the framework items it implements and how each identity resolves.",
          "nums": [[len(uc["useCases"]), "use cases"], [sum(len(v) for v in (M or {}).values()), "indexed items"], [sum(1 for v in (M or {}).values() for x in v.values() if x), "with a use case"]]},
     ]
@@ -610,14 +648,15 @@ def main():
     if "--check" in sys.argv:
         return
     pages = {
-        "reference/index.html": render("reference.html", reference_data(ref) | {"AMAP": A | {"fcui": A["r3"], "cmmc": A["r2"], "sp80063a": A["sp80063"], "sp80063b": A["sp80063"], "sp80063c": A["sp80063"]}, "COMPN": {c["id"]: c["n"] for c in arch["components"]}, "ACITE": {d: [c["id"] for c in arch["components"] if any(x[0] == d for x in c["cites"])] for d in ("airmf", "ir8596", "ir8605")}}, mobile=True),
-        "architecture/index.html": render("architecture.html", arch_data(ref, arch, ctl) | {**arch_frameworks(CATS, uc)}, mobile=True),
-        "use-cases/index.html": render("use-cases.html", uc_data(ref, arch, ctl, uc) | {"UCM": M, "IR": uc["identityResolution"], "CATS": [[k, n] for k, n, _ in CATS],
-            "CT": {k: {i: items[i].get("title", "") for i in M[k]} for k, _, items in CATS if k not in ("sp80053", "csf")}}, mobile=True),
+        "explore/index.html": render("explore.html", explore_data(ref, arch, ctl, uc, CATS, M), mobile=True),
+        "reference/index.html": REDIRECT % '"reference"',
+        "architecture/index.html": REDIRECT % '"architecture"',
+        "use-cases/index.html": REDIRECT % '"use-cases"',
         "profile/index.html": render("profile.html", profile_data(ref, arch, uc, CATS, M), mobile=True),
         "index.html": render("index.html", home_data(ref, arch, ctl, uc, changelog, A, M)),
     }
     for path, html in pages.items():
+        (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / path).write_text(html)
         print("wrote", path)
     try:

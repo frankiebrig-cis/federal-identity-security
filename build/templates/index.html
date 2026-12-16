@@ -170,9 +170,9 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <h2 class="sec" id="huh">How to use</h2>
     <p class="sub">Four steps take any requirement from the policy that sets it to the evidence that shows it working, for people, machines and AI agents alike. Try them on your own requirement below.</p>
     <ol class="steps">
-      <li><a href="reference/"><i>1</i><b>Find the requirement</b><span>In the <em>Reference Explorer</em>, search or click a document to see what it implements and what implements it. Pick a control framework to see its requirements and the components that carry them.</span><u>Reference Explorer →</u></a></li>
-      <li><a href="architecture/"><i>2</i><b>See where it lands</b><span>In the <em>Architecture Explorer</em>, open a component to see its plane, every document that defines, requires or guides it, and its controls. Use <em>Show on cards</em> for your framework.</span><u>Architecture Explorer →</u></a></li>
-      <li><a href="use-cases/"><i>3</i><b>See it work</b><span>In the <em>Use Case Explorer</em>, open the use case for a control: who acts, the flow through the components, and its four links: references, architecture, controls, identity resolution.</span><u>Use Case Explorer →</u></a></li>
+      <li><a href="explore/#v=items"><i>1</i><b>Find the requirement</b><span>In the <em>Explorer</em>, pick a framework under <em>Framework items</em>, or open a document under <em>Documents</em> to see what it implements and what implements it.</span><u>Framework items →</u></a></li>
+      <li><a href="explore/"><i>2</i><b>See where it lands</b><span>Under <em>Components</em>, open a component to see its plane, every document that defines, requires or guides it, its controls and the use cases that flow through it.</span><u>Components →</u></a></li>
+      <li><a href="explore/#v=uc"><i>3</i><b>See it work</b><span>Under <em>Use cases</em>, open one to see who acts, the flow through the components, the framework items it implements and the documents that drive it.</span><u>Use cases →</u></a></li>
       <li><a href="#downloads"><i>4</i><b>Take the evidence</b><span>Each use case names the evidence an assessor examines. Download the tables, the workbook or the OSCAL component definition for your own tools.</span><u>Downloads →</u></a></li>
     </ol>
     <h3 class="sec2" id="chh">Follow a requirement through</h3>
@@ -193,7 +193,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   </section>
 
   <section class="blk">
-    <div class="pane" aria-labelledby="mlh"><h2 id="mlh">Coming up</h2><p id="mlsub"></p><ol class="ml" id="ml"></ol><a class="more" href="reference/#milestones">All dated milestones →</a></div>
+    <div class="pane" aria-labelledby="mlh"><h2 id="mlh">Coming up</h2><p id="mlsub"></p><ol class="ml" id="ml"></ol><a class="more" href="explore/#v=ms">All dated milestones →</a></div>
   </section>
 
   <section class="blk dl" id="downloads" aria-labelledby="dlh">
@@ -237,7 +237,7 @@ const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const {IDX,CARDS,CHAINS,ROLES,MILES,SRCS,ASOF,G}=DATA;
 const fmtD=s=>{const d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
 /* ---------- search ---------- */
-const KIND={u:["Use cases","use-cases/"],c:["Architecture components","architecture/"],d:["Reference documents","reference/"],m:["Milestones","reference/#milestones"],f:["Frameworks","use-cases/#view=csf"]};
+const KIND={u:["Use cases","explore/#v=uc"],c:["Architecture components","explore/"],d:["Reference documents","explore/#v=docs"],m:["Milestones","explore/#v=ms"],f:["Frameworks","explore/#v=items"]};
 const norm=s=>s.toLowerCase().replace(/[‐-―]/g,"-").replace(/\s+/g," ").trim();
 const IX=IDX.map(r=>({...r,ki:norm(r.key||""),ti:norm(r.t),bi:norm(r.b||"")}));
 function score(r,q){
@@ -286,10 +286,10 @@ function drawChain(){const {d,c,x}=CS,D=G.D[d],Cc=G.C[c],U=G.U[x],cite=Cc[2].fin
   const ctls=uniq(T.filter(t=>t.d===d&&t.c===c),"x").map(t=>[t.x,t.x+" "+G.U[t.x][0]]);
   $("cbvia").hidden=!VIA;$("cbvia").innerHTML=VIA;
   $("chain").innerHTML=[
-   ["Policy",`reference/#doc=${encodeURIComponent(d)}`,D[0],`${D[1]} · ${D[2]}`,D[3],sel("d",docs,d,"documents this component cites")],
-   ["Architecture",`architecture/#c=${encodeURIComponent(c)}`,Cc[0],`${Cc[1]} plane · cites it: ${(G.CT[cite[1]]||cite[1]).toLowerCase()}`,cite[2],sel("c",comps,c,"components cite this document")],
-   ["Control and use case",`use-cases/#uc=${encodeURIComponent(x)}`,`${x} ${U[1]}`,U[2],U[0],sel("x",ctls,x,"controls this component carries"),U[6]],
-   ["Evidence",`use-cases/#uc=${encodeURIComponent(x)}`,"What an assessor examines","Illustration",U[3],""]
+   ["Policy",`explore/#v=docs&sel=d:${encodeURIComponent(d)}`,D[0],`${D[1]} · ${D[2]}`,D[3],sel("d",docs,d,"documents this component cites")],
+   ["Architecture",`explore/#sel=c:${encodeURIComponent(c)}`,Cc[0],`${Cc[1]} plane · cites it: ${(G.CT[cite[1]]||cite[1]).toLowerCase()}`,cite[2],sel("c",comps,c,"components cite this document")],
+   ["Control and use case",`explore/#v=uc&sel=u:${encodeURIComponent(x)}`,`${x} ${U[1]}`,U[2],U[0],sel("x",ctls,x,"controls this component carries"),U[6]],
+   ["Evidence",`explore/#v=uc&sel=u:${encodeURIComponent(x)}`,"What an assessor examines","Illustration",U[3],""]
   ].map(([l,h,n,tag,why,s,sc])=>`<li><span class="lbl">${e(l)}</span><a class="nm" href="${e(h)}">${e(n)}</a><span class="tag">${e(tag)}</span><span class="why">${e(why)}</span>${sc?`<span class="who">Applies to: ${[...sc].map(k=>`<em class="sc-${k}">${e(SCN[k])}</em>`).join("")}</span>`:""}${s}</li>`).join("");
   document.querySelectorAll("#ctabs button").forEach(b=>{const k=CHAINS[+b.dataset.i];b.setAttribute("aria-pressed",String(!VIA&&k.doc===d&&k.comp===c&&k.ctl===x))})}
 $("chain").addEventListener("change",ev=>{const s=ev.target.closest("select[data-col]");if(s)pick(s.dataset.col,s.value)});
@@ -318,7 +318,7 @@ $("roles").innerHTML=ROLES.map(r=>`<a class="role" href="${r.h}"><b>${e(r.who)}<
 const today=new Date();today.setHours(0,0,0,0);
 const up=MILES.filter(m=>new Date(m.d+"T00:00:00")>=today).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
 $("mlsub").textContent=up.length?`Next ${up.length} dated milestones from ${fmtD(today.toISOString().slice(0,10))}.`:"No upcoming milestones on the map.";
-$("ml").innerHTML=up.map(m=>{const days=Math.round((new Date(m.d+"T00:00:00")-today)/864e5);return `<li><span class="dt">${e(fmtD(m.d).replace(/, \d{4}$/,""))}</span><span>${m.doc?`<a href="reference/#doc=${encodeURIComponent(m.doc)}">${e(m.t)}</a>`:e(m.t)}<span class="src${m.src==="sec"?" sec":""}" title="${e((SRCS[m.src]||["",""])[1])}">${e((SRCS[m.src]||[m.src])[0])}</span></span><span class="in">${days===0?"today":days===1?"tomorrow":`in ${days} days`}</span></li>`}).join("");
+$("ml").innerHTML=up.map(m=>{const days=Math.round((new Date(m.d+"T00:00:00")-today)/864e5);return `<li><span class="dt">${e(fmtD(m.d).replace(/, \d{4}$/,""))}</span><span>${m.doc?`<a href="explore/#v=docs&sel=d:${encodeURIComponent(m.doc)}">${e(m.t)}</a>`:e(m.t)}<span class="src${m.src==="sec"?" sec":""}" title="${e((SRCS[m.src]||["",""])[1])}">${e((SRCS[m.src]||[m.src])[0])}</span></span><span class="in">${days===0?"today":days===1?"tomorrow":`in ${days} days`}</span></li>`}).join("");
 /* ---------- changes ---------- */
 $("foot").textContent=`Vendor-neutral reference. Source data as of ${fmtD(ASOF)}. Built from the shared data in /data.`;
 window.__home={search,IX};
