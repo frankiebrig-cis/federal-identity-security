@@ -240,6 +240,11 @@ def check(ref, arch, ctl, uc):
             if r not in docs: errs.append(f"use case {k}: unknown reference {r}")
             elif not any(s in comps and any(c[0] == r for c in comps[s]["cites"]) for s in steps):
                 errs.append(f"use case {k}: reference {r} is not cited by any of its components")
+        for p, sec, title in u["pb"]:
+            if p not in arch["ficamPlaybooks"]: errs.append(f"use case {k}: unknown playbook {p}")
+    pb_used = {p for u in ucs.values() for p, sec, title in u["pb"]} | {p for c in arch["components"] for p in c.get("playbooks", [])}
+    for p in arch["ficamPlaybooks"]:
+        if p not in pb_used: warns.append(f"FICAM playbook {p} has no use case or component")
     csf_used = {x for u in ucs.values() for x in u["csf"]}
     for x in sorted(set(tcsf) - csf_used): warns.append(f"CSF {x} has no use case")
     return errs, warns

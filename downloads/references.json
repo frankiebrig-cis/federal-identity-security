@@ -23,10 +23,16 @@
    "url": "https://pages.nist.gov/800-63-4/"
   },
   {
-   "id": "ilm",
+   "id": "cloud",
    "kind": "FICAM playbook",
-   "name": "Identity Lifecycle Management Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/ilm/"
+   "name": "Cloud Identity Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/cloud/"
+  },
+  {
+   "id": "dds",
+   "kind": "FICAM playbook",
+   "name": "Delegated Digital Signature Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/dds/"
   },
   {
    "id": "dw",
@@ -35,10 +41,34 @@
    "url": "https://www.idmanagement.gov/playbooks/dw/"
   },
   {
-   "id": "pam",
+   "id": "signword",
    "kind": "FICAM playbook",
-   "name": "Privileged Identity Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/pam/"
+   "name": "Digitally Sign a Microsoft Word Document for Submission to OFR",
+   "url": "https://www.idmanagement.gov/playbooks/signword/"
+  },
+  {
+   "id": "sso",
+   "kind": "FICAM playbook",
+   "name": "Enterprise Single Sign-On Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/sso/"
+  },
+  {
+   "id": "govfw",
+   "kind": "FICAM playbook",
+   "name": "ICAM Governance Framework Version 2.1",
+   "url": "https://www.idmanagement.gov/docs/playbook-identity-governance-framework.pdf"
+  },
+  {
+   "id": "idfraud",
+   "kind": "FICAM playbook",
+   "name": "Identity Fraud Detection Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/idfraud/"
+  },
+  {
+   "id": "ilm",
+   "kind": "FICAM playbook",
+   "name": "Identity Lifecycle Management Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/ilm/"
   },
   {
    "id": "altauthn",
@@ -47,28 +77,10 @@
    "url": "https://www.idmanagement.gov/playbooks/altauthn/"
   },
   {
-   "id": "cloud",
+   "id": "pam",
    "kind": "FICAM playbook",
-   "name": "Cloud Identity Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/cloud/"
-  },
-  {
-   "id": "sso",
-   "kind": "FICAM playbook",
-   "name": "Enterprise Single Sign-On Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/"
-  },
-  {
-   "id": "dira",
-   "kind": "FICAM playbook",
-   "name": "Digital Identity Risk Assessment Playbook",
-   "url": "https://www.idmanagement.gov/playbooks/"
-  },
-  {
-   "id": "govfw",
-   "kind": "FICAM playbook",
-   "name": "ICAM Governance Framework",
-   "url": "https://www.idmanagement.gov/playbooks/"
+   "name": "Privileged Identity Playbook",
+   "url": "https://www.idmanagement.gov/playbooks/pam/"
   },
   {
    "id": "sp80053-oscal",

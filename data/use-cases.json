@@ -102,6 +102,18 @@
     "m1917",
     "ficam",
     "sp80053"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "identity-lifecycle-management-process",
+     "sectionTitle": "Identity Lifecycle Management Process"
+    },
+    {
+     "playbook": "dw",
+     "section": "step-2-create-an-identity",
+     "sectionTitle": "Step 2. Create an Identity"
+    }
    ]
   },
   {
@@ -166,6 +178,18 @@
     "m1917",
     "ficam",
     "zig"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "implementing-ilm",
+     "sectionTitle": "Implementing ILM"
+    },
+    {
+     "playbook": "cloud",
+     "section": "step-4-test-and-deploy-identity-automation",
+     "sectionTitle": "Step 4. Test and Deploy Identity Automation"
+    }
    ]
   },
   {
@@ -229,6 +253,18 @@
     "m1917",
     "ficam",
     "nsauser"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "stage-3---deletion-deprovisioningrevocation",
+     "sectionTitle": "Stage 3 - Deletion (Deprovisioning/Revocation)"
+    },
+    {
+     "playbook": "dw",
+     "section": "42-deprovision-digital-worker",
+     "sectionTitle": "4.2 Deprovision Digital Worker"
+    }
    ]
   },
   {
@@ -320,6 +356,13 @@
     "hspd12",
     "m1917",
     "nccoeagent"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "stage-1---creation-provisioning",
+     "sectionTitle": "Stage 1 - Creation (Provisioning)"
+    }
    ]
   },
   {
@@ -361,6 +404,13 @@
    "references": [
     "m1917",
     "ficam"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "authoritative-attribute-sources",
+     "sectionTitle": "Authoritative Attribute Sources"
+    }
    ]
   },
   {
@@ -421,6 +471,13 @@
     "hspd12",
     "m1917",
     "fips201"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "stage-3---deletion-deprovisioningrevocation",
+     "sectionTitle": "Stage 3 - Deletion (Deprovisioning/Revocation)"
+    }
    ]
   },
   {
@@ -470,6 +527,13 @@
    "references": [
     "m1917",
     "ficam"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "stage-2---modification-managementaccess-adjustment",
+     "sectionTitle": "Stage 2 - Modification (Management/Access Adjustment)"
+    }
    ]
   },
   {
@@ -543,6 +607,18 @@
     "sp80063",
     "hspd12",
     "fips201"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "stage-1---creation-provisioning",
+     "sectionTitle": "Stage 1 - Creation (Provisioning)"
+    },
+    {
+     "playbook": "idfraud",
+     "section": "step-0---establishing-a-resilient-infrastructure",
+     "sectionTitle": "Step 0 - Establishing a Resilient Infrastructure"
+    }
    ]
   },
   {
@@ -591,6 +667,13 @@
    "references": [
     "sp80063",
     "ficam"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "key-types-of-identity-fraud-techniques",
+     "sectionTitle": "Key Types of Identity Fraud Techniques"
+    }
    ]
   },
   {
@@ -654,6 +737,13 @@
    "references": [
     "sp80063",
     "m2618"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "step-1---detection-of-identity-fraud",
+     "sectionTitle": "Step 1 - Detection of Identity Fraud"
+    }
    ]
   },
   {
@@ -741,6 +831,18 @@
    "references": [
     "m2209",
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "altauthn",
+     "section": "step-1---recognize-authentication-patterns-and-use-cases",
+     "sectionTitle": "Step 1 - Recognize Authentication Patterns and Use Cases"
+    },
+    {
+     "playbook": "sso",
+     "section": "step-4-integrate-applications-for-agency-use",
+     "sectionTitle": "Step 4: Integrate Applications for Agency Use"
+    }
    ]
   },
   {
@@ -806,6 +908,13 @@
     "m2209",
     "bod2501",
     "fips201"
+   ],
+   "playbooks": [
+    {
+     "playbook": "pam",
+     "section": "privileged-credential-management",
+     "sectionTitle": "Privileged Credential Management"
+    }
    ]
   },
   {
@@ -877,6 +986,18 @@
     "m2209",
     "sp80063",
     "fismam"
+   ],
+   "playbooks": [
+    {
+     "playbook": "altauthn",
+     "section": "step-2---identify-available-solutions",
+     "sectionTitle": "Step 2 - Identify Available Solutions"
+    },
+    {
+     "playbook": "altauthn",
+     "section": "step-3---deploy-a-pilot",
+     "sectionTitle": "Step 3 - Deploy a Pilot"
+    }
    ]
   },
   {
@@ -938,6 +1059,13 @@
    "references": [
     "m2209",
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "altauthn",
+     "section": "what-is-phishing-resistance",
+     "sectionTitle": "What is Phishing-Resistance?"
+    }
    ]
   },
   {
@@ -997,6 +1125,13 @@
     "hspd12",
     "fips201",
     "sp157"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "piv-alternative-authenticators",
+     "sectionTitle": "PIV Alternative Authenticators"
+    }
    ]
   },
   {
@@ -1086,6 +1221,18 @@
     "sp80063",
     "fips201",
     "ir8587"
+   ],
+   "playbooks": [
+    {
+     "playbook": "altauthn",
+     "section": "lifecycle-management",
+     "sectionTitle": "Lifecycle Management"
+    },
+    {
+     "playbook": "ilm",
+     "section": "shifting-the-focus-from-managing-authenticator-lifecycles-to-managing-identity-lifecycles",
+     "sectionTitle": "Shifting the Focus from Managing Authenticator Lifecycles to Managing Identity Lifecycles"
+    }
    ]
   },
   {
@@ -1152,6 +1299,13 @@
    "references": [
     "sp80063",
     "zig"
+   ],
+   "playbooks": [
+    {
+     "playbook": "cloud",
+     "section": "access-management",
+     "sectionTitle": "Access Management"
+    }
    ]
   },
   {
@@ -1218,6 +1372,13 @@
    "references": [
     "m2209",
     "sp800207"
+   ],
+   "playbooks": [
+    {
+     "playbook": "cloud",
+     "section": "access-management",
+     "sectionTitle": "Access Management"
+    }
    ]
   },
   {
@@ -1387,6 +1548,13 @@
     "sp800207",
     "m2209",
     "sp80053"
+   ],
+   "playbooks": [
+    {
+     "playbook": "cloud",
+     "section": "access-management",
+     "sectionTitle": "Access Management"
+    }
    ]
   },
   {
@@ -1440,6 +1608,13 @@
    "references": [
     "m1917",
     "ficam"
+   ],
+   "playbooks": [
+    {
+     "playbook": "cloud",
+     "section": "governance",
+     "sectionTitle": "Governance"
+    }
    ]
   },
   {
@@ -1510,6 +1685,18 @@
     "sp80053",
     "zig",
     "nccoeagent"
+   ],
+   "playbooks": [
+    {
+     "playbook": "pam",
+     "section": "privileged-access-management",
+     "sectionTitle": "Privileged Access Management"
+    },
+    {
+     "playbook": "cloud",
+     "section": "cloud-infrastructure-entitlement-management",
+     "sectionTitle": "Cloud Infrastructure Entitlement Management"
+    }
    ]
   },
   {
@@ -1560,6 +1747,13 @@
    "references": [
     "zig",
     "adcomp"
+   ],
+   "playbooks": [
+    {
+     "playbook": "pam",
+     "section": "privileged-identity-management",
+     "sectionTitle": "Privileged Identity Management"
+    }
    ]
   },
   {
@@ -1628,6 +1822,13 @@
     "bod2501",
     "zig",
     "dodzt"
+   ],
+   "playbooks": [
+    {
+     "playbook": "pam",
+     "section": "step-2-define-and-identify",
+     "sectionTitle": "Step 2. Define and Identify"
+    }
    ]
   },
   {
@@ -1685,6 +1886,18 @@
    "references": [
     "m1917",
     "fismam"
+   ],
+   "playbooks": [
+    {
+     "playbook": "cloud",
+     "section": "governance",
+     "sectionTitle": "Governance"
+    },
+    {
+     "playbook": "ilm",
+     "section": "stage-2---modification-managementaccess-adjustment",
+     "sectionTitle": "Stage 2 - Modification (Management/Access Adjustment)"
+    }
    ]
   },
   {
@@ -1734,6 +1947,13 @@
    "references": [
     "m2614",
     "bod2501"
+   ],
+   "playbooks": [
+    {
+     "playbook": "pam",
+     "section": "privileged-identity-baseline-capabilities",
+     "sectionTitle": "Privileged Identity Baseline Capabilities"
+    }
    ]
   },
   {
@@ -1781,6 +2001,13 @@
     "zig",
     "nsauser",
     "oigbod"
+   ],
+   "playbooks": [
+    {
+     "playbook": "pam",
+     "section": "privileged-identity-management",
+     "sectionTitle": "Privileged Identity Management"
+    }
    ]
   },
   {
@@ -1857,6 +2084,13 @@
    "references": [
     "ir8480",
     "sp800207"
+   ],
+   "playbooks": [
+    {
+     "playbook": "ilm",
+     "section": "authoritative-attribute-sources",
+     "sectionTitle": "Authoritative Attribute Sources"
+    }
    ]
   },
   {
@@ -1901,6 +2135,13 @@
    "references": [
     "agentic",
     "nccoeagent"
+   ],
+   "playbooks": [
+    {
+     "playbook": "dw",
+     "section": "21-assign-a-sponsor-and-custodian",
+     "sectionTitle": "2.1 Assign a Sponsor and Custodian"
+    }
    ]
   },
   {
@@ -1960,6 +2201,18 @@
    "references": [
     "sp800207a",
     "nccoeagent"
+   ],
+   "playbooks": [
+    {
+     "playbook": "dw",
+     "section": "22-enhanced-authentication-requirements",
+     "sectionTitle": "2.2 Enhanced Authentication Requirements"
+    },
+    {
+     "playbook": "cloud",
+     "section": "devsecops-identity",
+     "sectionTitle": "DevSecOps Identity"
+    }
    ]
   },
   {
@@ -2006,6 +2259,13 @@
     "ir8587",
     "nccoeagent",
     "agentic"
+   ],
+   "playbooks": [
+    {
+     "playbook": "dw",
+     "section": "22-enhanced-authentication-requirements",
+     "sectionTitle": "2.2 Enhanced Authentication Requirements"
+    }
    ]
   },
   {
@@ -2067,6 +2327,13 @@
    "references": [
     "sp800207",
     "nccoeagent"
+   ],
+   "playbooks": [
+    {
+     "playbook": "dw",
+     "section": "13-determine-adverse-impact-level",
+     "sectionTitle": "1.3 Determine Adverse Impact Level"
+    }
    ]
   },
   {
@@ -2129,6 +2396,13 @@
    "references": [
     "m2618",
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "sso",
+     "section": "step-5-federate-application-access",
+     "sectionTitle": "Step 5. Federate Application Access"
+    }
    ]
   },
   {
@@ -2176,6 +2450,13 @@
    "references": [
     "fpki",
     "m1917"
+   ],
+   "playbooks": [
+    {
+     "playbook": "sso",
+     "section": "52-agreementsbuilding-trust-between-federal-executive-agencies",
+     "sectionTitle": "5.2 Agreements/Building Trust between Federal Executive Agencies"
+    }
    ]
   },
   {
@@ -2275,6 +2556,13 @@
    "references": [
     "sp80063",
     "sp157"
+   ],
+   "playbooks": [
+    {
+     "playbook": "sso",
+     "section": "51-planning-considerations",
+     "sectionTitle": "5.1 Planning Considerations"
+    }
    ]
   },
   {
@@ -2336,6 +2624,18 @@
    "references": [
     "ir8587",
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "sso",
+     "section": "step-3-prepare-service-integration",
+     "sectionTitle": "Step 3: Prepare Service Integration"
+    },
+    {
+     "playbook": "cloud",
+     "section": "federation",
+     "sectionTitle": "Federation"
+    }
    ]
   },
   {
@@ -2444,6 +2744,13 @@
    "references": [
     "ir8587",
     "sp800207a"
+   ],
+   "playbooks": [
+    {
+     "playbook": "sso",
+     "section": "22-identify-assertion-protocol-and-provisioning-support",
+     "sectionTitle": "2.2 Identify Assertion Protocol and Provisioning Support"
+    }
    ]
   },
   {
@@ -2855,6 +3162,13 @@
    "references": [
     "m2614",
     "adcomp"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "fraud-detection-capabilities",
+     "sectionTitle": "Fraud Detection Capabilities"
+    }
    ]
   },
   {
@@ -2957,6 +3271,18 @@
    "references": [
     "adcomp",
     "agentic"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "step-1---detection-of-identity-fraud",
+     "sectionTitle": "Step 1 - Detection of Identity Fraud"
+    },
+    {
+     "playbook": "dw",
+     "section": "41-continuous-behavioral-monitoring",
+     "sectionTitle": "4.1 Continuous Behavioral Monitoring"
+    }
    ]
   },
   {
@@ -3008,6 +3334,13 @@
    "references": [
     "adcomp",
     "zig"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "step-2---mitigation-of-identity-fraud",
+     "sectionTitle": "Step 2 - Mitigation of Identity Fraud"
+    }
    ]
   },
   {
@@ -3164,6 +3497,18 @@
    "references": [
     "adcomp",
     "cpg"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "step-3---recovery-from-identity-fraud",
+     "sectionTitle": "Step 3 - Recovery From Identity Fraud"
+    },
+    {
+     "playbook": "dw",
+     "section": "43-digital-worker-incident-response-and-redress-procedures",
+     "sectionTitle": "4.3 Digital Worker Incident Response and Redress Procedures"
+    }
    ]
   },
   {
@@ -3415,6 +3760,13 @@
    "references": [
     "fpki",
     "fips201"
+   ],
+   "playbooks": [
+    {
+     "playbook": "dds",
+     "section": "required-certificate-and-token-controls",
+     "sectionTitle": "Required Certificate and Token Controls"
+    }
    ]
   },
   {
@@ -3718,6 +4070,18 @@
     "m2209",
     "bod2501",
     "sp80137"
+   ],
+   "playbooks": [
+    {
+     "playbook": "dw",
+     "section": "31-capture-and-store-identity-management-data-elements",
+     "sectionTitle": "3.1 Capture and Store Identity Management Data Elements"
+    },
+    {
+     "playbook": "sso",
+     "section": "21-application-inventory-and-identity-risk-analysis",
+     "sectionTitle": "2.1 Application Inventory and Identity Risk Analysis"
+    }
    ]
   },
   {
@@ -4324,6 +4688,16 @@
    "references": [
     "sp1835",
     "m2209"
+   ],
+   "playbooks": [
+    {
+     "playbook": "cloud",
+     "section": "cloud-identity-policy",
+     "sectionTitle": "Cloud Identity Policy"
+    },
+    {
+     "playbook": "govfw"
+    }
    ]
   },
   {
@@ -4753,6 +5127,13 @@
    "references": [
     "sp1835",
     "bod2501"
+   ],
+   "playbooks": [
+    {
+     "playbook": "pam",
+     "section": "privileged-access-management",
+     "sectionTitle": "Privileged Access Management"
+    }
    ]
   },
   {
@@ -4894,6 +5275,16 @@
    "references": [
     "sp1835",
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "cloud",
+     "section": "cloud-identity-policy",
+     "sectionTitle": "Cloud Identity Policy"
+    },
+    {
+     "playbook": "govfw"
+    }
    ]
   },
   {
@@ -4998,6 +5389,13 @@
    "references": [
     "sp1835",
     "m2614"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "step-4---reporting-identity-fraud",
+     "sectionTitle": "Step 4 - Reporting Identity Fraud"
+    }
    ]
   },
   {
@@ -5239,6 +5637,18 @@
    "evidence": "Risk assessment report; risk register entries",
    "references": [
     "sp1835"
+   ],
+   "playbooks": [
+    {
+     "playbook": "dw",
+     "section": "12-score-risk-impact",
+     "sectionTitle": "1.2 Score Risk Impact"
+    },
+    {
+     "playbook": "sso",
+     "section": "21-application-inventory-and-identity-risk-analysis",
+     "sectionTitle": "2.1 Application Inventory and Identity Risk Analysis"
+    }
    ]
   },
   {
@@ -5404,6 +5814,13 @@
    "references": [
     "sp1835",
     "ir8587"
+   ],
+   "playbooks": [
+    {
+     "playbook": "sso",
+     "section": "22-identify-assertion-protocol-and-provisioning-support",
+     "sectionTitle": "2.2 Identify Assertion Protocol and Provisioning Support"
+    }
    ]
   },
   {
@@ -5769,6 +6186,13 @@
    "evidence": "Filtering configuration; blocked message reports",
    "references": [
     "sp1835"
+   ],
+   "playbooks": [
+    {
+     "playbook": "altauthn",
+     "section": "what-is-phishing",
+     "sectionTitle": "What is Phishing?"
+    }
    ]
   },
   {
@@ -5827,6 +6251,13 @@
    "references": [
     "sp80063b",
     "sp171"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "key-types-of-identity-fraud-techniques",
+     "sectionTitle": "Key Types of Identity Fraud Techniques"
+    }
    ]
   },
   {
@@ -5960,6 +6391,11 @@
    "evidence": "List of designated posters; content reviews; removals of nonpublic information",
    "references": [
     "sp171"
+   ],
+   "playbooks": [
+    {
+     "playbook": "govfw"
+    }
    ]
   },
   {
@@ -6152,6 +6588,13 @@
    "references": [
     "dodicamff",
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "sso",
+     "section": "52-agreementsbuilding-trust-between-federal-executive-agencies",
+     "sectionTitle": "5.2 Agreements/Building Trust between Federal Executive Agencies"
+    }
    ]
   },
   {
@@ -6192,6 +6635,13 @@
    "evidence": "Proofing records with agent, location and evidence; kiosk and station controls",
    "references": [
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "step-1---detection-of-identity-fraud",
+     "sectionTitle": "Step 1 - Detection of Identity Fraud"
+    }
    ]
   },
   {
@@ -6230,6 +6680,13 @@
    "evidence": "Confirmation code settings and lifetimes; notification records",
    "references": [
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "step-1---detection-of-identity-fraud",
+     "sectionTitle": "Step 1 - Detection of Identity Fraud"
+    }
    ]
   },
   {
@@ -6278,6 +6735,13 @@
    "evidence": "Published redress process; case records with resolution times",
    "references": [
     "sp80063"
+   ],
+   "playbooks": [
+    {
+     "playbook": "idfraud",
+     "section": "step-3---recovery-from-identity-fraud",
+     "sectionTitle": "Step 3 - Recovery From Identity Fraud"
+    }
    ]
   },
   {

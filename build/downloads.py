@@ -66,10 +66,12 @@ def tables(ref, arch, ctl, uc, CATS=None, M=None):
         urow.append([u["control"], t53[u["control"]], ctl["sp80053"]["statements"].get(u["control"], ""), bl(u["control"]), u["t"], themes[u["th"]], "; ".join(scope[k] for k in u["sc"]),
                      u["ac"], u["tr"], " ".join(f"{i}. {comps[c]['n']}: {a}." for i, (c, a) in enumerate(u["st"], 1)),
                      "; ".join(comps[c]["n"] for c in cs), "; ".join(dict.fromkeys(planes[comps[c]["plane"]] for c in cs)),
-                     u["out"], u["ev"], "; ".join(u["csf"]), "; ".join(fs) or "Outside ICAM scope", "; ".join(docs[r]["n"] for r in u["r"])])
+                     u["out"], u["ev"], "; ".join(u["csf"]), "; ".join(fs) or "Outside ICAM scope",
+                     "; ".join(f'{arch["ficamPlaybooks"][p][0]}{": " + t if t else ""} ({arch["ficamPlaybooks"][p][1]}{"#" + sec if sec else ""})' for p, sec, t in u.get("pb", [])),
+                     "; ".join(docs[r]["n"] for r in u["r"])])
         srow += [[u["control"], i, c, comps[c]["n"], planes[comps[c]["plane"]], a] for i, (c, a) in enumerate(u["st"], 1)]
     T["Use cases"] = (["Control", "Control title", "Control statement (SP 800-53 Rev. 5)", "SP 800-53B baseline", "Use case summary", "Identity theme", "Applies to", "Actors", "Trigger", "Steps",
-                       "Components", "Planes", "Outcome", "Evidence", "CSF 2.0", "FICAM services", "Driving references"], urow)
+                       "Components", "Planes", "Outcome", "Evidence", "CSF 2.0", "FICAM services", "FICAM playbooks", "Driving references"], urow)
     T["Use case steps"] = (["Control", "Step", "Component ID", "Component", "Plane", "Action"], srow)
     if CATS is None or M is None:
         return T
@@ -160,7 +162,7 @@ def other_sources(root, arch):
     """Sources the explorers use that are not on the policy map: crosswalk data and FICAM playbooks."""
     xw = json.loads((root / "data" / "crosswalks.json").read_text())
     out = [{"id": k, "kind": "Crosswalk source", "name": v["name"], "url": v["url"]} for k, v in xw["sources"].items()]
-    out += [{"id": k, "kind": "FICAM playbook", "name": n, "url": u} for k, (n, u) in arch["ficamPlaybooks"].items()]
+    out += [{"id": k, "kind": "FICAM playbook", "name": n, "url": u} for k, (n, u, *_) in arch["ficamPlaybooks"].items()]
     out.append({"id": "sp80053-oscal", "kind": "Control catalog", "name": "NIST SP 800-53 Rev. 5 OSCAL catalog (control titles for the OSCAL export)", "url": CATALOG})
     return out
 
@@ -223,7 +225,7 @@ def write_xlsx(out, T, counts):
         c = ws.cell(row=i, column=1, value=t); c.font = B if bold else F
     ws.column_dimensions["A"].width = 120
     fill = PatternFill("solid", fgColor="E9EAEC")
-    long_cols = {"Use case", "Title", "Identity resolution", "What it does", "Basis", "Reason", "Steps", "Outcome", "Evidence", "Milestone", "Defined in", "Actors", "Trigger", "Action", "FICAM services", "Driving references", "ZTMM 2.0"}
+    long_cols = {"Use case", "Title", "Identity resolution", "What it does", "Basis", "Reason", "Steps", "Outcome", "Evidence", "Milestone", "Defined in", "Actors", "Trigger", "Action", "FICAM services", "FICAM playbooks", "Driving references", "ZTMM 2.0"}
     for sheet, (head, rows) in T.items():
         ws = wb.create_sheet(sheet)
         ws.append(head); [ws.append(r) for r in rows]

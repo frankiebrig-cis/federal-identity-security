@@ -3,6 +3,11 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "area": "use-cases",
+   "change": "Linked the FICAM playbooks. The playbook list now matches idmanagement.gov/playbooks as of Dec 16, 2026 (10 playbooks with their latest update dates): added the Identity Fraud Detection, Delegated Digital Signature and Sign a Word Document for OFR playbooks, linked the Enterprise SSO playbook and ICAM Governance Framework v2.1 directly, and dropped the Digital Identity Risk Assessment playbook, which is no longer published (its page returns 404). 55 use cases now point to the playbook section that shows how to carry them out (for example AC-2(3) to ILM Stage 3, Deletion). The FICAM document and the FICAM framework items list every playbook with its use cases and components, and the use cases export has a FICAM playbooks column."
+  },
+  {
+   "date": "2026-12-16",
    "area": "site",
    "change": "Added a Data flow view to the Explorer: SP 800-207 Figure 2 drawn as a map, with the subject request going through the PEP to the policy engine and administrator, the data sources feeding the decision, and the decision returning to the PEP. Picking a use case draws its numbered path through the components; component badges count the use cases that touch them, and an active profile dims what doesn't apply. Linked from the home page, the role shortcuts and the profile page."
   },
