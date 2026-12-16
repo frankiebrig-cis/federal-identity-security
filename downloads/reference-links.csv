@@ -143,3 +143,5 @@ nspm19,"NSPM-19, Strengthening American Cybersecurity in the Era of Super Intell
 nspm19,"NSPM-19, Strengthening American Cybersecurity in the Era of Super Intelligence",Builds on,eo14434,"EO 14434, Era of Super Intelligence",Uses the Super Intelligence terminology EO 14434 set
 dfars,"DFARS 252.204-7012 + CMMC rules (32 CFR 170, 48 CFR)",Builds on,far204,FAR 52.204-21 Basic Safeguarding of Covered Contractor Information Systems,CMMC Level 1 (32 CFR 170.15) assesses the 15 FAR 52.204-21(b)(1) requirements
 sp172,SP 800-172 Rev 3 + 800-172A Rev 3,Amends or supersedes,sp172v1,SP 800-172 (Feb 2021),Rev 3 supersedes the Feb 2021 edition; CMMC Level 3 has not moved to it
+cnssi1253,"CNSSI 1253, Categorization and Control Selection for National Security Systems",Builds on,sp80053,"SP 800-53 Rev. 5, Release 5.2.0",Selects SP 800-53 Rev 5 controls into national security system baselines
+dodcsrg,DoD Cloud Service Provider SRG (Cloud Computing SRG) V1R7,Builds on,cnssi1253,"CNSSI 1253, Categorization and Control Selection for National Security Systems","Impact Levels 4, 5 and 6 add CNSSI 1253 baselines to FedRAMP"

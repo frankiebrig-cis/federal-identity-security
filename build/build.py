@@ -115,8 +115,10 @@ PROFILES = [  # first profiles (Frankie, Dec 16, 2026): the frameworks each star
                       "note": "CMMC Level 3 adds 24 SP 800-172 (Feb 2021) requirements on top of a final Level 2 (32 CFR 170.14(c)(4)), so Level 2 stays in."}},
      "optional": ["cmmc1", "r2", "cmmc", "cmmc3", "r3", "csf", "sp80063b"],
      "milestones": ["Contractors", "FCEB and contractors"]},
-    {"id": "dodc", "name": "DoD component", "who": "A DoD (DoW) component system: SP 800-53 under the DoD RMF, DoD zero trust and DoD ICAM",
-     "level": "dod", "defaults": ["sp80053", "dowzt", "dodztra", "dodicam", "dodfed", "sp800207"],
+    {"id": "dodc", "name": "DoD component", "who": "A DoD (DoW) component system: CNSSI 1253 baseline or cloud Impact Level, DoD zero trust and DoD ICAM",
+     "level": "dod",
+     "hosting": [["", "DoD-hosted: CNSSI 1253 categorization"], ["IL2", "Cloud IL2 (FedRAMP Moderate)"], ["IL4M", "Cloud IL4 on FedRAMP Moderate"],
+                 ["IL4H", "Cloud IL4 on FedRAMP High"], ["IL5", "Cloud IL5 (NSS)"], ["IL6", "Cloud IL6 (classified)"]], "defaults": ["sp80053", "dowzt", "dodztra", "dodicam", "dodfed", "sp800207"],
      "optional": ["sp80063", "sp80063a", "sp80063b", "sp80063c", "ztmm", "sp800207a", "sp1835", "ficam", "csf"],
      "milestones": ["DoW", "NSS", "All federal", "All federal (voluntary framework)", "All federal (voluntary)"]},
 ]
@@ -137,7 +139,7 @@ def profile_data(ref, arch, uc, CATS, M):
     for k in keys:
         if k not in cat or k not in M: continue
         n, items = cat[k]
-        FW.append([k, n, {i: [items[i].get("title", ""), "".join(items[i].get("baselines", [])) if k == "sp80053" else lvl(k, i), [x[0] for x in v]]
+        FW.append([k, n, {i: [items[i].get("title", ""), "|".join(["".join(items[i].get("baselines", [])), ",".join(items[i].get("cnssi1253", [])), ",".join(items[i].get("dodCloud", []))]) if k == "sp80053" else lvl(k, i), [x[0] for x in v]]
                           for i, v in M[k].items() if i in items}])
     docs = {d["id"]: d["n"] for d in ref["documents"]}
     return {"PROFILES": PROFILES, "FW": FW,

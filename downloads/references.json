@@ -2,7 +2,7 @@
  "$about": "Every reference document in the Federal Identity Security explorers, one joined record each: metadata, typed lineage (parents and children, each with its basis), identity themes, the control framework it sets, the architecture components that cite it, the use cases that rely on it and its dated milestones. Built from /data by build/build.py; do not edit by hand.",
  "site": "https://frankiebrig-cis.github.io/federal-identity-security/",
  "asOf": "2026-12-16",
- "count": 120,
+ "count": 122,
  "otherSources": [
   {
    "id": "sp171r3",
@@ -3152,6 +3152,12 @@
      "name": "IR 8605A, Controls for Securing Predictive SI Systems",
      "link": "Builds on",
      "basis": "Proposes a starting set of SP 800-53 controls for predictive SI systems"
+    },
+    {
+     "id": "cnssi1253",
+     "name": "CNSSI 1253, Categorization and Control Selection for National Security Systems",
+     "link": "Builds on",
+     "basis": "Selects SP 800-53 Rev 5 controls into national security system baselines"
     }
    ],
    "framework": {
@@ -6433,6 +6439,100 @@
      "dateSource": "Verified"
     }
    ]
+  },
+  {
+   "id": "cnssi1253",
+   "name": "CNSSI 1253, Categorization and Control Selection for National Security Systems",
+   "tier": "Directives and guidance",
+   "issuer": "CNSS",
+   "date": "July 29, 2022",
+   "issued": "2022-07-29",
+   "status": "Binding",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity",
+    "Zero trust"
+   ],
+   "summary": "Sets the SP 800-53 Rev 5 baselines for national security systems by confidentiality, integrity and availability (low, moderate, high), with CNSS-added controls marked +. DoDI 8510.01 makes it the DoD RMF categorization, and the Cloud SRG builds its Impact Levels on it.",
+   "sourceUrl": "https://www.cnss.gov/CNSS/issuances/Instructions.cfm",
+   "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/explore/#v=docs&sel=d:cnssi1253",
+   "identityThemes": [
+    {
+     "theme": "Govern accounts and access over time",
+     "note": "AC-2(4), (5), (7), (9), (12), (13) added at low, moderate and high"
+    },
+    {
+     "theme": "Authenticate with phishing-resistant credentials",
+     "note": "IA-2(5) and IA-2(6) added; IA-2(1) and (2) in every C and I baseline"
+    },
+    {
+     "theme": "Control privileged access",
+     "note": "AC-6 and its enhancements added at low; AC-6(8) at every level"
+    }
+   ],
+   "parents": [
+    {
+     "id": "sp80053",
+     "name": "SP 800-53 Rev. 5, Release 5.2.0",
+     "link": "Builds on",
+     "basis": "Selects SP 800-53 Rev 5 controls into national security system baselines"
+    }
+   ],
+   "children": [
+    {
+     "id": "dodcsrg",
+     "name": "DoD Cloud Service Provider SRG (Cloud Computing SRG) V1R7",
+     "link": "Builds on",
+     "basis": "Impact Levels 4, 5 and 6 add CNSSI 1253 baselines to FedRAMP"
+    }
+   ],
+   "framework": null,
+   "citedBy": [],
+   "useCases": [],
+   "milestones": []
+  },
+  {
+   "id": "dodcsrg",
+   "name": "DoD Cloud Service Provider SRG (Cloud Computing SRG) V1R7",
+   "tier": "Directives and guidance",
+   "issuer": "DISA (Dept. of War)",
+   "date": "June 30, 2026",
+   "issued": "2026-06-30",
+   "status": "Binding",
+   "identityCritical": true,
+   "rechecked": "2026-12-16",
+   "topics": [
+    "Identity",
+    "Zero trust",
+    "Supply chain"
+   ],
+   "summary": "Defines the DoW cloud Impact Levels: IL2 on FedRAMP Moderate; IL4 on FedRAMP Moderate or High plus CNSSI 1253 MMx or HHx; IL5 (NSS) and IL6 on FedRAMP High plus CNSSI 1253 HHx with its + controls. DISA's DoD SRG Control Crosswalk v1.0 lists the SP 800-53 controls per level.",
+   "sourceUrl": "https://www.cyber.mil/dccs/dccs-documents/",
+   "explorerUrl": "https://frankiebrig-cis.github.io/federal-identity-security/explore/#v=docs&sel=d:dodcsrg",
+   "identityThemes": [
+    {
+     "theme": "Govern accounts and access over time",
+     "note": "IL4 and up add CNSSI 1253 account management enhancements"
+    },
+    {
+     "theme": "Authenticate with phishing-resistant credentials",
+     "note": "IL5 and IL6 add IA-3(1) cryptographic bidirectional device authentication, a CNSSI 1253 + control"
+    }
+   ],
+   "parents": [
+    {
+     "id": "cnssi1253",
+     "name": "CNSSI 1253, Categorization and Control Selection for National Security Systems",
+     "link": "Builds on",
+     "basis": "Impact Levels 4, 5 and 6 add CNSSI 1253 baselines to FedRAMP"
+    }
+   ],
+   "children": [],
+   "framework": null,
+   "citedBy": [],
+   "useCases": [],
+   "milestones": []
   },
   {
    "id": "dodicamrd",

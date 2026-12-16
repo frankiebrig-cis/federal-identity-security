@@ -106,11 +106,13 @@ const DATA=/*@DATA@*/null;
 const $=id=>document.getElementById(id),e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const P=Object.fromEntries(DATA.PROFILES.map(p=>[p.id,p])),FW=Object.fromEntries(DATA.FW.map(f=>[f[0],f])),UC=DATA.UC,COMP=DATA.COMP;
 const THN=Object.fromEntries(DATA.THEMES),ORD=Object.fromEntries(DATA.THEMES.map((t,i)=>[t[0],i]));
-const S={p:"",lvl:"M",cl:"2",ial:2,aal:2,fal:2,fw:[]};
+const S={p:"",lvl:"M",cl:"2",il:"",nc:"M",ni:"M",na:"L",ial:2,aal:2,fal:2,fw:[]};
 const XN={sp80063a:"ial",sp80063b:"aal",sp80063c:"fal"};
 // SP 800-53: the impact level's SP 800-53B baseline; a control in no Low, Moderate or High baseline applies at every level (Frankie, Dec 16, 2026).
-// Only the civilian profile filters by baseline: the DoD profiles do not model CNSSI 1253 baselines, so every identity control applies.
-function applies(k,id){const it=FW[k][2][id];if(k==="sp80053")return P[S.p].level!=="impact"||!/[LMH]/.test(it[1])||it[1].includes(S.lvl);const x=XN[k];if(x&&it[1])return it[1]===S[x];return true}
+// DoD component: the CNSSI 1253 baselines for the chosen confidentiality, integrity and availability levels, or the cloud Impact Level's
+// controls (DISA SRG Control Crosswalk); a control in no CNSSI 1253 baseline, or no Impact Level, applies throughout by the same rule.
+function nssOK(v){const [,ns,il]=String(v||"").split("|");if(S.il)return !il||il.split(",").includes(S.il);const c=ns?ns.split(","):[];return !c.length||c.includes("C"+S.nc)||c.includes("I"+S.ni)||c.includes("A"+S.na)}
+function applies(k,id){const it=FW[k][2][id];if(k==="sp80053"){const lv=P[S.p].level,bl=String(it[1]).split("|")[0];if(lv==="impact")return !/[LMH]/.test(bl)||bl.includes(S.lvl);if(lv==="dod")return nssOK(it[1]);return true}const x=XN[k];if(x&&it[1])return it[1]===S[x];return true}
 function dflt(p){return p.levels?p.levels[S.cl].defaults:p.defaults}
 function opt(p){const d=dflt(p);return p.optional.filter(k=>!d.includes(k))}
 function items(k){return FW[k]?Object.keys(FW[k][2]).filter(i=>applies(k,i)):[]}
@@ -121,8 +123,8 @@ function renderLv(){const p=P[S.p];if(!p){$("s2").hidden=true;return}$("s2").hid
   $("lv").innerHTML=sel("lvl","Impact level (SP 800-53B baseline)",[["L","Low"],["M","Moderate"],["H","High"]],S.lvl)+sel("ial","Identity assurance (IAL)",[[1,"IAL1"],[2,"IAL2"],[3,"IAL3"]],S.ial)+sel("aal","Authentication assurance (AAL)",[[1,"AAL1"],[2,"AAL2"],[3,"AAL3"]],S.aal)+sel("fal","Federation assurance (FAL)",[[1,"FAL1"],[2,"FAL2"],[3,"FAL3"]],S.fal)}
  else if(p.levels){$("lvh").textContent=p.levels[S.cl].note+" Changing the level resets the frameworks to that level's set.";
   $("lv").innerHTML=sel("cl","CMMC level",Object.entries(p.levels).map(([k,v])=>[k,v.name]),S.cl)+sel("aal","If you add SP 800-63B: authentication assurance",[[1,"AAL1"],[2,"AAL2"],[3,"AAL3"]],S.aal)}
- else{$("lvh").textContent="Every SP 800-53 identity control applies: the CNSSI 1253 baselines DoD systems use are not modeled here. The assurance levels apply if you add the SP 800-63-4 volumes.";
-  $("lv").innerHTML=sel("ial","If you add SP 800-63A: identity assurance",[[1,"IAL1"],[2,"IAL2"],[3,"IAL3"]],S.ial)+sel("aal","If you add SP 800-63B: authentication assurance",[[1,"AAL1"],[2,"AAL2"],[3,"AAL3"]],S.aal)+sel("fal","If you add SP 800-63C: federation assurance",[[1,"FAL1"],[2,"FAL2"],[3,"FAL3"]],S.fal)}}
+ else{const lmh=[["L","Low"],["M","Moderate"],["H","High"]];$("lvh").textContent=S.il?"The DoD Cloud SRG sets the controls for each Impact Level; DISA's SRG Control Crosswalk lists them. IL2 is FedRAMP Moderate; IL4 adds CNSSI 1253 MMx or HHx; IL5 and IL6 add the CNSSI 1253 HHx + controls.":"CNSSI 1253 selects SP 800-53 controls by the system's confidentiality, integrity and availability impact (DoDI 8510.01). A control applies if any of the three baselines selects it. The assurance levels apply if you add the SP 800-63-4 volumes.";
+  $("lv").innerHTML=sel("il","Where the system runs",p.hosting,S.il)+(S.il?"":sel("nc","Confidentiality",lmh,S.nc)+sel("ni","Integrity",lmh,S.ni)+sel("na","Availability",lmh,S.na))+sel("ial","If you add SP 800-63A: identity assurance",[[1,"IAL1"],[2,"IAL2"],[3,"IAL3"]],S.ial)+sel("aal","If you add SP 800-63B: authentication assurance",[[1,"AAL1"],[2,"AAL2"],[3,"AAL3"]],S.aal)+sel("fal","If you add SP 800-63C: federation assurance",[[1,"FAL1"],[2,"FAL2"],[3,"FAL3"]],S.fal)}}
 function renderFws(){const p=P[S.p];if(!p){$("s3").hidden=true;return}$("s3").hidden=false;
  const row=k=>FW[k]?`<label><input type="checkbox" data-fw="${k}"${S.fw.includes(k)?" checked":""}> ${e(FW[k][1])}<span>${items(k).length}</span></label>`:"";
  $("fws").innerHTML=`<h3>For your profile</h3>${dflt(p).map(row).join("")}<h3>Optional</h3>${opt(p).map(row).join("")}`}
@@ -141,15 +143,15 @@ function render(){renderWho();renderLv();renderFws();const p=P[S.p];$("out").hid
  const up=ms.filter(m=>m[0]>=today);$("msh").textContent=`${up.length} upcoming and ${ms.length-up.length} past, for ${p.milestones.slice(0,3).join(", ")}${p.milestones.length>3?" and related scopes":""}.`;
  $("ms").tBodies[0].innerHTML=[...up,...ms.filter(m=>m[0]<today).reverse()].map(m=>`<tr class="${m[0]<today?"past":""}"><td class="d">${e(m[1]||m[0])}</td><td>${e(m[2])}</td><td>${e(m[4])}</td><td>${e(m[3])}</td></tr>`).join("");
  save()}
-function save(){const h=new URLSearchParams();if(S.p){h.set("p",S.p);if(S.p==="civ")h.set("lvl",S.lvl);if(P[S.p].levels)h.set("cl",S.cl);if(!P[S.p].levels){h.set("ial",S.ial);h.set("fal",S.fal)}h.set("aal",S.aal);h.set("fw",S.fw.join(","))}const s=h.toString();
+function save(){const h=new URLSearchParams();if(S.p){h.set("p",S.p);if(S.p==="civ")h.set("lvl",S.lvl);if(P[S.p].levels)h.set("cl",S.cl);if(P[S.p].hosting){if(S.il)h.set("il",S.il);else{h.set("nc",S.nc);h.set("ni",S.ni);h.set("na",S.na)}}if(!P[S.p].levels){h.set("ial",S.ial);h.set("fal",S.fal)}h.set("aal",S.aal);h.set("fw",S.fw.join(","))}const s=h.toString();
  {const x=new URLSearchParams(s);if(x.has("fw")){x.set("pfw",x.get("fw"));x.delete("fw")}const a=$("toex"),b=$("toex2");const href="../explore/"+(s?"#"+x:"");if(a)a.href=href;if(b)b.href=href}history.replaceState(null,"",s?"#"+s:location.pathname)}
-function load(){const h=new URLSearchParams(location.hash.slice(1));const p=h.get("p");if(!P[p])return;S.p=p;S.lvl=["L","M","H"].includes(h.get("lvl"))?h.get("lvl"):"M";S.cl=P[p].levels&&P[p].levels[h.get("cl")]?h.get("cl"):"2";["ial","aal","fal"].forEach(k=>{const v=+h.get(k);S[k]=[1,2,3].includes(v)?v:2});const f=h.get("fw");S.fw=f!==null?f.split(",").filter(k=>FW[k]):dflt(P[p]).filter(k=>FW[k])}
+function load(){const h=new URLSearchParams(location.hash.slice(1));const p=h.get("p");if(!P[p])return;S.p=p;S.lvl=["L","M","H"].includes(h.get("lvl"))?h.get("lvl"):"M";S.cl=P[p].levels&&P[p].levels[h.get("cl")]?h.get("cl"):"2";S.il=P[p].hosting&&P[p].hosting.some(x=>x[0]===h.get("il"))?h.get("il"):"";[["nc","M"],["ni","M"],["na","L"]].forEach(([k,d])=>{S[k]=["L","M","H"].includes(h.get(k))?h.get(k):d});["ial","aal","fal"].forEach(k=>{const v=+h.get(k);S[k]=[1,2,3].includes(v)?v:2});const f=h.get("fw");S.fw=f!==null?f.split(",").filter(k=>FW[k]):dflt(P[p]).filter(k=>FW[k])}
 $("who").addEventListener("click",ev=>{const b=ev.target.closest("[data-p]");if(!b)return;if(S.p!==b.dataset.p){S.p=b.dataset.p;S.fw=dflt(P[S.p]).filter(k=>FW[k])}render()});
-$("lv").addEventListener("change",ev=>{const t=ev.target;if(t.id==="cl"){S.cl=t.value;S.fw=dflt(P[S.p]).filter(k=>FW[k])}else if(t.id==="lvl"){S.lvl=t.value;const n={L:1,M:2,H:3}[t.value];S.ial=S.aal=S.fal=n}else if(["ial","aal","fal"].includes(t.id))S[t.id]=+t.value;render()});
+$("lv").addEventListener("change",ev=>{const t=ev.target;if(["il","nc","ni","na"].includes(t.id)){S[t.id]=t.value}else if(t.id==="cl"){S.cl=t.value;S.fw=dflt(P[S.p]).filter(k=>FW[k])}else if(t.id==="lvl"){S.lvl=t.value;const n={L:1,M:2,H:3}[t.value];S.ial=S.aal=S.fal=n}else if(["ial","aal","fal"].includes(t.id))S[t.id]=+t.value;render()});
 $("fws").addEventListener("change",ev=>{const k=ev.target.dataset.fw;if(!k)return;S.fw=ev.target.checked?[...S.fw,k]:S.fw.filter(x=>x!==k);const order=[...dflt(P[S.p]),...opt(P[S.p])];S.fw.sort((a,b)=>order.indexOf(a)-order.indexOf(b));render()});
 $("csv").addEventListener("click",()=>{const q=v=>`"${String(v).replace(/"/g,'""')}"`;const rows=[["Framework","Item","Title","Use case","Use case summary","Components"]];
  S.fw.filter(k=>FW[k]).forEach(k=>items(k).forEach(i=>{const it=FW[k][2][i];(it[2].length?it[2]:[""]).forEach(u=>rows.push([FW[k][1],i,it[0],u||"GAP",u?UC[u][0]:"",u?UC[u][2].map(c=>COMP[c][0]).join("; "):""]))}));
- const b=new Blob([rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`identity-profile-${S.p}${P[S.p].levels?"-l"+S.cl:""}.csv`;a.click();URL.revokeObjectURL(a.href)});
+ const b=new Blob([rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`identity-profile-${S.p}${P[S.p].levels?"-l"+S.cl:""}${P[S.p].hosting?"-"+(S.il||"cnssi-"+S.nc+S.ni+S.na).toLowerCase():""}.csv`;a.click();URL.revokeObjectURL(a.href)});
 $("copy").addEventListener("click",()=>{navigator.clipboard?.writeText(location.href).then(()=>$("copied").textContent="Link copied.",()=>$("copied").textContent="Copy the address from your browser bar.")});
 addEventListener("hashchange",()=>{load();render()});
 load();render();
