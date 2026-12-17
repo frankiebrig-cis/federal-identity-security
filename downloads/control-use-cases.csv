@@ -2,481 +2,481 @@ Framework,Item,Title,Use case,Use case summary
 SP 800-53 Rel. 5.2.0,AC-1,Policy and Procedures,AC-1,Set the access control policy the policy engine enforces
 SP 800-53 Rel. 5.2.0,AC-2,Account Management,AC-2,Manage every account from request to removal
 SP 800-53 Rel. 5.2.0,AC-2(1),Automated System Account Management,AC-2(1),"Automate joiner, mover and leaver changes"
-SP 800-53 Rel. 5.2.0,AC-2(2),Automated Temporary and Emergency Account Management,AC-2(3),"Disable accounts that expire, go unused or are no longer needed"
+SP 800-53 Rel. 5.2.0,AC-2(2),Automated Temporary and Emergency Account Management,AC-2(2),Remove temporary and emergency accounts automatically when their time is up
 SP 800-53 Rel. 5.2.0,AC-2(3),Disable Accounts,AC-2(3),"Disable accounts that expire, go unused or are no longer needed"
 SP 800-53 Rel. 5.2.0,AC-2(4),Automated Audit Actions,AC-2(1),"Automate joiner, mover and leaver changes"
-SP 800-53 Rel. 5.2.0,AC-2(5),Inactivity Logout,AC-12,End sessions when conditions are no longer met
-SP 800-53 Rel. 5.2.0,AC-2(6),Dynamic Privilege Management,AC-6,Grant only the access each identity needs
+SP 800-53 Rel. 5.2.0,AC-2(5),Inactivity Logout,AC-2(5),Require users to log out after the defined inactivity
+SP 800-53 Rel. 5.2.0,AC-2(6),Dynamic Privilege Management,AC-2(6),Adjust privileges dynamically
 SP 800-53 Rel. 5.2.0,AC-2(7),Privileged User Accounts,AC-2(7),Manage privileged accounts by role
-SP 800-53 Rel. 5.2.0,AC-2(8),Dynamic Account Management,AC-2(1),"Automate joiner, mover and leaver changes"
+SP 800-53 Rel. 5.2.0,AC-2(8),Dynamic Account Management,AC-2(8),"Create and remove accounts on demand, only for as long as a task needs them"
 SP 800-53 Rel. 5.2.0,AC-2(9),Restrictions on Use of Shared and Group Accounts,AC-2(9),End shared accounts for services and agents
-SP 800-53 Rel. 5.2.0,AC-2(11),Usage Conditions,AC-3,Enforce access decisions at every resource
+SP 800-53 Rel. 5.2.0,AC-2(11),Usage Conditions,AC-2(11),Enforce usage conditions on defined accounts
 SP 800-53 Rel. 5.2.0,AC-2(12),Account Monitoring for Atypical Usage,AC-2(12),Monitor accounts for atypical use
 SP 800-53 Rel. 5.2.0,AC-2(13),Disable Accounts for High-risk Individuals,AC-2(13),Disable accounts that pose high risk
 SP 800-53 Rel. 5.2.0,AC-3,Access Enforcement,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(2),Dual Authorization,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(3),Mandatory Access Control,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(4),Discretionary Access Control,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(5),Security-relevant Information,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(7),Role-based Access Control,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(8),Revocation of Access Authorizations,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(9),Controlled Release,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(10),Audited Override of Access Control Mechanisms,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(11),Restrict Access to Specific Information Types,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(12),Assert and Enforce Application Access,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(13),Attribute-based Access Control,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(14),Individual Access,AC-3,Enforce access decisions at every resource
-SP 800-53 Rel. 5.2.0,AC-3(15),Discretionary and Mandatory Access Control,AC-3,Enforce access decisions at every resource
+SP 800-53 Rel. 5.2.0,AC-3(2),Dual Authorization,AC-3(2),Require dual authorization for defined privileged actions
+SP 800-53 Rel. 5.2.0,AC-3(3),Mandatory Access Control,AC-3(3),Enforce mandatory access control policy
+SP 800-53 Rel. 5.2.0,AC-3(4),Discretionary Access Control,AC-3(4),Enforce discretionary access control policy
+SP 800-53 Rel. 5.2.0,AC-3(5),Security-relevant Information,AC-3(5),"Block access to security-relevant information except in secure, non-operable states"
+SP 800-53 Rel. 5.2.0,AC-3(7),Role-based Access Control,AC-3(7),Enforce role-based access control
+SP 800-53 Rel. 5.2.0,AC-3(8),Revocation of Access Authorizations,AC-3(8),Revoke access when subject or object attributes change
+SP 800-53 Rel. 5.2.0,AC-3(9),Controlled Release,AC-3(9),Release information outside the system only with defined controls
+SP 800-53 Rel. 5.2.0,AC-3(10),Audited Override of Access Control Mechanisms,AC-3(10),Allow audited override of access control in defined conditions
+SP 800-53 Rel. 5.2.0,AC-3(11),Restrict Access to Specific Information Types,AC-3(11),Restrict access to repositories holding defined information types
+SP 800-53 Rel. 5.2.0,AC-3(12),Assert and Enforce Application Access,AC-3(12),Require applications to declare and get approval for the access they need
+SP 800-53 Rel. 5.2.0,AC-3(13),Attribute-based Access Control,AC-3(13),Enforce attribute-based access control
+SP 800-53 Rel. 5.2.0,AC-3(14),Individual Access,AC-3(14),Let individuals access their own personally identifiable information
+SP 800-53 Rel. 5.2.0,AC-3(15),Discretionary and Mandatory Access Control,AC-3(15),Enforce mandatory and discretionary access control together
 SP 800-53 Rel. 5.2.0,AC-4,Information Flow Enforcement,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(1),Object Security and Privacy Attributes,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(2),Processing Domains,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(3),Dynamic Information Flow Control,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(4),Flow Control of Encrypted Information,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(5),Embedded Data Types,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(6),Metadata,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(7),One-way Flow Mechanisms,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(8),Security and Privacy Policy Filters,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(9),Human Reviews,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(10),Enable and Disable Security or Privacy Policy Filters,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(11),Configuration of Security or Privacy Policy Filters,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(12),Data Type Identifiers,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(13),Decomposition into Policy-relevant Subcomponents,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(14),Security or Privacy Policy Filter Constraints,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(15),Detection of Unsanctioned Information,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(17),Domain Authentication,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(19),Validation of Metadata,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(20),Approved Solutions,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(21),Physical or Logical Separation of Information Flows,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(22),Access Only,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(23),Modify Non-releasable Information,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(24),Internal Normalized Format,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(25),Data Sanitization,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(26),Audit Filtering Actions,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(27),Redundant/Independent Filtering Mechanisms,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(28),Linear Filter Pipelines,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(29),Filter Orchestration Engines,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(30),Filter Mechanisms Using Multiple Processes,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(31),Failed Content Transfer Prevention,AC-4,Control where information can flow
-SP 800-53 Rel. 5.2.0,AC-4(32),Process Requirements for Information Transfer,AC-4,Control where information can flow
+SP 800-53 Rel. 5.2.0,AC-4(1),Object Security and Privacy Attributes,AC-4(1),Base flow decisions on security and privacy attributes of objects
+SP 800-53 Rel. 5.2.0,AC-4(2),Processing Domains,AC-4(2),Use protected processing domains to enforce flow control
+SP 800-53 Rel. 5.2.0,AC-4(3),Dynamic Information Flow Control,AC-4(3),Enforce flow control policies dynamically
+SP 800-53 Rel. 5.2.0,AC-4(4),Flow Control of Encrypted Information,AC-4(4),Stop encrypted information from bypassing flow controls
+SP 800-53 Rel. 5.2.0,AC-4(5),Embedded Data Types,AC-4(5),Limit embedding of data types within other data types
+SP 800-53 Rel. 5.2.0,AC-4(6),Metadata,AC-4(6),Enforce flow control based on metadata
+SP 800-53 Rel. 5.2.0,AC-4(7),One-way Flow Mechanisms,AC-4(7),Enforce one-way flows with hardware
+SP 800-53 Rel. 5.2.0,AC-4(8),Security and Privacy Policy Filters,AC-4(8),Use security and privacy policy filters on flows
+SP 800-53 Rel. 5.2.0,AC-4(9),Human Reviews,AC-4(9),Require human review for defined flows
+SP 800-53 Rel. 5.2.0,AC-4(10),Enable and Disable Security or Privacy Policy Filters,AC-4(10),Let privileged administrators enable and disable policy filters
+SP 800-53 Rel. 5.2.0,AC-4(11),Configuration of Security or Privacy Policy Filters,AC-4(11),Let privileged administrators configure policy filters
+SP 800-53 Rel. 5.2.0,AC-4(12),Data Type Identifiers,AC-4(12),Use data type identifiers when transferring between security domains
+SP 800-53 Rel. 5.2.0,AC-4(13),Decomposition into Policy-relevant Subcomponents,AC-4(13),Decompose information into policy-relevant parts for cross-domain transfer
+SP 800-53 Rel. 5.2.0,AC-4(14),Security or Privacy Policy Filter Constraints,AC-4(14),Use filters requiring fully enumerated formats for cross-domain transfer
+SP 800-53 Rel. 5.2.0,AC-4(15),Detection of Unsanctioned Information,AC-4(15),Detect and block unsanctioned information in cross-domain transfer
+SP 800-53 Rel. 5.2.0,AC-4(17),Domain Authentication,AC-4(17),Authenticate source and destination points for information transfer
+SP 800-53 Rel. 5.2.0,AC-4(19),Validation of Metadata,AC-4(19),Filter metadata in cross-domain transfer
+SP 800-53 Rel. 5.2.0,AC-4(20),Approved Solutions,AC-4(20),Use approved cross-domain solutions
+SP 800-53 Rel. 5.2.0,AC-4(21),Physical or Logical Separation of Information Flows,AC-4(21),Separate information flows physically or logically
+SP 800-53 Rel. 5.2.0,AC-4(22),Access Only,AC-4(22),Give one device access to several security domains without flow between them
+SP 800-53 Rel. 5.2.0,AC-4(23),Modify Non-releasable Information,AC-4(23),Modify non-releasable information in cross-domain transfer
+SP 800-53 Rel. 5.2.0,AC-4(24),Internal Normalized Format,AC-4(24),Normalize and regenerate data crossing security domains
+SP 800-53 Rel. 5.2.0,AC-4(25),Data Sanitization,AC-4(25),Sanitize data crossing security domains
+SP 800-53 Rel. 5.2.0,AC-4(26),Audit Filtering Actions,AC-4(26),Audit content filtering in cross-domain transfer
+SP 800-53 Rel. 5.2.0,AC-4(27),Redundant/Independent Filtering Mechanisms,AC-4(27),"Use redundant, independent filters for each data type"
+SP 800-53 Rel. 5.2.0,AC-4(28),Linear Filter Pipelines,AC-4(28),Use linear filter pipelines enforced by access control
+SP 800-53 Rel. 5.2.0,AC-4(29),Filter Orchestration Engines,AC-4(29),Orchestrate filters so they complete correctly and in order
+SP 800-53 Rel. 5.2.0,AC-4(30),Filter Mechanisms Using Multiple Processes,AC-4(30),Run filtering mechanisms in multiple processes
+SP 800-53 Rel. 5.2.0,AC-4(31),Failed Content Transfer Prevention,AC-4(31),Stop failed content from reaching the receiving domain
+SP 800-53 Rel. 5.2.0,AC-4(32),Process Requirements for Information Transfer,AC-4(32),Control how the transfer process moves information between filter pipelines
 SP 800-53 Rel. 5.2.0,AC-5,Separation of Duties,AC-5,Separate duties that should not sit with one person
 SP 800-53 Rel. 5.2.0,AC-6,Least Privilege,AC-6,Grant only the access each identity needs
-SP 800-53 Rel. 5.2.0,AC-6(1),Authorize Access to Security Functions,AC-6(5),Limit privileged accounts to defined roles
+SP 800-53 Rel. 5.2.0,AC-6(1),Authorize Access to Security Functions,AC-6(1),Authorize access to security functions and security information
 SP 800-53 Rel. 5.2.0,AC-6(2),Non-privileged Access for Nonsecurity Functions,AC-6(2),Use separate accounts for administration
-SP 800-53 Rel. 5.2.0,AC-6(3),Network Access to Privileged Commands,AC-6(2),Use separate accounts for administration
-SP 800-53 Rel. 5.2.0,AC-6(4),Separate Processing Domains,SC-39,Keep each process in its own execution domain
+SP 800-53 Rel. 5.2.0,AC-6(3),Network Access to Privileged Commands,AC-6(3),Allow network access to privileged commands only for compelling needs
+SP 800-53 Rel. 5.2.0,AC-6(4),Separate Processing Domains,AC-6(4),Use separate processing domains for finer-grained privileges
 SP 800-53 Rel. 5.2.0,AC-6(5),Privileged Accounts,AC-6(5),Limit privileged accounts to defined roles
-SP 800-53 Rel. 5.2.0,AC-6(6),Privileged Access by Non-organizational Users,AC-6(5),Limit privileged accounts to defined roles
+SP 800-53 Rel. 5.2.0,AC-6(6),Privileged Access by Non-organizational Users,AC-6(6),Prohibit privileged access by non-organizational users
 SP 800-53 Rel. 5.2.0,AC-6(7),Review of User Privileges,AC-6(7),Review user privileges on a schedule
-SP 800-53 Rel. 5.2.0,AC-6(8),Privilege Levels for Code Execution,AC-6,Grant only the access each identity needs
+SP 800-53 Rel. 5.2.0,AC-6(8),Privilege Levels for Code Execution,AC-6(8),Stop software from running with more privilege than its user
 SP 800-53 Rel. 5.2.0,AC-6(9),Log Use of Privileged Functions,AC-6(9),Log every use of privileged functions
-SP 800-53 Rel. 5.2.0,AC-6(10),Prohibit Non-privileged Users from Executing Privileged Functions,AC-6(5),Limit privileged accounts to defined roles
+SP 800-53 Rel. 5.2.0,AC-6(10),Prohibit Non-privileged Users from Executing Privileged Functions,AC-6(10),Prevent non-privileged users from running privileged functions
 SP 800-53 Rel. 5.2.0,AC-7,Unsuccessful Logon Attempts,AC-7,Limit repeated failed sign-in attempts
-SP 800-53 Rel. 5.2.0,AC-7(2),Purge or Wipe Mobile Device,AC-7,Limit repeated failed sign-in attempts
-SP 800-53 Rel. 5.2.0,AC-7(3),Biometric Attempt Limiting,AC-7,Limit repeated failed sign-in attempts
-SP 800-53 Rel. 5.2.0,AC-7(4),Use of Alternate Authentication Factor,AC-7,Limit repeated failed sign-in attempts
+SP 800-53 Rel. 5.2.0,AC-7(2),Purge or Wipe Mobile Device,AC-7(2),Wipe a mobile device after too many failed unlocks
+SP 800-53 Rel. 5.2.0,AC-7(3),Biometric Attempt Limiting,AC-7(3),Limit failed biometric attempts
+SP 800-53 Rel. 5.2.0,AC-7(4),Use of Alternate Authentication Factor,AC-7(4),"Allow a different factor after too many failed attempts, with its own limit"
 SP 800-53 Rel. 5.2.0,AC-8,System Use Notification,AC-8,Show the system use notice before sign-in
 SP 800-53 Rel. 5.2.0,AC-9,Previous Logon Notification,AC-9,Tell users when they last signed in
 SP 800-53 Rel. 5.2.0,AC-9(1),Unsuccessful Logons,AC-9,Tell users when they last signed in
-SP 800-53 Rel. 5.2.0,AC-9(2),Successful and Unsuccessful Logons,AC-9,Tell users when they last signed in
-SP 800-53 Rel. 5.2.0,AC-9(3),Notification of Account Changes,AC-9,Tell users when they last signed in
-SP 800-53 Rel. 5.2.0,AC-9(4),Additional Logon Information,AC-9,Tell users when they last signed in
+SP 800-53 Rel. 5.2.0,AC-9(2),Successful and Unsuccessful Logons,AC-9(2),Tell users how many sign-ins succeeded or failed in a period
+SP 800-53 Rel. 5.2.0,AC-9(3),Notification of Account Changes,AC-9(3),Tell users about changes to their account's security settings
+SP 800-53 Rel. 5.2.0,AC-9(4),Additional Logon Information,AC-9(4),Show users other defined information at sign-in
 SP 800-53 Rel. 5.2.0,AC-10,Concurrent Session Control,AC-10,Limit how many sessions one account can hold at once
 SP 800-53 Rel. 5.2.0,AC-11,Device Lock,AC-11,Lock an unattended device and require sign-in to unlock
 SP 800-53 Rel. 5.2.0,AC-11(1),Pattern-hiding Displays,AC-11,Lock an unattended device and require sign-in to unlock
 SP 800-53 Rel. 5.2.0,AC-12,Session Termination,AC-12,End sessions when conditions are no longer met
-SP 800-53 Rel. 5.2.0,AC-12(1),User-initiated Logouts,AC-12,End sessions when conditions are no longer met
-SP 800-53 Rel. 5.2.0,AC-12(2),Termination Message,AC-12,End sessions when conditions are no longer met
-SP 800-53 Rel. 5.2.0,AC-12(3),Timeout Warning Message,AC-12,End sessions when conditions are no longer met
+SP 800-53 Rel. 5.2.0,AC-12(1),User-initiated Logouts,AC-12(1),Give users a logout option for authenticated sessions
+SP 800-53 Rel. 5.2.0,AC-12(2),Termination Message,AC-12(2),Show a message confirming logout
+SP 800-53 Rel. 5.2.0,AC-12(3),Timeout Warning Message,AC-12(3),Warn users before a session times out
 SP 800-53 Rel. 5.2.0,AC-14,Permitted Actions Without Identification or Authentication,AC-14,Decide what anyone can do without signing in
 SP 800-53 Rel. 5.2.0,AC-16,Security and Privacy Attributes,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(1),Dynamic Attribute Association,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(2),Attribute Value Changes by Authorized Individuals,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(3),Maintenance of Attribute Associations by System,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(4),Association of Attributes by Authorized Individuals,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(5),Attribute Displays on Objects to Be Output,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(6),Maintenance of Attribute Association,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(7),Consistent Attribute Interpretation,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(8),Association Techniques and Technologies,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(9),Attribute Reassignment — Regrading Mechanisms,AC-16,Attach attributes that access rules can use
-SP 800-53 Rel. 5.2.0,AC-16(10),Attribute Configuration by Authorized Individuals,AC-16,Attach attributes that access rules can use
+SP 800-53 Rel. 5.2.0,AC-16(1),Dynamic Attribute Association,AC-16(1),Associate attributes dynamically as information is created and combined
+SP 800-53 Rel. 5.2.0,AC-16(2),Attribute Value Changes by Authorized Individuals,AC-16(2),Let only authorized individuals change attribute values
+SP 800-53 Rel. 5.2.0,AC-16(3),Maintenance of Attribute Associations by System,AC-16(3),Have the system maintain attribute associations and their integrity
+SP 800-53 Rel. 5.2.0,AC-16(4),Association of Attributes by Authorized Individuals,AC-16(4),Let authorized individuals associate attributes with objects
+SP 800-53 Rel. 5.2.0,AC-16(5),Attribute Displays on Objects to Be Output,AC-16(5),Show security and privacy markings on output
+SP 800-53 Rel. 5.2.0,AC-16(6),Maintenance of Attribute Association,AC-16(6),Require personnel to associate and maintain attributes
+SP 800-53 Rel. 5.2.0,AC-16(7),Consistent Attribute Interpretation,AC-16(7),Interpret attributes the same way across distributed components
+SP 800-53 Rel. 5.2.0,AC-16(8),Association Techniques and Technologies,AC-16(8),Use defined techniques to associate attributes with information
+SP 800-53 Rel. 5.2.0,AC-16(9),Attribute Reassignment — Regrading Mechanisms,AC-16(9),Change attributes only through validated regrading mechanisms
+SP 800-53 Rel. 5.2.0,AC-16(10),Attribute Configuration by Authorized Individuals,AC-16(10),Let authorized individuals define attribute types and values
 SP 800-53 Rel. 5.2.0,AC-17,Remote Access,AC-17,Control remote access without a VPN-only perimeter
-SP 800-53 Rel. 5.2.0,AC-17(1),Monitoring and Control,AC-17,Control remote access without a VPN-only perimeter
-SP 800-53 Rel. 5.2.0,AC-17(2),Protection of Confidentiality and Integrity Using Encryption,AC-17,Control remote access without a VPN-only perimeter
-SP 800-53 Rel. 5.2.0,AC-17(3),Managed Access Control Points,AC-17,Control remote access without a VPN-only perimeter
-SP 800-53 Rel. 5.2.0,AC-17(4),Privileged Commands and Access,AC-17,Control remote access without a VPN-only perimeter
-SP 800-53 Rel. 5.2.0,AC-17(6),Protection of Mechanism Information,AC-17,Control remote access without a VPN-only perimeter
-SP 800-53 Rel. 5.2.0,AC-17(9),Disconnect or Disable Access,AC-17,Control remote access without a VPN-only perimeter
-SP 800-53 Rel. 5.2.0,AC-17(10),Authenticate Remote Commands,AC-17,Control remote access without a VPN-only perimeter
+SP 800-53 Rel. 5.2.0,AC-17(1),Monitoring and Control,AC-17(1),Monitor and control remote access methods automatically
+SP 800-53 Rel. 5.2.0,AC-17(2),Protection of Confidentiality and Integrity Using Encryption,AC-17(2),Encrypt remote access sessions
+SP 800-53 Rel. 5.2.0,AC-17(3),Managed Access Control Points,AC-17(3),Route remote access through managed access points
+SP 800-53 Rel. 5.2.0,AC-17(4),Privileged Commands and Access,AC-17(4),Allow privileged commands over remote access only for documented needs
+SP 800-53 Rel. 5.2.0,AC-17(6),Protection of Mechanism Information,AC-17(6),Protect information about remote access mechanisms
+SP 800-53 Rel. 5.2.0,AC-17(9),Disconnect or Disable Access,AC-17(9),Disconnect or disable remote access quickly
+SP 800-53 Rel. 5.2.0,AC-17(10),Authenticate Remote Commands,AC-17(10),Authenticate remote commands
 SP 800-53 Rel. 5.2.0,AC-18,Wireless Access,AC-18,"Allow wireless connections only for authenticated, authorized devices and users"
-SP 800-53 Rel. 5.2.0,AC-18(1),Authentication and Encryption,AC-18,"Allow wireless connections only for authenticated, authorized devices and users"
-SP 800-53 Rel. 5.2.0,AC-18(3),Disable Wireless Networking,AC-18,"Allow wireless connections only for authenticated, authorized devices and users"
-SP 800-53 Rel. 5.2.0,AC-18(4),Restrict Configurations by Users,AC-18,"Allow wireless connections only for authenticated, authorized devices and users"
-SP 800-53 Rel. 5.2.0,AC-18(5),Antennas and Transmission Power Levels,AC-18,"Allow wireless connections only for authenticated, authorized devices and users"
+SP 800-53 Rel. 5.2.0,AC-18(1),Authentication and Encryption,AC-18(1),Require authentication and encryption for wireless access
+SP 800-53 Rel. 5.2.0,AC-18(3),Disable Wireless Networking,AC-18(3),Disable embedded wireless where it isn't needed
+SP 800-53 Rel. 5.2.0,AC-18(4),Restrict Configurations by Users,AC-18(4),Authorize who may configure wireless networking
+SP 800-53 Rel. 5.2.0,AC-18(5),Antennas and Transmission Power Levels,AC-18(5),Set antennas and power so wireless doesn't reach beyond agency boundaries
 SP 800-53 Rel. 5.2.0,AC-19,Access Control for Mobile Devices,AC-19,Allow mobile devices only when they meet policy
-SP 800-53 Rel. 5.2.0,AC-19(4),Restrictions for Classified Information,AC-19,Allow mobile devices only when they meet policy
-SP 800-53 Rel. 5.2.0,AC-19(5),Full Device or Container-based Encryption,AC-19,Allow mobile devices only when they meet policy
+SP 800-53 Rel. 5.2.0,AC-19(4),Restrictions for Classified Information,AC-19(4),Keep unclassified mobile devices out of classified facilities unless the authorizing official permits
+SP 800-53 Rel. 5.2.0,AC-19(5),Full Device or Container-based Encryption,AC-19(5),Encrypt mobile devices or their work containers
 SP 800-53 Rel. 5.2.0,AC-20,Use of External Systems,AC-20,Govern access from systems the agency does not own or manage
-SP 800-53 Rel. 5.2.0,AC-20(1),Limits on Authorized Use,AC-20,Govern access from systems the agency does not own or manage
-SP 800-53 Rel. 5.2.0,AC-20(2),Portable Storage Devices — Restricted Use,AC-20,Govern access from systems the agency does not own or manage
-SP 800-53 Rel. 5.2.0,AC-20(3),Non-organizationally Owned Systems — Restricted Use,AC-20,Govern access from systems the agency does not own or manage
-SP 800-53 Rel. 5.2.0,AC-20(4),Network Accessible Storage Devices — Prohibited Use,AC-20,Govern access from systems the agency does not own or manage
-SP 800-53 Rel. 5.2.0,AC-20(5),Portable Storage Devices — Prohibited Use,AC-20,Govern access from systems the agency does not own or manage
-SP 800-53 Rel. 5.2.0,AC-21,Information Sharing,PT-3,Collect and share only the identity data each purpose needs
-SP 800-53 Rel. 5.2.0,AC-21(1),Automated Decision Support,PT-3,Collect and share only the identity data each purpose needs
-SP 800-53 Rel. 5.2.0,AC-21(2),Information Search and Retrieval,PT-3,Collect and share only the identity data each purpose needs
+SP 800-53 Rel. 5.2.0,AC-20(1),Limits on Authorized Use,AC-20(1),Allow use of external systems only after verifying their controls or agreements
+SP 800-53 Rel. 5.2.0,AC-20(2),Portable Storage Devices — Restricted Use,AC-20(2),Restrict use of agency portable storage on external systems
+SP 800-53 Rel. 5.2.0,AC-20(3),Non-organizationally Owned Systems — Restricted Use,AC-20(3),Restrict use of non-agency-owned systems for agency information
+SP 800-53 Rel. 5.2.0,AC-20(4),Network Accessible Storage Devices — Prohibited Use,AC-20(4),Prohibit network storage devices in external systems
+SP 800-53 Rel. 5.2.0,AC-20(5),Portable Storage Devices — Prohibited Use,AC-20(5),Prohibit agency portable storage on external systems
+SP 800-53 Rel. 5.2.0,AC-21,Information Sharing,AC-21,Check sharing partners' authorizations before sharing information
+SP 800-53 Rel. 5.2.0,AC-21(1),Automated Decision Support,AC-21(1),Enforce information-sharing decisions automatically
+SP 800-53 Rel. 5.2.0,AC-21(2),Information Search and Retrieval,AC-21(2),Enforce sharing restrictions in search and retrieval services
 SP 800-53 Rel. 5.2.0,AC-22,Publicly Accessible Content,AC-22,"Control who can post to public systems, and check what is posted"
-SP 800-53 Rel. 5.2.0,AC-23,Data Mining Protection,AU-13,Watch for agency information disclosed outside the agency
+SP 800-53 Rel. 5.2.0,AC-23,Data Mining Protection,AC-23,Detect and protect against unauthorized data mining
 SP 800-53 Rel. 5.2.0,AC-24,Access Control Decisions,AC-24,"Decide each agent tool call, not just the session"
-SP 800-53 Rel. 5.2.0,AC-24(1),Transmit Access Authorization Information,AC-24,"Decide each agent tool call, not just the session"
-SP 800-53 Rel. 5.2.0,AC-24(2),No User or Process Identity,AC-24,"Decide each agent tool call, not just the session"
-SP 800-53 Rel. 5.2.0,AC-25,Reference Monitor,AC-3,Enforce access decisions at every resource
+SP 800-53 Rel. 5.2.0,AC-24(1),Transmit Access Authorization Information,AC-24(1),Send access authorization information securely to enforcing systems
+SP 800-53 Rel. 5.2.0,AC-24(2),No User or Process Identity,AC-24(2),Make access decisions from attributes without user or process identity
+SP 800-53 Rel. 5.2.0,AC-25,Reference Monitor,AC-25,"Use a tamperproof, always-invoked reference monitor for access decisions"
 SP 800-53 Rel. 5.2.0,AU-2,Event Logging,AU-2,Decide which identity events to log
 SP 800-53 Rel. 5.2.0,AU-3,Content of Audit Records,AU-3,"Make every log record answer who, what, when and where"
-SP 800-53 Rel. 5.2.0,AU-3(1),Additional Audit Information,AU-3,"Make every log record answer who, what, when and where"
-SP 800-53 Rel. 5.2.0,AU-3(3),Limit Personally Identifiable Information Elements,AU-3,"Make every log record answer who, what, when and where"
+SP 800-53 Rel. 5.2.0,AU-3(1),Additional Audit Information,AU-3(1),Add the agency-defined extra fields to audit records
+SP 800-53 Rel. 5.2.0,AU-3(3),Limit Personally Identifiable Information Elements,AU-3(3),Limit personal information in audit records
 SP 800-53 Rel. 5.2.0,AU-6,"Audit Record Review, Analysis, and Reporting",AU-6,Review and analyze identity activity
-SP 800-53 Rel. 5.2.0,AU-6(1),Automated Process Integration,AU-6,Review and analyze identity activity
+SP 800-53 Rel. 5.2.0,AU-6(1),Automated Process Integration,AU-6(1),"Integrate audit review, analysis and reporting with automation"
 SP 800-53 Rel. 5.2.0,AU-6(3),Correlate Audit Record Repositories,AU-6(3),Correlate logs across repositories
-SP 800-53 Rel. 5.2.0,AU-6(4),Central Review and Analysis,AU-6,Review and analyze identity activity
-SP 800-53 Rel. 5.2.0,AU-6(5),Integrated Analysis of Audit Records,AU-6,Review and analyze identity activity
-SP 800-53 Rel. 5.2.0,AU-6(6),Correlation with Physical Monitoring,AU-6,Review and analyze identity activity
-SP 800-53 Rel. 5.2.0,AU-6(7),Permitted Actions,AU-6,Review and analyze identity activity
-SP 800-53 Rel. 5.2.0,AU-6(8),Full Text Analysis of Privileged Commands,AU-6,Review and analyze identity activity
-SP 800-53 Rel. 5.2.0,AU-6(9),Correlation with Information from Nontechnical Sources,AU-6,Review and analyze identity activity
+SP 800-53 Rel. 5.2.0,AU-6(4),Central Review and Analysis,AU-6(4),Review and analyze audit records centrally
+SP 800-53 Rel. 5.2.0,AU-6(5),Integrated Analysis of Audit Records,AU-6(5),"Combine audit analysis with scanning, performance and monitoring data"
+SP 800-53 Rel. 5.2.0,AU-6(6),Correlation with Physical Monitoring,AU-6(6),Correlate audit records with physical access monitoring
+SP 800-53 Rel. 5.2.0,AU-6(7),Permitted Actions,AU-6(7),"Specify what each process, role or user may do with audit information"
+SP 800-53 Rel. 5.2.0,AU-6(8),Full Text Analysis of Privileged Commands,AU-6(8),Analyze logged privileged commands in a separate dedicated system
+SP 800-53 Rel. 5.2.0,AU-6(9),Correlation with Information from Nontechnical Sources,AU-6(9),Correlate audit records with nontechnical sources
 SP 800-53 Rel. 5.2.0,AU-7,Audit Record Reduction and Report Generation,AU-7,Reduce audit records into reports investigators can use
 SP 800-53 Rel. 5.2.0,AU-7(1),Automatic Processing,AU-7,Reduce audit records into reports investigators can use
 SP 800-53 Rel. 5.2.0,AU-11,Audit Record Retention,AU-11,Retain logs as long as policy requires
-SP 800-53 Rel. 5.2.0,AU-11(1),Long-term Retrieval Capability,AU-11,Retain logs as long as policy requires
+SP 800-53 Rel. 5.2.0,AU-11(1),Long-term Retrieval Capability,AU-11(1),Keep long-term audit records retrievable
 SP 800-53 Rel. 5.2.0,AU-12,Audit Record Generation,AU-12,Generate audit records in every component
-SP 800-53 Rel. 5.2.0,AU-12(1),System-wide and Time-correlated Audit Trail,AU-12,Generate audit records in every component
-SP 800-53 Rel. 5.2.0,AU-12(2),Standardized Formats,AU-12,Generate audit records in every component
-SP 800-53 Rel. 5.2.0,AU-12(3),Changes by Authorized Individuals,AU-12,Generate audit records in every component
-SP 800-53 Rel. 5.2.0,AU-12(4),Query Parameter Audits of Personally Identifiable Information,AU-12,Generate audit records in every component
+SP 800-53 Rel. 5.2.0,AU-12(1),System-wide and Time-correlated Audit Trail,AU-12(1),"Compile a system-wide, time-correlated audit trail"
+SP 800-53 Rel. 5.2.0,AU-12(2),Standardized Formats,AU-12(2),Produce the audit trail in a standardized format
+SP 800-53 Rel. 5.2.0,AU-12(3),Changes by Authorized Individuals,AU-12(3),Let authorized individuals change what is logged within a set time
+SP 800-53 Rel. 5.2.0,AU-12(4),Query Parameter Audits of Personally Identifiable Information,AU-12(4),Audit the parameters of queries against personal information
 SP 800-53 Rel. 5.2.0,AU-13,Monitoring for Information Disclosure,AU-13,Watch for agency information disclosed outside the agency
-SP 800-53 Rel. 5.2.0,AU-13(1),Use of Automated Tools,AU-13,Watch for agency information disclosed outside the agency
-SP 800-53 Rel. 5.2.0,AU-13(2),Review of Monitored Sites,AU-13,Watch for agency information disclosed outside the agency
-SP 800-53 Rel. 5.2.0,AU-13(3),Unauthorized Replication of Information,AU-13,Watch for agency information disclosed outside the agency
+SP 800-53 Rel. 5.2.0,AU-13(1),Use of Automated Tools,AU-13(1),Monitor open-source sites with automated tools
+SP 800-53 Rel. 5.2.0,AU-13(2),Review of Monitored Sites,AU-13(2),Review the list of monitored open-source sites
+SP 800-53 Rel. 5.2.0,AU-13(3),Unauthorized Replication of Information,AU-13(3),Detect unauthorized replication of agency information
 SP 800-53 Rel. 5.2.0,CA-2,Control Assessments,CA-2,Assess whether zero trust controls work as intended
-SP 800-53 Rel. 5.2.0,CA-2(1),Independent Assessors,CA-2,Assess whether zero trust controls work as intended
-SP 800-53 Rel. 5.2.0,CA-2(2),Specialized Assessments,CA-2,Assess whether zero trust controls work as intended
-SP 800-53 Rel. 5.2.0,CA-2(3),Leveraging Results from External Organizations,CA-2,Assess whether zero trust controls work as intended
+SP 800-53 Rel. 5.2.0,CA-2(1),Independent Assessors,CA-2(1),Use independent assessors for control assessments
+SP 800-53 Rel. 5.2.0,CA-2(2),Specialized Assessments,CA-2(2),Include specialized assessments such as testing and red teaming
+SP 800-53 Rel. 5.2.0,CA-2(3),Leveraging Results from External Organizations,CA-2(3),Use assessments done by external organizations when they meet requirements
 SP 800-53 Rel. 5.2.0,CA-3,Information Exchange,CA-3,Approve and record every federation trust agreement
-SP 800-53 Rel. 5.2.0,CA-3(6),Transfer Authorizations,CA-3,Approve and record every federation trust agreement
-SP 800-53 Rel. 5.2.0,CA-3(7),Transitive Information Exchanges,CA-3,Approve and record every federation trust agreement
+SP 800-53 Rel. 5.2.0,CA-3(6),Transfer Authorizations,CA-3(6),Verify transfer authorizations before accepting data from interconnected systems
+SP 800-53 Rel. 5.2.0,CA-3(7),Transitive Information Exchanges,CA-3(7),Identify downstream information exchanges and stop them when controls can't be verified
 SP 800-53 Rel. 5.2.0,CA-7,Continuous Monitoring,CA-7,Monitor controls continuously
-SP 800-53 Rel. 5.2.0,CA-7(1),Independent Assessment,CA-7,Monitor controls continuously
-SP 800-53 Rel. 5.2.0,CA-7(3),Trend Analyses,CA-7,Monitor controls continuously
-SP 800-53 Rel. 5.2.0,CA-7(4),Risk Monitoring,CA-7,Monitor controls continuously
-SP 800-53 Rel. 5.2.0,CA-7(5),Consistency Analysis,CA-7,Monitor controls continuously
-SP 800-53 Rel. 5.2.0,CA-7(6),Automation Support for Monitoring,CA-7,Monitor controls continuously
+SP 800-53 Rel. 5.2.0,CA-7(1),Independent Assessment,CA-7(1),Use independent assessors for continuous monitoring
+SP 800-53 Rel. 5.2.0,CA-7(3),Trend Analyses,CA-7(3),Use trend analysis to adjust continuous monitoring
+SP 800-53 Rel. 5.2.0,CA-7(4),Risk Monitoring,CA-7(4),Make risk monitoring part of continuous monitoring
+SP 800-53 Rel. 5.2.0,CA-7(5),Consistency Analysis,CA-7(5),Check that controls operate consistently with policy
+SP 800-53 Rel. 5.2.0,CA-7(6),Automation Support for Monitoring,CA-7(6),"Keep monitoring results accurate, current and available with automation"
 SP 800-53 Rel. 5.2.0,CM-2,Baseline Configuration,CM-2,Maintain baseline configurations
-SP 800-53 Rel. 5.2.0,CM-2(2),Automation Support for Accuracy and Currency,CM-2,Maintain baseline configurations
-SP 800-53 Rel. 5.2.0,CM-2(3),Retention of Previous Configurations,CM-2,Maintain baseline configurations
-SP 800-53 Rel. 5.2.0,CM-2(6),Development and Test Environments,CM-2,Maintain baseline configurations
-SP 800-53 Rel. 5.2.0,CM-2(7),Configure Systems and Components for High-risk Areas,CM-2,Maintain baseline configurations
+SP 800-53 Rel. 5.2.0,CM-2(2),Automation Support for Accuracy and Currency,CM-2(2),Keep baselines accurate and current with automation
+SP 800-53 Rel. 5.2.0,CM-2(3),Retention of Previous Configurations,CM-2(3),Retain previous baselines for rollback
+SP 800-53 Rel. 5.2.0,CM-2(6),Development and Test Environments,CM-2(6),Keep separate baselines for development and test
+SP 800-53 Rel. 5.2.0,CM-2(7),Configure Systems and Components for High-risk Areas,CM-2(7),Issue specially configured devices for travel to high-risk locations
 SP 800-53 Rel. 5.2.0,CM-4,Impact Analyses,CM-4,Analyze the security impact of a change before it is made
-SP 800-53 Rel. 5.2.0,CM-4(1),Separate Test Environments,CM-4,Analyze the security impact of a change before it is made
-SP 800-53 Rel. 5.2.0,CM-4(2),Verification of Controls,CM-4,Analyze the security impact of a change before it is made
+SP 800-53 Rel. 5.2.0,CM-4(1),Separate Test Environments,CM-4(1),Analyze changes in a separate test environment first
+SP 800-53 Rel. 5.2.0,CM-4(2),Verification of Controls,CM-4(2),Verify impacted controls after a change
 SP 800-53 Rel. 5.2.0,CM-5,Access Restrictions for Change,CM-5,"Limit who can change systems, and record every change"
-SP 800-53 Rel. 5.2.0,CM-5(1),Automated Access Enforcement and Audit Records,CM-5,"Limit who can change systems, and record every change"
-SP 800-53 Rel. 5.2.0,CM-5(4),Dual Authorization,CM-5,"Limit who can change systems, and record every change"
-SP 800-53 Rel. 5.2.0,CM-5(5),Privilege Limitation for Production and Operation,CM-5,"Limit who can change systems, and record every change"
-SP 800-53 Rel. 5.2.0,CM-5(6),Limit Library Privileges,CM-5,"Limit who can change systems, and record every change"
+SP 800-53 Rel. 5.2.0,CM-5(1),Automated Access Enforcement and Audit Records,CM-5(1),Enforce change access restrictions automatically and log them
+SP 800-53 Rel. 5.2.0,CM-5(4),Dual Authorization,CM-5(4),Require dual authorization for defined changes
+SP 800-53 Rel. 5.2.0,CM-5(5),Privilege Limitation for Production and Operation,CM-5(5),Limit and periodically review production change privileges
+SP 800-53 Rel. 5.2.0,CM-5(6),Limit Library Privileges,CM-5(6),Limit privileges to change software libraries
 SP 800-53 Rel. 5.2.0,CM-6,Configuration Settings,CM-6,"Enforce secure configuration settings, identity systems included"
-SP 800-53 Rel. 5.2.0,CM-6(1),"Automated Management, Application, and Verification",CM-6,"Enforce secure configuration settings, identity systems included"
-SP 800-53 Rel. 5.2.0,CM-6(2),Respond to Unauthorized Changes,CM-6,"Enforce secure configuration settings, identity systems included"
+SP 800-53 Rel. 5.2.0,CM-6(1),"Automated Management, Application, and Verification",CM-6(1),"Manage, apply and verify configuration settings automatically"
+SP 800-53 Rel. 5.2.0,CM-6(2),Respond to Unauthorized Changes,CM-6(2),Respond automatically to unauthorized configuration changes
 SP 800-53 Rel. 5.2.0,CM-7,Least Functionality,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(1),Periodic Review,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(2),Prevent Program Execution,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(3),Registration Compliance,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(4),Unauthorized Software — Deny-by-exception,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(5),Authorized Software — Allow-by-exception,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(6),Confined Environments with Limited Privileges,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(7),Code Execution in Protected Environments,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(8),Binary or Machine Executable Code,CM-7,"Run only the functions, ports and services each system needs"
-SP 800-53 Rel. 5.2.0,CM-7(9),Prohibiting The Use of Unauthorized Hardware,CM-7,"Run only the functions, ports and services each system needs"
+SP 800-53 Rel. 5.2.0,CM-7(1),Periodic Review,CM-7(1),Review systems periodically for unnecessary functions and remove them
+SP 800-53 Rel. 5.2.0,CM-7(2),Prevent Program Execution,CM-7(2),Prevent program execution that policy doesn't allow
+SP 800-53 Rel. 5.2.0,CM-7(3),Registration Compliance,CM-7(3),"Ensure compliance with registration requirements for functions, ports and services"
+SP 800-53 Rel. 5.2.0,CM-7(4),Unauthorized Software — Deny-by-exception,CM-7(4),Block listed unauthorized software (deny by exception)
+SP 800-53 Rel. 5.2.0,CM-7(5),Authorized Software — Allow-by-exception,CM-7(5),Allow only listed authorized software (allow by exception)
+SP 800-53 Rel. 5.2.0,CM-7(6),Confined Environments with Limited Privileges,CM-7(6),Run user-installed software in confined environments with limited privileges
+SP 800-53 Rel. 5.2.0,CM-7(7),Code Execution in Protected Environments,CM-7(7),Run unwarranted or source-less code only confined and with explicit approval
+SP 800-53 Rel. 5.2.0,CM-7(8),Binary or Machine Executable Code,CM-7(8),"Prohibit binary code from sources without warranty or source code, except by AO approval"
+SP 800-53 Rel. 5.2.0,CM-7(9),Prohibiting The Use of Unauthorized Hardware,CM-7(9),Prohibit unauthorized hardware
 SP 800-53 Rel. 5.2.0,CM-8,System Component Inventory,CM-8,"Inventory every component, agents included"
-SP 800-53 Rel. 5.2.0,CM-8(1),Updates During Installation and Removal,CM-8,"Inventory every component, agents included"
+SP 800-53 Rel. 5.2.0,CM-8(1),Updates During Installation and Removal,CM-8(1),"Update the inventory when components are installed, removed or updated"
 SP 800-53 Rel. 5.2.0,CM-8(2),Automated Maintenance,CM-8,"Inventory every component, agents included"
-SP 800-53 Rel. 5.2.0,CM-8(3),Automated Unauthorized Component Detection,CM-8,"Inventory every component, agents included"
-SP 800-53 Rel. 5.2.0,CM-8(4),Accountability Information,CM-8,"Inventory every component, agents included"
-SP 800-53 Rel. 5.2.0,CM-8(6),Assessed Configurations and Approved Deviations,CM-8,"Inventory every component, agents included"
-SP 800-53 Rel. 5.2.0,CM-8(7),Centralized Repository,CM-8,"Inventory every component, agents included"
-SP 800-53 Rel. 5.2.0,CM-8(8),Automated Location Tracking,CM-8,"Inventory every component, agents included"
-SP 800-53 Rel. 5.2.0,CM-8(9),Assignment of Components to Systems,CM-8,"Inventory every component, agents included"
+SP 800-53 Rel. 5.2.0,CM-8(3),Automated Unauthorized Component Detection,CM-8(3),Detect unauthorized components automatically and act on them
+SP 800-53 Rel. 5.2.0,CM-8(4),Accountability Information,CM-8(4),Record who is accountable for each component
+SP 800-53 Rel. 5.2.0,CM-8(6),Assessed Configurations and Approved Deviations,CM-8(6),Record assessed configurations and approved deviations in the inventory
+SP 800-53 Rel. 5.2.0,CM-8(7),Centralized Repository,CM-8(7),Keep the component inventory in a central repository
+SP 800-53 Rel. 5.2.0,CM-8(8),Automated Location Tracking,CM-8(8),Track components by location automatically
+SP 800-53 Rel. 5.2.0,CM-8(9),Assignment of Components to Systems,CM-8(9),Assign components to systems and get acknowledgment
 SP 800-53 Rel. 5.2.0,CM-10,Software Usage Restrictions,CM-10,Restrict software to what the agency is licensed and permitted to use
-SP 800-53 Rel. 5.2.0,CM-10(1),Open-source Software,CM-10,Restrict software to what the agency is licensed and permitted to use
+SP 800-53 Rel. 5.2.0,CM-10(1),Open-source Software,CM-10(1),Restrict use of open-source software
 SP 800-53 Rel. 5.2.0,CM-11,User-installed Software,CM-11,Control what users can install
-SP 800-53 Rel. 5.2.0,CM-11(2),Software Installation with Privileged Status,CM-11,Control what users can install
+SP 800-53 Rel. 5.2.0,CM-11(2),Software Installation with Privileged Status,CM-11(2),Allow software installation only with privileged status
 SP 800-53 Rel. 5.2.0,CM-11(3),Automated Enforcement and Monitoring,CM-11,Control what users can install
 SP 800-53 Rel. 5.2.0,CM-12,Information Location,CM-12,Know where sensitive information lives
 SP 800-53 Rel. 5.2.0,CM-12(1),Automated Tools to Support Information Location,CM-12,Know where sensitive information lives
 SP 800-53 Rel. 5.2.0,CM-14,Signed Components,CM-14,Run only software and firmware with a valid signature
 SP 800-53 Rel. 5.2.0,CP-10,System Recovery and Reconstitution,CP-10,Restore identity and security services after a disruption
-SP 800-53 Rel. 5.2.0,CP-10(2),Transaction Recovery,CP-10,Restore identity and security services after a disruption
-SP 800-53 Rel. 5.2.0,CP-10(4),Restore Within Time Period,CP-10,Restore identity and security services after a disruption
-SP 800-53 Rel. 5.2.0,CP-10(6),Component Protection,CP-10,Restore identity and security services after a disruption
+SP 800-53 Rel. 5.2.0,CP-10(2),Transaction Recovery,CP-10(2),Recover transactions after a disruption
+SP 800-53 Rel. 5.2.0,CP-10(4),Restore Within Time Period,CP-10(4),Restore components within a set time from known-good state
+SP 800-53 Rel. 5.2.0,CP-10(6),Component Protection,CP-10(6),Protect components used for recovery
 SP 800-53 Rel. 5.2.0,IA-1,Policy and Procedures,IA-1,Set the identification and authentication policy
 SP 800-53 Rel. 5.2.0,IA-2,Identification and Authentication (Organizational Users),IA-2,Authenticate every user before access
 SP 800-53 Rel. 5.2.0,IA-2(1),Multi-factor Authentication to Privileged Accounts,IA-2(1),Require MFA for privileged accounts
 SP 800-53 Rel. 5.2.0,IA-2(2),Multi-factor Authentication to Non-privileged Accounts,IA-2(2),Require MFA for every user
-SP 800-53 Rel. 5.2.0,IA-2(5),Individual Authentication with Group Authentication,IA-2,Authenticate every user before access
-SP 800-53 Rel. 5.2.0,IA-2(6),Access to Accounts —separate Device,IA-2(2),Require MFA for every user
+SP 800-53 Rel. 5.2.0,IA-2(5),Individual Authentication with Group Authentication,IA-2(5),Authenticate each person before they use a shared account
+SP 800-53 Rel. 5.2.0,IA-2(6),Access to Accounts —separate Device,IA-2(6),Use a separate device as one MFA factor
 SP 800-53 Rel. 5.2.0,IA-2(8),Access to Accounts — Replay Resistant,IA-2(8),Use replay-resistant authentication
-SP 800-53 Rel. 5.2.0,IA-2(10),Single Sign-on,IA-2,Authenticate every user before access
+SP 800-53 Rel. 5.2.0,IA-2(10),Single Sign-on,IA-2(10),Provide single sign-on for the accounts and services in scope
 SP 800-53 Rel. 5.2.0,IA-2(12),Acceptance of PIV Credentials,IA-2(12),Accept PIV credentials
-SP 800-53 Rel. 5.2.0,IA-2(13),Out-of-band Authentication,IA-2(2),Require MFA for every user
+SP 800-53 Rel. 5.2.0,IA-2(13),Out-of-band Authentication,IA-2(13),Use out-of-band authentication when defined conditions occur
 SP 800-53 Rel. 5.2.0,IA-3,Device Identification and Authentication,IA-3,Identify and authenticate devices before they connect
-SP 800-53 Rel. 5.2.0,IA-3(1),Cryptographic Bidirectional Authentication,IA-3,Identify and authenticate devices before they connect
-SP 800-53 Rel. 5.2.0,IA-3(3),Dynamic Address Allocation,IA-3,Identify and authenticate devices before they connect
-SP 800-53 Rel. 5.2.0,IA-3(4),Device Attestation,IA-3,Identify and authenticate devices before they connect
+SP 800-53 Rel. 5.2.0,IA-3(1),Cryptographic Bidirectional Authentication,IA-3(1),"Authenticate devices with cryptographic, two-way authentication"
+SP 800-53 Rel. 5.2.0,IA-3(3),Dynamic Address Allocation,IA-3(3),Standardize and audit dynamic address leases
+SP 800-53 Rel. 5.2.0,IA-3(4),Device Attestation,IA-3(4),Identify and authenticate devices based on attestation
 SP 800-53 Rel. 5.2.0,IA-4,Identifier Management,IA-4,Assign each identity a unique identifier that is never reused
-SP 800-53 Rel. 5.2.0,IA-4(1),Prohibit Account Identifiers as Public Identifiers,IA-4,Assign each identity a unique identifier that is never reused
+SP 800-53 Rel. 5.2.0,IA-4(1),Prohibit Account Identifiers as Public Identifiers,IA-4(1),Keep account identifiers different from public identifiers such as email addresses
 SP 800-53 Rel. 5.2.0,IA-4(4),Identify User Status,IA-4(4),"Mark each person's status: employee, contractor, partner"
-SP 800-53 Rel. 5.2.0,IA-4(5),Dynamic Management,IA-4,Assign each identity a unique identifier that is never reused
-SP 800-53 Rel. 5.2.0,IA-4(6),Cross-organization Management,IA-4,Assign each identity a unique identifier that is never reused
-SP 800-53 Rel. 5.2.0,IA-4(8),Pairwise Pseudonymous Identifiers,IA-4,Assign each identity a unique identifier that is never reused
-SP 800-53 Rel. 5.2.0,IA-4(9),Attribute Maintenance and Protection,IA-4,Assign each identity a unique identifier that is never reused
+SP 800-53 Rel. 5.2.0,IA-4(5),Dynamic Management,IA-4(5),Manage identifiers dynamically under a defined policy
+SP 800-53 Rel. 5.2.0,IA-4(6),Cross-organization Management,IA-4(6),Coordinate identifiers with external partner organizations
+SP 800-53 Rel. 5.2.0,IA-4(8),Pairwise Pseudonymous Identifiers,IA-4(8),Give each relying party its own pseudonymous identifier for a user
+SP 800-53 Rel. 5.2.0,IA-4(9),Attribute Maintenance and Protection,IA-4(9),Keep identity attributes in protected central storage
 SP 800-53 Rel. 5.2.0,IA-5,Authenticator Management,IA-5,Manage authenticators through their whole life
 SP 800-53 Rel. 5.2.0,IA-5(1),Password-based Authentication,IA-5(1),Make passwords hard to guess and safe to store
 SP 800-53 Rel. 5.2.0,IA-5(2),Public Key-based Authentication,IA-5(2),Validate public key authentication
-SP 800-53 Rel. 5.2.0,IA-5(5),Change Authenticators Prior to Delivery,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(6),Protection of Authenticators,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(7),No Embedded Unencrypted Static Authenticators,IA-5(1),Make passwords hard to guess and safe to store
-SP 800-53 Rel. 5.2.0,IA-5(8),Multiple System Accounts,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(9),Federated Credential Management,IA-8,Authenticate users from outside the agency
-SP 800-53 Rel. 5.2.0,IA-5(10),Dynamic Credential Binding,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(12),Biometric Authentication Performance,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(13),Expiration of Cached Authenticators,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(14),Managing Content of PKI Trust Stores,IA-5(2),Validate public key authentication
-SP 800-53 Rel. 5.2.0,IA-5(15),GSA-approved Products and Services,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(16),In-person or Trusted External Party Authenticator Issuance,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(17),Presentation Attack Detection for Biometric Authenticators,IA-5,Manage authenticators through their whole life
-SP 800-53 Rel. 5.2.0,IA-5(18),Password Managers,IA-5(1),Make passwords hard to guess and safe to store
+SP 800-53 Rel. 5.2.0,IA-5(5),Change Authenticators Prior to Delivery,IA-5(5),Require unique or changed default authenticators before components are delivered
+SP 800-53 Rel. 5.2.0,IA-5(6),Protection of Authenticators,IA-5(6),Protect authenticators to the level of the information they unlock
+SP 800-53 Rel. 5.2.0,IA-5(7),No Embedded Unencrypted Static Authenticators,IA-5(7),Keep unencrypted static secrets out of code and storage
+SP 800-53 Rel. 5.2.0,IA-5(8),Multiple System Accounts,IA-5(8),Manage the risk of people holding accounts on many systems
+SP 800-53 Rel. 5.2.0,IA-5(9),Federated Credential Management,IA-5(9),Federate credentials only with defined external organizations
+SP 800-53 Rel. 5.2.0,IA-5(10),Dynamic Credential Binding,IA-5(10),Bind identities and authenticators dynamically under defined rules
+SP 800-53 Rel. 5.2.0,IA-5(12),Biometric Authentication Performance,IA-5(12),Meet biometric quality requirements
+SP 800-53 Rel. 5.2.0,IA-5(13),Expiration of Cached Authenticators,IA-5(13),Stop accepting cached authenticators after a set time
+SP 800-53 Rel. 5.2.0,IA-5(14),Managing Content of PKI Trust Stores,IA-5(14),Manage PKI trust store contents agency-wide
+SP 800-53 Rel. 5.2.0,IA-5(15),GSA-approved Products and Services,IA-5(15),"Use only GSA-approved identity, credential and access management products"
+SP 800-53 Rel. 5.2.0,IA-5(16),In-person or Trusted External Party Authenticator Issuance,IA-5(16),"Issue authenticators in person or through a trusted party, with authorization"
+SP 800-53 Rel. 5.2.0,IA-5(17),Presentation Attack Detection for Biometric Authenticators,IA-5(17),Detect presentation attacks on biometrics
+SP 800-53 Rel. 5.2.0,IA-5(18),Password Managers,IA-5(18),Use approved password managers to generate and protect passwords
 SP 800-53 Rel. 5.2.0,IA-6,Authentication Feedback,IA-6,Hide authentication input as it is typed
-SP 800-53 Rel. 5.2.0,IA-7,Cryptographic Module Authentication,SC-13,"Use approved cryptography, including post-quantum"
+SP 800-53 Rel. 5.2.0,IA-7,Cryptographic Module Authentication,IA-7,Authenticate to cryptographic modules as required by law and standards
 SP 800-53 Rel. 5.2.0,IA-8,Identification and Authentication (Non-organizational Users),IA-8,Authenticate users from outside the agency
 SP 800-53 Rel. 5.2.0,IA-8(1),Acceptance of PIV Credentials from Other Agencies,IA-8(1),Accept other agencies' PIV credentials
 SP 800-53 Rel. 5.2.0,IA-8(2),Acceptance of External Authenticators,IA-8(2),Accept approved external authenticators
 SP 800-53 Rel. 5.2.0,IA-8(4),Use of Defined Profiles,IA-8(4),Use defined federation profiles
-SP 800-53 Rel. 5.2.0,IA-8(5),Acceptance of PIV-I Credentials,IA-8(1),Accept other agencies' PIV credentials
-SP 800-53 Rel. 5.2.0,IA-8(6),Disassociability,PT-3,Collect and share only the identity data each purpose needs
+SP 800-53 Rel. 5.2.0,IA-8(5),Acceptance of PIV-I Credentials,IA-8(5),Accept and verify PIV-I and other federated or PKI credentials that meet policy
+SP 800-53 Rel. 5.2.0,IA-8(6),Disassociability,IA-8(6),Disassociate user attributes and assertions among providers and relying parties
 SP 800-53 Rel. 5.2.0,IA-9,Service Identification and Authentication,IA-9,Authenticate every service before it connects
-SP 800-53 Rel. 5.2.0,IA-10,Adaptive Authentication,IA-11,Re-authenticate when risk or context changes
+SP 800-53 Rel. 5.2.0,IA-10,Adaptive Authentication,IA-10,Require extra authentication in defined risky situations
 SP 800-53 Rel. 5.2.0,IA-11,Re-authentication,IA-11,Re-authenticate when risk or context changes
 SP 800-53 Rel. 5.2.0,IA-12,Identity Proofing,IA-12,Proof a person's identity before issuing credentials
-SP 800-53 Rel. 5.2.0,IA-12(1),Supervisor Authorization,IA-12,Proof a person's identity before issuing credentials
+SP 800-53 Rel. 5.2.0,IA-12(1),Supervisor Authorization,IA-12(1),Require supervisor or sponsor approval before an account is registered
 SP 800-53 Rel. 5.2.0,IA-12(2),Identity Evidence,IA-12(2),Collect identity evidence at the right strength
 SP 800-53 Rel. 5.2.0,IA-12(3),Identity Evidence Validation and Verification,IA-12(3),Validate and verify identity evidence
 SP 800-53 Rel. 5.2.0,IA-12(4),In-person Validation and Verification,IA-12(4),"Validate and verify identity in person, or at a supervised kiosk"
 SP 800-53 Rel. 5.2.0,IA-12(5),Address Confirmation,IA-12(5),Confirm the address of record and notify the person of every proofing
-SP 800-53 Rel. 5.2.0,IA-12(6),Accept Externally-proofed Identities,IA-12,Proof a person's identity before issuing credentials
+SP 800-53 Rel. 5.2.0,IA-12(6),Accept Externally-proofed Identities,IA-12(6),Accept identities proofed by another provider at the required assurance level
 SP 800-53 Rel. 5.2.0,IA-13,Identity Providers and Authorization Servers,IA-13,Run identity providers and authorization servers as critical infrastructure
 SP 800-53 Rel. 5.2.0,IA-13(1),Protection of Cryptographic Keys,IA-13(1),Protect token-signing keys
 SP 800-53 Rel. 5.2.0,IA-13(2),Verification of Identity Assertions and Access Tokens,IA-13(2),Verify every assertion and token received
 SP 800-53 Rel. 5.2.0,IA-13(3),Token Management,IA-13(3),"Issue delegated, short-lived tokens to agents"
 SP 800-53 Rel. 5.2.0,IR-4,Incident Handling,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(1),Automated Incident Handling Processes,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(2),Dynamic Reconfiguration,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(3),Continuity of Operations,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(4),Information Correlation,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(5),Automatic Disabling of System,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(6),Insider Threats,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(7),Insider Threats — Intra-organization Coordination,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(8),Correlation with External Organizations,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(9),Dynamic Response Capability,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(10),Supply Chain Coordination,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(11),Integrated Incident Response Team,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(12),Malicious Code and Forensic Analysis,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(13),Behavior Analysis,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(14),Security Operations Center,IR-4,Handle identity incidents end to end
-SP 800-53 Rel. 5.2.0,IR-4(15),Public Relations and Reputation Repair,IR-4,Handle identity incidents end to end
+SP 800-53 Rel. 5.2.0,IR-4(1),Automated Incident Handling Processes,IR-4(1),Support incident handling with automation
+SP 800-53 Rel. 5.2.0,IR-4(2),Dynamic Reconfiguration,IR-4(2),Reconfigure components dynamically during incident response
+SP 800-53 Rel. 5.2.0,IR-4(3),Continuity of Operations,IR-4(3),Keep mission functions running through defined classes of incidents
+SP 800-53 Rel. 5.2.0,IR-4(4),Information Correlation,IR-4(4),Correlate incident information across the organization
+SP 800-53 Rel. 5.2.0,IR-4(5),Automatic Disabling of System,IR-4(5),Disable the system automatically on defined security violations
+SP 800-53 Rel. 5.2.0,IR-4(6),Insider Threats,IR-4(6),Handle insider threat incidents
+SP 800-53 Rel. 5.2.0,IR-4(7),Insider Threats — Intra-organization Coordination,IR-4(7),Coordinate insider threat handling across organizational entities
+SP 800-53 Rel. 5.2.0,IR-4(8),Correlation with External Organizations,IR-4(8),Share and correlate incident information with external organizations
+SP 800-53 Rel. 5.2.0,IR-4(9),Dynamic Response Capability,IR-4(9),Use dynamic response capabilities
+SP 800-53 Rel. 5.2.0,IR-4(10),Supply Chain Coordination,IR-4(10),Coordinate supply chain incidents with other organizations
+SP 800-53 Rel. 5.2.0,IR-4(11),Integrated Incident Response Team,IR-4(11),Keep an integrated incident response team ready to deploy
+SP 800-53 Rel. 5.2.0,IR-4(12),Malicious Code and Forensic Analysis,IR-4(12),Analyze malicious code and other artifacts after an incident
+SP 800-53 Rel. 5.2.0,IR-4(13),Behavior Analysis,IR-4(13),Analyze anomalous or adversarial behavior
+SP 800-53 Rel. 5.2.0,IR-4(14),Security Operations Center,IR-4(14),Run a security operations center
+SP 800-53 Rel. 5.2.0,IR-4(15),Public Relations and Reputation Repair,IR-4(15),Manage public relations and reputation after an incident
 SP 800-53 Rel. 5.2.0,IR-5,Incident Monitoring,IR-5,Track identity incidents from detection to closure
 SP 800-53 Rel. 5.2.0,IR-5(1),"Automated Tracking, Data Collection, and Analysis",IR-5,Track identity incidents from detection to closure
 SP 800-53 Rel. 5.2.0,MP-2,Media Access,MP-2,Limit access to removable media to authorized users
 SP 800-53 Rel. 5.2.0,MP-3,Media Marking,MP-3,Mark controlled unclassified information
 SP 800-53 Rel. 5.2.0,MP-6,Media Sanitization,MP-6,Sanitize media before reuse or disposal
-SP 800-53 Rel. 5.2.0,MP-6(1),"Review, Approve, Track, Document, and Verify",MP-6,Sanitize media before reuse or disposal
-SP 800-53 Rel. 5.2.0,MP-6(2),Equipment Testing,MP-6,Sanitize media before reuse or disposal
-SP 800-53 Rel. 5.2.0,MP-6(3),Nondestructive Techniques,MP-6,Sanitize media before reuse or disposal
-SP 800-53 Rel. 5.2.0,MP-6(7),Dual Authorization,MP-6,Sanitize media before reuse or disposal
+SP 800-53 Rel. 5.2.0,MP-6(1),"Review, Approve, Track, Document, and Verify",MP-6(1),"Review, approve, track and verify media sanitization"
+SP 800-53 Rel. 5.2.0,MP-6(2),Equipment Testing,MP-6(2),Test sanitization equipment and procedures
+SP 800-53 Rel. 5.2.0,MP-6(3),Nondestructive Techniques,MP-6(3),Sanitize portable storage nondestructively before connecting it
+SP 800-53 Rel. 5.2.0,MP-6(7),Dual Authorization,MP-6(7),Require dual authorization for sanitizing defined media
 SP 800-53 Rel. 5.2.0,MP-6(8),Remote Purging or Wiping of Information,MP-6,Sanitize media before reuse or disposal
 SP 800-53 Rel. 5.2.0,MP-7,Media Use,MP-7,Restrict which media types can be used
-SP 800-53 Rel. 5.2.0,MP-7(2),Prohibit Use of Sanitization-resistant Media,MP-7,Restrict which media types can be used
+SP 800-53 Rel. 5.2.0,MP-7(2),Prohibit Use of Sanitization-resistant Media,MP-7(2),Prohibit sanitization-resistant media
 SP 800-53 Rel. 5.2.0,PE-2,Physical Access Authorizations,PE-2,Authorize physical access from the authoritative identity
-SP 800-53 Rel. 5.2.0,PE-2(1),Access by Position or Role,PE-2,Authorize physical access from the authoritative identity
-SP 800-53 Rel. 5.2.0,PE-2(2),Two Forms of Identification,PE-2,Authorize physical access from the authoritative identity
-SP 800-53 Rel. 5.2.0,PE-2(3),Restrict Unescorted Access,PE-2,Authorize physical access from the authoritative identity
+SP 800-53 Rel. 5.2.0,PE-2(1),Access by Position or Role,PE-2(1),Authorize physical access by position or role
+SP 800-53 Rel. 5.2.0,PE-2(2),Two Forms of Identification,PE-2(2),Require two forms of identification for visitors
+SP 800-53 Rel. 5.2.0,PE-2(3),Restrict Unescorted Access,PE-2(3),Restrict unescorted access to people cleared for all information in the system
 SP 800-53 Rel. 5.2.0,PL-9,Central Management,PL-9,Manage security settings centrally across clouds
 SP 800-53 Rel. 5.2.0,PM-5,System Inventory,PM-5,Keep an agency-wide system inventory
-SP 800-53 Rel. 5.2.0,PM-5(1),Inventory of Personally Identifiable Information,PM-5,Keep an agency-wide system inventory
+SP 800-53 Rel. 5.2.0,PM-5(1),Inventory of Personally Identifiable Information,PM-5(1),Keep an inventory of systems that process personal information
 SP 800-53 Rel. 5.2.0,PM-16,Threat Awareness Program,PM-16,Run a threat awareness program
 SP 800-53 Rel. 5.2.0,PM-16(1),Automated Means for Sharing Threat Intelligence,PM-16,Run a threat awareness program
 SP 800-53 Rel. 5.2.0,PM-26,Complaint Management,PM-26,Give people a way to dispute identity decisions and get them fixed
 SP 800-53 Rel. 5.2.0,PS-4,Personnel Termination,PS-4,Remove access when a person leaves
-SP 800-53 Rel. 5.2.0,PS-4(1),Post-employment Requirements,PS-4,Remove access when a person leaves
-SP 800-53 Rel. 5.2.0,PS-4(2),Automated Actions,PS-4,Remove access when a person leaves
+SP 800-53 Rel. 5.2.0,PS-4(1),Post-employment Requirements,PS-4(1),Tell departing staff their post-employment obligations and record their acknowledgment
+SP 800-53 Rel. 5.2.0,PS-4(2),Automated Actions,PS-4(2),Notify the right people and disable access automatically on termination
 SP 800-53 Rel. 5.2.0,PS-5,Personnel Transfer,PS-5,Adjust access when a person changes roles
 SP 800-53 Rel. 5.2.0,PT-3,Personally Identifiable Information Processing Purposes,PT-3,Collect and share only the identity data each purpose needs
 SP 800-53 Rel. 5.2.0,RA-2,Security Categorization,RA-2,Categorize information and systems by impact
-SP 800-53 Rel. 5.2.0,RA-2(1),Impact-level Prioritization,RA-2,Categorize information and systems by impact
+SP 800-53 Rel. 5.2.0,RA-2(1),Impact-level Prioritization,RA-2(1),Prioritize systems within impact levels
 SP 800-53 Rel. 5.2.0,RA-3,Risk Assessment,RA-3,Assess identity and access risk across the enterprise
-SP 800-53 Rel. 5.2.0,RA-3(1),Supply Chain Risk Assessment,RA-3,Assess identity and access risk across the enterprise
-SP 800-53 Rel. 5.2.0,RA-3(2),Use of All-source Intelligence,RA-3,Assess identity and access risk across the enterprise
-SP 800-53 Rel. 5.2.0,RA-3(3),Dynamic Threat Awareness,RA-3,Assess identity and access risk across the enterprise
-SP 800-53 Rel. 5.2.0,RA-3(4),Predictive Cyber Analytics,RA-3,Assess identity and access risk across the enterprise
+SP 800-53 Rel. 5.2.0,RA-3(1),Supply Chain Risk Assessment,RA-3(1),Assess supply chain risk
+SP 800-53 Rel. 5.2.0,RA-3(2),Use of All-source Intelligence,RA-3(2),Use all-source intelligence in risk analysis
+SP 800-53 Rel. 5.2.0,RA-3(3),Dynamic Threat Awareness,RA-3(3),Track the current cyber threat environment continuously
+SP 800-53 Rel. 5.2.0,RA-3(4),Predictive Cyber Analytics,RA-3(4),Use predictive analytics to identify risks
 SP 800-53 Rel. 5.2.0,RA-5,Vulnerability Monitoring and Scanning,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-SP 800-53 Rel. 5.2.0,RA-5(2),Update Vulnerabilities to Be Scanned,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-SP 800-53 Rel. 5.2.0,RA-5(3),Breadth and Depth of Coverage,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-SP 800-53 Rel. 5.2.0,RA-5(4),Discoverable Information,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-SP 800-53 Rel. 5.2.0,RA-5(5),Privileged Access,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-SP 800-53 Rel. 5.2.0,RA-5(6),Automated Trend Analyses,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-SP 800-53 Rel. 5.2.0,RA-5(8),Review Historic Audit Logs,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-SP 800-53 Rel. 5.2.0,RA-5(10),Correlate Scanning Information,RA-5,"Scan for vulnerabilities, identity infrastructure included"
-SP 800-53 Rel. 5.2.0,RA-5(11),Public Disclosure Program,RA-5,"Scan for vulnerabilities, identity infrastructure included"
+SP 800-53 Rel. 5.2.0,RA-5(2),Update Vulnerabilities to Be Scanned,RA-5(2),Update the vulnerabilities to be scanned
+SP 800-53 Rel. 5.2.0,RA-5(3),Breadth and Depth of Coverage,RA-5(3),Define the breadth and depth of scanning
+SP 800-53 Rel. 5.2.0,RA-5(4),Discoverable Information,RA-5(4),Find information an attacker could discover and fix it
+SP 800-53 Rel. 5.2.0,RA-5(5),Privileged Access,RA-5(5),Authorize privileged access for vulnerability scanning
+SP 800-53 Rel. 5.2.0,RA-5(6),Automated Trend Analyses,RA-5(6),Compare scan results over time automatically
+SP 800-53 Rel. 5.2.0,RA-5(8),Review Historic Audit Logs,RA-5(8),Check historic logs for past exploitation of new vulnerabilities
+SP 800-53 Rel. 5.2.0,RA-5(10),Correlate Scanning Information,RA-5(10),Correlate scan output to find multi-step attack paths
+SP 800-53 Rel. 5.2.0,RA-5(11),Public Disclosure Program,RA-5(11),Run a public vulnerability disclosure channel
 SP 800-53 Rel. 5.2.0,SA-15(13),Logging Syntax,SA-15(13),Use a defined logging format
 SP 800-53 Rel. 5.2.0,SC-3,Security Function Isolation,SC-3,Isolate security functions from everything else
-SP 800-53 Rel. 5.2.0,SC-3(1),Hardware Separation,SC-3,Isolate security functions from everything else
-SP 800-53 Rel. 5.2.0,SC-3(2),Access and Flow Control Functions,SC-3,Isolate security functions from everything else
-SP 800-53 Rel. 5.2.0,SC-3(3),Minimize Nonsecurity Functionality,SC-3,Isolate security functions from everything else
-SP 800-53 Rel. 5.2.0,SC-3(4),Module Coupling and Cohesiveness,SC-3,Isolate security functions from everything else
-SP 800-53 Rel. 5.2.0,SC-3(5),Layered Structures,SC-3,Isolate security functions from everything else
+SP 800-53 Rel. 5.2.0,SC-3(1),Hardware Separation,SC-3(1),Use hardware separation to isolate security functions
+SP 800-53 Rel. 5.2.0,SC-3(2),Access and Flow Control Functions,SC-3(2),Isolate access and flow control functions from other functions
+SP 800-53 Rel. 5.2.0,SC-3(3),Minimize Nonsecurity Functionality,SC-3(3),Minimize non-security functions inside the security boundary
+SP 800-53 Rel. 5.2.0,SC-3(4),Module Coupling and Cohesiveness,SC-3(4),"Build security functions as independent, cohesive modules"
+SP 800-53 Rel. 5.2.0,SC-3(5),Layered Structures,SC-3(5),Layer security functions so lower layers don't depend on higher ones
 SP 800-53 Rel. 5.2.0,SC-4,Information in Shared System Resources,SC-4,Prevent leftover data in shared resources
-SP 800-53 Rel. 5.2.0,SC-4(2),Multilevel or Periods Processing,SC-4,Prevent leftover data in shared resources
+SP 800-53 Rel. 5.2.0,SC-4(2),Multilevel or Periods Processing,SC-4(2),Prevent information transfer through shared resources when switching classification levels
 SP 800-53 Rel. 5.2.0,SC-7,Boundary Protection,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(3),Access Points,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(4),External Telecommunications Services,SC-7,Protect boundaries around each resource
+SP 800-53 Rel. 5.2.0,SC-7(3),Access Points,SC-7(3),Limit the number of external network connections
+SP 800-53 Rel. 5.2.0,SC-7(4),External Telecommunications Services,SC-7(4),Manage each external telecommunications service interface
 SP 800-53 Rel. 5.2.0,SC-7(5),Deny by Default — Allow by Exception,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(7),Split Tunneling for Remote Devices,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(8),Route Traffic to Authenticated Proxy Servers,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(9),Restrict Threatening Outgoing Communications Traffic,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(10),Prevent Exfiltration,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(11),Restrict Incoming Communications Traffic,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(12),Host-based Protection,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(13),"Isolation of Security Tools, Mechanisms, and Support Components",SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(14),Protect Against Unauthorized Physical Connections,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(15),Networked Privileged Accesses,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(16),Prevent Discovery of System Components,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(17),Automated Enforcement of Protocol Formats,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(18),Fail Secure,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(19),Block Communication from Non-organizationally Configured Hosts,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(20),Dynamic Isolation and Segregation,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(21),Isolation of System Components,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(22),Separate Subnets for Connecting to Different Security Domains,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(23),Disable Sender Feedback on Protocol Validation Failure,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(24),Personally Identifiable Information,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(25),Unclassified National Security System Connections,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(26),Classified National Security System Connections,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(27),Unclassified Non-national Security System Connections,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(28),Connections to Public Networks,SC-7,Protect boundaries around each resource
-SP 800-53 Rel. 5.2.0,SC-7(29),Separate Subnets to Isolate Functions,SC-7,Protect boundaries around each resource
+SP 800-53 Rel. 5.2.0,SC-7(7),Split Tunneling for Remote Devices,SC-7(7),Prevent split tunneling on remote devices
+SP 800-53 Rel. 5.2.0,SC-7(8),Route Traffic to Authenticated Proxy Servers,SC-7(8),Route defined outbound traffic through authenticated proxies
+SP 800-53 Rel. 5.2.0,SC-7(9),Restrict Threatening Outgoing Communications Traffic,SC-7(9),Block threatening outbound traffic and record which user sent it
+SP 800-53 Rel. 5.2.0,SC-7(10),Prevent Exfiltration,SC-7(10),Prevent exfiltration and test for it
+SP 800-53 Rel. 5.2.0,SC-7(11),Restrict Incoming Communications Traffic,SC-7(11),Allow incoming traffic only from authorized sources to authorized destinations
+SP 800-53 Rel. 5.2.0,SC-7(12),Host-based Protection,SC-7(12),Use host-based boundary protection
+SP 800-53 Rel. 5.2.0,SC-7(13),"Isolation of Security Tools, Mechanisms, and Support Components",SC-7(13),Isolate security tools on separate subnetworks
+SP 800-53 Rel. 5.2.0,SC-7(14),Protect Against Unauthorized Physical Connections,SC-7(14),Protect against unauthorized physical connections
+SP 800-53 Rel. 5.2.0,SC-7(15),Networked Privileged Accesses,SC-7(15),Route networked privileged access through a dedicated managed interface
+SP 800-53 Rel. 5.2.0,SC-7(16),Prevent Discovery of System Components,SC-7(16),Prevent discovery of managed interface components
+SP 800-53 Rel. 5.2.0,SC-7(17),Automated Enforcement of Protocol Formats,SC-7(17),Enforce protocol formats at the boundary
+SP 800-53 Rel. 5.2.0,SC-7(18),Fail Secure,SC-7(18),Fail secure when boundary protection fails
+SP 800-53 Rel. 5.2.0,SC-7(19),Block Communication from Non-organizationally Configured Hosts,SC-7(19),Block traffic from hosts configured by users or external providers
+SP 800-53 Rel. 5.2.0,SC-7(20),Dynamic Isolation and Segregation,SC-7(20),Isolate components dynamically
+SP 800-53 Rel. 5.2.0,SC-7(21),Isolation of System Components,SC-7(21),Isolate components supporting defined missions
+SP 800-53 Rel. 5.2.0,SC-7(22),Separate Subnets for Connecting to Different Security Domains,SC-7(22),Use separate network addresses to connect to different security domains
+SP 800-53 Rel. 5.2.0,SC-7(23),Disable Sender Feedback on Protocol Validation Failure,SC-7(23),Give senders no feedback on protocol validation failures
+SP 800-53 Rel. 5.2.0,SC-7(24),Personally Identifiable Information,SC-7(24),Apply processing rules to personal information at system interfaces
+SP 800-53 Rel. 5.2.0,SC-7(25),Unclassified National Security System Connections,SC-7(25),Connect unclassified national security systems externally only through a boundary device
+SP 800-53 Rel. 5.2.0,SC-7(26),Classified National Security System Connections,SC-7(26),Connect classified national security systems externally only through a boundary device
+SP 800-53 Rel. 5.2.0,SC-7(27),Unclassified Non-national Security System Connections,SC-7(27),Connect unclassified non-national security systems externally only through a boundary device
+SP 800-53 Rel. 5.2.0,SC-7(28),Connections to Public Networks,SC-7(28),Prohibit direct connection of defined systems to public networks
+SP 800-53 Rel. 5.2.0,SC-7(29),Separate Subnets to Isolate Functions,SC-7(29),Separate subnetworks to isolate critical functions
 SP 800-53 Rel. 5.2.0,SC-8,Transmission Confidentiality and Integrity,SC-8,Protect data in transit
 SP 800-53 Rel. 5.2.0,SC-8(1),Cryptographic Protection,SC-8(1),Encrypt traffic with approved cryptography
-SP 800-53 Rel. 5.2.0,SC-8(2),Pre- and Post-transmission Handling,SC-8,Protect data in transit
-SP 800-53 Rel. 5.2.0,SC-8(3),Cryptographic Protection for Message Externals,SC-8,Protect data in transit
-SP 800-53 Rel. 5.2.0,SC-8(4),Conceal or Randomize Communications,SC-8,Protect data in transit
-SP 800-53 Rel. 5.2.0,SC-8(5),Protected Distribution System,SC-8,Protect data in transit
+SP 800-53 Rel. 5.2.0,SC-8(2),Pre- and Post-transmission Handling,SC-8(2),Protect information while it is prepared for and received from transmission
+SP 800-53 Rel. 5.2.0,SC-8(3),Cryptographic Protection for Message Externals,SC-8(3),Protect message externals cryptographically
+SP 800-53 Rel. 5.2.0,SC-8(4),Conceal or Randomize Communications,SC-8(4),Conceal or randomize communication patterns
+SP 800-53 Rel. 5.2.0,SC-8(5),Protected Distribution System,SC-8(5),Use a protected distribution system for transmission
 SP 800-53 Rel. 5.2.0,SC-10,Network Disconnect,SC-10,End network connections at session end or after inactivity
 SP 800-53 Rel. 5.2.0,SC-11,Trusted Path,SC-11,Give users a trusted path for authentication
-SP 800-53 Rel. 5.2.0,SC-11(1),Irrefutable Communications Path,SC-11,Give users a trusted path for authentication
+SP 800-53 Rel. 5.2.0,SC-11(1),Irrefutable Communications Path,SC-11(1),Provide an irrefutably distinct trusted path between security functions and the user
 SP 800-53 Rel. 5.2.0,SC-12,Cryptographic Key Establishment and Management,SC-12,Manage cryptographic keys through their life
-SP 800-53 Rel. 5.2.0,SC-12(1),Availability,SC-12,Manage cryptographic keys through their life
-SP 800-53 Rel. 5.2.0,SC-12(2),Symmetric Keys,SC-12,Manage cryptographic keys through their life
-SP 800-53 Rel. 5.2.0,SC-12(3),Asymmetric Keys,SC-12,Manage cryptographic keys through their life
-SP 800-53 Rel. 5.2.0,SC-12(6),Physical Control of Keys,SC-12,Manage cryptographic keys through their life
+SP 800-53 Rel. 5.2.0,SC-12(1),Availability,SC-12(1),Keep information available if users lose their keys
+SP 800-53 Rel. 5.2.0,SC-12(2),Symmetric Keys,SC-12(2),Manage symmetric keys with FIPS-validated or NSA-approved technology
+SP 800-53 Rel. 5.2.0,SC-12(3),Asymmetric Keys,SC-12(3),Manage asymmetric keys with approved technology or PKI certificates
+SP 800-53 Rel. 5.2.0,SC-12(6),Physical Control of Keys,SC-12(6),Keep physical control of keys when a provider stores encrypted data
 SP 800-53 Rel. 5.2.0,SC-13,Cryptographic Protection,SC-13,"Use approved cryptography, including post-quantum"
 SP 800-53 Rel. 5.2.0,SC-15,Collaborative Computing Devices and Applications,SC-15,Control collaboration devices such as cameras and microphones
-SP 800-53 Rel. 5.2.0,SC-15(1),Physical or Logical Disconnect,SC-15,Control collaboration devices such as cameras and microphones
-SP 800-53 Rel. 5.2.0,SC-15(3),Disabling and Removal in Secure Work Areas,SC-15,Control collaboration devices such as cameras and microphones
-SP 800-53 Rel. 5.2.0,SC-15(4),Explicitly Indicate Current Participants,SC-15,Control collaboration devices such as cameras and microphones
+SP 800-53 Rel. 5.2.0,SC-15(1),Physical or Logical Disconnect,SC-15(1),Provide easy physical or logical disconnect of collaboration devices
+SP 800-53 Rel. 5.2.0,SC-15(3),Disabling and Removal in Secure Work Areas,SC-15(3),Disable or remove collaboration devices in secure work areas
+SP 800-53 Rel. 5.2.0,SC-15(4),Explicitly Indicate Current Participants,SC-15(4),Show who is currently in an online meeting
 SP 800-53 Rel. 5.2.0,SC-16,Transmission of Security and Privacy Attributes,SC-16,Send identity attributes with integrity across systems
-SP 800-53 Rel. 5.2.0,SC-16(1),Integrity Verification,SC-16,Send identity attributes with integrity across systems
-SP 800-53 Rel. 5.2.0,SC-16(2),Anti-spoofing Mechanisms,SC-16,Send identity attributes with integrity across systems
-SP 800-53 Rel. 5.2.0,SC-16(3),Cryptographic Binding,SC-16,Send identity attributes with integrity across systems
+SP 800-53 Rel. 5.2.0,SC-16(1),Integrity Verification,SC-16(1),Verify the integrity of transmitted attributes
+SP 800-53 Rel. 5.2.0,SC-16(2),Anti-spoofing Mechanisms,SC-16(2),Prevent spoofing of security process attributes
+SP 800-53 Rel. 5.2.0,SC-16(3),Cryptographic Binding,SC-16(3),Bind attributes to transmitted information cryptographically
 SP 800-53 Rel. 5.2.0,SC-17,Public Key Infrastructure Certificates,SC-17,Issue certificates under an approved policy
 SP 800-53 Rel. 5.2.0,SC-18,Mobile Code,SC-18,Control mobile code
-SP 800-53 Rel. 5.2.0,SC-18(1),Identify Unacceptable Code and Take Corrective Actions,SC-18,Control mobile code
-SP 800-53 Rel. 5.2.0,SC-18(2),"Acquisition, Development, and Use",SC-18,Control mobile code
-SP 800-53 Rel. 5.2.0,SC-18(3),Prevent Downloading and Execution,SC-18,Control mobile code
-SP 800-53 Rel. 5.2.0,SC-18(4),Prevent Automatic Execution,SC-18,Control mobile code
-SP 800-53 Rel. 5.2.0,SC-18(5),Allow Execution Only in Confined Environments,SC-18,Control mobile code
+SP 800-53 Rel. 5.2.0,SC-18(1),Identify Unacceptable Code and Take Corrective Actions,SC-18(1),Identify unacceptable mobile code and act on it
+SP 800-53 Rel. 5.2.0,SC-18(2),"Acquisition, Development, and Use",SC-18(2),Verify mobile code meets requirements before deployment
+SP 800-53 Rel. 5.2.0,SC-18(3),Prevent Downloading and Execution,SC-18(3),Prevent downloading and running unacceptable mobile code
+SP 800-53 Rel. 5.2.0,SC-18(4),Prevent Automatic Execution,SC-18(4),Prevent automatic execution of mobile code
+SP 800-53 Rel. 5.2.0,SC-18(5),Allow Execution Only in Confined Environments,SC-18(5),Run permitted mobile code only in confined virtual environments
 SP 800-53 Rel. 5.2.0,SC-23,Session Authenticity,SC-23,Protect session authenticity
-SP 800-53 Rel. 5.2.0,SC-23(1),Invalidate Session Identifiers at Logout,SC-23,Protect session authenticity
-SP 800-53 Rel. 5.2.0,SC-23(3),Unique System-generated Session Identifiers,SC-23,Protect session authenticity
-SP 800-53 Rel. 5.2.0,SC-23(5),Allowed Certificate Authorities,SC-23,Protect session authenticity
+SP 800-53 Rel. 5.2.0,SC-23(1),Invalidate Session Identifiers at Logout,SC-23(1),Invalidate session identifiers at logout
+SP 800-53 Rel. 5.2.0,SC-23(3),Unique System-generated Session Identifiers,SC-23(3),Generate unique random session identifiers and accept only system-generated ones
+SP 800-53 Rel. 5.2.0,SC-23(5),Allowed Certificate Authorities,SC-23(5),Accept only defined certificate authorities for protected sessions
 SP 800-53 Rel. 5.2.0,SC-28,Protection of Information at Rest,SC-28,Protect data at rest
 SP 800-53 Rel. 5.2.0,SC-28(1),Cryptographic Protection,SC-28(1),Encrypt stored data that must stay confidential
-SP 800-53 Rel. 5.2.0,SC-28(2),Offline Storage,SC-28,Protect data at rest
-SP 800-53 Rel. 5.2.0,SC-28(3),Cryptographic Keys,SC-28,Protect data at rest
+SP 800-53 Rel. 5.2.0,SC-28(2),Offline Storage,SC-28(2),Move defined information to secure offline storage
+SP 800-53 Rel. 5.2.0,SC-28(3),Cryptographic Keys,SC-28(3),Provide protected storage for cryptographic keys
 SP 800-53 Rel. 5.2.0,SC-32,System Partitioning,SC-32,Partition systems by the access each part needs
-SP 800-53 Rel. 5.2.0,SC-32(1),Separate Physical Domains for Privileged Functions,SC-32,Partition systems by the access each part needs
+SP 800-53 Rel. 5.2.0,SC-32(1),Separate Physical Domains for Privileged Functions,SC-32(1),Put privileged functions in separate physical domains
 SP 800-53 Rel. 5.2.0,SC-39,Process Isolation,SC-39,Keep each process in its own execution domain
-SP 800-53 Rel. 5.2.0,SC-39(1),Hardware Separation,SC-39,Keep each process in its own execution domain
-SP 800-53 Rel. 5.2.0,SC-39(2),Separate Execution Domain Per Thread,SC-39,Keep each process in its own execution domain
+SP 800-53 Rel. 5.2.0,SC-39(1),Hardware Separation,SC-39(1),Use hardware separation for process isolation
+SP 800-53 Rel. 5.2.0,SC-39(2),Separate Execution Domain Per Thread,SC-39(2),Give each thread its own execution domain in defined processing
 SP 800-53 Rel. 5.2.0,SC-41,Port and I/O Device Access,SC-41,Disable unneeded ports and I/O devices
 SP 800-53 Rel. 5.2.0,SC-43,Usage Restrictions,SC-43,Set usage restrictions for components that could be misused
 SP 800-53 Rel. 5.2.0,SI-2,Flaw Remediation,SI-2,Remediate flaws in risk order
-SP 800-53 Rel. 5.2.0,SI-2(2),Automated Flaw Remediation Status,SI-2,Remediate flaws in risk order
-SP 800-53 Rel. 5.2.0,SI-2(3),Time to Remediate Flaws and Benchmarks for Corrective Actions,SI-2,Remediate flaws in risk order
-SP 800-53 Rel. 5.2.0,SI-2(4),Automated Patch Management Tools,SI-2,Remediate flaws in risk order
-SP 800-53 Rel. 5.2.0,SI-2(5),Automatic Software and Firmware Updates,SI-2,Remediate flaws in risk order
-SP 800-53 Rel. 5.2.0,SI-2(6),Removal of Previous Versions of Software and Firmware,SI-2,Remediate flaws in risk order
+SP 800-53 Rel. 5.2.0,SI-2(2),Automated Flaw Remediation Status,SI-2(2),Check automatically whether security updates are installed
+SP 800-53 Rel. 5.2.0,SI-2(3),Time to Remediate Flaws and Benchmarks for Corrective Actions,SI-2(3),Measure time to remediate flaws against benchmarks
+SP 800-53 Rel. 5.2.0,SI-2(4),Automated Patch Management Tools,SI-2(4),Use automated patch management tools
+SP 800-53 Rel. 5.2.0,SI-2(5),Automatic Software and Firmware Updates,SI-2(5),Install security updates automatically
+SP 800-53 Rel. 5.2.0,SI-2(6),Removal of Previous Versions of Software and Firmware,SI-2(6),Remove previous software versions after updates
 SP 800-53 Rel. 5.2.0,SI-2(7),Root Cause Analysis,SI-2(7),Find the root cause of recurring flaws
 SP 800-53 Rel. 5.2.0,SI-3,Malicious Code Protection,SI-3,Block malicious code on endpoints
-SP 800-53 Rel. 5.2.0,SI-3(4),Updates Only by Privileged Users,SI-3,Block malicious code on endpoints
-SP 800-53 Rel. 5.2.0,SI-3(6),Testing and Verification,SI-3,Block malicious code on endpoints
-SP 800-53 Rel. 5.2.0,SI-3(8),Detect Unauthorized Commands,SI-3,Block malicious code on endpoints
-SP 800-53 Rel. 5.2.0,SI-3(10),Malicious Code Analysis,SI-3,Block malicious code on endpoints
+SP 800-53 Rel. 5.2.0,SI-3(4),Updates Only by Privileged Users,SI-3(4),Update malicious code protection only when a privileged user directs
+SP 800-53 Rel. 5.2.0,SI-3(6),Testing and Verification,SI-3(6),Test malicious code protection with known benign code
+SP 800-53 Rel. 5.2.0,SI-3(8),Detect Unauthorized Commands,SI-3(8),Detect unauthorized operating system commands through the kernel interface
+SP 800-53 Rel. 5.2.0,SI-3(10),Malicious Code Analysis,SI-3(10),Analyze malicious code and feed results into response and remediation
 SP 800-53 Rel. 5.2.0,SI-4,System Monitoring,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(1),System-wide Intrusion Detection System,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(2),Automated Tools and Mechanisms for Real-time Analysis,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(3),Automated Tool and Mechanism Integration,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(4),Inbound and Outbound Communications Traffic,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(5),System-generated Alerts,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(7),Automated Response to Suspicious Events,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(9),Testing of Monitoring Tools and Mechanisms,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(10),Visibility of Encrypted Communications,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(11),Analyze Communications Traffic Anomalies,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(12),Automated Organization-generated Alerts,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(13),Analyze Traffic and Event Patterns,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(14),Wireless Intrusion Detection,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(15),Wireless to Wireline Communications,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(16),Correlate Monitoring Information,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(17),Integrated Situational Awareness,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(18),Analyze Traffic and Covert Exfiltration,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(19),Risk for Individuals,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(20),Privileged Users,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(21),Probationary Periods,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(22),Unauthorized Network Services,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(23),Host-based Devices,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(24),Indicators of Compromise,SI-4,Monitor systems for attacks and misuse
-SP 800-53 Rel. 5.2.0,SI-4(25),Optimize Network Traffic Analysis,SI-4,Monitor systems for attacks and misuse
+SP 800-53 Rel. 5.2.0,SI-4(1),System-wide Intrusion Detection System,SI-4(1),Connect intrusion detection tools into one system-wide capability
+SP 800-53 Rel. 5.2.0,SI-4(2),Automated Tools and Mechanisms for Real-time Analysis,SI-4(2),Analyze events in near real time
+SP 800-53 Rel. 5.2.0,SI-4(3),Automated Tool and Mechanism Integration,SI-4(3),Feed intrusion detection into access and flow control
+SP 800-53 Rel. 5.2.0,SI-4(4),Inbound and Outbound Communications Traffic,SI-4(4),Monitor inbound and outbound traffic for unusual activity
+SP 800-53 Rel. 5.2.0,SI-4(5),System-generated Alerts,SI-4(5),Alert defined people on indicators of compromise
+SP 800-53 Rel. 5.2.0,SI-4(7),Automated Response to Suspicious Events,SI-4(7),Notify responders and take least-disruptive actions on suspicious events
+SP 800-53 Rel. 5.2.0,SI-4(9),Testing of Monitoring Tools and Mechanisms,SI-4(9),Test monitoring tools on a schedule
+SP 800-53 Rel. 5.2.0,SI-4(10),Visibility of Encrypted Communications,SI-4(10),Make defined encrypted traffic visible to monitoring tools
+SP 800-53 Rel. 5.2.0,SI-4(11),Analyze Communications Traffic Anomalies,SI-4(11),Analyze outbound traffic for anomalies
+SP 800-53 Rel. 5.2.0,SI-4(12),Automated Organization-generated Alerts,SI-4(12),Send automated alerts on inappropriate or unusual activity
+SP 800-53 Rel. 5.2.0,SI-4(13),Analyze Traffic and Event Patterns,SI-4(13),Profile normal traffic and event patterns and tune monitoring with them
+SP 800-53 Rel. 5.2.0,SI-4(14),Wireless Intrusion Detection,SI-4(14),Detect rogue wireless devices and wireless attacks
+SP 800-53 Rel. 5.2.0,SI-4(15),Wireless to Wireline Communications,SI-4(15),Monitor traffic passing from wireless to wired networks
+SP 800-53 Rel. 5.2.0,SI-4(16),Correlate Monitoring Information,SI-4(16),Correlate information from monitoring tools across the system
+SP 800-53 Rel. 5.2.0,SI-4(17),Integrated Situational Awareness,SI-4(17),"Combine physical, cyber and supply chain monitoring for situational awareness"
+SP 800-53 Rel. 5.2.0,SI-4(18),Analyze Traffic and Covert Exfiltration,SI-4(18),Detect covert exfiltration in outbound traffic
+SP 800-53 Rel. 5.2.0,SI-4(19),Risk for Individuals,SI-4(19),Add monitoring for individuals identified as higher risk
+SP 800-53 Rel. 5.2.0,SI-4(20),Privileged Users,SI-4(20),Add monitoring for privileged users
+SP 800-53 Rel. 5.2.0,SI-4(21),Probationary Periods,SI-4(21),Add monitoring during probationary periods
+SP 800-53 Rel. 5.2.0,SI-4(22),Unauthorized Network Services,SI-4(22),Detect unauthorized network services
+SP 800-53 Rel. 5.2.0,SI-4(23),Host-based Devices,SI-4(23),Use host-based monitoring on defined components
+SP 800-53 Rel. 5.2.0,SI-4(24),Indicators of Compromise,SI-4(24),Collect and share indicators of compromise
+SP 800-53 Rel. 5.2.0,SI-4(25),Optimize Network Traffic Analysis,SI-4(25),Give monitoring visibility into traffic at external and key internal interfaces
 SP 800-53 Rel. 5.2.0,SI-5,"Security Alerts, Advisories, and Directives",SI-5,Act on security alerts and directives
 SP 800-53 Rel. 5.2.0,SI-5(1),Automated Alerts and Advisories,SI-5,Act on security alerts and directives
 SP 800-53 Rel. 5.2.0,SI-7,"Software, Firmware, and Information Integrity",SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(1),Integrity Checks,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(2),Automated Notifications of Integrity Violations,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(3),Centrally Managed Integrity Tools,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(5),Automated Response to Integrity Violations,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(6),Cryptographic Protection,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(7),Integration of Detection and Response,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(8),Auditing Capability for Significant Events,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(9),Verify Boot Process,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(10),Protection of Boot Firmware,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(12),Integrity Verification,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(15),Code Authentication,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(16),Time Limit on Process Execution Without Supervision,SI-7,"Detect unauthorized changes to software, firmware and identity data"
-SP 800-53 Rel. 5.2.0,SI-7(17),Runtime Application Self-protection,SI-7,"Detect unauthorized changes to software, firmware and identity data"
+SP 800-53 Rel. 5.2.0,SI-7(1),Integrity Checks,SI-7(1),"Check integrity of software, firmware and information at defined times"
+SP 800-53 Rel. 5.2.0,SI-7(2),Automated Notifications of Integrity Violations,SI-7(2),Notify defined people of integrity violations automatically
+SP 800-53 Rel. 5.2.0,SI-7(3),Centrally Managed Integrity Tools,SI-7(3),Use centrally managed integrity tools
+SP 800-53 Rel. 5.2.0,SI-7(5),Automated Response to Integrity Violations,SI-7(5),Respond automatically to integrity violations
+SP 800-53 Rel. 5.2.0,SI-7(6),Cryptographic Protection,SI-7(6),Detect unauthorized changes with cryptographic mechanisms
+SP 800-53 Rel. 5.2.0,SI-7(7),Integration of Detection and Response,SI-7(7),Feed integrity violations into incident response
+SP 800-53 Rel. 5.2.0,SI-7(8),Auditing Capability for Significant Events,SI-7(8),Audit integrity violations and take defined actions
+SP 800-53 Rel. 5.2.0,SI-7(9),Verify Boot Process,SI-7(9),Verify the boot process
+SP 800-53 Rel. 5.2.0,SI-7(10),Protection of Boot Firmware,SI-7(10),Protect boot firmware integrity
+SP 800-53 Rel. 5.2.0,SI-7(12),Integrity Verification,SI-7(12),Verify user-installed software before it runs
+SP 800-53 Rel. 5.2.0,SI-7(15),Code Authentication,SI-7(15),Authenticate software and firmware before installation
+SP 800-53 Rel. 5.2.0,SI-7(16),Time Limit on Process Execution Without Supervision,SI-7(16),Limit how long processes run without supervision
+SP 800-53 Rel. 5.2.0,SI-7(17),Runtime Application Self-protection,SI-7(17),Protect applications at runtime
 SP 800-53 Rel. 5.2.0,SI-8,Spam Protection,SI-8,Block spam and phishing that targets credentials
-SP 800-53 Rel. 5.2.0,SI-8(2),Automatic Updates,SI-8,Block spam and phishing that targets credentials
-SP 800-53 Rel. 5.2.0,SI-8(3),Continuous Learning Capability,SI-8,Block spam and phishing that targets credentials
+SP 800-53 Rel. 5.2.0,SI-8(2),Automatic Updates,SI-8(2),Update spam protection automatically
+SP 800-53 Rel. 5.2.0,SI-8(3),Continuous Learning Capability,SI-8(3),Use learning spam protection
 SP 800-53 Rel. 5.2.0,SI-10,Information Input Validation,SI-10,Validate inputs to identity and access functions
-SP 800-53 Rel. 5.2.0,SI-10(1),Manual Override Capability,SI-10,Validate inputs to identity and access functions
-SP 800-53 Rel. 5.2.0,SI-10(2),Review and Resolve Errors,SI-10,Validate inputs to identity and access functions
-SP 800-53 Rel. 5.2.0,SI-10(3),Predictable Behavior,SI-10,Validate inputs to identity and access functions
-SP 800-53 Rel. 5.2.0,SI-10(4),Timing Interactions,SI-10,Validate inputs to identity and access functions
-SP 800-53 Rel. 5.2.0,SI-10(5),Restrict Inputs to Trusted Sources and Approved Formats,SI-10,Validate inputs to identity and access functions
-SP 800-53 Rel. 5.2.0,SI-10(6),Injection Prevention,SI-10,Validate inputs to identity and access functions
+SP 800-53 Rel. 5.2.0,SI-10(1),Manual Override Capability,SI-10(1),Allow audited manual override of input validation by authorized people
+SP 800-53 Rel. 5.2.0,SI-10(2),Review and Resolve Errors,SI-10(2),Review and resolve input validation errors in time
+SP 800-53 Rel. 5.2.0,SI-10(3),Predictable Behavior,SI-10(3),Make systems behave predictably on invalid input
+SP 800-53 Rel. 5.2.0,SI-10(4),Timing Interactions,SI-10(4),Account for timing interactions when handling invalid input
+SP 800-53 Rel. 5.2.0,SI-10(5),Restrict Inputs to Trusted Sources and Approved Formats,SI-10(5),Accept inputs only from trusted sources and approved formats
+SP 800-53 Rel. 5.2.0,SI-10(6),Injection Prevention,SI-10(6),Prevent untrusted data injection
 CSF 2.0,GV.OC-03,"Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",AC-1,Set the access control policy the policy engine enforces
 CSF 2.0,GV.PO,Policy,AC-1,Set the access control policy the policy engine enforces
 CSF 2.0,GV.PO,Policy,IA-1,Set the identification and authentication policy

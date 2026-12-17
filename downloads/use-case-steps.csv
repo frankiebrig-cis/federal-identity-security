@@ -265,3 +265,547 @@ AC-10,1,idp,Identity provider and authentication,Access runtime,Enforces the age
 AC-10,2,sts,Token and authorization service,Access runtime,Refuses or ends extra sessions and records the event
 AC-14,1,authz,Authorization policy,Governance,Lists the specific actions allowed without sign-in and the reason for each
 AC-14,2,pe,Policy engine,Access runtime,Requires authentication for everything not on that list
+AC-2(8),1,iga,Identity governance,Governance,Creates the account when an approved request or policy calls for it
+AC-2(8),2,pam,Privileged access management,Access runtime,Activates it only for the approved window
+AC-2(8),3,iga,Identity governance,Governance,Deactivates and removes it when the window ends
+AC-2(8),4,logs,Logging pipeline,Observability,"Records creation, activation and removal"
+AC-2(2),1,iga,Identity governance,Governance,Records an end time when the temporary or emergency account is created
+AC-2(2),2,idstore,Authoritative identity store and lifecycle,Governance,Removes or disables the account automatically at that time
+AC-2(2),3,logs,Logging pipeline,Observability,Records the removal
+IA-4(1),1,idstore,Authoritative identity store and lifecycle,Governance,Generates sign-in identifiers that differ from email addresses and other published identifiers
+IA-4(1),2,iga,Identity governance,Governance,Checks accounts in connected systems against the rule and flags any that match a public identifier
+IA-4(5),1,idstore,Authoritative identity store and lifecycle,Governance,Creates and retires individual identifiers on demand under the policy
+IA-4(5),2,nhi,Non-human identity and agent registry,Governance,Does the same for short-lived workloads and agents
+IA-4(5),3,logs,Logging pipeline,Observability,Records each issue and retirement
+IA-4(6),1,fed,Federation and authentication broker,Access runtime,Maps partner identifiers to local identities under the trust agreement
+IA-4(6),2,idstore,Authoritative identity store and lifecycle,Governance,Keeps each mapping unique and current with the partner
+IA-4(8),1,fed,Federation and authentication broker,Access runtime,Generates a different pseudonymous identifier for each relying party
+IA-4(8),2,idstore,Authoritative identity store and lifecycle,Governance,Keeps the mapping so the agency can still trace the user
+IA-4(9),1,idstore,Authoritative identity store and lifecycle,Governance,Holds each identity's attributes in one protected central store
+IA-4(9),2,iga,Identity governance,Governance,Updates attributes from authoritative sources and controls who may change them
+IA-4(9),3,logs,Logging pipeline,Observability,Records every attribute change
+PS-4(1),1,idstore,Authoritative identity store and lifecycle,Governance,Passes the separation event from HR
+PS-4(1),2,iga,Identity governance,Governance,Routes the post-employment notice and collects the signed acknowledgment
+PS-4(2),1,idstore,Authoritative identity store and lifecycle,Governance,Receives the termination event
+PS-4(2),2,iga,Identity governance,Governance,Notifies the defined personnel and disables access through connectors without manual tickets
+PS-4(2),3,logs,Logging pipeline,Observability,Records each notification and disable action
+IA-12(1),1,proof,Identity proofing,Governance,Starts the registration
+IA-12(1),2,iga,Identity governance,Governance,Routes the request to the supervisor or sponsor and waits for approval
+IA-12(1),3,idstore,Authoritative identity store and lifecycle,Governance,Creates the account only after approval
+IA-12(6),1,fed,Federation and authentication broker,Access runtime,Receives the external provider's assertion with its identity assurance level
+IA-12(6),2,proof,Identity proofing,Governance,Accepts it only at or above the agency-defined level
+IA-12(6),3,idstore,Authoritative identity store and lifecycle,Governance,Records the proofing source and level
+IA-2(5),1,idp,Identity provider and authentication,Access runtime,Authenticates the individual first
+IA-2(5),2,pam,Privileged access management,Access runtime,Releases the shared account only to that authenticated user
+IA-2(5),3,logs,Logging pipeline,Observability,Records which person used the shared account and when
+IA-2(10),1,idp,Identity provider and authentication,Access runtime,Authenticates the user once at the required strength
+IA-2(10),2,fed,Federation and authentication broker,Access runtime,Issues assertions to each service in scope
+IA-2(10),3,pe,Policy engine,Access runtime,Still decides each access request
+IA-2(6),1,cred,Credential and authenticator management,Access runtime,"Issues an authenticator on a device separate from the one gaining access, meeting the defined strength"
+IA-2(6),2,idp,Identity provider and authentication,Access runtime,Requires that factor at sign-in
+IA-2(13),1,idp,Identity provider and authentication,Access runtime,Detects the defined condition
+IA-2(13),2,idp,Identity provider and authentication,Access runtime,Sends a challenge over a separate channel and verifies the response before continuing
+IA-5(5),1,cred,Credential and authenticator management,Access runtime,Requires developers and installers to supply unique authenticators or change defaults before delivery
+IA-5(5),2,vuln,Vulnerability and posture management,Observability,Scans new components for default credentials before they go live
+IA-5(6),1,cred,Credential and authenticator management,Access runtime,Sets protection for each authenticator by the security category it unlocks
+IA-5(6),2,kms,Key management and HSM,Access runtime,Keeps high-value secrets and keys in hardware-protected stores
+IA-5(8),1,iga,Identity governance,Governance,Correlates each person's accounts across systems
+IA-5(8),2,idp,Identity provider and authentication,Access runtime,Uses central authentication so the systems share one managed credential
+IA-5(8),3,itdr,Identity threat detection and behavior analytics,Observability,Watches for the same credential being reused or attacked across accounts
+IA-5(10),1,cred,Credential and authenticator management,Access runtime,Binds the authenticator to the identity under the binding rules
+IA-5(10),2,wid,Workload identity,Execution,Binds short-lived credentials to workloads and agents at runtime
+IA-5(12),1,cred,Credential and authenticator management,Access runtime,Enrolls biometrics that meet the quality requirements
+IA-5(12),2,idp,Identity provider and authentication,Access runtime,Uses matchers that meet the defined performance requirements
+IA-5(13),1,uem,Device management and compliance (UEM/MDM),Execution,Sets the cached-credential lifetime on managed devices
+IA-5(13),2,idp,Identity provider and authentication,Access runtime,Requires online authentication once it expires
+IA-5(15),1,cred,Credential and authenticator management,Access runtime,Uses credential products and services from the GSA approved list
+IA-5(15),2,idp,Identity provider and authentication,Access runtime,Uses approved identity services
+IA-5(15),3,fed,Federation and authentication broker,Access runtime,Uses approved federation services
+IA-5(16),1,proof,Identity proofing,Governance,Confirms the person in person or through a trusted external party before the registration authority
+IA-5(16),2,cred,Credential and authenticator management,Access runtime,Issues the authenticator only after the defined official authorizes it
+IA-5(17),1,proof,Identity proofing,Governance,Runs presentation attack detection at enrollment
+IA-5(17),2,idp,Identity provider and authentication,Access runtime,Runs it again at each biometric sign-in
+IA-10,1,pe,Policy engine,Access runtime,Recognizes the defined circumstance
+IA-10,2,idp,Identity provider and authentication,Access runtime,Requires the supplemental authentication technique before access continues
+AC-17(1),1,pepnet,Network-tier enforcement point,Data and protection,Allows only approved remote access methods
+AC-17(1),2,logs,Logging pipeline,Observability,Records each remote session
+AC-17(1),3,siem,SIEM and SOAR,Observability,Alerts on unapproved methods or unusual remote use
+AC-17(2),1,pepnet,Network-tier enforcement point,Data and protection,Protects the session with validated encryption for confidentiality and integrity
+AC-17(3),1,pepnet,Network-tier enforcement point,Data and protection,"Accepts remote connections only at the authorized, managed access points"
+AC-17(4),1,pam,Privileged access management,Access runtime,Permits remote privileged commands only for the documented needs
+AC-17(4),2,pe,Policy engine,Access runtime,Checks the request against those needs
+AC-17(4),3,logs,Logging pipeline,Observability,Records the session in an assessable form
+AC-17(6),1,authz,Authorization policy,Governance,Limits who can read remote access configuration and keys
+AC-17(6),2,uem,Device management and compliance (UEM/MDM),Execution,Keeps client configuration protected on devices
+AC-17(9),1,pa,Policy administrator,Access runtime,Issues the disconnect
+AC-17(9),2,pepnet,Network-tier enforcement point,Data and protection,Ends sessions and blocks new ones within the defined time
+AC-17(10),1,wid,Workload identity,Execution,Gives the sender a verifiable identity
+AC-17(10),2,pepid,Identity-tier enforcement point,Data and protection,Accepts the command only after authenticating its sender
+AC-19(4),1,uem,Device management and compliance (UEM/MDM),Execution,Identifies permitted devices and applies the required restrictions
+AC-19(4),2,pe,Policy engine,Access runtime,Denies connection from unpermitted devices
+AC-19(5),1,uem,Device management and compliance (UEM/MDM),Execution,Enforces full-device or container encryption
+AC-19(5),2,pe,Policy engine,Access runtime,Treats unencrypted devices as noncompliant
+AC-2(11),1,authz,Authorization policy,Governance,"Holds the usage conditions such as time, location or purpose"
+AC-2(11),2,pe,Policy engine,Access runtime,Allows use only when the conditions are met
+AC-3(2),1,pam,Privileged access management,Access runtime,Holds the action until a second authorized person approves
+AC-3(2),2,logs,Logging pipeline,Observability,Records both approvers
+AC-3(3),1,authz,Authorization policy,Governance,Holds the mandatory policy that users cannot change
+AC-3(3),2,pe,Policy engine,Access runtime,Decides by it uniformly
+AC-3(3),3,dprot,Data access protection and encryption,Data and protection,Enforces it at the data
+AC-3(4),1,authz,Authorization policy,Governance,Defines what owners may pass on or change
+AC-3(4),2,dprot,Data access protection and encryption,Data and protection,Enforces those limits at the data
+AC-3(5),1,authz,Authorization policy,Governance,Marks the security-relevant information
+AC-3(5),2,pam,Privileged access management,Access runtime,"Allows access only during secure, non-operable states"
+AC-3(7),1,iga,Identity governance,Governance,Defines roles and who may hold them
+AC-3(7),2,authz,Authorization policy,Governance,Maps roles to permissions
+AC-3(7),3,pe,Policy engine,Access runtime,Decides by role
+AC-3(8),1,iga,Identity governance,Governance,Recomputes access from the changed attributes
+AC-3(8),2,pe,Policy engine,Access runtime,Stops granting access the new attributes no longer allow
+AC-3(8),3,sts,Token and authorization service,Access runtime,Revokes tokens issued under the old attributes
+AC-3(9),1,authz,Authorization policy,Governance,Defines what receiving systems must provide
+AC-3(9),2,dprot,Data access protection and encryption,Data and protection,Releases only after validating the receiver and the information
+AC-3(10),1,pam,Privileged access management,Access runtime,"Lets only the defined roles override, under the defined conditions"
+AC-3(10),2,logs,Logging pipeline,Observability,Records every override for review
+AC-3(11),1,dclass,Data discovery and classification,Governance,Identifies repositories holding the information types
+AC-3(11),2,dprot,Data access protection and encryption,Data and protection,Restricts access to them
+AC-3(12),1,authz,Authorization policy,Governance,Records and approves the access the application asserts
+AC-3(12),2,pepid,Identity-tier enforcement point,Data and protection,Prevents access beyond what was approved
+AC-3(13),1,idstore,Authoritative identity store and lifecycle,Governance,Supplies subject attributes
+AC-3(13),2,authz,Authorization policy,Governance,"Defines rules over subject, object and environment attributes"
+AC-3(13),3,pe,Policy engine,Access runtime,Decides by those attributes
+AC-3(14),1,idp,Identity provider and authentication,Access runtime,Authenticates the person
+AC-3(14),2,dprot,Data access protection and encryption,Data and protection,Provides the defined elements of their own information
+AC-3(15),1,authz,Authorization policy,Governance,Holds both the mandatory and discretionary policies
+AC-3(15),2,pe,Policy engine,Access runtime,Grants access only when both allow it
+AC-3(15),3,dprot,Data access protection and encryption,Data and protection,Enforces at the data
+AC-25,1,pe,Policy engine,Access runtime,Decides every request and is small enough to verify
+AC-25,2,pepid,Identity-tier enforcement point,Data and protection,Cannot be bypassed for service and agent calls
+AC-25,3,pepnet,Network-tier enforcement point,Data and protection,Cannot be bypassed for network access
+AC-2(6),1,cae,Continuous access evaluation,Access runtime,Reports the change
+AC-2(6),2,pe,Policy engine,Access runtime,Raises or lowers privileges to match
+AC-2(6),3,pam,Privileged access management,Access runtime,Applies the change
+AC-6(8),1,uem,Device management and compliance (UEM/MDM),Execution,Configures the software to run with the user's privileges
+AC-6(8),2,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks privilege elevation by that software
+AC-6(3),1,pam,Privileged access management,Access runtime,Permits network access to privileged commands only for documented needs
+AC-6(3),2,pepnet,Network-tier enforcement point,Data and protection,Blocks it otherwise
+AC-6(1),1,iga,Identity governance,Governance,Names the individuals and roles authorized
+AC-6(1),2,pam,Privileged access management,Access runtime,Grants access only to them
+AC-6(6),1,idstore,Authoritative identity store and lifecycle,Governance,Marks non-organizational users
+AC-6(6),2,pam,Privileged access management,Access runtime,Refuses them privileged access
+AC-6(10),1,authz,Authorization policy,Governance,Defines which functions are privileged
+AC-6(10),2,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks non-privileged users from running them
+AC-6(10),3,logs,Logging pipeline,Observability,Records attempts
+AC-16(1),1,dclass,Data discovery and classification,Governance,Attaches security and privacy attributes automatically under policy
+AC-16(2),1,authz,Authorization policy,Governance,Limits who may change attribute values
+AC-16(2),2,dclass,Data discovery and classification,Governance,Accepts changes only from them
+AC-16(3),1,dclass,Data discovery and classification,Governance,Keeps attributes bound to the objects
+AC-16(3),2,dprot,Data access protection and encryption,Data and protection,Protects the binding from tampering
+AC-16(4),1,authz,Authorization policy,Governance,Limits who may associate attributes
+AC-16(4),2,dclass,Data discovery and classification,Governance,Records the association
+AC-16(5),1,dprot,Data access protection and encryption,Data and protection,Adds human-readable markings using the defined conventions
+AC-16(6),1,dclass,Data discovery and classification,Governance,Prompts personnel to apply and maintain the required attributes under policy
+AC-16(7),1,authz,Authorization policy,Governance,Defines one shared meaning for each attribute
+AC-16(7),2,sts,Token and authorization service,Access runtime,Carries attributes in a standard form
+AC-16(8),1,dclass,Data discovery and classification,Governance,Applies labels with the defined techniques
+AC-16(8),2,kms,Key management and HSM,Access runtime,Cryptographically binds labels where required
+AC-16(9),1,dclass,Data discovery and classification,Governance,Changes attributes only through the validated regrading mechanism
+AC-16(9),2,logs,Logging pipeline,Observability,Records each regrade
+AC-16(10),1,authz,Authorization policy,Governance,Limits who may define attribute types and values
+AC-16(10),2,dclass,Data discovery and classification,Governance,Applies the approved set
+AC-24(1),1,pe,Policy engine,Access runtime,Produces the authorization information
+AC-24(1),2,sts,Token and authorization service,Access runtime,Sends it with integrity and confidentiality protection to the enforcing systems
+AC-24(2),1,authz,Authorization policy,Governance,Defines rules on attributes that exclude identity
+AC-24(2),2,pe,Policy engine,Access runtime,Decides using only those attributes
+IA-5(9),1,fed,Federation and authentication broker,Access runtime,Accepts federated credentials only from the defined external organizations
+IA-5(9),2,idp,Identity provider and authentication,Access runtime,Applies the required assurance level
+IA-8(5),1,pki,Public key infrastructure and trust stores,Access runtime,Validates the certificate path to an approved trust anchor and checks revocation
+IA-8(5),2,fed,Federation and authentication broker,Access runtime,Accepts credentials only when they meet the defined policy
+SC-23(1),1,pa,Policy administrator,Access runtime,Ends the session
+SC-23(1),2,sts,Token and authorization service,Access runtime,Invalidates its identifiers and tokens
+SC-23(3),1,sts,Token and authorization service,Access runtime,Generates a unique identifier with the required randomness
+SC-23(3),2,pepid,Identity-tier enforcement point,Data and protection,Rejects identifiers the system didn't issue
+SC-23(5),1,pki,Public key infrastructure and trust stores,Access runtime,Defines the allowed certificate authorities
+SC-23(5),2,pepid,Identity-tier enforcement point,Data and protection,Verifies sessions only against them
+AC-2(5),1,pa,Policy administrator,Access runtime,Ends the session after the defined inactivity
+AC-2(5),2,uem,Device management and compliance (UEM/MDM),Execution,Enforces the same rule on devices
+AC-12(1),1,idp,Identity provider and authentication,Access runtime,Provides a visible logout
+AC-12(1),2,pa,Policy administrator,Access runtime,Ends the session and its tokens when used
+AC-12(2),1,idp,Identity provider and authentication,Access runtime,Displays an explicit logout message
+AC-12(3),1,idp,Identity provider and authentication,Access runtime,Displays a warning with the time remaining
+AU-3(1),1,logs,Logging pipeline,Observability,"Adds the defined additional information, such as session or device identifiers, to each record"
+AU-3(3),1,logs,Logging pipeline,Observability,Keeps only the personal data elements the privacy risk assessment allows
+AU-12(1),1,logs,Logging pipeline,Observability,Synchronizes time sources and compiles records into one trail within the defined tolerance
+AU-12(2),1,logs,Logging pipeline,Observability,Normalizes records into the standard format
+AU-12(3),1,authz,Authorization policy,Governance,Limits who may change logging
+AU-12(3),2,logs,Logging pipeline,Observability,Applies the change to the defined components within the defined time
+AU-12(4),1,dprot,Data access protection and encryption,Data and protection,Captures the query parameters
+AU-12(4),2,logs,Logging pipeline,Observability,Records them
+AU-11(1),1,logs,Logging pipeline,Observability,"Applies the defined measures, such as format migration and readability tests, so old records stay retrievable"
+AU-6(1),1,siem,SIEM and SOAR,Observability,"Automates collection, analysis and reporting of audit records"
+AU-6(4),1,logs,Logging pipeline,Observability,Delivers records from all components
+AU-6(4),2,siem,SIEM and SOAR,Observability,Analyzes them in one place
+AU-6(5),1,vuln,Vulnerability and posture management,Observability,Supplies vulnerability findings
+AU-6(5),2,siem,SIEM and SOAR,Observability,Correlates them with audit records and monitoring data
+AU-6(6),1,idstore,Authoritative identity store and lifecycle,Governance,Links badge holders to their digital identities
+AU-6(6),2,siem,SIEM and SOAR,Observability,Correlates physical access events with sign-ins
+AU-6(7),1,authz,Authorization policy,Governance,Defines permitted actions on audit information per role
+AU-6(7),2,siem,SIEM and SOAR,Observability,Enforces them
+AU-6(8),1,pam,Privileged access management,Access runtime,Captures the full command text
+AU-6(8),2,siem,SIEM and SOAR,Observability,"Analyzes it in a physically distinct, dedicated component"
+AU-6(9),1,siem,SIEM and SOAR,Observability,Correlates it with audit records
+SI-4(1),1,siem,SIEM and SOAR,Observability,Connects and configures the individual tools into one system-wide detection system
+SI-4(2),1,siem,SIEM and SOAR,Observability,Analyzes them in near real time
+SI-4(2),2,itdr,Identity threat detection and behavior analytics,Observability,Does the same for identity events
+SI-4(3),1,siem,SIEM and SOAR,Observability,Sends the finding
+SI-4(3),2,cae,Continuous access evaluation,Access runtime,Passes it to the policy engine
+SI-4(3),3,pe,Policy engine,Access runtime,Changes access and flow decisions
+SI-4(4),1,pepnet,Network-tier enforcement point,Data and protection,Supplies traffic records
+SI-4(4),2,siem,SIEM and SOAR,Observability,Applies the defined criteria for unusual activity
+SI-4(5),1,siem,SIEM and SOAR,Observability,Alerts the defined personnel or roles
+SI-4(7),1,siem,SIEM and SOAR,Observability,Notifies incident responders
+SI-4(7),2,itdr,Identity threat detection and behavior analytics,Observability,"Takes the defined least-disruptive actions, such as forcing reauthentication"
+SI-4(9),1,siem,SIEM and SOAR,Observability,Runs tests that confirm detections fire
+SI-4(10),1,pepnet,Network-tier enforcement point,Data and protection,Provides visibility into the defined encrypted traffic
+SI-4(10),2,siem,SIEM and SOAR,Observability,Monitors it
+SI-4(11),1,pepnet,Network-tier enforcement point,Data and protection,Supplies traffic data
+SI-4(11),2,siem,SIEM and SOAR,Observability,Analyzes it for anomalies
+SI-4(12),1,siem,SIEM and SOAR,Observability,Alerts the defined personnel through the defined mechanisms
+SI-4(13),1,siem,SIEM and SOAR,Observability,Builds traffic and event profiles
+SI-4(13),2,itdr,Identity threat detection and behavior analytics,Observability,Builds identity behavior baselines
+SI-4(13),3,siem,SIEM and SOAR,Observability,Tunes detections with them
+SI-4(14),1,pepnet,Network-tier enforcement point,Data and protection,Runs wireless intrusion detection
+SI-4(14),2,siem,SIEM and SOAR,Observability,Alerts on rogue devices and attacks
+SI-4(15),1,pepnet,Network-tier enforcement point,Data and protection,Inspects traffic at the wireless-to-wired transition
+SI-4(16),1,siem,SIEM and SOAR,Observability,Correlates information from all monitoring tools
+SI-4(17),1,ti,Threat intelligence,Observability,Supplies supply chain and external information
+SI-4(17),2,siem,SIEM and SOAR,Observability,Correlates it with cyber and physical monitoring
+SI-4(18),1,dprot,Data access protection and encryption,Data and protection,Inspects outbound content
+SI-4(18),2,siem,SIEM and SOAR,Observability,Analyzes traffic for covert channels
+SI-4(19),1,itdr,Identity threat detection and behavior analytics,Observability,Applies the defined additional monitoring to that person
+SI-4(19),2,siem,SIEM and SOAR,Observability,Alerts on matches
+SI-4(20),1,pam,Privileged access management,Access runtime,Records privileged sessions
+SI-4(20),2,itdr,Identity threat detection and behavior analytics,Observability,Applies the additional monitoring
+SI-4(21),1,idstore,Authoritative identity store and lifecycle,Governance,Marks the probationary period
+SI-4(21),2,itdr,Identity threat detection and behavior analytics,Observability,Applies the defined additional monitoring
+SI-4(22),1,cdm,Asset inventory and CDM,Observability,Detects services not approved
+SI-4(22),2,siem,SIEM and SOAR,Observability,Audits or alerts
+SI-4(23),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Runs the defined host-based monitoring
+SI-4(24),1,ti,Threat intelligence,Observability,Collects indicators
+SI-4(24),2,siem,SIEM and SOAR,Observability,Distributes them to the defined roles and detections
+SI-4(25),1,pepnet,Network-tier enforcement point,Data and protection,Provides traffic visibility at those interfaces to monitoring devices
+IR-4(1),1,siem,SIEM and SOAR,Observability,Runs automated playbooks for the incident handling process
+IR-4(2),1,siem,SIEM and SOAR,Observability,Triggers the defined reconfiguration
+IR-4(2),2,pe,Policy engine,Access runtime,"Changes access rules, such as blocking accounts or isolating resources"
+IR-4(3),1,siem,SIEM and SOAR,Observability,Takes the defined continuity actions
+IR-4(4),1,siem,SIEM and SOAR,Observability,Correlates incident information and responses
+IR-4(5),1,siem,SIEM and SOAR,Observability,Automatically disables the system
+IR-4(6),1,itdr,Identity threat detection and behavior analytics,Observability,Supplies identity and behavior evidence
+IR-4(6),2,siem,SIEM and SOAR,Observability,Runs the insider threat handling process
+IR-4(7),1,siem,SIEM and SOAR,Observability,Coordinates the case with the defined entities
+IR-4(8),1,ti,Threat intelligence,Observability,Shares the defined incident information
+IR-4(8),2,siem,SIEM and SOAR,Observability,Correlates what partners share
+IR-4(9),1,siem,SIEM and SOAR,Observability,Employs the defined dynamic response capabilities
+IR-4(10),1,ti,Threat intelligence,Observability,Coordinates with the other organizations in the supply chain
+IR-4(11),1,siem,SIEM and SOAR,Observability,Supports the integrated team that can deploy within the defined time
+IR-4(12),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Collects malicious code and residual artifacts
+IR-4(12),2,siem,SIEM and SOAR,Observability,Records the analysis
+IR-4(13),1,itdr,Identity threat detection and behavior analytics,Observability,Analyzes identity behavior
+IR-4(13),2,siem,SIEM and SOAR,Observability,Analyzes related events
+IR-4(14),1,siem,SIEM and SOAR,Observability,Provides the SOC's monitoring and response platform
+IR-4(15),1,siem,SIEM and SOAR,Observability,Supplies the facts for public communication
+SI-3(4),1,pam,Privileged access management,Access runtime,Limits update rights to privileged users
+SI-3(4),2,edr,Endpoint detection and protection (EDR/EPP),Execution,Accepts updates only under their direction
+SI-3(6),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Detects the benign test code
+SI-3(6),2,siem,SIEM and SOAR,Observability,Confirms the incident report is produced
+SI-3(8),1,edr,Endpoint detection and protection (EDR/EPP),Execution,"Detects it through the kernel API and blocks, alerts or audits as defined"
+SI-3(10),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Analyzes its characteristics and behavior
+SI-3(10),2,siem,SIEM and SOAR,Observability,Feeds results into incident response and flaw remediation
+SC-12(1),1,kms,Key management and HSM,Access runtime,Escrows or backs up keys so information can be recovered
+SC-12(2),1,kms,Key management and HSM,Access runtime,"Produces, controls and distributes them with the selected approved technology"
+SC-12(3),1,pki,Public key infrastructure and trust stores,Access runtime,Issues the selected approved certificates
+SC-12(3),2,kms,Key management and HSM,Access runtime,Controls the keys
+SC-12(6),1,kms,Key management and HSM,Access runtime,"Keeps the keys under agency physical control, for example in agency-held HSMs"
+IA-7,1,kms,Key management and HSM,Access runtime,Requires authentication to the module that meets FIPS 140 requirements
+IA-5(14),1,pki,Public key infrastructure and trust stores,Access runtime,Defines the approved trust anchors
+IA-5(14),2,uem,Device management and compliance (UEM/MDM),Execution,"Pushes the same trust store content to devices, browsers and servers"
+IA-5(14),3,vuln,Vulnerability and posture management,Observability,Finds trust stores that differ from the approved set
+SC-8(2),1,dprot,Data access protection and encryption,Data and protection,Maintains confidentiality and integrity before sending and after receipt
+SC-8(3),1,dprot,Data access protection and encryption,Data and protection,Encrypts message headers and routing information unless physically protected
+SC-8(4),1,dprot,Data access protection and encryption,Data and protection,Uses cryptographic mechanisms to hide patterns unless physically protected
+SC-8(5),1,pepnet,Network-tier enforcement point,Data and protection,Uses the defined protected distribution system
+SC-28(2),1,dprot,Data access protection and encryption,Data and protection,Removes it from online storage and stores it offline securely
+SC-28(3),1,kms,Key management and HSM,Access runtime,Stores keys in a hardware-protected key store or with the defined safeguards
+CM-8(1),1,cdm,Asset inventory and CDM,Observability,Updates the inventory as part of the change
+CM-8(1),2,nhi,Non-human identity and agent registry,Governance,Updates agent and service identity records
+CM-8(3),1,cdm,Asset inventory and CDM,Observability,"Detects unauthorized hardware, software and firmware on the defined schedule"
+CM-8(3),2,nhi,Non-human identity and agent registry,Governance,Flags agents and service identities with no registered owner
+CM-8(3),3,pe,Policy engine,Access runtime,Disables network access or isolates the component as defined
+CM-8(4),1,cdm,Asset inventory and CDM,Observability,"Records the responsible individual by name, position or role"
+CM-8(4),2,nhi,Non-human identity and agent registry,Governance,Records each agent's accountable human owner
+CM-8(4),3,idstore,Authoritative identity store and lifecycle,Governance,Keeps those owners current
+CM-8(6),1,uem,Device management and compliance (UEM/MDM),Execution,Reports assessed configurations
+CM-8(6),2,cdm,Asset inventory and CDM,Observability,Records them with approved deviations
+CM-8(7),1,cdm,Asset inventory and CDM,Observability,Holds the inventory in one central repository
+CM-8(8),1,uem,Device management and compliance (UEM/MDM),Execution,Reports device location
+CM-8(8),2,cdm,Asset inventory and CDM,Observability,Records it
+CM-8(9),1,cdm,Asset inventory and CDM,Observability,Assigns it to a system
+CM-8(9),2,cdm,Asset inventory and CDM,Observability,Records acknowledgment from the defined personnel
+PM-5(1),1,dclass,Data discovery and classification,Governance,Finds systems processing personal information
+PM-5(1),2,cdm,Asset inventory and CDM,Observability,Maintains the inventory
+CA-7(1),1,cdm,Asset inventory and CDM,Observability,Gives independent assessors ongoing access to monitoring results
+CA-7(3),1,cdm,Asset inventory and CDM,Observability,Analyzes trends in control results
+CA-7(3),2,siem,SIEM and SOAR,Observability,Adds event trends
+CA-7(4),1,cdm,Asset inventory and CDM,Observability,"Monitors effectiveness, compliance and change"
+CA-7(5),1,vuln,Vulnerability and posture management,Observability,Compares implementations against policy
+CA-7(5),2,cdm,Asset inventory and CDM,Observability,Reports inconsistencies
+CA-7(6),1,cdm,Asset inventory and CDM,Observability,"Uses automation to keep results accurate, current and available"
+CM-2(2),1,uem,Device management and compliance (UEM/MDM),Execution,Maintains baseline configurations automatically
+CM-2(3),1,uem,Device management and compliance (UEM/MDM),Execution,Retains the defined number of previous baselines
+CM-2(6),1,uem,Device management and compliance (UEM/MDM),Execution,Manages their baselines separately from operations
+CM-2(7),1,uem,Device management and compliance (UEM/MDM),Execution,Issues devices with the defined configurations
+CM-2(7),2,pe,Policy engine,Access runtime,Applies the defined controls on return
+CM-6(1),1,uem,Device management and compliance (UEM/MDM),Execution,Applies settings automatically
+CM-6(1),2,vuln,Vulnerability and posture management,Observability,Verifies them
+CM-6(2),1,uem,Device management and compliance (UEM/MDM),Execution,Detects the change
+CM-6(2),2,siem,SIEM and SOAR,Observability,"Takes the defined actions, such as reverting or alerting"
+RA-5(2),1,vuln,Vulnerability and posture management,Observability,Updates its vulnerability content
+RA-5(3),1,vuln,Vulnerability and posture management,Observability,Applies the defined coverage
+RA-5(4),1,vuln,Vulnerability and posture management,Observability,Determines discoverable system information
+RA-5(4),2,vuln,Vulnerability and posture management,Observability,Triggers the defined corrective actions
+RA-5(5),1,pam,Privileged access management,Access runtime,Grants the scanner privileged credentials for the defined components
+RA-5(5),2,vuln,Vulnerability and posture management,Observability,Uses them for the scan
+RA-5(6),1,vuln,Vulnerability and posture management,Observability,Compares results across scans
+RA-5(8),1,vuln,Vulnerability and posture management,Observability,Reports the vulnerability
+RA-5(8),2,siem,SIEM and SOAR,Observability,Searches historic audit logs for prior exploitation
+RA-5(10),1,vuln,Vulnerability and posture management,Observability,Correlates findings to identify multi-vulnerability and multi-hop attack vectors
+RA-5(11),1,vuln,Vulnerability and posture management,Observability,Receives and tracks the report
+SI-2(2),1,vuln,Vulnerability and posture management,Observability,Determines which components lack applicable security updates
+SI-2(3),1,vuln,Vulnerability and posture management,Observability,Measures time from identification to remediation against the benchmarks
+SI-2(4),1,uem,Device management and compliance (UEM/MDM),Execution,Deploys patches with automated tools to the defined components
+SI-2(5),1,uem,Device management and compliance (UEM/MDM),Execution,Installs them automatically on the defined components
+SI-2(6),1,uem,Device management and compliance (UEM/MDM),Execution,Removes the previous version
+RA-2(1),1,dclass,Data discovery and classification,Governance,Records information types and impact
+RA-2(1),2,cdm,Asset inventory and CDM,Observability,Ranks systems within each impact level
+AC-4(1),1,dclass,Data discovery and classification,Governance,"Supplies attributes of the information, source and destination"
+AC-4(1),2,dprot,Data access protection and encryption,Data and protection,Enforces flow policy by those attributes
+AC-4(2),1,dprot,Data access protection and encryption,Data and protection,Enforces flow control through protected processing domains
+AC-4(3),1,pe,Policy engine,Access runtime,Adjusts flow decisions to current conditions
+AC-4(3),2,dprot,Data access protection and encryption,Data and protection,Enforces them
+AC-4(4),1,pepnet,Network-tier enforcement point,Data and protection,"Decrypts, blocks or terminates as defined"
+AC-4(4),2,dprot,Data access protection and encryption,Data and protection,Inspects what is decrypted
+AC-4(5),1,dprot,Data access protection and encryption,Data and protection,Enforces the defined limits on embedding
+AC-4(6),1,dprot,Data access protection and encryption,Data and protection,Enforces flow control by the defined metadata
+AC-4(7),1,pepnet,Network-tier enforcement point,Data and protection,Uses hardware-based one-way mechanisms
+AC-4(8),1,dprot,Data access protection and encryption,Data and protection,"Applies the filters and blocks, strips, modifies or quarantines data that fails"
+AC-4(9),1,dprot,Data access protection and encryption,Data and protection,Holds the information for human review before release
+AC-4(10),1,pam,Privileged access management,Access runtime,Limits the action to privileged administrators
+AC-4(10),2,dprot,Data access protection and encryption,Data and protection,Applies it under the defined conditions
+AC-4(11),1,pam,Privileged access management,Access runtime,Limits configuration to privileged administrators
+AC-4(11),2,dprot,Data access protection and encryption,Data and protection,Applies it
+AC-4(12),1,dprot,Data access protection and encryption,Data and protection,Validates data type identifiers for flow decisions
+AC-4(13),1,dprot,Data access protection and encryption,Data and protection,Breaks it into the defined subcomponents for enforcement
+AC-4(14),1,dprot,Data access protection and encryption,Data and protection,Allows only fully enumerated formats
+AC-4(15),1,dprot,Data access protection and encryption,Data and protection,Examines it for unsanctioned information and blocks transfer
+AC-4(17),1,wid,Workload identity,Execution,Gives services verifiable identities
+AC-4(17),2,pepid,Identity-tier enforcement point,Data and protection,Authenticates both ends before transfer
+AC-4(19),1,dprot,Data access protection and encryption,Data and protection,Applies the defined filters to metadata
+AC-4(20),1,dprot,Data access protection and encryption,Data and protection,Uses only the defined approved solutions in approved configurations
+AC-4(21),1,pepnet,Network-tier enforcement point,Data and protection,Separates flows with the defined mechanisms
+AC-4(22),1,pepnet,Network-tier enforcement point,Data and protection,Connects the device to each domain separately
+AC-4(22),2,dprot,Data access protection and encryption,Data and protection,Prevents information flow between them
+AC-4(23),1,dprot,Data access protection and encryption,Data and protection,"Applies the defined modification, such as redaction"
+AC-4(24),1,dprot,Data access protection and encryption,Data and protection,Parses it into an internal normal form and regenerates it
+AC-4(25),1,dprot,Data access protection and encryption,Data and protection,Sanitizes data to minimize malicious content and spillage
+AC-4(26),1,dprot,Data access protection and encryption,Data and protection,Reports filtering actions and results
+AC-4(26),2,logs,Logging pipeline,Observability,Records them
+AC-4(27),1,dprot,Data access protection and encryption,Data and protection,Runs redundant independent filters per data type
+AC-4(28),1,dprot,Data access protection and encryption,Data and protection,Runs filters as a linear pipeline under discretionary and mandatory access control
+AC-4(29),1,dprot,Data access protection and encryption,Data and protection,Uses an orchestration engine to ensure filters run fully and in order
+AC-4(30),1,dprot,Data access protection and encryption,Data and protection,Implements filtering using multiple processes
+AC-4(31),1,dprot,Data access protection and encryption,Data and protection,Prevents transfer of the failed content
+AC-4(32),1,dprot,Data access protection and encryption,Data and protection,"Transfers without filtering content, validates filtering metadata and confirms filtering completed"
+SC-7(3),1,pepnet,Network-tier enforcement point,Data and protection,Keeps external connections to the minimum
+SC-7(4),1,pepnet,Network-tier enforcement point,Data and protection,"Provides a managed interface with a traffic flow policy and protection, and records exceptions"
+SC-7(7),1,uem,Device management and compliance (UEM/MDM),Execution,Configures the device to prevent split tunneling
+SC-7(7),2,pepnet,Network-tier enforcement point,Data and protection,Rejects devices that split tunnel unsafely
+SC-7(8),1,pepnet,Network-tier enforcement point,Data and protection,Routes it through authenticated proxy servers
+SC-7(9),1,pepnet,Network-tier enforcement point,Data and protection,Detects and denies it
+SC-7(9),2,logs,Logging pipeline,Observability,Records the identity of the internal user
+SC-7(10),1,dprot,Data access protection and encryption,Data and protection,Prevents exfiltration
+SC-7(10),2,pepnet,Network-tier enforcement point,Data and protection,Blocks unauthorized outbound paths
+SC-7(10),3,dprot,Data access protection and encryption,Data and protection,Supports periodic exfiltration tests
+SC-7(11),1,pepnet,Network-tier enforcement point,Data and protection,Routes only authorized source-destination pairs
+SC-7(12),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Provides host-based firewalling
+SC-7(13),1,pepnet,Network-tier enforcement point,Data and protection,Places them on physically separate subnetworks with managed interfaces
+SC-7(14),1,pepnet,Network-tier enforcement point,Data and protection,Authenticates or blocks physical connections at managed interfaces
+SC-7(15),1,pepnet,Network-tier enforcement point,Data and protection,Routes privileged access through the dedicated interface
+SC-7(15),2,pam,Privileged access management,Access runtime,Controls and records it
+SC-7(16),1,pepnet,Network-tier enforcement point,Data and protection,Hides the managed interface components
+SC-7(17),1,pepnet,Network-tier enforcement point,Data and protection,Rejects traffic that doesn't follow protocol formats
+SC-7(18),1,pepnet,Network-tier enforcement point,Data and protection,Fails closed so systems don't enter unsecure states
+SC-7(19),1,uem,Device management and compliance (UEM/MDM),Execution,Identifies hosts not configured by the agency
+SC-7(19),2,pepnet,Network-tier enforcement point,Data and protection,Blocks their traffic
+SC-7(20),1,siem,SIEM and SOAR,Observability,Triggers isolation
+SC-7(20),2,pepnet,Network-tier enforcement point,Data and protection,Isolates the component
+SC-7(21),1,pepnet,Network-tier enforcement point,Data and protection,Places them behind their own boundary protection
+SC-7(22),1,pepnet,Network-tier enforcement point,Data and protection,Uses separate network addresses for each domain
+SC-7(23),1,pepnet,Network-tier enforcement point,Data and protection,Drops it without feedback
+SC-7(24),1,dprot,Data access protection and encryption,Data and protection,Applies the defined processing rules and monitors permitted processing
+SC-7(25),1,pepnet,Network-tier enforcement point,Data and protection,Requires the defined boundary protection device
+SC-7(26),1,pepnet,Network-tier enforcement point,Data and protection,Requires the defined boundary protection device
+SC-7(27),1,pepnet,Network-tier enforcement point,Data and protection,Requires the defined boundary protection device
+SC-7(28),1,pepnet,Network-tier enforcement point,Data and protection,Blocks direct connection
+SC-7(29),1,pepnet,Network-tier enforcement point,Data and protection,Places them on physically or logically separate subnetworks
+AC-18(1),1,uem,Device management and compliance (UEM/MDM),Execution,Provides the device certificate
+AC-18(1),2,pepnet,Network-tier enforcement point,Data and protection,Authenticates users and/or devices and encrypts the connection
+AC-18(3),1,uem,Device management and compliance (UEM/MDM),Execution,Disables the wireless capability before issue
+AC-18(4),1,iga,Identity governance,Governance,Names the users allowed
+AC-18(4),2,uem,Device management and compliance (UEM/MDM),Execution,Blocks wireless configuration for everyone else
+AC-18(5),1,pepnet,Network-tier enforcement point,Data and protection,Uses antennas and power levels calibrated to the boundary
+AC-20(1),1,authz,Authorization policy,Governance,Records the verified controls or the approved agreement
+AC-20(1),2,pe,Policy engine,Access runtime,Allows use only when one exists
+AC-20(2),1,uem,Device management and compliance (UEM/MDM),Execution,Applies the restrictions to agency media
+AC-20(2),2,edr,Endpoint detection and protection (EDR/EPP),Execution,Detects violations where visible
+AC-20(3),1,uem,Device management and compliance (UEM/MDM),Execution,Identifies non-agency-owned devices
+AC-20(3),2,pe,Policy engine,Access runtime,Applies the defined restrictions
+AC-20(4),1,dprot,Data access protection and encryption,Data and protection,Blocks transfer to the prohibited devices
+AC-20(5),1,uem,Device management and compliance (UEM/MDM),Execution,Enforces the prohibition through media controls
+AC-23,1,dprot,Data access protection and encryption,Data and protection,"Applies the defined protections, such as query limits"
+AC-23,2,itdr,Identity threat detection and behavior analytics,Observability,Detects mining patterns by an identity
+AU-13(1),1,ti,Threat intelligence,Observability,Monitors the defined sites with automated mechanisms for agency information
+AU-13(2),1,ti,Threat intelligence,Observability,Reviews and updates the list of monitored sites
+AU-13(3),1,dclass,Data discovery and classification,Governance,Provides markers for agency information
+AU-13(3),2,ti,Threat intelligence,Observability,Searches for unauthorized copies
+CA-2(1),1,vuln,Vulnerability and posture management,Observability,Supports the independent assessors with access and evidence
+CA-2(2),1,vuln,Vulnerability and posture management,Observability,"Runs the defined specialized assessments, announced or unannounced"
+CA-2(3),1,vuln,Vulnerability and posture management,Observability,Records the external results and whether they meet the requirements
+CM-10(1),1,uem,Device management and compliance (UEM/MDM),Execution,Enforces the defined restrictions
+CM-11(2),1,pam,Privileged access management,Access runtime,Grants install rights only to privileged status
+CM-11(2),2,uem,Device management and compliance (UEM/MDM),Execution,Blocks installs without it
+CM-4(1),1,uem,Device management and compliance (UEM/MDM),Execution,Tests the change in a separate environment before production
+CM-4(2),1,vuln,Vulnerability and posture management,Observability,Verifies the impacted controls work as intended
+CM-5(1),1,pam,Privileged access management,Access runtime,Enforces change restrictions automatically
+CM-5(1),2,logs,Logging pipeline,Observability,Records each enforcement action
+CM-5(4),1,pam,Privileged access management,Access runtime,Requires approval by a second authorized person
+CM-5(5),1,pam,Privileged access management,Access runtime,Limits them to what is needed
+CM-5(5),2,iga,Identity governance,Governance,Reviews and reevaluates them on the defined schedule
+CM-5(6),1,pam,Privileged access management,Access runtime,Limits library change privileges
+CM-7(1),1,vuln,Vulnerability and posture management,Observability,"Identifies unnecessary or nonsecure functions, ports and services"
+CM-7(1),2,uem,Device management and compliance (UEM/MDM),Execution,Disables or removes them
+CM-7(2),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks it if policy or license terms don't allow it
+CM-7(3),1,cdm,Asset inventory and CDM,Observability,Checks them against the registration requirements
+CM-7(4),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks software on the unauthorized list
+CM-7(4),2,edr,Endpoint detection and protection (EDR/EPP),Execution,Uses the list as reviewed on schedule
+CM-7(5),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Allows only software on the authorized list
+CM-7(5),2,edr,Endpoint detection and protection (EDR/EPP),Execution,Uses the list as reviewed on schedule
+CM-7(6),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Runs it in a confined environment with limited privileges
+CM-7(7),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Runs it only in a confined environment after approval by the defined roles
+CM-7(8),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks it unless the authorizing official approved an exception
+CM-7(9),1,cdm,Asset inventory and CDM,Observability,"Holds the authorized hardware list, reviewed on schedule"
+CM-7(9),2,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks unauthorized hardware
+CP-10(2),1,idstore,Authoritative identity store and lifecycle,Governance,Recovers identity transactions such as provisioning changes in flight
+CP-10(4),1,idstore,Authoritative identity store and lifecycle,Governance,Restores identity services from integrity-protected backups
+CP-10(4),2,uem,Device management and compliance (UEM/MDM),Execution,Restores devices from controlled configurations
+CP-10(6),1,pam,Privileged access management,Access runtime,Limits access to backup and recovery systems
+CP-10(6),2,kms,Key management and HSM,Access runtime,Protects backup encryption keys
+IA-3(1),1,pki,Public key infrastructure and trust stores,Access runtime,Issues device certificates
+IA-3(1),2,pepnet,Network-tier enforcement point,Data and protection,Performs mutual cryptographic authentication before connecting
+IA-3(3),1,pepnet,Network-tier enforcement point,Data and protection,Assigns leases per the defined standard
+IA-3(3),2,logs,Logging pipeline,Observability,Records lease information
+IA-3(4),1,uem,Device management and compliance (UEM/MDM),Execution,Supplies attestation from the configuration management process
+IA-3(4),2,pe,Policy engine,Access runtime,Uses it to identify and authenticate the device
+MP-6(1),1,uem,Device management and compliance (UEM/MDM),Execution,"Tracks approval, action and verification for each item"
+MP-6(2),1,uem,Device management and compliance (UEM/MDM),Execution,Records tests showing sanitization works
+MP-6(3),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Requires nondestructive sanitization first
+MP-6(7),1,uem,Device management and compliance (UEM/MDM),Execution,Requires two authorized people
+MP-7(2),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks it
+PE-2(1),1,idstore,Authoritative identity store and lifecycle,Governance,Supplies position and role
+PE-2(1),2,iga,Identity governance,Governance,Grants physical access from them
+PE-2(2),1,proof,Identity proofing,Governance,Checks two acceptable forms of identification
+PE-2(3),1,idstore,Authoritative identity store and lifecycle,Governance,Supplies clearance and authorization status
+PE-2(3),2,iga,Identity governance,Governance,Grants unescorted access only when they meet the requirement
+RA-3(1),1,cdm,Asset inventory and CDM,Observability,Identifies the components and suppliers in scope
+RA-3(1),2,ti,Threat intelligence,Observability,Supplies supply chain threat information
+RA-3(2),1,ti,Threat intelligence,Observability,Supplies all-source intelligence to the risk analysis
+RA-3(3),1,ti,Threat intelligence,Observability,Tracks current threats
+RA-3(3),2,siem,SIEM and SOAR,Observability,Shows how they affect the agency
+RA-3(4),1,siem,SIEM and SOAR,Observability,Applies the defined advanced analytics
+RA-3(4),2,itdr,Identity threat detection and behavior analytics,Observability,Predicts identity-based risks
+SC-11(1),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Provides a path that can't be imitated
+SC-11(1),2,idp,Identity provider and authentication,Access runtime,Initiates sign-in over it
+SC-15(1),1,uem,Device management and compliance (UEM/MDM),Execution,Provides a physical or logical disconnect
+SC-15(3),1,uem,Device management and compliance (UEM/MDM),Execution,Disables or removes collaborative devices and applications
+SC-15(4),1,idp,Identity provider and authentication,Access runtime,Supplies authenticated identities shown to participants
+SC-16(1),1,sts,Token and authorization service,Access runtime,Signs the attributes
+SC-16(1),2,pepid,Identity-tier enforcement point,Data and protection,Verifies the signature before use
+SC-16(2),1,pki,Public key infrastructure and trust stores,Access runtime,Provides signing keys
+SC-16(2),2,sts,Token and authorization service,Access runtime,Signs the claims so they can't be falsified
+SC-16(3),1,sts,Token and authorization service,Access runtime,Binds attributes to the information
+SC-16(3),2,kms,Key management and HSM,Access runtime,Protects the keys used
+SC-18(1),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Identifies unacceptable mobile code and takes the defined actions
+SC-18(2),1,vuln,Vulnerability and posture management,Observability,Checks it against the defined requirements
+SC-18(3),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Blocks download and execution
+SC-18(4),1,uem,Device management and compliance (UEM/MDM),Execution,Disables automatic execution and enforces the defined actions first
+SC-18(5),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Runs it in a confined virtual machine
+SC-3(1),1,uem,Device management and compliance (UEM/MDM),Execution,Uses hardware-backed separation such as secure enclaves
+SC-3(2),1,pe,Policy engine,Access runtime,Runs isolated from non-security functions
+SC-3(2),2,pepid,Identity-tier enforcement point,Data and protection,Runs isolated from the workloads it protects
+SC-3(3),1,pe,Policy engine,Access runtime,Keeps only security functions in its isolation boundary
+SC-3(4),1,pe,Policy engine,Access runtime,Implemented as independent modules with minimal coupling
+SC-3(5),1,pe,Policy engine,Access runtime,Implemented as layers with minimal interaction and no upward dependence
+SC-32(1),1,pam,Privileged access management,Access runtime,Runs privileged functions in separate physical domains
+AC-6(4),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Provides separate processing domains such as virtual machines
+AC-6(4),2,pam,Privileged access management,Access runtime,Allocates privileges per domain
+SC-39(1),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Uses hardware separation mechanisms
+SC-39(2),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Maintains a separate execution domain per thread
+SC-4(2),1,dprot,Data access protection and encryption,Data and protection,Clears shared resources per the defined procedures
+SI-10(1),1,authz,Authorization policy,Governance,Limits override to authorized individuals
+SI-10(1),2,logs,Logging pipeline,Observability,Records every override
+SI-10(2),1,vuln,Vulnerability and posture management,Observability,Tracks and resolves them within the defined period
+SI-10(3),1,vuln,Vulnerability and posture management,Observability,Tests that behavior is predictable and documented
+SI-10(4),1,vuln,Vulnerability and posture management,Observability,Tests responses for timing interactions
+SI-10(5),1,pepid,Identity-tier enforcement point,Data and protection,Accepts only trusted sources and approved formats
+SI-10(6),1,pepid,Identity-tier enforcement point,Data and protection,Rejects injection attempts
+SI-10(6),2,vuln,Vulnerability and posture management,Observability,Tests for injection flaws
+SI-7(1),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Performs integrity checks
+SI-7(2),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Reports the discrepancy
+SI-7(2),2,siem,SIEM and SOAR,Observability,Notifies the defined roles
+SI-7(3),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Manages integrity verification centrally
+SI-7(5),1,edr,Endpoint detection and protection (EDR/EPP),Execution,"Shuts down, restarts or applies the defined controls"
+SI-7(6),1,pki,Public key infrastructure and trust stores,Access runtime,Signs software and information
+SI-7(6),2,edr,Endpoint detection and protection (EDR/EPP),Execution,Verifies signatures and hashes
+SI-7(7),1,siem,SIEM and SOAR,Observability,Opens an incident
+SI-7(8),1,logs,Logging pipeline,Observability,Generates an audit record
+SI-7(8),2,siem,SIEM and SOAR,Observability,Alerts the user or defined roles
+SI-7(9),1,uem,Device management and compliance (UEM/MDM),Execution,Enforces verified boot
+SI-7(10),1,uem,Device management and compliance (UEM/MDM),Execution,"Applies the defined protections, such as signed firmware updates"
+SI-7(12),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Verifies its integrity first
+SI-7(15),1,pki,Public key infrastructure and trust stores,Access runtime,Provides trusted signing certificates
+SI-7(15),2,uem,Device management and compliance (UEM/MDM),Execution,Verifies signatures before install
+SI-7(16),1,edr,Endpoint detection and protection (EDR/EPP),Execution,Stops it after the defined time
+SI-7(17),1,pepid,Identity-tier enforcement point,Data and protection,Applies the defined runtime self-protection controls
+SI-8(2),1,ti,Threat intelligence,Observability,Updates spam and phishing indicators automatically
+SI-8(3),1,ti,Threat intelligence,Observability,Applies learning models to separate legitimate traffic
+AC-7(2),1,uem,Device management and compliance (UEM/MDM),Execution,Purges or wipes the defined information
+AC-7(3),1,idp,Identity provider and authentication,Access runtime,Stops biometric attempts after the defined number
+AC-7(4),1,idp,Identity provider and authentication,Access runtime,Offers the defined alternate factor
+AC-7(4),2,idp,Identity provider and authentication,Access runtime,Enforces a separate limit on that factor
+IA-5(7),1,vuln,Vulnerability and posture management,Observability,"Scans repositories, images and storage for embedded unencrypted secrets"
+IA-5(7),2,wid,Workload identity,Execution,Replaces static secrets with short-lived credentials
+IA-5(7),3,cred,Credential and authenticator management,Access runtime,Rotates any secret that was found
+IA-5(18),1,cred,Credential and authenticator management,Access runtime,Provides the approved password manager that generates and stores passwords
+IA-5(18),2,cred,Credential and authenticator management,Access runtime,Protects the vault with the defined controls
+CA-3(6),1,pe,Policy engine,Access runtime,Checks that the sending individual or system holds write authorization
+CA-3(6),2,pepid,Identity-tier enforcement point,Data and protection,Accepts the data only if it does
+CA-3(7),1,fed,Federation and authentication broker,Access runtime,Records known downstream exchanges
+CA-3(7),2,iga,Identity governance,Governance,Reviews their controls
+CA-3(7),3,fed,Federation and authentication broker,Access runtime,Stops exchanges whose controls can't be verified
+AC-21,1,authz,Authorization policy,Governance,Compares the partner's authorizations with the information's restrictions
+AC-21,2,dprot,Data access protection and encryption,Data and protection,Assists the decision automatically
+AC-21(1),1,dprot,Data access protection and encryption,Data and protection,Enforces the sharing decision from partner authorizations and information restrictions
+AC-21(2),1,dprot,Data access protection and encryption,Data and protection,Returns only results the sharing restrictions allow
+IA-8(6),1,fed,Federation and authentication broker,Access runtime,"Applies the defined measures, such as pairwise identifiers and minimal attributes, so parties can't link the user"
+AC-9(2),1,idp,Identity provider and authentication,Access runtime,Shows the count of successful and/or failed sign-ins over the defined period
+AC-9(3),1,idstore,Authoritative identity store and lifecycle,Governance,Records changes to security-related settings
+AC-9(3),2,idp,Identity provider and authentication,Access runtime,Shows them at the next sign-in
+AC-9(4),1,idp,Identity provider and authentication,Access runtime,Shows the defined additional information

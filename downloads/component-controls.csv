@@ -5,6 +5,34 @@ pe,Policy engine,SP 800-53,AC-19,Access Control for Mobile Devices,L M H,SP 1800
 pe,Policy engine,SP 800-53,AC-20,Use of External Systems,L M H,SP 1800-35 base (official)
 pe,Policy engine,SP 800-53,AC-24,Access Control Decisions,No baseline,SP 1800-35 base (official)
 pe,Policy engine,SP 800-53,SC-15,Collaborative Computing Devices and Applications,L M H,SP 1800-35 base (official)
+pe,Policy engine,SP 800-53,AC-2(6),Dynamic Privilege Management,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-2(11),Usage Conditions,H,Site refinement
+pe,Policy engine,SP 800-53,AC-3(3),Mandatory Access Control,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-3(7),Role-based Access Control,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-3(8),Revocation of Access Authorizations,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-3(13),Attribute-based Access Control,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-3(15),Discretionary and Mandatory Access Control,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-4(3),Dynamic Information Flow Control,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-17(4),Privileged Commands and Access,M H,Site refinement
+pe,Policy engine,SP 800-53,AC-19(4),Restrictions for Classified Information,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-19(5),Full Device or Container-based Encryption,M H,Site refinement
+pe,Policy engine,SP 800-53,AC-20(1),Limits on Authorized Use,M H,Site refinement
+pe,Policy engine,SP 800-53,AC-20(3),Non-organizationally Owned Systems — Restricted Use,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-24(1),Transmit Access Authorization Information,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-24(2),No User or Process Identity,No baseline,Site refinement
+pe,Policy engine,SP 800-53,AC-25,Reference Monitor,No baseline,Site refinement
+pe,Policy engine,SP 800-53,CA-3(6),Transfer Authorizations,H,Site refinement
+pe,Policy engine,SP 800-53,CM-2(7),Configure Systems and Components for High-risk Areas,M H,Site refinement
+pe,Policy engine,SP 800-53,CM-8(3),Automated Unauthorized Component Detection,M H,Site refinement
+pe,Policy engine,SP 800-53,IA-2(10),Single Sign-on,No baseline,Site refinement
+pe,Policy engine,SP 800-53,IA-3(4),Device Attestation,No baseline,Site refinement
+pe,Policy engine,SP 800-53,IA-10,Adaptive Authentication,No baseline,Site refinement
+pe,Policy engine,SP 800-53,IR-4(2),Dynamic Reconfiguration,No baseline,Site refinement
+pe,Policy engine,SP 800-53,SC-3(2),Access and Flow Control Functions,No baseline,Site refinement
+pe,Policy engine,SP 800-53,SC-3(3),Minimize Nonsecurity Functionality,No baseline,Site refinement
+pe,Policy engine,SP 800-53,SC-3(4),Module Coupling and Cohesiveness,No baseline,Site refinement
+pe,Policy engine,SP 800-53,SC-3(5),Layered Structures,No baseline,Site refinement
+pe,Policy engine,SP 800-53,SI-4(3),Automated Tool and Mechanism Integration,No baseline,Site refinement
 pe,Policy engine,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 pe,Policy engine,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
 pe,Policy engine,CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,,SP 1800-35 base (official)
@@ -15,8 +43,12 @@ pa,Policy administrator,SP 800-53,AC-19,Access Control for Mobile Devices,L M H,
 pa,Policy administrator,SP 800-53,AC-20,Use of External Systems,L M H,SP 1800-35 base (official)
 pa,Policy administrator,SP 800-53,AC-24,Access Control Decisions,No baseline,SP 1800-35 base (official)
 pa,Policy administrator,SP 800-53,SC-15,Collaborative Computing Devices and Applications,L M H,SP 1800-35 base (official)
+pa,Policy administrator,SP 800-53,AC-2(5),Inactivity Logout,M H,Site refinement
 pa,Policy administrator,SP 800-53,AC-12,Session Termination,M H,Site refinement
+pa,Policy administrator,SP 800-53,AC-12(1),User-initiated Logouts,No baseline,Site refinement
+pa,Policy administrator,SP 800-53,AC-17(9),Disconnect or Disable Access,No baseline,Site refinement
 pa,Policy administrator,SP 800-53,SC-23,Session Authenticity,M H,Site refinement
+pa,Policy administrator,SP 800-53,SC-23(1),Invalidate Session Identifiers at Logout,No baseline,Site refinement
 pa,Policy administrator,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 pa,Policy administrator,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
 pa,Policy administrator,CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,,SP 1800-35 base (official)
@@ -40,7 +72,51 @@ pepnet,Network-tier enforcement point,SP 800-53,SC-43,Usage Restrictions,No base
 pepnet,Network-tier enforcement point,SP 800-53,SI-4,System Monitoring,L M H,SP 1800-35 base (official)
 pepnet,Network-tier enforcement point,SP 800-53,SC-8,Transmission Confidentiality and Integrity,M H,SP 1800-35 base (official)
 pepnet,Network-tier enforcement point,SP 800-53,SC-13,Cryptographic Protection,L M H,SP 1800-35 base (official)
+pepnet,Network-tier enforcement point,SP 800-53,AC-4(4),Flow Control of Encrypted Information,H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-4(7),One-way Flow Mechanisms,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-4(21),Physical or Logical Separation of Information Flows,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-4(22),Access Only,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-6(3),Network Access to Privileged Commands,H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-17(1),Monitoring and Control,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-17(2),Protection of Confidentiality and Integrity Using Encryption,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-17(3),Managed Access Control Points,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-17(9),Disconnect or Disable Access,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-18(1),Authentication and Encryption,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-18(5),Antennas and Transmission Power Levels,H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,AC-25,Reference Monitor,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,IA-3(1),Cryptographic Bidirectional Authentication,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,IA-3(3),Dynamic Address Allocation,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(3),Access Points,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(4),External Telecommunications Services,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(7),Split Tunneling for Remote Devices,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(8),Route Traffic to Authenticated Proxy Servers,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(9),Restrict Threatening Outgoing Communications Traffic,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(10),Prevent Exfiltration,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(11),Restrict Incoming Communications Traffic,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(13),"Isolation of Security Tools, Mechanisms, and Support Components",No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(14),Protect Against Unauthorized Physical Connections,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(15),Networked Privileged Accesses,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(16),Prevent Discovery of System Components,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(17),Automated Enforcement of Protocol Formats,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(18),Fail Secure,H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(19),Block Communication from Non-organizationally Configured Hosts,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(20),Dynamic Isolation and Segregation,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(21),Isolation of System Components,H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(22),Separate Subnets for Connecting to Different Security Domains,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(23),Disable Sender Feedback on Protocol Validation Failure,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(25),Unclassified National Security System Connections,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(26),Classified National Security System Connections,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(27),Unclassified Non-national Security System Connections,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(28),Connections to Public Networks,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-7(29),Separate Subnets to Isolate Functions,No baseline,Site refinement
 pepnet,Network-tier enforcement point,SP 800-53,SC-8(1),Cryptographic Protection,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SC-8(5),Protected Distribution System,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SI-4(4),Inbound and Outbound Communications Traffic,M H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SI-4(10),Visibility of Encrypted Communications,H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SI-4(11),Analyze Communications Traffic Anomalies,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SI-4(14),Wireless Intrusion Detection,H,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SI-4(15),Wireless to Wireline Communications,No baseline,Site refinement
+pepnet,Network-tier enforcement point,SP 800-53,SI-4(25),Optimize Network Traffic Analysis,No baseline,Site refinement
 pepnet,Network-tier enforcement point,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
 pepnet,Network-tier enforcement point,CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,,SP 1800-35 base (official)
 pepnet,Network-tier enforcement point,CSF 2.0,PR.DS-01,Data at rest is protected,,SP 1800-35 base (official)
@@ -64,9 +140,21 @@ pepid,Identity-tier enforcement point,SP 800-53,SC-32,System Partitioning,No bas
 pepid,Identity-tier enforcement point,SP 800-53,SC-41,Port and I/O Device Access,No baseline,SP 1800-35 base (official)
 pepid,Identity-tier enforcement point,SP 800-53,SC-43,Usage Restrictions,No baseline,SP 1800-35 base (official)
 pepid,Identity-tier enforcement point,SP 800-53,SI-4,System Monitoring,L M H,SP 1800-35 base (official)
+pepid,Identity-tier enforcement point,SP 800-53,AC-3(12),Assert and Enforce Application Access,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,AC-4(17),Domain Authentication,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,AC-17(10),Authenticate Remote Commands,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,AC-25,Reference Monitor,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,CA-3(6),Transfer Authorizations,H,Site refinement
 pepid,Identity-tier enforcement point,SP 800-53,IA-9,Service Identification and Authentication,No baseline,Site refinement
 pepid,Identity-tier enforcement point,SP 800-53,IA-13(2),Verification of Identity Assertions and Access Tokens,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,SC-3(2),Access and Flow Control Functions,No baseline,Site refinement
 pepid,Identity-tier enforcement point,SP 800-53,SC-8,Transmission Confidentiality and Integrity,M H,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,SC-16(1),Integrity Verification,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,SC-23(3),Unique System-generated Session Identifiers,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,SC-23(5),Allowed Certificate Authorities,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,SI-7(17),Runtime Application Self-protection,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,SI-10(5),Restrict Inputs to Trusted Sources and Approved Formats,No baseline,Site refinement
+pepid,Identity-tier enforcement point,SP 800-53,SI-10(6),Injection Prevention,No baseline,Site refinement
 pepid,Identity-tier enforcement point,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
 pepid,Identity-tier enforcement point,CSF 2.0,PR.IR-01,Networks and environments are protected from unauthorized logical access,,SP 1800-35 base (official)
 pepid,Identity-tier enforcement point,CSF 2.0,PR.DS-01,Data at rest is protected,,SP 1800-35 base (official)
@@ -88,11 +176,31 @@ idstore,Authoritative identity store and lifecycle,SP 800-53,IA-5,Authenticator 
 idstore,Authoritative identity store and lifecycle,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 idstore,Authoritative identity store and lifecycle,SP 800-53,PE-2,Physical Access Authorizations,L M H,SP 1800-35 base (official)
 idstore,Authoritative identity store and lifecycle,SP 800-53,AC-2(1),Automated System Account Management,M H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,AC-2(2),Automated Temporary and Emergency Account Management,M H,Site refinement
 idstore,Authoritative identity store and lifecycle,SP 800-53,AC-2(3),Disable Accounts,M H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,AC-3(13),Attribute-based Access Control,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,AC-6(6),Privileged Access by Non-organizational Users,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,AC-9(3),Notification of Account Changes,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,AU-6(6),Correlation with Physical Monitoring,H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,CM-8(4),Accountability Information,H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,CP-10(2),Transaction Recovery,M H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,CP-10(4),Restore Within Time Period,H,Site refinement
 idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4,Identifier Management,L M H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4(1),Prohibit Account Identifiers as Public Identifiers,No baseline,Site refinement
 idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4(4),Identify User Status,M H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4(5),Dynamic Management,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4(6),Cross-organization Management,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4(8),Pairwise Pseudonymous Identifiers,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-4(9),Attribute Maintenance and Protection,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-12(1),Supervisor Authorization,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,IA-12(6),Accept Externally-proofed Identities,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,PE-2(1),Access by Position or Role,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,PE-2(3),Restrict Unescorted Access,No baseline,Site refinement
 idstore,Authoritative identity store and lifecycle,SP 800-53,PS-4,Personnel Termination,L M H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,PS-4(1),Post-employment Requirements,No baseline,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,PS-4(2),Automated Actions,H,Site refinement
 idstore,Authoritative identity store and lifecycle,SP 800-53,PS-5,Personnel Transfer,L M H,Site refinement
+idstore,Authoritative identity store and lifecycle,SP 800-53,SI-4(21),Probationary Periods,No baseline,Site refinement
 idstore,Authoritative identity store and lifecycle,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
 idstore,Authoritative identity store and lifecycle,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",,SP 1800-35 base (official)
 idstore,Authoritative identity store and lifecycle,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
@@ -113,11 +221,16 @@ proof,Identity proofing,SP 800-53,IA-2,Identification and Authentication (Organi
 proof,Identity proofing,SP 800-53,IA-5,Authenticator Management,L M H,SP 1800-35 base (official)
 proof,Identity proofing,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 proof,Identity proofing,SP 800-53,PE-2,Physical Access Authorizations,L M H,SP 1800-35 base (official)
+proof,Identity proofing,SP 800-53,IA-5(16),In-person or Trusted External Party Authenticator Issuance,No baseline,Site refinement
+proof,Identity proofing,SP 800-53,IA-5(17),Presentation Attack Detection for Biometric Authenticators,No baseline,Site refinement
 proof,Identity proofing,SP 800-53,IA-12,Identity Proofing,M H,Site refinement
+proof,Identity proofing,SP 800-53,IA-12(1),Supervisor Authorization,No baseline,Site refinement
 proof,Identity proofing,SP 800-53,IA-12(2),Identity Evidence,M H,Site refinement
 proof,Identity proofing,SP 800-53,IA-12(3),Identity Evidence Validation and Verification,M H,Site refinement
 proof,Identity proofing,SP 800-53,IA-12(4),In-person Validation and Verification,H,Site refinement
 proof,Identity proofing,SP 800-53,IA-12(5),Address Confirmation,M H,Site refinement
+proof,Identity proofing,SP 800-53,IA-12(6),Accept Externally-proofed Identities,No baseline,Site refinement
+proof,Identity proofing,SP 800-53,PE-2(2),Two Forms of Identification,No baseline,Site refinement
 proof,Identity proofing,SP 800-53,PM-26,Complaint Management,Org-wide (program management),Site refinement
 proof,Identity proofing,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
 proof,Identity proofing,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",,SP 1800-35 base (official)
@@ -137,7 +250,11 @@ nhi,Non-human identity and agent registry,SP 800-53,IA-8,Identification and Auth
 nhi,Non-human identity and agent registry,SP 800-53,PE-2,Physical Access Authorizations,L M H,SP 1800-35 base (official)
 nhi,Non-human identity and agent registry,SP 800-53,AC-2(9),Restrictions on Use of Shared and Group Accounts,No baseline,Site refinement
 nhi,Non-human identity and agent registry,SP 800-53,CM-8,System Component Inventory,L M H,Site refinement
+nhi,Non-human identity and agent registry,SP 800-53,CM-8(1),Updates During Installation and Removal,M H,Site refinement
+nhi,Non-human identity and agent registry,SP 800-53,CM-8(3),Automated Unauthorized Component Detection,M H,Site refinement
+nhi,Non-human identity and agent registry,SP 800-53,CM-8(4),Accountability Information,H,Site refinement
 nhi,Non-human identity and agent registry,SP 800-53,IA-4,Identifier Management,L M H,Site refinement
+nhi,Non-human identity and agent registry,SP 800-53,IA-4(5),Dynamic Management,No baseline,Site refinement
 nhi,Non-human identity and agent registry,SP 800-53,IA-9,Service Identification and Authentication,No baseline,Site refinement
 nhi,Non-human identity and agent registry,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
 nhi,Non-human identity and agent registry,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",,SP 1800-35 base (official)
@@ -159,6 +276,10 @@ wid,Workload identity,SP 800-53,IA-2,Identification and Authentication (Organiza
 wid,Workload identity,SP 800-53,IA-5,Authenticator Management,L M H,SP 1800-35 base (official)
 wid,Workload identity,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 wid,Workload identity,SP 800-53,PE-2,Physical Access Authorizations,L M H,SP 1800-35 base (official)
+wid,Workload identity,SP 800-53,AC-4(17),Domain Authentication,No baseline,Site refinement
+wid,Workload identity,SP 800-53,AC-17(10),Authenticate Remote Commands,No baseline,Site refinement
+wid,Workload identity,SP 800-53,IA-5(7),No Embedded Unencrypted Static Authenticators,No baseline,Site refinement
+wid,Workload identity,SP 800-53,IA-5(10),Dynamic Credential Binding,No baseline,Site refinement
 wid,Workload identity,SP 800-53,IA-9,Service Identification and Authentication,No baseline,Site refinement
 wid,Workload identity,SP 800-53,SC-12,Cryptographic Key Establishment and Management,L M H,Site refinement
 wid,Workload identity,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
@@ -182,7 +303,16 @@ cred,Credential and authenticator management,SP 800-53,IA-5,Authenticator Manage
 cred,Credential and authenticator management,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 cred,Credential and authenticator management,SP 800-53,IA-9,Service Identification and Authentication,No baseline,SP 1800-35 base (official)
 cred,Credential and authenticator management,SP 800-53,IR-4,Incident Handling,L M H,SP 1800-35 base (official)
+cred,Credential and authenticator management,SP 800-53,IA-2(6),Access to Accounts —separate Device,No baseline,Site refinement
 cred,Credential and authenticator management,SP 800-53,IA-2(12),Acceptance of PIV Credentials,L M H,Site refinement
+cred,Credential and authenticator management,SP 800-53,IA-5(5),Change Authenticators Prior to Delivery,No baseline,Site refinement
+cred,Credential and authenticator management,SP 800-53,IA-5(6),Protection of Authenticators,M H,Site refinement
+cred,Credential and authenticator management,SP 800-53,IA-5(7),No Embedded Unencrypted Static Authenticators,No baseline,Site refinement
+cred,Credential and authenticator management,SP 800-53,IA-5(10),Dynamic Credential Binding,No baseline,Site refinement
+cred,Credential and authenticator management,SP 800-53,IA-5(12),Biometric Authentication Performance,No baseline,Site refinement
+cred,Credential and authenticator management,SP 800-53,IA-5(15),GSA-approved Products and Services,No baseline,Site refinement
+cred,Credential and authenticator management,SP 800-53,IA-5(16),In-person or Trusted External Party Authenticator Issuance,No baseline,Site refinement
+cred,Credential and authenticator management,SP 800-53,IA-5(18),Password Managers,No baseline,Site refinement
 cred,Credential and authenticator management,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,,SP 1800-35 base (official)
 cred,Credential and authenticator management,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 cred,Credential and authenticator management,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
@@ -212,8 +342,16 @@ pki,Public key infrastructure and trust stores,SP 800-53,AC-16,Security and Priv
 pki,Public key infrastructure and trust stores,SP 800-53,SC-8,Transmission Confidentiality and Integrity,M H,SP 1800-35 base (official)
 pki,Public key infrastructure and trust stores,SP 800-53,SC-16,Transmission of Security and Privacy Attributes,No baseline,SP 1800-35 base (official)
 pki,Public key infrastructure and trust stores,SP 800-53,SI-7,"Software, Firmware, and Information Integrity",M H,SP 1800-35 base (official)
-pki,Public key infrastructure and trust stores,SP 800-53,SC-17,Public Key Infrastructure Certificates,M H,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,IA-3(1),Cryptographic Bidirectional Authentication,No baseline,Site refinement
 pki,Public key infrastructure and trust stores,SP 800-53,IA-5(2),Public Key-based Authentication,M H,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,IA-5(14),Managing Content of PKI Trust Stores,No baseline,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,IA-8(5),Acceptance of PIV-I Credentials,No baseline,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,SC-12(3),Asymmetric Keys,No baseline,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,SC-16(2),Anti-spoofing Mechanisms,No baseline,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,SC-17,Public Key Infrastructure Certificates,M H,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,SC-23(5),Allowed Certificate Authorities,No baseline,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,SI-7(6),Cryptographic Protection,No baseline,Site refinement
+pki,Public key infrastructure and trust stores,SP 800-53,SI-7(15),Code Authentication,H,Site refinement
 pki,Public key infrastructure and trust stores,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,,SP 1800-35 base (official)
 pki,Public key infrastructure and trust stores,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 pki,Public key infrastructure and trust stores,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
@@ -239,9 +377,19 @@ kms,Key management and HSM,SP 800-53,IA-5,Authenticator Management,L M H,SP 1800
 kms,Key management and HSM,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 kms,Key management and HSM,SP 800-53,IA-9,Service Identification and Authentication,No baseline,SP 1800-35 base (official)
 kms,Key management and HSM,SP 800-53,IR-4,Incident Handling,L M H,SP 1800-35 base (official)
-kms,Key management and HSM,SP 800-53,SC-12,Cryptographic Key Establishment and Management,L M H,Site refinement
-kms,Key management and HSM,SP 800-53,SC-13,Cryptographic Protection,L M H,Site refinement
+kms,Key management and HSM,SP 800-53,AC-16(8),Association Techniques and Technologies,No baseline,Site refinement
+kms,Key management and HSM,SP 800-53,CP-10(6),Component Protection,No baseline,Site refinement
+kms,Key management and HSM,SP 800-53,IA-5(6),Protection of Authenticators,M H,Site refinement
+kms,Key management and HSM,SP 800-53,IA-7,Cryptographic Module Authentication,L M H,Site refinement
 kms,Key management and HSM,SP 800-53,IA-13(1),Protection of Cryptographic Keys,No baseline,Site refinement
+kms,Key management and HSM,SP 800-53,SC-12,Cryptographic Key Establishment and Management,L M H,Site refinement
+kms,Key management and HSM,SP 800-53,SC-12(1),Availability,H,Site refinement
+kms,Key management and HSM,SP 800-53,SC-12(2),Symmetric Keys,No baseline,Site refinement
+kms,Key management and HSM,SP 800-53,SC-12(3),Asymmetric Keys,No baseline,Site refinement
+kms,Key management and HSM,SP 800-53,SC-12(6),Physical Control of Keys,No baseline,Site refinement
+kms,Key management and HSM,SP 800-53,SC-13,Cryptographic Protection,L M H,Site refinement
+kms,Key management and HSM,SP 800-53,SC-16(3),Cryptographic Binding,No baseline,Site refinement
+kms,Key management and HSM,SP 800-53,SC-28(3),Cryptographic Keys,No baseline,Site refinement
 kms,Key management and HSM,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,,SP 1800-35 base (official)
 kms,Key management and HSM,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 kms,Key management and HSM,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
@@ -251,29 +399,60 @@ kms,Key management and HSM,CSF 2.0,DE.CM-03,Personnel activity and technology us
 kms,Key management and HSM,CSF 2.0,PR.DS-01,Data at rest is protected,,Site refinement
 kms,Key management and HSM,CSF 2.0,PR.DS-02,Data in transit is protected,,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-2,Identification and Authentication (Organizational Users),L M H,SP 1800-35 base (official)
+idp,Identity provider and authentication,SP 800-53,AC-3(14),Individual Access,P,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-7,Unsuccessful Logon Attempts,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-7(3),Biometric Attempt Limiting,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-7(4),Use of Alternate Authentication Factor,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-8,System Use Notification,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-9,Previous Logon Notification,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-9(2),Successful and Unsuccessful Logons,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-9(3),Notification of Account Changes,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-9(4),Additional Logon Information,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-10,Concurrent Session Control,H,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-12(1),User-initiated Logouts,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-12(2),Termination Message,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,AC-12(3),Timeout Warning Message,No baseline,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-2(1),Multi-factor Authentication to Privileged Accounts,L M H,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-2(2),Multi-factor Authentication to Non-privileged Accounts,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-2(5),Individual Authentication with Group Authentication,H,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-2(6),Access to Accounts —separate Device,No baseline,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-2(8),Access to Accounts — Replay Resistant,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-2(10),Single Sign-on,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-2(13),Out-of-band Authentication,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-5(1),Password-based Authentication,L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-5(8),Multiple System Accounts,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-5(9),Federated Credential Management,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-5(12),Biometric Authentication Performance,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-5(13),Expiration of Cached Authenticators,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-5(15),GSA-approved Products and Services,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-5(17),Presentation Attack Detection for Biometric Authenticators,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-6,Authentication Feedback,L M H,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,Site refinement
+idp,Identity provider and authentication,SP 800-53,IA-10,Adaptive Authentication,No baseline,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-11,Re-authentication,L M H,Site refinement
 idp,Identity provider and authentication,SP 800-53,IA-13,Identity Providers and Authorization Servers,No baseline,Site refinement
-idp,Identity provider and authentication,SP 800-53,AC-7,Unsuccessful Logon Attempts,L M H,Site refinement
-idp,Identity provider and authentication,SP 800-53,AC-8,System Use Notification,L M H,Site refinement
-idp,Identity provider and authentication,SP 800-53,IA-5(1),Password-based Authentication,L M H,Site refinement
-idp,Identity provider and authentication,SP 800-53,IA-6,Authentication Feedback,L M H,Site refinement
-idp,Identity provider and authentication,SP 800-53,AC-9,Previous Logon Notification,No baseline,Site refinement
-idp,Identity provider and authentication,SP 800-53,AC-10,Concurrent Session Control,H,Site refinement
+idp,Identity provider and authentication,SP 800-53,SC-11(1),Irrefutable Communications Path,No baseline,Site refinement
+idp,Identity provider and authentication,SP 800-53,SC-15(4),Explicitly Indicate Current Participants,No baseline,Site refinement
 idp,Identity provider and authentication,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 idp,Identity provider and authentication,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
 idp,Identity provider and authentication,FICAM v3.3,Access Management: Authentication,,,Site mapping
 fed,Federation and authentication broker,SP 800-53,IA-5,Authenticator Management,L M H,SP 1800-35 base (official)
 fed,Federation and authentication broker,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 fed,Federation and authentication broker,SP 800-53,IA-12,Identity Proofing,M H,SP 1800-35 base (official)
+fed,Federation and authentication broker,SP 800-53,CA-3,Information Exchange,L M H,Site refinement
+fed,Federation and authentication broker,SP 800-53,CA-3(7),Transitive Information Exchanges,No baseline,Site refinement
+fed,Federation and authentication broker,SP 800-53,IA-2(10),Single Sign-on,No baseline,Site refinement
+fed,Federation and authentication broker,SP 800-53,IA-4(6),Cross-organization Management,No baseline,Site refinement
+fed,Federation and authentication broker,SP 800-53,IA-4(8),Pairwise Pseudonymous Identifiers,No baseline,Site refinement
+fed,Federation and authentication broker,SP 800-53,IA-5(9),Federated Credential Management,No baseline,Site refinement
+fed,Federation and authentication broker,SP 800-53,IA-5(15),GSA-approved Products and Services,No baseline,Site refinement
 fed,Federation and authentication broker,SP 800-53,IA-8(1),Acceptance of PIV Credentials from Other Agencies,L M H,Site refinement
 fed,Federation and authentication broker,SP 800-53,IA-8(2),Acceptance of External Authenticators,L M H,Site refinement
 fed,Federation and authentication broker,SP 800-53,IA-8(4),Use of Defined Profiles,L M H,Site refinement
+fed,Federation and authentication broker,SP 800-53,IA-8(5),Acceptance of PIV-I Credentials,No baseline,Site refinement
+fed,Federation and authentication broker,SP 800-53,IA-8(6),Disassociability,No baseline,Site refinement
+fed,Federation and authentication broker,SP 800-53,IA-12(6),Accept Externally-proofed Identities,No baseline,Site refinement
 fed,Federation and authentication broker,SP 800-53,IA-13,Identity Providers and Authorization Servers,No baseline,Site refinement
-fed,Federation and authentication broker,SP 800-53,CA-3,Information Exchange,L M H,Site refinement
 fed,Federation and authentication broker,SP 800-53,PT-3,Personally Identifiable Information Processing Purposes,P,Site refinement
 fed,Federation and authentication broker,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
 fed,Federation and authentication broker,CSF 2.0,GV.SC-02,"Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",,SP 1800-35 base (official)
@@ -294,10 +473,18 @@ sts,Token and authorization service,SP 800-53,IA-5,Authenticator Management,L M 
 sts,Token and authorization service,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 sts,Token and authorization service,SP 800-53,IA-9,Service Identification and Authentication,No baseline,SP 1800-35 base (official)
 sts,Token and authorization service,SP 800-53,IR-4,Incident Handling,L M H,SP 1800-35 base (official)
+sts,Token and authorization service,SP 800-53,AC-3(8),Revocation of Access Authorizations,No baseline,Site refinement
+sts,Token and authorization service,SP 800-53,AC-16(7),Consistent Attribute Interpretation,No baseline,Site refinement
+sts,Token and authorization service,SP 800-53,AC-24(1),Transmit Access Authorization Information,No baseline,Site refinement
 sts,Token and authorization service,SP 800-53,IA-13,Identity Providers and Authorization Servers,No baseline,Site refinement
 sts,Token and authorization service,SP 800-53,IA-13(1),Protection of Cryptographic Keys,No baseline,Site refinement
 sts,Token and authorization service,SP 800-53,IA-13(3),Token Management,No baseline,Site refinement
+sts,Token and authorization service,SP 800-53,SC-16(1),Integrity Verification,No baseline,Site refinement
+sts,Token and authorization service,SP 800-53,SC-16(2),Anti-spoofing Mechanisms,No baseline,Site refinement
+sts,Token and authorization service,SP 800-53,SC-16(3),Cryptographic Binding,No baseline,Site refinement
 sts,Token and authorization service,SP 800-53,SC-23,Session Authenticity,M H,Site refinement
+sts,Token and authorization service,SP 800-53,SC-23(1),Invalidate Session Identifiers at Logout,No baseline,Site refinement
+sts,Token and authorization service,SP 800-53,SC-23(3),Unique System-generated Session Identifiers,No baseline,Site refinement
 sts,Token and authorization service,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,,SP 1800-35 base (official)
 sts,Token and authorization service,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 sts,Token and authorization service,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
@@ -320,8 +507,29 @@ authz,Authorization policy,SP 800-53,IA-5,Authenticator Management,L M H,SP 1800
 authz,Authorization policy,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 authz,Authorization policy,SP 800-53,IA-9,Service Identification and Authentication,No baseline,SP 1800-35 base (official)
 authz,Authorization policy,SP 800-53,IR-4,Incident Handling,L M H,SP 1800-35 base (official)
-authz,Authorization policy,SP 800-53,AC-16,Security and Privacy Attributes,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-2(11),Usage Conditions,H,Site refinement
+authz,Authorization policy,SP 800-53,AC-3(3),Mandatory Access Control,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-3(4),Discretionary Access Control,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-3(5),Security-relevant Information,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-3(7),Role-based Access Control,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-3(9),Controlled Release,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-3(12),Assert and Enforce Application Access,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-3(13),Attribute-based Access Control,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-3(15),Discretionary and Mandatory Access Control,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-6(10),Prohibit Non-privileged Users from Executing Privileged Functions,M H,Site refinement
 authz,Authorization policy,SP 800-53,AC-14,Permitted Actions Without Identification or Authentication,L M H,Site refinement
+authz,Authorization policy,SP 800-53,AC-16,Security and Privacy Attributes,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-16(2),Attribute Value Changes by Authorized Individuals,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-16(4),Association of Attributes by Authorized Individuals,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-16(7),Consistent Attribute Interpretation,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-16(10),Attribute Configuration by Authorized Individuals,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-17(6),Protection of Mechanism Information,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AC-20(1),Limits on Authorized Use,M H,Site refinement
+authz,Authorization policy,SP 800-53,AC-21,Information Sharing,M H,Site refinement
+authz,Authorization policy,SP 800-53,AC-24(2),No User or Process Identity,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AU-6(7),Permitted Actions,No baseline,Site refinement
+authz,Authorization policy,SP 800-53,AU-12(3),Changes by Authorized Individuals,H,Site refinement
+authz,Authorization policy,SP 800-53,SI-10(1),Manual Override Capability,No baseline,Site refinement
 authz,Authorization policy,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,,SP 1800-35 base (official)
 authz,Authorization policy,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 authz,Authorization policy,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
@@ -344,10 +552,35 @@ pam,Privileged access management,SP 800-53,IA-5,Authenticator Management,L M H,S
 pam,Privileged access management,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 pam,Privileged access management,SP 800-53,IA-9,Service Identification and Authentication,No baseline,SP 1800-35 base (official)
 pam,Privileged access management,SP 800-53,IR-4,Incident Handling,L M H,SP 1800-35 base (official)
+pam,Privileged access management,SP 800-53,AC-2(6),Dynamic Privilege Management,No baseline,Site refinement
 pam,Privileged access management,SP 800-53,AC-2(7),Privileged User Accounts,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,AC-2(8),Dynamic Account Management,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,AC-3(2),Dual Authorization,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,AC-3(5),Security-relevant Information,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,AC-3(10),Audited Override of Access Control Mechanisms,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,AC-4(10),Enable and Disable Security or Privacy Policy Filters,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,AC-4(11),Configuration of Security or Privacy Policy Filters,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,AC-6(1),Authorize Access to Security Functions,M H,Site refinement
 pam,Privileged access management,SP 800-53,AC-6(2),Non-privileged Access for Nonsecurity Functions,M H,Site refinement
+pam,Privileged access management,SP 800-53,AC-6(3),Network Access to Privileged Commands,H,Site refinement
+pam,Privileged access management,SP 800-53,AC-6(4),Separate Processing Domains,No baseline,Site refinement
 pam,Privileged access management,SP 800-53,AC-6(5),Privileged Accounts,M H,Site refinement
+pam,Privileged access management,SP 800-53,AC-6(6),Privileged Access by Non-organizational Users,No baseline,Site refinement
 pam,Privileged access management,SP 800-53,AC-6(9),Log Use of Privileged Functions,M H,Site refinement
+pam,Privileged access management,SP 800-53,AC-17(4),Privileged Commands and Access,M H,Site refinement
+pam,Privileged access management,SP 800-53,AU-6(8),Full Text Analysis of Privileged Commands,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,CM-5(1),Automated Access Enforcement and Audit Records,H,Site refinement
+pam,Privileged access management,SP 800-53,CM-5(4),Dual Authorization,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,CM-5(5),Privilege Limitation for Production and Operation,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,CM-5(6),Limit Library Privileges,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,CM-11(2),Software Installation with Privileged Status,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,CP-10(6),Component Protection,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,IA-2(5),Individual Authentication with Group Authentication,H,Site refinement
+pam,Privileged access management,SP 800-53,RA-5(5),Privileged Access,M H,Site refinement
+pam,Privileged access management,SP 800-53,SC-7(15),Networked Privileged Accesses,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,SC-32(1),Separate Physical Domains for Privileged Functions,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,SI-3(4),Updates Only by Privileged Users,No baseline,Site refinement
+pam,Privileged access management,SP 800-53,SI-4(20),Privileged Users,H,Site refinement
 pam,Privileged access management,CSF 2.0,PR.AA-02,Identities are proofed and bound to credentials,,SP 1800-35 base (official)
 pam,Privileged access management,CSF 2.0,PR.AA-03,"Users, services and hardware are authenticated",,SP 1800-35 base (official)
 pam,Privileged access management,CSF 2.0,PR.AA-04,"Identity assertions are protected, conveyed and verified",,SP 1800-35 base (official)
@@ -364,8 +597,24 @@ iga,Identity governance,SP 800-53,AC-6,Least Privilege,M H,SP 1800-35 base (offi
 iga,Identity governance,SP 800-53,AC-24,Access Control Decisions,No baseline,SP 1800-35 base (official)
 iga,Identity governance,SP 800-53,AU-2,Event Logging,L M H,SP 1800-35 base (official)
 iga,Identity governance,SP 800-53,AU-12,Audit Record Generation,L M H,SP 1800-35 base (official)
+iga,Identity governance,SP 800-53,AC-2(2),Automated Temporary and Emergency Account Management,M H,Site refinement
+iga,Identity governance,SP 800-53,AC-2(8),Dynamic Account Management,No baseline,Site refinement
+iga,Identity governance,SP 800-53,AC-3(7),Role-based Access Control,No baseline,Site refinement
+iga,Identity governance,SP 800-53,AC-3(8),Revocation of Access Authorizations,No baseline,Site refinement
+iga,Identity governance,SP 800-53,AC-6(1),Authorize Access to Security Functions,M H,Site refinement
 iga,Identity governance,SP 800-53,AC-6(7),Review of User Privileges,M H,Site refinement
+iga,Identity governance,SP 800-53,AC-18(4),Restrict Configurations by Users,H,Site refinement
 iga,Identity governance,SP 800-53,AC-22,Publicly Accessible Content,L M H,Site refinement
+iga,Identity governance,SP 800-53,CA-3(7),Transitive Information Exchanges,No baseline,Site refinement
+iga,Identity governance,SP 800-53,CM-5(5),Privilege Limitation for Production and Operation,No baseline,Site refinement
+iga,Identity governance,SP 800-53,IA-4(1),Prohibit Account Identifiers as Public Identifiers,No baseline,Site refinement
+iga,Identity governance,SP 800-53,IA-4(9),Attribute Maintenance and Protection,No baseline,Site refinement
+iga,Identity governance,SP 800-53,IA-5(8),Multiple System Accounts,No baseline,Site refinement
+iga,Identity governance,SP 800-53,IA-12(1),Supervisor Authorization,No baseline,Site refinement
+iga,Identity governance,SP 800-53,PE-2(1),Access by Position or Role,No baseline,Site refinement
+iga,Identity governance,SP 800-53,PE-2(3),Restrict Unescorted Access,No baseline,Site refinement
+iga,Identity governance,SP 800-53,PS-4(1),Post-employment Requirements,No baseline,Site refinement
+iga,Identity governance,SP 800-53,PS-4(2),Automated Actions,H,Site refinement
 iga,Identity governance,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
 iga,Identity governance,CSF 2.0,GV.PO,Policy,,SP 1800-35 base (official)
 iga,Identity governance,CSF 2.0,GV.RR-02,"Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",,SP 1800-35 base (official)
@@ -386,8 +635,26 @@ cdm,Asset inventory and CDM,SP 800-53,SC-7,Boundary Protection,L M H,SP 1800-35 
 cdm,Asset inventory and CDM,SP 800-53,SI-4,System Monitoring,L M H,SP 1800-35 base (official)
 cdm,Asset inventory and CDM,SP 800-53,CM-2,Baseline Configuration,L M H,SP 1800-35 base (official)
 cdm,Asset inventory and CDM,SP 800-53,CM-6,Configuration Settings,L M H,SP 1800-35 base (official)
+cdm,Asset inventory and CDM,SP 800-53,CA-7(1),Independent Assessment,M H,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CA-7(3),Trend Analyses,No baseline,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CA-7(4),Risk Monitoring,L M H P,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CA-7(5),Consistency Analysis,No baseline,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CA-7(6),Automation Support for Monitoring,No baseline,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-7(3),Registration Compliance,No baseline,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-7(9),Prohibiting The Use of Unauthorized Hardware,No baseline,Site refinement
 cdm,Asset inventory and CDM,SP 800-53,CM-8,System Component Inventory,L M H,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-8(1),Updates During Installation and Removal,M H,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-8(3),Automated Unauthorized Component Detection,M H,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-8(4),Accountability Information,H,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-8(6),Assessed Configurations and Approved Deviations,No baseline,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-8(7),Centralized Repository,No baseline,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-8(8),Automated Location Tracking,No baseline,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,CM-8(9),Assignment of Components to Systems,No baseline,Site refinement
 cdm,Asset inventory and CDM,SP 800-53,PM-5,System Inventory,Org-wide (program management),Site refinement
+cdm,Asset inventory and CDM,SP 800-53,PM-5(1),Inventory of Personally Identifiable Information,Org-wide (program management),Site refinement
+cdm,Asset inventory and CDM,SP 800-53,RA-2(1),Impact-level Prioritization,No baseline,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,RA-3(1),Supply Chain Risk Assessment,L M H,Site refinement
+cdm,Asset inventory and CDM,SP 800-53,SI-4(22),Unauthorized Network Services,H,Site refinement
 cdm,Asset inventory and CDM,CSF 2.0,ID.AM-01,Hardware inventories are maintained,,SP 1800-35 base (official)
 cdm,Asset inventory and CDM,CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",,SP 1800-35 base (official)
 cdm,Asset inventory and CDM,CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,,SP 1800-35 base (official)
@@ -425,7 +692,50 @@ uem,Device management and compliance (UEM/MDM),SP 800-53,SC-28,Protection of Inf
 uem,Device management and compliance (UEM/MDM),SP 800-53,SI-2,Flaw Remediation,L M H,SP 1800-35 base (official)
 uem,Device management and compliance (UEM/MDM),SP 800-53,SI-3,Malicious Code Protection,L M H,SP 1800-35 base (official)
 uem,Device management and compliance (UEM/MDM),SP 800-53,SI-4,System Monitoring,L M H,SP 1800-35 base (official)
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-2(5),Inactivity Logout,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-6(8),Privilege Levels for Code Execution,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-7(2),Purge or Wipe Mobile Device,No baseline,Site refinement
 uem,Device management and compliance (UEM/MDM),SP 800-53,AC-11,Device Lock,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-17(6),Protection of Mechanism Information,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-18(1),Authentication and Encryption,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-18(3),Disable Wireless Networking,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-18(4),Restrict Configurations by Users,H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-19(4),Restrictions for Classified Information,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-19(5),Full Device or Container-based Encryption,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-20(2),Portable Storage Devices — Restricted Use,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-20(3),Non-organizationally Owned Systems — Restricted Use,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,AC-20(5),Portable Storage Devices — Prohibited Use,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-2(2),Automation Support for Accuracy and Currency,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-2(3),Retention of Previous Configurations,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-2(6),Development and Test Environments,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-2(7),Configure Systems and Components for High-risk Areas,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-4(1),Separate Test Environments,H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-6(1),"Automated Management, Application, and Verification",H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-6(2),Respond to Unauthorized Changes,H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-7(1),Periodic Review,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-8(6),Assessed Configurations and Approved Deviations,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-8(8),Automated Location Tracking,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-10(1),Open-source Software,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CM-11(2),Software Installation with Privileged Status,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,CP-10(4),Restore Within Time Period,H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,IA-3(4),Device Attestation,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,IA-5(13),Expiration of Cached Authenticators,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,IA-5(14),Managing Content of PKI Trust Stores,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,MP-6(1),"Review, Approve, Track, Document, and Verify",H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,MP-6(2),Equipment Testing,H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,MP-6(7),Dual Authorization,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SC-3(1),Hardware Separation,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SC-7(7),Split Tunneling for Remote Devices,M H,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SC-7(19),Block Communication from Non-organizationally Configured Hosts,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SC-15(1),Physical or Logical Disconnect,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SC-15(3),Disabling and Removal in Secure Work Areas,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SC-18(4),Prevent Automatic Execution,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SI-2(4),Automated Patch Management Tools,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SI-2(5),Automatic Software and Firmware Updates,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SI-2(6),Removal of Previous Versions of Software and Firmware,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SI-7(9),Verify Boot Process,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SI-7(10),Protection of Boot Firmware,No baseline,Site refinement
+uem,Device management and compliance (UEM/MDM),SP 800-53,SI-7(15),Code Authentication,H,Site refinement
 uem,Device management and compliance (UEM/MDM),CSF 2.0,ID.AM-01,Hardware inventories are maintained,,SP 1800-35 base (official)
 uem,Device management and compliance (UEM/MDM),CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",,SP 1800-35 base (official)
 uem,Device management and compliance (UEM/MDM),CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,,SP 1800-35 base (official)
@@ -472,6 +782,39 @@ edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-7,"Software, Firmwa
 edr,Endpoint detection and protection (EDR/EPP),SP 800-53,AU-13,Monitoring for Information Disclosure,No baseline,SP 1800-35 base (official)
 edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-3,Security Function Isolation,H,SP 1800-35 base (official)
 edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-39,Process Isolation,L M H,SP 1800-35 base (official)
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,AC-6(4),Separate Processing Domains,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,AC-6(8),Privilege Levels for Code Execution,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,AC-6(10),Prohibit Non-privileged Users from Executing Privileged Functions,M H,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,AC-20(2),Portable Storage Devices — Restricted Use,M H,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,CM-7(2),Prevent Program Execution,M H,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,CM-7(4),Unauthorized Software — Deny-by-exception,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,CM-7(5),Authorized Software — Allow-by-exception,M H,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,CM-7(6),Confined Environments with Limited Privileges,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,CM-7(7),Code Execution in Protected Environments,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,CM-7(8),Binary or Machine Executable Code,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,CM-7(9),Prohibiting The Use of Unauthorized Hardware,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,IR-4(12),Malicious Code and Forensic Analysis,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,MP-6(3),Nondestructive Techniques,H,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,MP-7(2),Prohibit Use of Sanitization-resistant Media,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-7(12),Host-based Protection,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-11(1),Irrefutable Communications Path,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-18(1),Identify Unacceptable Code and Take Corrective Actions,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-18(3),Prevent Downloading and Execution,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-18(5),Allow Execution Only in Confined Environments,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-39(1),Hardware Separation,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SC-39(2),Separate Execution Domain Per Thread,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-3(4),Updates Only by Privileged Users,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-3(6),Testing and Verification,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-3(8),Detect Unauthorized Commands,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-3(10),Malicious Code Analysis,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-4(23),Host-based Devices,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-7(1),Integrity Checks,M H,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-7(2),Automated Notifications of Integrity Violations,H,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-7(3),Centrally Managed Integrity Tools,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-7(5),Automated Response to Integrity Violations,H,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-7(6),Cryptographic Protection,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-7(12),Integrity Verification,No baseline,Site refinement
+edr,Endpoint detection and protection (EDR/EPP),SP 800-53,SI-7(16),Time Limit on Process Execution Without Supervision,No baseline,Site refinement
 edr,Endpoint detection and protection (EDR/EPP),CSF 2.0,ID.AM-01,Hardware inventories are maintained,,SP 1800-35 base (official)
 edr,Endpoint detection and protection (EDR/EPP),CSF 2.0,ID.AM-02,"Software, service and system inventories are maintained",,SP 1800-35 base (official)
 edr,Endpoint detection and protection (EDR/EPP),CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,,SP 1800-35 base (official)
@@ -503,9 +846,35 @@ vuln,Vulnerability and posture management,SP 800-53,AC-24,Access Control Decisio
 vuln,Vulnerability and posture management,SP 800-53,RA-5,Vulnerability Monitoring and Scanning,L M H,SP 1800-35 base (official)
 vuln,Vulnerability and posture management,SP 800-53,PL-9,Central Management,No baseline,SP 1800-35 base (official)
 vuln,Vulnerability and posture management,SP 800-53,PM-5,System Inventory,Org-wide (program management),SP 1800-35 base (official)
-vuln,Vulnerability and posture management,SP 800-53,SI-2,Flaw Remediation,L M H,Site refinement
-vuln,Vulnerability and posture management,SP 800-53,SI-2(7),Root Cause Analysis,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,AU-6(5),Integrated Analysis of Audit Records,H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,CA-2(1),Independent Assessors,M H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,CA-2(2),Specialized Assessments,H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,CA-2(3),Leveraging Results from External Organizations,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,CA-7(5),Consistency Analysis,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,CM-4(2),Verification of Controls,M H,Site refinement
 vuln,Vulnerability and posture management,SP 800-53,CM-6,Configuration Settings,L M H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,CM-6(1),"Automated Management, Application, and Verification",H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,CM-7(1),Periodic Review,M H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,IA-5(5),Change Authenticators Prior to Delivery,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,IA-5(7),No Embedded Unencrypted Static Authenticators,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,IA-5(14),Managing Content of PKI Trust Stores,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,RA-5(2),Update Vulnerabilities to Be Scanned,L M H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,RA-5(3),Breadth and Depth of Coverage,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,RA-5(4),Discoverable Information,H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,RA-5(5),Privileged Access,M H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,RA-5(6),Automated Trend Analyses,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,RA-5(8),Review Historic Audit Logs,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,RA-5(10),Correlate Scanning Information,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,RA-5(11),Public Disclosure Program,L M H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SC-18(2),"Acquisition, Development, and Use",No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SI-2,Flaw Remediation,L M H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SI-2(2),Automated Flaw Remediation Status,M H,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SI-2(3),Time to Remediate Flaws and Benchmarks for Corrective Actions,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SI-2(7),Root Cause Analysis,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SI-10(2),Review and Resolve Errors,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SI-10(3),Predictable Behavior,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SI-10(4),Timing Interactions,No baseline,Site refinement
+vuln,Vulnerability and posture management,SP 800-53,SI-10(6),Injection Prevention,No baseline,Site refinement
 vuln,Vulnerability and posture management,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
 vuln,Vulnerability and posture management,CSF 2.0,ID.RA-01,Vulnerabilities in assets are identified and recorded,,SP 1800-35 base (official)
 vuln,Vulnerability and posture management,CSF 2.0,DE.CM-01,Networks and network services are monitored to find potentially adverse events,,SP 1800-35 base (official)
@@ -521,11 +890,37 @@ logs,Logging pipeline,SP 800-53,SI-4,System Monitoring,L M H,SP 1800-35 base (of
 logs,Logging pipeline,SP 800-53,AU-13,Monitoring for Information Disclosure,No baseline,SP 1800-35 base (official)
 logs,Logging pipeline,SP 800-53,RA-3,Risk Assessment,L M H,SP 1800-35 base (official)
 logs,Logging pipeline,SP 800-53,SC-7,Boundary Protection,L M H,SP 1800-35 base (official)
+logs,Logging pipeline,SP 800-53,AC-2(2),Automated Temporary and Emergency Account Management,M H,Site refinement
+logs,Logging pipeline,SP 800-53,AC-2(8),Dynamic Account Management,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,AC-3(2),Dual Authorization,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,AC-3(10),Audited Override of Access Control Mechanisms,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,AC-4(26),Audit Filtering Actions,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,AC-6(10),Prohibit Non-privileged Users from Executing Privileged Functions,M H,Site refinement
+logs,Logging pipeline,SP 800-53,AC-16(9),Attribute Reassignment — Regrading Mechanisms,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,AC-17(1),Monitoring and Control,M H,Site refinement
+logs,Logging pipeline,SP 800-53,AC-17(4),Privileged Commands and Access,M H,Site refinement
 logs,Logging pipeline,SP 800-53,AU-2,Event Logging,L M H,Site refinement
 logs,Logging pipeline,SP 800-53,AU-3,Content of Audit Records,L M H,Site refinement
+logs,Logging pipeline,SP 800-53,AU-3(1),Additional Audit Information,M H,Site refinement
+logs,Logging pipeline,SP 800-53,AU-3(3),Limit Personally Identifiable Information Elements,P,Site refinement
+logs,Logging pipeline,SP 800-53,AU-6(4),Central Review and Analysis,No baseline,Site refinement
 logs,Logging pipeline,SP 800-53,AU-11,Audit Record Retention,L M H,Site refinement
+logs,Logging pipeline,SP 800-53,AU-11(1),Long-term Retrieval Capability,No baseline,Site refinement
 logs,Logging pipeline,SP 800-53,AU-12,Audit Record Generation,L M H,Site refinement
+logs,Logging pipeline,SP 800-53,AU-12(1),System-wide and Time-correlated Audit Trail,H,Site refinement
+logs,Logging pipeline,SP 800-53,AU-12(2),Standardized Formats,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,AU-12(3),Changes by Authorized Individuals,H,Site refinement
+logs,Logging pipeline,SP 800-53,AU-12(4),Query Parameter Audits of Personally Identifiable Information,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,CM-5(1),Automated Access Enforcement and Audit Records,H,Site refinement
+logs,Logging pipeline,SP 800-53,IA-2(5),Individual Authentication with Group Authentication,H,Site refinement
+logs,Logging pipeline,SP 800-53,IA-3(3),Dynamic Address Allocation,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,IA-4(5),Dynamic Management,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,IA-4(9),Attribute Maintenance and Protection,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,PS-4(2),Automated Actions,H,Site refinement
 logs,Logging pipeline,SP 800-53,SA-15(13),Logging Syntax,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,SC-7(9),Restrict Threatening Outgoing Communications Traffic,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,SI-7(8),Auditing Capability for Significant Events,No baseline,Site refinement
+logs,Logging pipeline,SP 800-53,SI-10(1),Manual Override Capability,No baseline,Site refinement
 logs,Logging pipeline,CSF 2.0,ID.AM-03,Representations of the organization's authorized network communication and internal and external network data flows are maintained,,SP 1800-35 base (official)
 logs,Logging pipeline,CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,,SP 1800-35 base (official)
 logs,Logging pipeline,CSF 2.0,DE.CM-01,Networks and network services are monitored to find potentially adverse events,,SP 1800-35 base (official)
@@ -540,8 +935,59 @@ siem,SIEM and SOAR,SP 800-53,RA-3,Risk Assessment,L M H,SP 1800-35 base (officia
 siem,SIEM and SOAR,SP 800-53,RA-5,Vulnerability Monitoring and Scanning,L M H,SP 1800-35 base (official)
 siem,SIEM and SOAR,SP 800-53,SC-7,Boundary Protection,L M H,SP 1800-35 base (official)
 siem,SIEM and SOAR,SP 800-53,CP-10,System Recovery and Reconstitution,L M H,SP 1800-35 base (official)
+siem,SIEM and SOAR,SP 800-53,AC-17(1),Monitoring and Control,M H,Site refinement
+siem,SIEM and SOAR,SP 800-53,AU-6(1),Automated Process Integration,M H,Site refinement
 siem,SIEM and SOAR,SP 800-53,AU-6(3),Correlate Audit Record Repositories,M H,Site refinement
+siem,SIEM and SOAR,SP 800-53,AU-6(4),Central Review and Analysis,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,AU-6(5),Integrated Analysis of Audit Records,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,AU-6(6),Correlation with Physical Monitoring,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,AU-6(7),Permitted Actions,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,AU-6(8),Full Text Analysis of Privileged Commands,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,AU-6(9),Correlation with Information from Nontechnical Sources,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,CA-7(3),Trend Analyses,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,CM-6(2),Respond to Unauthorized Changes,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(1),Automated Incident Handling Processes,M H,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(2),Dynamic Reconfiguration,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(3),Continuity of Operations,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(4),Information Correlation,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(5),Automatic Disabling of System,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(6),Insider Threats,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(7),Insider Threats — Intra-organization Coordination,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(8),Correlation with External Organizations,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(9),Dynamic Response Capability,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(11),Integrated Incident Response Team,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(12),Malicious Code and Forensic Analysis,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(13),Behavior Analysis,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(14),Security Operations Center,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,IR-4(15),Public Relations and Reputation Repair,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,RA-3(3),Dynamic Threat Awareness,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,RA-3(4),Predictive Cyber Analytics,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,RA-5(8),Review Historic Audit Logs,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SC-7(20),Dynamic Isolation and Segregation,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-3(6),Testing and Verification,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-3(10),Malicious Code Analysis,No baseline,Site refinement
 siem,SIEM and SOAR,SP 800-53,SI-4,System Monitoring,L M H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(1),System-wide Intrusion Detection System,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(2),Automated Tools and Mechanisms for Real-time Analysis,M H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(3),Automated Tool and Mechanism Integration,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(4),Inbound and Outbound Communications Traffic,M H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(5),System-generated Alerts,M H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(7),Automated Response to Suspicious Events,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(9),Testing of Monitoring Tools and Mechanisms,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(10),Visibility of Encrypted Communications,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(11),Analyze Communications Traffic Anomalies,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(12),Automated Organization-generated Alerts,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(13),Analyze Traffic and Event Patterns,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(14),Wireless Intrusion Detection,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(16),Correlate Monitoring Information,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(17),Integrated Situational Awareness,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(18),Analyze Traffic and Covert Exfiltration,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(19),Risk for Individuals,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(22),Unauthorized Network Services,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-4(24),Indicators of Compromise,No baseline,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-7(2),Automated Notifications of Integrity Violations,H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-7(7),Integration of Detection and Response,M H,Site refinement
+siem,SIEM and SOAR,SP 800-53,SI-7(8),Auditing Capability for Significant Events,No baseline,Site refinement
 siem,SIEM and SOAR,CSF 2.0,DE.AE-02,Potentially adverse events are analyzed,,SP 1800-35 base (official)
 siem,SIEM and SOAR,CSF 2.0,DE.AE-03,Information is correlated from multiple sources,,SP 1800-35 base (official)
 siem,SIEM and SOAR,CSF 2.0,DE.AE-04,The estimated impact and scope of adverse events are understood,,SP 1800-35 base (official)
@@ -558,10 +1004,21 @@ itdr,Identity threat detection and behavior analytics,SP 800-53,IA-4,Identifier 
 itdr,Identity threat detection and behavior analytics,SP 800-53,IA-8,Identification and Authentication (Non-organizational Users),L M H,SP 1800-35 base (official)
 itdr,Identity threat detection and behavior analytics,SP 800-53,AC-2,Account Management,L M H,SP 1800-35 base (official)
 itdr,Identity threat detection and behavior analytics,SP 800-53,CA-7,Continuous Monitoring,L M H,SP 1800-35 base (official)
-itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4,System Monitoring,L M H,Site refinement
 itdr,Identity threat detection and behavior analytics,SP 800-53,AC-2(12),Account Monitoring for Atypical Usage,H,Site refinement
 itdr,Identity threat detection and behavior analytics,SP 800-53,AC-2(13),Disable Accounts for High-risk Individuals,M H,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,AC-23,Data Mining Protection,No baseline,Site refinement
 itdr,Identity threat detection and behavior analytics,SP 800-53,AU-6,"Audit Record Review, Analysis, and Reporting",L M H,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,IA-5(8),Multiple System Accounts,No baseline,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,IR-4(6),Insider Threats,No baseline,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,IR-4(13),Behavior Analysis,No baseline,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,RA-3(4),Predictive Cyber Analytics,No baseline,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4,System Monitoring,L M H,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4(2),Automated Tools and Mechanisms for Real-time Analysis,M H,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4(7),Automated Response to Suspicious Events,No baseline,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4(13),Analyze Traffic and Event Patterns,No baseline,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4(19),Risk for Individuals,No baseline,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4(20),Privileged Users,H,Site refinement
+itdr,Identity threat detection and behavior analytics,SP 800-53,SI-4(21),Probationary Periods,No baseline,Site refinement
 itdr,Identity threat detection and behavior analytics,CSF 2.0,ID.RA-03,Internal and external threats to the organization are identified and recorded,,SP 1800-35 base (official)
 itdr,Identity threat detection and behavior analytics,CSF 2.0,PR.AA-01,"Identities and credentials for users, services and hardware are managed",,SP 1800-35 base (official)
 itdr,Identity threat detection and behavior analytics,CSF 2.0,PR.AA-05,"Access permissions and entitlements are defined, enforced and reviewed, with least privilege and separation of duties",,SP 1800-35 base (official)
@@ -573,8 +1030,10 @@ itdr,Identity threat detection and behavior analytics,FICAM v3.3,Governance: Mit
 cae,Continuous access evaluation,SP 800-53,AC-4,Information Flow Enforcement,M H,SP 1800-35 base (official)
 cae,Continuous access evaluation,SP 800-53,CA-7,Continuous Monitoring,L M H,SP 1800-35 base (official)
 cae,Continuous access evaluation,SP 800-53,SI-4,System Monitoring,L M H,SP 1800-35 base (official)
+cae,Continuous access evaluation,SP 800-53,AC-2(6),Dynamic Privilege Management,No baseline,Site refinement
 cae,Continuous access evaluation,SP 800-53,AC-12,Session Termination,M H,Site refinement
 cae,Continuous access evaluation,SP 800-53,IA-11,Re-authentication,L M H,Site refinement
+cae,Continuous access evaluation,SP 800-53,SI-4(3),Automated Tool and Mechanism Integration,No baseline,Site refinement
 cae,Continuous access evaluation,CSF 2.0,DE.CM-01,Networks and network services are monitored to find potentially adverse events,,SP 1800-35 base (official)
 cae,Continuous access evaluation,CSF 2.0,ID.AM-03,Representations of the organization's authorized network communication and internal and external network data flows are maintained,,SP 1800-35 base (official)
 cae,Continuous access evaluation,CSF 2.0,DE.CM-03,Personnel activity and technology usage are monitored,,Site refinement
@@ -583,15 +1042,40 @@ cae,Continuous access evaluation,FICAM v3.3,Access Management: Authentication,,,
 cae,Continuous access evaluation,FICAM v3.3,Access Management: Authorization,,,Site mapping
 ti,Threat intelligence,SP 800-53,SI-3,Malicious Code Protection,L M H,SP 1800-35 base (official)
 ti,Threat intelligence,SP 800-53,SI-8,Spam Protection,M H,SP 1800-35 base (official)
+ti,Threat intelligence,SP 800-53,AU-13(1),Use of Automated Tools,No baseline,Site refinement
+ti,Threat intelligence,SP 800-53,AU-13(2),Review of Monitored Sites,No baseline,Site refinement
+ti,Threat intelligence,SP 800-53,AU-13(3),Unauthorized Replication of Information,No baseline,Site refinement
+ti,Threat intelligence,SP 800-53,IR-4(8),Correlation with External Organizations,No baseline,Site refinement
+ti,Threat intelligence,SP 800-53,IR-4(10),Supply Chain Coordination,No baseline,Site refinement
 ti,Threat intelligence,SP 800-53,PM-16,Threat Awareness Program,Org-wide (program management),Site refinement
+ti,Threat intelligence,SP 800-53,RA-3(1),Supply Chain Risk Assessment,L M H,Site refinement
+ti,Threat intelligence,SP 800-53,RA-3(2),Use of All-source Intelligence,No baseline,Site refinement
+ti,Threat intelligence,SP 800-53,RA-3(3),Dynamic Threat Awareness,No baseline,Site refinement
+ti,Threat intelligence,SP 800-53,SI-4(17),Integrated Situational Awareness,No baseline,Site refinement
+ti,Threat intelligence,SP 800-53,SI-4(24),Indicators of Compromise,No baseline,Site refinement
 ti,Threat intelligence,SP 800-53,SI-5,"Security Alerts, Advisories, and Directives",L M H,Site refinement
+ti,Threat intelligence,SP 800-53,SI-8(2),Automatic Updates,M H,Site refinement
+ti,Threat intelligence,SP 800-53,SI-8(3),Continuous Learning Capability,No baseline,Site refinement
 ti,Threat intelligence,CSF 2.0,DE.CM-09,"Hardware, software and runtime environments are monitored",,SP 1800-35 base (official)
 ti,Threat intelligence,CSF 2.0,ID.RA-02,Threat intelligence is received,,Site refinement
 dclass,Data discovery and classification,SP 800-53,SC-28,Protection of Information at Rest,M H,SP 1800-35 base (official)
-dclass,Data discovery and classification,SP 800-53,RA-2,Security Categorization,L M H,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-3(11),Restrict Access to Specific Information Types,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-4(1),Object Security and Privacy Attributes,No baseline,Site refinement
 dclass,Data discovery and classification,SP 800-53,AC-16,Security and Privacy Attributes,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-16(1),Dynamic Attribute Association,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-16(2),Attribute Value Changes by Authorized Individuals,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-16(3),Maintenance of Attribute Associations by System,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-16(4),Association of Attributes by Authorized Individuals,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-16(6),Maintenance of Attribute Association,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-16(8),Association Techniques and Technologies,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-16(9),Attribute Reassignment — Regrading Mechanisms,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AC-16(10),Attribute Configuration by Authorized Individuals,No baseline,Site refinement
+dclass,Data discovery and classification,SP 800-53,AU-13(3),Unauthorized Replication of Information,No baseline,Site refinement
 dclass,Data discovery and classification,SP 800-53,CM-12,Information Location,M H,Site refinement
 dclass,Data discovery and classification,SP 800-53,MP-3,Media Marking,M H,Site refinement
+dclass,Data discovery and classification,SP 800-53,PM-5(1),Inventory of Personally Identifiable Information,Org-wide (program management),Site refinement
+dclass,Data discovery and classification,SP 800-53,RA-2,Security Categorization,L M H,Site refinement
+dclass,Data discovery and classification,SP 800-53,RA-2(1),Impact-level Prioritization,No baseline,Site refinement
 dclass,Data discovery and classification,CSF 2.0,ID.AM-07,Data and metadata inventories are maintained,,Site refinement
 dprot,Data access protection and encryption,SP 800-53,AC-17,Remote Access,L M H,SP 1800-35 base (official)
 dprot,Data access protection and encryption,SP 800-53,SC-8,Transmission Confidentiality and Integrity,M H,SP 1800-35 base (official)
@@ -600,8 +1084,57 @@ dprot,Data access protection and encryption,SP 800-53,AC-16,Security and Privacy
 dprot,Data access protection and encryption,SP 800-53,SC-4,Information in Shared System Resources,M H,SP 1800-35 base (official)
 dprot,Data access protection and encryption,SP 800-53,SC-28,Protection of Information at Rest,M H,SP 1800-35 base (official)
 dprot,Data access protection and encryption,SP 800-53,AC-3,Access Enforcement,L M H,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-3(3),Mandatory Access Control,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-3(4),Discretionary Access Control,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-3(9),Controlled Release,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-3(11),Restrict Access to Specific Information Types,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-3(14),Individual Access,P,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-3(15),Discretionary and Mandatory Access Control,No baseline,Site refinement
 dprot,Data access protection and encryption,SP 800-53,AC-4,Information Flow Enforcement,M H,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(1),Object Security and Privacy Attributes,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(2),Processing Domains,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(3),Dynamic Information Flow Control,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(4),Flow Control of Encrypted Information,H,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(5),Embedded Data Types,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(6),Metadata,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(8),Security and Privacy Policy Filters,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(9),Human Reviews,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(10),Enable and Disable Security or Privacy Policy Filters,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(11),Configuration of Security or Privacy Policy Filters,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(12),Data Type Identifiers,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(13),Decomposition into Policy-relevant Subcomponents,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(14),Security or Privacy Policy Filter Constraints,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(15),Detection of Unsanctioned Information,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(19),Validation of Metadata,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(20),Approved Solutions,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(22),Access Only,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(23),Modify Non-releasable Information,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(24),Internal Normalized Format,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(25),Data Sanitization,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(26),Audit Filtering Actions,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(27),Redundant/Independent Filtering Mechanisms,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(28),Linear Filter Pipelines,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(29),Filter Orchestration Engines,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(30),Filter Mechanisms Using Multiple Processes,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(31),Failed Content Transfer Prevention,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-4(32),Process Requirements for Information Transfer,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-16(3),Maintenance of Attribute Associations by System,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-16(5),Attribute Displays on Objects to Be Output,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-20(4),Network Accessible Storage Devices — Prohibited Use,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-21,Information Sharing,M H,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-21(1),Automated Decision Support,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-21(2),Information Search and Retrieval,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AC-23,Data Mining Protection,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,AU-12(4),Query Parameter Audits of Personally Identifiable Information,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,SC-4(2),Multilevel or Periods Processing,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,SC-7(10),Prevent Exfiltration,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,SC-7(24),Personally Identifiable Information,P,Site refinement
+dprot,Data access protection and encryption,SP 800-53,SC-8(2),Pre- and Post-transmission Handling,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,SC-8(3),Cryptographic Protection for Message Externals,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,SC-8(4),Conceal or Randomize Communications,No baseline,Site refinement
 dprot,Data access protection and encryption,SP 800-53,SC-28(1),Cryptographic Protection,M H,Site refinement
+dprot,Data access protection and encryption,SP 800-53,SC-28(2),Offline Storage,No baseline,Site refinement
+dprot,Data access protection and encryption,SP 800-53,SI-4(18),Analyze Traffic and Covert Exfiltration,No baseline,Site refinement
 dprot,Data access protection and encryption,CSF 2.0,PR.DS-01,Data at rest is protected,,SP 1800-35 base (official)
 dprot,Data access protection and encryption,CSF 2.0,PR.DS-02,Data in transit is protected,,SP 1800-35 base (official)
 dprot,Data access protection and encryption,CSF 2.0,PR.DS-10,"The confidentiality, integrity, and availability of data-in-use are protected",,SP 1800-35 base (official)
